@@ -94,10 +94,10 @@ async def jpeg_case(dut, mode_name, name, w, h, quality):
     await load_quant(host, q_luma, q_chroma)
     if mode_name == "colour":
         got = await host.run_frame(0, w, h, colour_stream(rgb, w, h))
-        want = jpeg_golden.encode(list(rgb), w, h, "colour", q_luma, q_chroma)
+        want = jpeg_golden.encode(rgb, w, h, "colour", q_luma, q_chroma)
     else:
-        got = await host.run_frame(1, w, h, grey_stream(list(grey), w, h))
-        want = jpeg_golden.encode(list(grey), w, h, "grey", q_luma, q_chroma)
+        got = await host.run_frame(1, w, h, grey_stream(grey, w, h))
+        want = jpeg_golden.encode(grey, w, h, "grey", q_luma, q_chroma)
     dut._log.info("%s %s %dx%d q%d: %d bytes, %d cycles (simulated)",
                   mode_name, name, w, h, quality, len(got), host.cycles)
     assert got == want, "%d bytes vs golden %d, first difference at index %d" % (
@@ -108,7 +108,7 @@ async def qoi_case(dut, name, w, h):
     rgb, _ = load_image(name, w, h)
     host = Host(dut, seed=7)
     await host.reset()
-    got = await host.run_frame(2, w, h, list(rgb))
+    got = await host.run_frame(2, w, h, rgb)
     want = qoi_golden.qoi_encode(bytes(rgb), w, h)
     dut._log.info("qoi %s %dx%d: %d bytes, %d cycles (simulated)",
                   name, w, h, len(got), host.cycles)
