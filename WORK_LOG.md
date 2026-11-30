@@ -3,6 +3,11 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Guide triage role.
 
+### 2026-11-30
+
+- **Issue #291** (closed): Guide tick hand-composes the WORK_PLAN plan-body region and hand-types its _Generated: stamp
+- **PR #288**: chore: resync installed Loom surfaces
+
 ### 2026-11-26
 
 - **Issue #282** (closed): Generate only the reference pixels used by the JPEG golden cross-check
