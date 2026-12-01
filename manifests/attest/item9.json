@@ -73,7 +73,7 @@
         "role": "testbench",
         "path": "verification/images/gen_images.py",
         "passed": true,
-        "content_hash": "sha256:2c4d6189b574c39388f74773daf2b97199d95690ec28e8ac88afef02d1108489"
+        "content_hash": "sha256:b7d53e239ebec07c783a8fbb3dd602b49f1bf09aa9bbc3ff466543d2133e73d8"
       },
       {
         "check": "present",
