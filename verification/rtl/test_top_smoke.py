@@ -48,48 +48,41 @@ def img_colour(w, h, seed):
 
 def img_grey(w, h, seed):
     rng = random.Random(seed)
-    return [((x * 9 + y * 5) + rng.randrange(40)) & 255
-            for y in range(h) for x in range(w)]
+    return bytes(((x * 9 + y * 5) + rng.randrange(40)) & 255
+                 for y in range(h) for x in range(w))
 
 
 def pad_ceil(v, m):
     return (v + m - 1) // m * m
 
 
-def padded(plane, w, h, m):
-    pw, ph = pad_ceil(w, m), pad_ceil(h, m)
-    return [plane[min(y, h - 1) * w + min(x, w - 1)]
-            for y in range(ph) for x in range(pw)], pw, ph
+def _block_stream(buf, w, h, mcu, channels):
+    """Block-ordered bytes of a packed buffer: `mcu x mcu` blocks, raster inside.
+
+    `buf` holds `h` rows of `w` pixels, `channels` bytes each. A partial
+    block repeats the row's last pixel on the right and the last row at the
+    bottom (spec section 2), so no padded frame is ever materialised.
+    """
+    pw, ph = pad_ceil(w, mcu), pad_ceil(h, mcu)
+    out = bytearray()
+    for my in range(0, ph, mcu):
+        for mx in range(0, pw, mcu):
+            x1 = min(mx + mcu, w)
+            for y in range(mcu):
+                row = channels * min(my + y, h - 1) * w
+                out += buf[row + channels * mx:row + channels * x1]
+                out += buf[row + channels * (w - 1):row + channels * w] * (mx + mcu - x1)
+    return out
 
 
 def colour_stream(rgb, w, h):
-    """Block-ordered R, G, B bytes: 16 x 16 macroblocks, raster inside.
-
-    `rgb` is packed RGB, 3 bytes per pixel. A partial macroblock repeats
-    the row's last pixel on the right and the last row at the bottom
-    (spec section 2), so no padded frame is ever materialised.
-    """
-    pw, ph = pad_ceil(w, 16), pad_ceil(h, 16)
-    out = bytearray()
-    for my in range(0, ph, 16):
-        for mx in range(0, pw, 16):
-            x1 = min(mx + 16, w)
-            for y in range(16):
-                row = 3 * min(my + y, h - 1) * w
-                out += rgb[row + 3 * mx:row + 3 * x1]
-                out += rgb[row + 3 * (w - 1):row + 3 * w] * (mx + 16 - x1)
-    return out
+    """Block-ordered R, G, B bytes: 16 x 16 macroblocks, raster inside."""
+    return _block_stream(rgb, w, h, 16, 3)
 
 
-def grey_stream(pixels, w, h):
-    pad, pw, ph = padded(pixels, w, h, 8)
-    out = []
-    for by in range(0, ph, 8):
-        for bx in range(0, pw, 8):
-            for y in range(8):
-                for x in range(8):
-                    out.append(pad[(by + y) * pw + bx + x])
-    return out
+def grey_stream(grey, w, h):
+    """Block-ordered luma bytes: 8 x 8 blocks, raster inside."""
+    return _block_stream(grey, w, h, 8, 1)
 
 
 # ----------------------------------------------------------------- bench --
@@ -184,14 +177,12 @@ async def jpeg_case(dut, mode_name, w, h, seed, in_gap=0.0, out_gap=0.0):
     await host.reset()
     q_luma, q_chroma = jpeg_golden.quality_tables(50)     # Annex K, the reset default
     if mode_name == "colour":
-        rgb = img_colour(w, h, seed)
-        stream = colour_stream(rgb, w, h)
-        flat = list(rgb)
+        flat = img_colour(w, h, seed)
+        stream = colour_stream(flat, w, h)
         got = await host.run_frame(0, w, h, stream)
     else:
-        pixels = img_grey(w, h, seed)
-        stream = grey_stream(pixels, w, h)
-        flat = pixels
+        flat = img_grey(w, h, seed)
+        stream = grey_stream(flat, w, h)
         got = await host.run_frame(1, w, h, stream)
     im = decode_jpeg(got)
     assert im.size == (w, h), im.size

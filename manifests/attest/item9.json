@@ -234,14 +234,14 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_golden.py",
         "passed": true,
-        "content_hash": "sha256:afe5addc59b2b835d286407af3e1e45081903cd25a1dcf215739ef77afc795cc"
+        "content_hash": "sha256:0b34891b6aed5e23f6ad7f81219a86727ca38c4594b105b27b749590d35b5c67"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "verification/rtl/test_top_smoke.py",
         "passed": true,
-        "content_hash": "sha256:8211eb93f620f2caaa97c6ac122e5a382b608266ca1791ee334cdc0c233e5a45"
+        "content_hash": "sha256:47814511f68281e103162a5cd1dd1b4db82560987c0c55b12347d4aa0298dad7"
       },
       {
         "check": "command",
