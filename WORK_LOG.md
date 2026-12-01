@@ -3,8 +3,14 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Guide triage role.
 
+### 2026-12-01
+
+- **Issue #295** (closed): Share one packed-byte block-stream helper across colour and grey RTL benches
+- **PR #296**: test(rtl): share one packed-byte block-stream helper across the colour and grey benches
+
 ### 2026-11-30
 
+- **Issue #289** (closed): Remove colour_convert.v: unused combinational converter duplicated by jc_cc_pipe test
 - **Issue #291** (closed): Guide tick hand-composes the WORK_PLAN plan-body region and hand-types its _Generated: stamp
 - **PR #288**: chore: resync installed Loom surfaces
 
