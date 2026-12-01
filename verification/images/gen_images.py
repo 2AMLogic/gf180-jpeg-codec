@@ -10,9 +10,10 @@ temporary directory.
 Usage:
   gen_images.py                 generate into a new temporary directory, print it
   gen_images.py --out DIR       generate into DIR
-  gen_images.py --check         generate into a temporary directory and compare
-                                every file with SHA256SUMS (exit 0 only if the
-                                two file sets and all hashes are identical)
+  gen_images.py --check         hash every generated file in memory (no file is
+                                written) and compare with SHA256SUMS (exit 0
+                                only if the two file sets and all hashes are
+                                identical)
   gen_images.py --write-sums    regenerate SHA256SUMS (evidence change: review it)
   --sums PATH                   use PATH instead of the SHA256SUMS beside this script
 
@@ -243,42 +244,34 @@ def main():
     ap.add_argument("--sums", default=SUMS, help="SHA256SUMS file to use")
     args = ap.parse_args()
 
-    if args.out:
-        os.makedirs(args.out, exist_ok=True)
-        sums = write_all(args.out)
-        print("wrote %d files to %s" % (len(sums), args.out))
-        if args.write_sums:
-            write_sums(args.sums, sums)
+    if args.out or not (args.check or args.write_sums):
+        outdir = args.out or tempfile.mkdtemp(prefix="gen_images_")
+        os.makedirs(outdir, exist_ok=True)
+        sums = write_all(outdir)
+        print("wrote %d files to %s" % (len(sums), outdir))
+    else:
+        sums = {fname: hashlib.sha256(data).hexdigest() for fname, data in generate()}
+    if args.write_sums:
+        write_sums(args.sums, sums)
+    if not args.check:
         return 0
-
-    with tempfile.TemporaryDirectory(prefix="gen_images_") as tmp:
-        sums = write_all(tmp)
-        if args.write_sums:
-            write_sums(args.sums, sums)
-            return 0
-        if not args.check:
-            keep = tempfile.mkdtemp(prefix="gen_images_")
-            for fname in sums:
-                os.replace(os.path.join(tmp, fname), os.path.join(keep, fname))
-            print("wrote %d files to %s" % (len(sums), keep))
-            return 0
-        want = read_sums(args.sums)
-        bad = 0
-        for fname in sorted(set(want) | set(sums)):
-            if fname not in sums:
-                print("EXTRA in %s: %s" % (args.sums, fname), file=sys.stderr)
-                bad += 1
-            elif fname not in want:
-                print("MISSING from %s: %s" % (args.sums, fname), file=sys.stderr)
-                bad += 1
-            elif want[fname] != sums[fname]:
-                print("MISMATCH: %s" % fname, file=sys.stderr)
-                bad += 1
-        if bad:
-            print("gen_images --check FAILED (%d)" % bad, file=sys.stderr)
-            return 1
-        print("gen_images --check OK: %d files match %s" % (len(sums), args.sums))
-        return 0
+    want = read_sums(args.sums)
+    bad = 0
+    for fname in sorted(set(want) | set(sums)):
+        if fname not in sums:
+            print("EXTRA in %s: %s" % (args.sums, fname), file=sys.stderr)
+            bad += 1
+        elif fname not in want:
+            print("MISSING from %s: %s" % (args.sums, fname), file=sys.stderr)
+            bad += 1
+        elif want[fname] != sums[fname]:
+            print("MISMATCH: %s" % fname, file=sys.stderr)
+            bad += 1
+    if bad:
+        print("gen_images --check FAILED (%d)" % bad, file=sys.stderr)
+        return 1
+    print("gen_images --check OK: %d files match %s" % (len(sums), args.sums))
+    return 0
 
 
 def write_sums(path, sums):
