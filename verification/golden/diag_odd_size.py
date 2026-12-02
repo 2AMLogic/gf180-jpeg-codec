@@ -48,10 +48,8 @@ def libjpeg_model(px, w, h, lq, cq):
 
     def chroma(idx):
         full = g._pad_plane([c[idx] for c in ycc], w, h, pwc, eh)
-        rows = [g._downsample_420(full, pwc, eh)[r * (pwc // 2):(r + 1) * (pwc // 2)]
-                for r in range(ch)]
-        rows += [rows[-1]] * (cbh * 8 - ch)
-        return [v for r in rows for v in r]
+        downsampled = g._downsample_420(full, pwc, eh)
+        return downsampled + downsampled[-(pwc // 2):] * (cbh * 8 - ch)
 
     planes = {1: chroma(1), 2: chroma(2)}
     qy, qc = g.zigzag_to_natural(lq), g.zigzag_to_natural(cq)
@@ -106,12 +104,12 @@ def main():
         for y in range(ph):
             row = px[3 * w * min(y, h - 1):3 * w * (min(y, h - 1) + 1)]
             padded += row + row[-3:] * (pw - w)
+        padded_bytes = bytes(padded)
         for q in QUALITIES:
             lq, cq = g.quality_tables(q)
             ref = libjpeg(w, h, px, q)
-            res = (g.scan_bytes(g.encode(px, w, h, "colour", lq, cq)) == ref,
-                   g.scan_bytes(g.encode(px, w, h, "colour", lq, cq))
-                   == libjpeg(pw, ph, bytes(padded), q),
+            golden = g.scan_bytes(g.encode(px, w, h, "colour", lq, cq))
+            res = (golden == ref, golden == libjpeg(pw, ph, padded_bytes, q),
                    g.scan_bytes(libjpeg_model(px, w, h, lq, cq)) == ref)
             ok &= res[2]
             print(f"{w:>3}x{h:<3} {q:>3}  " + "  ".join(f"{str(r):>9}" for r in res))
