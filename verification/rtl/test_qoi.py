@@ -323,12 +323,11 @@ async def test_decodes_with_qoi_h(dut):
         dec = qoi_ref_dec.QoiRefDec(tmp)      # one compile for the whole test
         for name, px, w, h in IMAGES:
             got, _ = await check(b, name, px, w, h)
-            assert dec.decode(_wrap_stream(got, w, h), px_bytes(px),
+            rgb = px_bytes(px)
+            assert dec.decode(_wrap_stream(got, w, h), rgb,
                               w, h) == 0, f"{name}: qoi.h decode"
-        # negative control: one corrupted byte must be caught by the decoder check
-        name, px, w, h = IMAGES[1]
-        got, _ = await check(b, name, px, w, h)
-        bad = bytearray(got)
-        bad[len(bad) // 2] ^= 0x10
-        assert dec.decode(_wrap_stream(bytes(bad), w, h), px_bytes(px),
-                          w, h) != 0
+            if name == "gradient_32x24":
+                # The decoder must catch a bit flip in the verified stream.
+                bad = bytearray(got)
+                bad[len(bad) // 2] ^= 0x10
+                assert dec.decode(_wrap_stream(bytes(bad), w, h), rgb, w, h) == 1

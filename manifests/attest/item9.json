@@ -213,7 +213,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_qoi.py",
         "passed": true,
-        "content_hash": "sha256:b4394ba562440406fcae370507066a6d482befb366fb2d533316e316ce69ea84"
+        "content_hash": "sha256:aaaabfebf04bc41f9642981b286e93ffb12f26573ed660ca6368c1be5ba1fe6e"
       },
       {
         "check": "present",
