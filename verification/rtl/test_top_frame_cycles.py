@@ -70,7 +70,6 @@ import json
 import os
 import sys
 import time
-from collections import deque
 
 import cocotb
 from cocotb.triggers import RisingEdge
@@ -185,6 +184,8 @@ class CycleHost(Host):
         self.stage_sample_cycles = None
         self.sampler_stop = False
         self.sampler_deadline_ps = None
+        self.sampler_first_ps = None
+        self.sampler_last_ps = None
 
     async def out_monitor(self):
         """Hold `out_ready` high for the whole run and timestamp `out_last`."""
@@ -223,13 +224,14 @@ class CycleHost(Host):
         is its own `out_last` handshake check at the bottom of the loop,
         which breaks on the beat edge itself; the deadline `out_monitor`
         arms a fraction of one clock period past the beat is only a
-        backstop. The deadline test is strict, so that margin admits no
-        extra edges: it exists so that the sampler, resuming on the same
-        simulation step as `out_monitor`, still samples the beat edge.
-        `run_frame` then calls
-        `trim_stage_window`, which pops every sampled edge after the
-        beat's edge - the same edge that defined `cycles_to_out_last` - so
-        the window is exactly the frame-start-to-`out_last` edge count.
+        backstop. The deadline test is strict, and counted edges must be
+        at least 9.5 ns apart, so once the beat edge is counted no later
+        edge can pass the guards before the deadline: the margin exists so
+        that the sampler, resuming on the same simulation step as
+        `out_monitor`, still samples the beat edge. After `run_frame`
+        returns, `frame_cycle_case` asserts that `sampler_last_ps` equals
+        `beat_ps` - the same edge that defined `cycles_to_out_last` - so
+        the window is verified to end at the `out_last` beat.
         (`cycles_to_out_last` is the same integer-ps interval since
         issue #208, so the two counts must agree on every row.)
 
@@ -248,14 +250,13 @@ class CycleHost(Host):
                   for n in BOUNDARIES}
         sram = {p: 0 for p in SRAM_PORTS}
         arb = {a: 0 for a in ARB_PAIRS}
-        hist = deque(maxlen=8)
         self.stage_counts = counts
         self.sram_occupancy = sram
         self.arb_stalls = arb
-        self._edge_hist = hist
         self.stage_sample_cycles = 0
         self._phantom = 0
         self.sampler_first_ps = None
+        self.sampler_last_ps = None
         prev_ps = None
         while True:
             await RisingEdge(d.clk)
@@ -276,42 +277,24 @@ class CycleHost(Host):
                     and now > self.sampler_deadline_ps):
                 break
             prev_ps = now
+            self.sampler_last_ps = now
             if self.sampler_first_ps is None:
                 self.sampler_first_ps = now
             self.stage_sample_cycles += 1
-            codes = {}
             for name, (v, r) in BOUNDARIES.items():
                 valid, ready = _bit(getattr(d, v)), _bit(getattr(d, r))
                 bucket = ("transferred" if valid and ready else
                           "stalled" if valid else
                           "starved" if ready else "idle")
                 counts[name][bucket] += 1
-                codes[name] = bucket
-            sram_set = tuple(p for p in SRAM_PORTS if _bit(getattr(d, p)))
-            for p in sram_set:
-                sram[p] += 1
-            arb_set = tuple(a for a, (req, gnt) in ARB_PAIRS.items()
-                            if _bit(getattr(d, req)) and not _bit(getattr(d, gnt)))
-            for a in arb_set:
-                arb[a] += 1
-            hist.append((now, codes, sram_set, arb_set))
+            for p in SRAM_PORTS:
+                if _bit(getattr(d, p)):
+                    sram[p] += 1
+            for a, (req, gnt) in ARB_PAIRS.items():
+                if _bit(getattr(d, req)) and not _bit(getattr(d, gnt)):
+                    arb[a] += 1
             if (_bit(d.out_valid) and _bit(d.out_ready) and _bit(d.out_last)):
                 break
-
-    def trim_stage_window(self, beat_ps):
-        """Pop sampled edges later than the `out_last` beat (see sampler)."""
-        while self._edge_hist and self._edge_hist[-1][0] > beat_ps:
-            _, codes, sram_set, arb_set = self._edge_hist.pop()
-            for name, bucket in codes.items():
-                self.stage_counts[name][bucket] -= 1
-            for p in sram_set:
-                self.sram_occupancy[p] -= 1
-            for a in arb_set:
-                self.arb_stalls[a] -= 1
-            self.stage_sample_cycles -= 1
-        assert self._edge_hist and self._edge_hist[-1][0] == beat_ps, (
-            "sampler window ends at %s, out_last beat is at %s"
-            % (self._edge_hist[-1][0] if self._edge_hist else None, beat_ps))
 
     async def run_frame(self, mode, w, h, stream):
         d = self.dut
@@ -320,6 +303,8 @@ class CycleHost(Host):
         self.sampler_stop = False
         self.beat_ps = None
         self.sampler_deadline_ps = None
+        self.sampler_first_ps = None
+        self.sampler_last_ps = None
         await self.configure(mode, w, h)
         await self.cfg_write(REG_CMD, 1)
         assert d.status_error.value == 0, "start raised an error: cause %d" % int(
@@ -408,7 +393,9 @@ async def frame_cycle_case(dut, name, quality):
     got = await host.run_frame(0, W, H, stream)
 
     cycles = host.out_last_cycles
-    host.trim_stage_window(host.beat_ps)
+    assert host.sampler_last_ps is not None and host.sampler_last_ps == host.beat_ps, (
+        "sampler window ends at %s, out_last beat is at %s"
+        % (host.sampler_last_ps, host.beat_ps))
     want = jpeg_golden.encode(list(rgb), W, H, "colour", q_luma, q_chroma)
     im = decode_jpeg(got)
 
@@ -434,7 +421,7 @@ async def frame_cycle_case(dut, name, quality):
         "arb_stall_cycles": host.arb_stalls,
         "stage_sample_cycles": host.stage_sample_cycles,
         "stage_sample_window_ns": [host.sampler_first_ps / 1000,
-                                   host._edge_hist[-1][0] / 1000],
+                                   host.sampler_last_ps / 1000],
         "stage_phantom_edges_skipped": host._phantom,
         "drive_cycles": host.drive_cycles,
         "wall_time_s": round(time.monotonic() - t0, 3),
