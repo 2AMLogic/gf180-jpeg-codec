@@ -40,7 +40,9 @@ import jpeg_golden as g  # noqa: E402
 PILLOW_REQUIRED = "10.2.0"
 QUALITIES = (10, 50, 75, 95)
 SIZES = ((16, 16), (64, 48))
-# Not multiples of 16 (decision record 0006): cropped from scene_fbm 640x480.
+# Not multiples of 16 (decision record 0006): top-left crops of scene_fbm.
+# scene_fbm hashes pixel coordinates (gen_images.py), so a crop of the
+# ODD_SIZES bounding box equals the same crop of the full 640x480 image.
 ODD_SIZES = ((100, 60), (104, 48), (100, 48), (64, 50), (64, 56), (64, 60),
              (80, 56))
 
@@ -57,9 +59,11 @@ def reference_images():
             rgb = fn(w, h)
             assert len(rgb) == 3 * w * h
             yield (name, w, h, rgb, gen_images.luma(rgb))
-    big = gen_images.scene_fbm(640, 480)
+    max_w = max(w for w, _ in ODD_SIZES)
+    max_h = max(h for _, h in ODD_SIZES)
+    base = gen_images.scene_fbm(max_w, max_h)
     for w, h in ODD_SIZES:
-        rgb = gen_images.crop(big, 640, w, h)
+        rgb = gen_images.crop(base, max_w, w, h)
         yield ("scene_fbm_crop", w, h, rgb, gen_images.luma(rgb))
 
 
