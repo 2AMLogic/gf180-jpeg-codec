@@ -178,11 +178,10 @@ def frame_beats(blocks, rng, order):
 
 async def run_frames(dut, frames, rng, in_gap=0.0, out_stall=0.0,
                      mem_stall=0.0, order="random", max_cycles=2_000_000):
-    """Feed frames back to back, collect bytes; return one bytes per frame."""
+    """Feed frames back to back and return their byte strings and elapsed cycles."""
     beats = []
     for blocks in frames:
         beats.extend(frame_beats(blocks, rng, order))
-    state = {"i": 0, "bytes": [bytearray()], "done": False, "err": None}
 
     async def drive():
         i = 0
@@ -203,35 +202,36 @@ async def run_frames(dut, frames, rng, in_gap=0.0, out_stall=0.0,
         dut.in_valid.value = 0
 
     async def collect():
-        nframes = len(frames)
-        done = 0
-        while done < nframes:
+        completed = []
+        frame = bytearray()
+        cycles = 0
+        while len(completed) < len(frames):
             ready = 0 if rng.random() < out_stall else 1
             dut.out_ready.value = ready
             dut.m1_stall.value = 1 if rng.random() < mem_stall else 0
             dut.m2_stall.value = 1 if rng.random() < mem_stall else 0
             await RisingEdge(dut.clk)
+            cycles += 1
+            assert cycles < max_cycles, "timeout: frame did not complete"
             # sampled values are those present at the edge
             if dut.out_valid.value == 1 and ready:
-                state["bytes"][-1].append(int(dut.out_data.value))
+                frame.append(int(dut.out_data.value))
                 if dut.out_last.value == 1:
-                    done += 1
-                    state["bytes"].append(bytearray())
-        state["done"] = True
-
-    cocotb.start_soon(drive())
-    col = cocotb.start_soon(collect())
-    cycles = 0
-    while not state["done"]:
+                    completed.append(bytes(frame))
+                    frame.clear()
+        # Completion is observed one edge after the final byte transfer.
         await RisingEdge(dut.clk)
         cycles += 1
         assert cycles < max_cycles, "timeout: frame did not complete"
-    await col
+        return completed, cycles
+
+    cocotb.start_soon(drive())
+    completed, cycles = await cocotb.start_soon(collect())
     # drain a few cycles: nothing more may appear after the final byte
     for _ in range(20):
         await RisingEdge(dut.clk)
         assert not (dut.out_valid.value == 1), "extra byte after out_last"
-    return [bytes(b) for b in state["bytes"][:-1]], cycles
+    return completed, cycles
 
 
 async def check(dut, frames, rng, **kw):
