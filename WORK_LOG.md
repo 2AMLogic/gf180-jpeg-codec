@@ -5,6 +5,8 @@ Maintained by the Guide triage role.
 
 ### 2026-12-01
 
+- **PR #301**: refactor(verification): hash reference images in memory for gen_images --check
+- **Issue #300** (closed): Hash reference images in memory for gen_images --check and avoid double tempdir move
 - **PR #293**: chore(loom): resync installed Loom to v0.20.59
 - **Issue #295** (closed): Share one packed-byte block-stream helper across colour and grey RTL benches
 - **PR #296**: test(rtl): share one packed-byte block-stream helper across the colour and grey benches
