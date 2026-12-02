@@ -205,13 +205,14 @@ def cause(dut):
 async def snapshot(dut):
     """{(mem, addr): word} for all of M1 and M2 (X words read as None)."""
     snap = {}
-    for mem, a, d in ((1, dut.m1_dbg_addr, dut.m1_dbg_data),
-                      (2, dut.m2_dbg_addr, dut.m2_dbg_data)):
-        for i in range(256):
-            a.value = i
-            await Timer(1, unit="ns")
-            v = d.value
-            snap[(mem, i)] = int(v) if v.is_resolvable else None
+    data_ports = ((1, dut.m1_dbg_data), (2, dut.m2_dbg_data))
+    for addr in range(256):
+        dut.m1_dbg_addr.value = addr
+        dut.m2_dbg_addr.value = addr
+        await Timer(1, unit="ns")
+        for mem, data in data_ports:
+            word = data.value
+            snap[(mem, addr)] = int(word) if word.is_resolvable else None
     return snap
 
 
@@ -248,8 +249,7 @@ def lookup_view(snap, names):
     return out
 
 
-async def run_frame(dut, mode, w, h, scan, tables, *, expect_header=True,
-                    max_cycles=200000):
+async def run_frame(dut, mode, w, h, scan, *, max_cycles=200000):
     """Configure, start, feed `scan`, collect the file. Returns its bytes."""
     await configure(dut, mode, w, h)
     await cfg_write(dut, REG_CMD, 1)
@@ -291,7 +291,7 @@ def rand_scan(rng, n):
 
 async def check_frame(dut, mode, w, h, tables, rng):
     scan = rand_scan(rng, rng.randint(1, 40))
-    got = await run_frame(dut, mode, w, h, scan, tables)
+    got = await run_frame(dut, mode, w, h, scan)
     exp = ref_header(mode, w, h, tables) + scan + ref_trailer(mode)
     assert got == exp, f"mode {mode} {w}x{h}: file differs\n got {got.hex()}\n exp {exp.hex()}"
     await wait_idle(dut)
@@ -453,7 +453,7 @@ async def test_zero_quant_rejected(dut):
 
 
 def bad_tables():
-    """(label, table, payload, writes_whole_payload) rejection cases."""
+    """(label, table, payload) rejection cases."""
     ac_ok = [0x00, 0x01, 0x02]
     return [
         ("dc symbol 12", "dc0", bytes([0, 0, 0, 2] + [0] * 12) + bytes([0, 12])),
@@ -474,7 +474,7 @@ def bad_tables():
         ("ac kraft 3x1-bit", "ac1", bytes([3] + [0] * 15) + bytes(ac_ok)),
         ("ac kraft 2x1 + 1x2", "ac0", bytes([2, 1] + [0] * 14) + bytes(ac_ok)),
         ("ac kraft overfull deep", "ac1",
-         bytes([0] * 15 + [0]) [:0] + bytes([0, 4, 1] + [0] * 13) + bytes([0, 1, 2, 3, 0x11])),
+         bytes([0, 4, 1] + [0] * 13) + bytes([0, 1, 2, 3, 0x11])),
     ]
 
 
@@ -483,9 +483,8 @@ async def test_bad_huffman_rejected(dut):
     """Each DHT rejection rule: BAD_HUFFMAN, other tables untouched, start
     refused with TABLE_INVALID, repair works."""
     await reset(dut)
-    rng = random.Random(16)
-    for label, name, payload in [(a, b, c) for a, b, c in bad_tables()]:
-        before = await snapshot(dut)
+    before = await snapshot(dut)
+    for label, name, payload in bad_tables():
         await write_table(dut, name, payload)
         await commit(dut)
         assert cause(dut) == E_BAD_HUFF, f"{label}: cause {cause(dut)}"
@@ -505,7 +504,8 @@ async def test_bad_huffman_rejected(dut):
         await write_table(dut, name, ANNEX_K[name])
         await commit(dut)
         assert cause(dut) == 0, label
-        check_tables(await snapshot(dut), ANNEX_K)
+        before = await snapshot(dut)
+        check_tables(before, ANNEX_K)
 
 
 @cocotb.test()
@@ -534,7 +534,6 @@ async def test_valid_boundaries_accepted(dut):
 async def test_config_errors(dut):
     """BAD_CONFIG, ADDR_UNMAPPED, first-cause-kept, clear only when idle."""
     await reset(dut)
-    rng = random.Random(18)
     # reset defaults: width and height are 0
     await cfg_write(dut, REG_CMD, 1)
     await RisingEdge(dut.clk)
@@ -567,7 +566,7 @@ async def test_config_errors(dut):
 
     snap0 = await snapshot(dut)
     for addr in (0x006, 0x03F, 0x0C0, 0x0FF, 0x11C, 0x13F, 0x1F2, 0x21C,
-                 0x23F, 0x2F2, 0x300, 0x3FF, 0x400 - 1):
+                 0x23F, 0x2F2, 0x300, 0x3FF):
         await cfg_write(dut, addr, 0x55)
         await RisingEdge(dut.clk)
         assert cause(dut) == E_ADDR, hex(addr)
