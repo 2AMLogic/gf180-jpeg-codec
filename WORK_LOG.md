@@ -3,8 +3,12 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Guide triage role.
 
+## Entries
+
 ### 2026-12-02
 
+- **PR #313**: test: reuse the verified QOI gradient for the corruption check
+- **Issue #286** (closed): Reuse each QOI stage encoding for the golden and decoder checks
 - **PR #310**: perf: render only the ODD_SIZES bounding box for scene_fbm cross-check crops
 - **Issue #309** (closed): Render only the 104x60 scene_fbm bounding box for odd-size JPEG cross-check crops
 
