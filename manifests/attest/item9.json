@@ -206,7 +206,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_entropy.py",
         "passed": true,
-        "content_hash": "sha256:03f10564901159a1fe1614cda8995e5d9e96bc525b75c406aea9e80be8aa184b"
+        "content_hash": "sha256:74d421bef3ab0b0787c75ce3456dbc9e34517788aa9c3a9b5b9b93b9f09ec86f"
       },
       {
         "check": "present",
