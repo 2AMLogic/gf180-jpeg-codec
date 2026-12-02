@@ -185,7 +185,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_config_header.py",
         "passed": true,
-        "content_hash": "sha256:7fba73d8b01bcc90b05651920d26b3506916f8ffb605ab3c5ab075f7956f2cb9"
+        "content_hash": "sha256:323f98a469b8a5ac0719da576a6bf80d4f6633f6b43774821bb52870bce34d90"
       },
       {
         "check": "present",
