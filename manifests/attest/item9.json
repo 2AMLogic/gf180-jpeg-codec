@@ -227,7 +227,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_frame_cycles.py",
         "passed": true,
-        "content_hash": "sha256:92388796a7e7dc5530108094a9a0d88473b87bb181124a61cf5229932afdc6d7"
+        "content_hash": "sha256:f8cc721a0917ac6c72f5a71f894ef77e249f03a838ef833f355c08b91b110dac"
       },
       {
         "check": "present",
