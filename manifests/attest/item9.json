@@ -185,7 +185,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_config_header.py",
         "passed": true,
-        "content_hash": "sha256:a387b55497c650e9298c9088ae2dbe0b05d8a9bd438c5ecfcc309a92c3580f61"
+        "content_hash": "sha256:323f98a469b8a5ac0719da576a6bf80d4f6633f6b43774821bb52870bce34d90"
       },
       {
         "check": "present",
@@ -227,7 +227,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_frame_cycles.py",
         "passed": true,
-        "content_hash": "sha256:92388796a7e7dc5530108094a9a0d88473b87bb181124a61cf5229932afdc6d7"
+        "content_hash": "sha256:f8cc721a0917ac6c72f5a71f894ef77e249f03a838ef833f355c08b91b110dac"
       },
       {
         "check": "present",

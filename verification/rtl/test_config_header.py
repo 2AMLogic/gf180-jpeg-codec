@@ -589,8 +589,6 @@ async def test_config_errors(dut):
         await cfg_write(dut, addr, 0x01)
         await RisingEdge(dut.clk)
         assert cause(dut) == 0, hex(addr)
-    # restore defaults for hygiene
-    await reset(dut)
 
 
 @cocotb.test()
