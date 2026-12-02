@@ -38,7 +38,7 @@
         "role": "testbench",
         "path": "verification/golden/diag_odd_size.py",
         "passed": true,
-        "content_hash": "sha256:708e3da41970fa2501acc35cbaef396dc1b08ada118f7791e7ea85534295fc35"
+        "content_hash": "sha256:65af39108a54871a9caf8da0094c066826817e087ce81e1b7f5664161045738d"
       },
       {
         "check": "present",
