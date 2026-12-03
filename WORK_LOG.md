@@ -7,6 +7,16 @@ Maintained by the Guide triage role.
 
 ### 2026-12-02
 
+- **Issue #322** (closed): Simplify snapshot polling and remove dead code in test_config_header.py
+- **PR #323**: perf: read both SRAMs together in config-header snapshots
+- **Issue #278** (closed): Remove per-edge rollback history from the frame-cycle sampler
+- **PR #324**: refactor(test): drop rollback history from the frame-cycle sampler
+- **Issue #279** (closed): Remove the second reset from test_config_errors
+- **PR #319**: test: drop the trailing DUT reset from config error checks
+- **Issue #315** (closed): Avoid redundant downsampling and double golden encode in diag_odd_size.py
+- **PR #321**: perf: reuse chroma planes and golden scans in the odd-size diagnostic
+- **Issue #318** (closed): Count frame cycles in the entropy byte collector
+- **PR #320**: refactor: count entropy frame cycles in the byte collector
 - **PR #313**: test: reuse the verified QOI gradient for the corruption check
 - **Issue #286** (closed): Reuse each QOI stage encoding for the golden and decoder checks
 - **PR #310**: perf: render only the ODD_SIZES bounding box for scene_fbm cross-check crops
