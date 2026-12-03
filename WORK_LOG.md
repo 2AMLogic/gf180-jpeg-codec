@@ -5,6 +5,10 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-03
+
+- **PR #332**: chore(loom): resync installed Loom to v0.20.82
+
 ### 2026-12-02
 
 - **Issue #322** (closed): Simplify snapshot polling and remove dead code in test_config_header.py
