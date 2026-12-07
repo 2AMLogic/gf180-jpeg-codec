@@ -26,9 +26,11 @@ parasitics, SRAM paths and inter-module paths. [Frame-cycle results](verificatio
 and [five-view timing results](flow/records/20261118T170201Z-55a500a/summary.md)
 — both at `3a19263`.
 
-Place-and-route stopped at floorplanning because the SRAM macro LEF was
-missing. Routed layout and post-route timing are still pending.
-[Floorplan run](flow/records/20261028T050500Z-a53678d/).
+Place-and-route stops at floorplanning. The SRAM macro views are pinned and
+declared, but the netlist instantiates the macro as `gf180_sram_256x32` while
+the published LEF is `sram_256x32`, a naming decision still open on #31.
+Routed layout and post-route timing are still pending.
+[Floorplan run](flow/records/20261207T142028Z-498aefa/).
 
 **Built agent-native.** Every specification, decision record, testbench, and
 line of documentation here is produced by AI agents working from a ratified
