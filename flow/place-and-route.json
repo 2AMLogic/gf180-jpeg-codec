@@ -18,6 +18,41 @@
     "layer_h": "Metal3",
     "layer_v": "Metal4"
   },
+  "macros": [
+    {
+      "instance": "u_m0/u_macro",
+      "cell": "sram_256x32",
+      "lef": "../layout/macros/gf180-sram/sram_256x32.lef",
+      "gds": "../layout/macros/gf180-sram/sram_256x32.gds",
+      "x_um": 20.16,
+      "y_um": 40.32,
+      "orientation": "R0",
+      "halo": 2.0,
+      "keepout": 5.0
+    },
+    {
+      "instance": "u_m1/u_macro",
+      "cell": "sram_256x32",
+      "lef": "../layout/macros/gf180-sram/sram_256x32.lef",
+      "gds": "../layout/macros/gf180-sram/sram_256x32.gds",
+      "x_um": 710.08,
+      "y_um": 40.32,
+      "orientation": "R0",
+      "halo": 2.0,
+      "keepout": 5.0
+    },
+    {
+      "instance": "u_m2/u_macro",
+      "cell": "sram_256x32",
+      "lef": "../layout/macros/gf180-sram/sram_256x32.lef",
+      "gds": "../layout/macros/gf180-sram/sram_256x32.gds",
+      "x_um": 1400.0,
+      "y_um": 40.32,
+      "orientation": "R0",
+      "halo": 2.0,
+      "keepout": 5.0
+    }
+  ],
   "power": {
     "power_net": "VDD",
     "ground_net": "VSS",

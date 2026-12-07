@@ -40,6 +40,25 @@
           "local_sha256": "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
         }
       ]
+    },
+    {
+      "from": "2AMLogic/gf180-sram",
+      "commit": "c9780f8b3853e66600edce33e20a1c339ff2e08a",
+      "mode": "vendored",
+      "files": [
+        {
+          "upstream": "views/sram_256x32.lef",
+          "local": "layout/macros/gf180-sram/sram_256x32.lef",
+          "sha256": "795ec4d49e4a212353daefb85189eeae3297e1c9d940dad5a7c44d5af789f110",
+          "local_sha256": "795ec4d49e4a212353daefb85189eeae3297e1c9d940dad5a7c44d5af789f110"
+        },
+        {
+          "upstream": "layout/macro/sram_256x32.gds",
+          "local": "layout/macros/gf180-sram/sram_256x32.gds",
+          "sha256": "6f676f00bea7d557c714a2cf58403ce512060a32fe4e0b88a5346166a3a9657c",
+          "local_sha256": "6f676f00bea7d557c714a2cf58403ce512060a32fe4e0b88a5346166a3a9657c"
+        }
+      ]
     }
   ],
   "in_tree": []
