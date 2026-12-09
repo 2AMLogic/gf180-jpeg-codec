@@ -46,9 +46,12 @@ applicable, 7 unmet of 11:
 | 10 Repo hygiene | met | `manifests/attest/item10.json` (#39) |
 | 11 Power delivery | unmet | #40, needs #31 and #33 |
 
-The one place-and-route attempt (`flow/records/20261028T050500Z-a53678d/`,
-PR #77) stops at floorplan, `LEF master gf180_sram_256x32 not found`:
-`gf180-sram` publishes a LEF for the array core only (`flow/README.md`).
+The place-and-route request (`flow/place-and-route.json`) stops at
+floorplan, `LEF master gf180_sram_256x32 not found`. The full-macro LEF and
+GDS are published, pinned in `reuse.lock.json` and vendored under
+`layout/macros/gf180-sram/`, but the netlist's module name differs from the
+LEF master; `flow/README.md` has the measurement and the open naming decision
+(`flow/records/20261207T142028Z-498aefa/`).
 
 ## Now
 
@@ -84,14 +87,21 @@ Work that does not need the SRAM macro views. None has an approved issue yet.
 
 ## Next
 
-Unblocked when `gf180-sram` publishes the full-macro LEF and GDS
-([gf180-sram#199](https://github.com/2AMLogic/gf180-sram/issues/199)):
+`gf180-sram` published the full-macro LEF and GDS
+([gf180-sram#199](https://github.com/2AMLogic/gf180-sram/issues/199), closed
+2026-12-07); the views are pinned and declared. What holds the chain now is
+the naming ruling on #31:
 
-- **#31 Layout.** Add the three `macros[]` entries (M0/M1/M2, spec §13) to
-  `flow/place-and-route.json`, pin the macro files in `reuse.lock.json`, and
-  commit a routed GDS that the request reproduces with `power.pdn: true`.
-  The run also settles what `flow/README.md` lists as unmeasured: PDN reach
-  to the macro supply pins, and halo versus strap overlap.
+- **#31 Layout.** Decide how the netlist's `gf180_sram_256x32` binds to the
+  LEF master `sram_256x32` (decision record), then commit a routed GDS that
+  `flow/place-and-route.json` reproduces with `power.pdn: true`. The three
+  `macros[]` entries and the `reuse.lock.json` pin are already in. The
+  macro-halo-versus-rows question is settled and PDN reach to the macro
+  supply pins is measured geometrically on an unrouted DEF (`flow/README.md`);
+  the LVS/ERC verdict on a routed one is #33's and #40's. Expect a
+  multi-hour run: the detailed route alone is over an hour, and the SPEF pass
+  is slower still
+  ([klayout-tools#9324](https://github.com/2AMLogic/klayout-tools/issues/9324)).
 - **#32 DRC** and **#33 LVS** on that GDS, then **#40** (`klt erc` supply spec).
 - **#34 Five-view STA.** Needs the routed design and the macro's Liberty views
   at the §10 views; cited together with the committed functional report so

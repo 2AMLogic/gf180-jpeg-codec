@@ -1,0 +1,6 @@
+klt:      klt 0.9.2
+openroad: 26Q3-1510-g6cb3f2b704 
+pdk:      gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7 (ciel 2.6.1)
+git:      498aefa
+netlist:  flow/netlist/jpeg_codec_top_synth.v sha256:6aa390d0340fb57f977a7a89c1d8508e0e3d087ccd9664c252f6ac4108acb69c
+request:  flow/place-and-route.json (three macros[] on layout/macros/gf180-sram/sram_256x32.lef; stops at link_design: the netlist module is gf180_sram_256x32, the LEF MACRO is sram_256x32)

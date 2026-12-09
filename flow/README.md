@@ -3,8 +3,10 @@
 The codec's own place-and-route request, `place-and-route.json`, consuming the
 synthesized netlist `netlist/jpeg_codec_top_synth.v` (top `jpeg_codec_top`).
 Library `gf180mcu_fd_sc_mcu9t5v0`, corner `tt_025C_3v30` (spec §10), 20 ns clock,
-PDN as in `smoke/place-and-route.json`. The `smoke/` flow is separate and is not
-evidence about the codec.
+PDN as in `smoke/place-and-route.json`, and the three `gf180-sram` macros of
+spec §13 declared in `macros[]` against the views vendored under
+`layout/macros/gf180-sram/`. The `smoke/` flow is separate and is not
+evidence about the codec. Item 2 is not met; "Status" below says why.
 
 ## Watchdog (issue #156)
 
@@ -57,8 +59,10 @@ uvx --from "klayout-tools==X.Y.Z" klt place-and-route flow/place-and-route.json 
 ```
 
 `X.Y.Z` is the klt named in the newest `records/*/versions.txt` whose
-`request:` line is a place-and-route request. Run it as one local unit; it is
-a single OpenROAD job, not a grid.
+`request:` line is a place-and-route request (0.9.2 today, the pin of
+decision record 0009). Run it as one local unit; it is a single OpenROAD job,
+not a grid. Outputs go to `flow/.klt/place-and-route/` (gitignored). Run as
+it stands, the request stops at `link_design`; see "Status" below.
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -101,16 +105,16 @@ still need a new decision record. The option-C netlist and its derived request
 are not committed; the request is regenerated from `synthesize.json` on each
 run.
 
-## Status: item 2 is NOT met
+## History: item 2 before the full-macro abstract (PR #77, 2026-10-28)
 
 The netlist leaves three `gf180_sram_256x32` instances as black boxes
 (`netlist/jpeg_codec_top_blackboxes.txt`, pins `CLK CEN GWEN WEN[31:0] A[7:0]
-D[31:0] Q[31:0]`). OpenROAD needs a LEF master for each. The only physical view
-`gf180-sram` publishes (`views/sram_256x32_array.lef`) is a different macro
-(`sram_256x32_array`, 322 `WL/BL/BLB` pins, array core only), so it cannot stand
-in; wrapping or renaming it would be designing a macro here, which this repo
-does not do. `place-and-route.json` therefore declares no `macros[]`, and the
-run stops at floorplan:
+D[31:0] Q[31:0]`). OpenROAD needs a LEF master for each. Until 2026-12-06 the
+only physical view `gf180-sram` published (`views/sram_256x32_array.lef`) was
+a different macro (`sram_256x32_array`, 322 `WL/BL/BLB` pins, array core
+only), so it could not stand in; wrapping or renaming it would be designing a
+macro here, which this repo does not do. `place-and-route.json` therefore
+declared no `macros[]`, and the run stopped at floorplan:
 
 ```
 [ERROR ORD-2013] instance u_m0/u_macro LEF master gf180_sram_256x32 not found.
@@ -118,16 +122,100 @@ run stops at floorplan:
 
 Recorded as it ran in `records/20261028T050500Z-a53678d/` (klt wrote the failure
 envelope to stderr and nothing to stdout, so `place-and-route.json` there is a
-copy of `place-and-route.stderr`). No routed GDS exists,
-`reuse.lock.json` has no `gf180-sram` pin (nothing is vendored), and
-`manifests/gf180-jpeg-codec.json` is unchanged. Unblocked by a full-macro
-LEF/GDS for decision 0004's pin list from `gf180-sram`; then add the three
-`macros[]` entries (M0/M1/M2 coordinates from spec §13), pin the files in
-`reuse.lock.json`, re-run, and add a new record directory (records are
-append-only).
+copy of `place-and-route.stderr`). That was the state before the full-macro
+abstract existed; the next section is the current one.
 
-Still unmeasured: whether the PDN `connects` pattern in the smoke request
-reaches a macro's `VDD`/`VSS`, and macro halo versus strap overlap.
+## Status: item 2 is NOT met: views pinned and declared, module name unmatched
+
+`gf180-sram` published the full-macro abstract on 2026-12-06 and this repo
+now pins it. `reuse.lock.json` imports `2AMLogic/gf180-sram` at `c9780f8`
+(decision 0004, "Consequences") and vendors two files byte for byte under
+`layout/macros/gf180-sram/`, sha256 in the lock: `views/sram_256x32.lef`
+(`MACRO sram_256x32`, `SIZE 669.33 BY 611.625`, 109 pins) and
+`layout/macro/sram_256x32.gds`. `place-and-route.json` declares the three
+instances against that LEF/GDS (`cell: sram_256x32`), in a row along the
+bottom of the core: `u_m0/u_macro` at (20.16, 40.32), `u_m1/u_macro` at
+(710.08, 40.32), `u_m2/u_macro` at (1400.0, 40.32), all `R0`, with a 2 um
+PDN `halo` and a 5 um placement `keepout` (why two numbers, below). Spec §13
+fixes the memory map, not coordinates; the three coordinates are this
+flow's own choice.
+
+The run still stops in the `floorplan` stage, on a name rather than a
+missing view:
+
+```
+[ERROR ORD-2013] instance u_m0/u_macro LEF master gf180_sram_256x32 not found.
+```
+
+The netlist instantiates the macro as `gf180_sram_256x32`
+(`rtl/jc_sram_wrap.v`, `flow/sram_blackbox.v`; sha256 `6aa390d0…` in
+`netlist/report.json`). The published LEF, GDS top cell and behavioural
+model are all named `sram_256x32`, and `gf180-sram`'s `views/README.md` says
+a consumer that instantiates the block under another name "maps that name to
+this master". klt 0.9.2 has no such mapping: `macros[].cell` must equal the
+LEF's own `MACRO` name (`cell 'gf180_sram_256x32' does not match the MACRO
+name its own lef declares ('sram_256x32')`), which is also the spelling its
+ORD-2013 hint recommends. Filed generically as
+[2AMLogic/klayout-tools#9326](https://github.com/2AMLogic/klayout-tools/issues/9326).
+Which side gives way -- the consumer-side module name (RTL, black box and
+simulation model, then re-synthesis) or a scripted rename between synthesis
+and place-and-route -- is a naming decision for a decision record, not a
+flow default; it is asked on #31. Until it is ruled the committed request
+cannot complete, no routed GDS exists, and `manifests/gf180-jpeg-codec.json`
+is unchanged.
+
+Recorded as it ran in `records/20261207T142028Z-498aefa/` (envelope on
+stderr only, as before; the record's `README.md` lists the files).
+
+### Measured with the name bound (exploratory, not evidence)
+
+To learn whether anything *else* blocks, the same request was run once
+against a scratch copy of the committed netlist with that one instantiation
+renamed to the LEF master (`sram_256x32 u_macro (`), a file that is not
+committed. Neither that request nor its outputs are committed. Findings:
+
+- **Macro halo versus rows.** `tapcell` cuts the rows around each hard macro
+  and leaves about 2 um between the macro edge and the first remaining row
+  segment (`The initial 683 rows … were cut with 3 shapes for a total of
+  1052 rows`). A macro PDN grid regenerates followpins inside its region, so
+  pdngen refuses a halo that reaches a row: with `halo: 5` the floorplan
+  stage fails `[ERROR PDN-0008] macro_u_m0/u_macro - u_m0/u_macro halo
+  overlaps row ROW_1_1 (and 248 other row(s)); reduce the halo to at most
+  "2.0800 5.0000 2.2700 3.4150"`. Hence `halo: 2.0` (what pdngen sees) and a
+  separate `keepout: 5.0` (the placement blockage, which pdngen never sees).
+  With those two numbers the floorplan stage passes in 22 s and its response
+  reads `power.pdn: true` and `power.tapcell_master:
+  gf180mcu_fd_sc_mcu9t5v0__filltie`, with the core grid and three macro
+  grids inserted.
+- **Pin access.** Every macro pin is accessible: TritonRoute's pin-access
+  summary reports `#macroGenAp 33834`, `#macroValidViaAp 33476`,
+  `#macroNoAp 0` (and `#stdCellPinNoAp 0` over 195,773 standard-cell pins).
+  The abstract's signal pins are 0.35 um Metal2 stubs whose x positions are
+  not on the 0.56 um Metal2 track grid (17.84 um group pitch), so this was
+  not a given.
+- **Duration.** Floorplan 22 s, placement about 5 min, CTS about 1 min, pin
+  access about 2 min. Detailed routing was stopped by hand at 30 % of its
+  first iteration, 25 min in (0 violations at 20 %, 5,666 at 30 %; the 0th
+  iteration is the initial pass and the later ones repair), so this probe
+  says nothing about whether the design closes: a full route is a run of
+  well over an hour, which the 900 s default of `KLT_TIMEOUT` does not
+  cover, and the SPEF pass the issue also owes is slower still with a hard
+  macro
+  ([2AMLogic/klayout-tools#9324](https://github.com/2AMLogic/klayout-tools/issues/9324)).
+- **PDN reach to the macro supply pins (geometry only).** Read off the
+  CTS-stage DEF (`SPECIALNETS`): each macro's `VDD` and `VSS` ITerm is on its
+  supply net, and each macro's Metal3 supply strap carries 15 Metal3-Metal4
+  via landings at the 44.8 um strap pitch (`u_m0`: `VDD` at x = 29.68 +
+  k x 44.8 um, `VSS` at 24.64 + k x 44.8 um; `u_m1` and `u_m2` the same
+  shifted by their x origins), and none on the other supply's strap. The
+  straps that land there are the core grid's own Metal4 straps, each one
+  segment from y = 9.63 um to 3447.81 um (`VDD`) or 4.59 to 3442.77 um
+  (`VSS`), continuous over the macros; the vias are klt's per-macro
+  `define_pdn_grid -macro` + `add_pdn_connect -layers {Metal3 Metal4}`. The
+  smoke request's two `connects` (Metal1-Metal4, Metal4-Metal5) do not reach
+  a Metal3 pin on their own. No Metal1 followpin has a point inside any
+  macro footprint. This is a reading of one DEF, not an LVS or ERC verdict:
+  #33 and #40 grade the connectivity properly.
 
 ## Pre-route timing (issue #114)
 
