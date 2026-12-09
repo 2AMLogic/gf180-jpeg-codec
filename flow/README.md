@@ -167,6 +167,25 @@ is unchanged.
 Recorded as it ran in `records/20261207T142028Z-498aefa/` (envelope on
 stderr only, as before; the record's `README.md` lists the files).
 
+### Name binding (issue #31, decision option a)
+
+`flow/bind-sram.sh` derives `netlist-pnr/jpeg_codec_top_pnr.v` from
+`netlist/jpeg_codec_top_synth.v`: one `sed` substitution renames the single
+`gf180_sram_256x32` instantiation (inside `jc_sram_wrap`, instantiated three
+times) to `sram_256x32`, and the script refuses unless exactly one such line
+exists. `flow/bind-sram.sh --check` exits 0 iff the committed derived netlist
+equals a fresh derivation. `place-and-route.json` now reads the derived
+netlist; RTL, simulation model, the item 1 netlist/report and the vendored
+LEF/GDS are unchanged, so no re-synthesis or attest refresh is involved.
+The decision was auto-selected under `--yolo`, not a human ruling.
+
+Not done here: the full route (multi-hour), the item 2 envelope and the
+`--rerun` check. A floorplan-stage run of the new request under klt 0.9.2 was
+attempted from an issue worktree and failed before reaching the netlist
+(`ORD-0001 .../layout/macros/gf180-sram/sram_256x32.lef does not exist`: the
+OpenROAD container did not see the vendored LEF although it exists on the
+host), so the request is not re-verified yet; run it from a normal checkout.
+
 ### Measured with the name bound (exploratory, not evidence)
 
 To learn whether anything *else* blocks, the same request was run once

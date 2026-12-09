@@ -1,7 +1,7 @@
 {
   "schema": "klt.place_and_route.request/1",
   "engine": "openroad",
-  "netlist": "netlist/jpeg_codec_top_synth.v",
+  "netlist": "netlist-pnr/jpeg_codec_top_pnr.v",
   "hdl_toplevel": "jpeg_codec_top",
   "pdk": {
     "cell_library": "gf180mcu_fd_sc_mcu9t5v0",
