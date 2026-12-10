@@ -409,5 +409,9 @@ qoi_rc=$?
 [ "$qoi_rc" -eq 1 ] || bad "QOI negative control exited $qoi_rc (expected 1)"
 
 echo
+step "11. P&R netlist is a fresh derivation of the synthesized netlist (issue #31)"
+bash flow/bind-sram.sh --check || bad "bind-sram --check exited $?"
+
+echo
 if [ "$fail" -ne 0 ]; then echo "lint FAILED"; exit 1; fi
 echo "lint OK"

@@ -174,7 +174,9 @@ stderr only, as before; the record's `README.md` lists the files).
 `gf180_sram_256x32` instantiation (inside `jc_sram_wrap`, instantiated three
 times) to `sram_256x32`, and the script refuses unless exactly one such line
 exists. `flow/bind-sram.sh --check` exits 0 iff the committed derived netlist
-equals a fresh derivation. `place-and-route.json` now reads the derived
+equals a fresh derivation; lint step 11 (`.github/scripts/lint.sh`) runs
+that check, so CI fails if the synthesized netlist changes without
+re-deriving. `place-and-route.json` now reads the derived
 netlist; RTL, simulation model, the item 1 netlist/report and the vendored
 LEF/GDS are unchanged, so no re-synthesis or attest refresh is involved.
 The decision was auto-selected under `--yolo`, not a human ruling.
