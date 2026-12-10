@@ -1,7 +1,9 @@
 # Codec flow
 
 The codec's own place-and-route request, `place-and-route.json`, consuming the
-synthesized netlist `netlist/jpeg_codec_top_synth.v` (top `jpeg_codec_top`).
+derived netlist `netlist-pnr/jpeg_codec_top_pnr.v` (top `jpeg_codec_top`),
+which `bind-sram.sh` derives from the synthesized netlist
+`netlist/jpeg_codec_top_synth.v` (see "Name binding" below).
 Library `gf180mcu_fd_sc_mcu9t5v0`, corner `tt_025C_3v30` (spec §10), 20 ns clock,
 PDN as in `smoke/place-and-route.json`, and the three `gf180-sram` macros of
 spec §13 declared in `macros[]` against the views vendored under
@@ -61,8 +63,10 @@ uvx --from "klayout-tools==X.Y.Z" klt place-and-route flow/place-and-route.json 
 `X.Y.Z` is the klt named in the newest `records/*/versions.txt` whose
 `request:` line is a place-and-route request (0.9.2 today, the pin of
 decision record 0009). Run it as one local unit; it is a single OpenROAD job,
-not a grid. Outputs go to `flow/.klt/place-and-route/` (gitignored). Run as
-it stands, the request stops at `link_design`; see "Status" below.
+not a grid. Outputs go to `flow/.klt/place-and-route/` (gitignored). The
+committed request reads the derived netlist, so the old `link_design` name
+failure no longer applies; the full route is not yet re-run, see "Status"
+below.
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -125,7 +129,7 @@ envelope to stderr and nothing to stdout, so `place-and-route.json` there is a
 copy of `place-and-route.stderr`). That was the state before the full-macro
 abstract existed; the next section is the current one.
 
-## Status: item 2 is NOT met: views pinned and declared, module name unmatched
+## Status: item 2 is NOT met: macro name bound, but no full route and no envelope yet
 
 `gf180-sram` published the full-macro abstract on 2026-12-06 and this repo
 now pins it. `reuse.lock.json` imports `2AMLogic/gf180-sram` at `c9780f8`
@@ -140,14 +144,14 @@ PDN `halo` and a 5 um placement `keepout` (why two numbers, below). Spec §13
 fixes the memory map, not coordinates; the three coordinates are this
 flow's own choice.
 
-The run still stops in the `floorplan` stage, on a name rather than a
-missing view:
+As committed at `498aefa`, the run stopped in the `floorplan` stage, on a
+name rather than a missing view (since resolved by "Name binding" below):
 
 ```
 [ERROR ORD-2013] instance u_m0/u_macro LEF master gf180_sram_256x32 not found.
 ```
 
-The netlist instantiates the macro as `gf180_sram_256x32`
+The synthesized netlist instantiates the macro as `gf180_sram_256x32`
 (`rtl/jc_sram_wrap.v`, `flow/sram_blackbox.v`; sha256 `6aa390d0…` in
 `netlist/report.json`). The published LEF, GDS top cell and behavioural
 model are all named `sram_256x32`, and `gf180-sram`'s `views/README.md` says
@@ -159,13 +163,33 @@ ORD-2013 hint recommends. Filed generically as
 [2AMLogic/klayout-tools#9326](https://github.com/2AMLogic/klayout-tools/issues/9326).
 Which side gives way -- the consumer-side module name (RTL, black box and
 simulation model, then re-synthesis) or a scripted rename between synthesis
-and place-and-route -- is a naming decision for a decision record, not a
-flow default; it is asked on #31. Until it is ruled the committed request
-cannot complete, no routed GDS exists, and `manifests/gf180-jpeg-codec.json`
-is unchanged.
+and place-and-route -- was asked on #31; option a (scripted rename) was
+selected on 2026-12-09 under `--yolo` and is implemented below. No routed
+GDS exists yet, and `manifests/gf180-jpeg-codec.json` is unchanged.
 
 Recorded as it ran in `records/20261207T142028Z-498aefa/` (envelope on
 stderr only, as before; the record's `README.md` lists the files).
+
+### Name binding (issue #31, decision option a)
+
+`flow/bind-sram.sh` derives `netlist-pnr/jpeg_codec_top_pnr.v` from
+`netlist/jpeg_codec_top_synth.v`: one `sed` substitution renames the single
+`gf180_sram_256x32` instantiation (inside `jc_sram_wrap`, instantiated three
+times) to `sram_256x32`, and the script refuses unless exactly one such line
+exists. `flow/bind-sram.sh --check` exits 0 iff the committed derived netlist
+equals a fresh derivation; lint step 11 (`.github/scripts/lint.sh`) runs
+that check, so CI fails if the synthesized netlist changes without
+re-deriving. `place-and-route.json` now reads the derived
+netlist; RTL, simulation model, the item 1 netlist/report and the vendored
+LEF/GDS are unchanged, so no re-synthesis or attest refresh is involved.
+The decision was auto-selected under `--yolo`, not a human ruling.
+
+Not done here: the full route (multi-hour), the item 2 envelope and the
+`--rerun` check. A floorplan-stage run of the new request under klt 0.9.2 was
+attempted from an issue worktree and failed before reaching the netlist
+(`ORD-0001 .../layout/macros/gf180-sram/sram_256x32.lef does not exist`: the
+OpenROAD container did not see the vendored LEF although it exists on the
+host), so the request is not re-verified yet; run it from a normal checkout.
 
 ### Measured with the name bound (exploratory, not evidence)
 
