@@ -53,16 +53,46 @@ TMPDIR=/tmp flow/synthesize.sh
 
 Remove this section once klayout-tools#6076 is fixed.
 
+## Macro timing model (SRAM Liberty)
+
+Each of the three SRAM instances declares
+`macros[].lib.tt_025C_3v30` = `layout/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib`,
+the nominal export corner of this request (`pdk.corner` is `tt_025C_3v30`).
+Without it OpenSTA treats the macro as an untimed blackbox and the routed
+SDF and slack omit the memory arcs. The other four views the codec's STA
+corners need (`ss_125C_2v97`, `ss_n40C_2v97`, `ff_n40C_3v63`, `ff_125C_3v63`)
+are vendored alongside it and hashed in `reuse.lock.json`; running the
+five-view STA is #34's job.
+
+Read the views for what they are. Per their own header notes they come from
+reduced-array schematic characterization (rows 0, 15 and 41 populated, a
+20 fF stand-in per bit line for the rest, no wire RC, nominal devices), with
+limited conditional timing arcs (CEN/GWEN `when` arcs only for the polarity
+each deck exercised). They omit Q output transition tables, pin
+capacitance, `max_capacitance`, `min_period` and power. Treat SRAM slack as
+indicative until a layout-extracted characterization replaces them.
+
+SPEF is the routed interconnect parasitics. SDF and `spef_sta` use the
+Liberty arcs that were loaded, so the SRAM clock-to-Q arcs appear only if
+the pinned tool loads the macro Liberty (see the tool pin under "Cold start").
+
 ## Cold start
 
 ```sh
 . flow/pdk.env
-uvx --from "klayout-tools==X.Y.Z" klt place-and-route flow/place-and-route.json --format json
+uvx --from "git+https://github.com/2AMLogic/klayout-tools@3b911230a3f9e12c2629740861bff294c120794c" \
+  klt place-and-route flow/place-and-route.json --format json
 ```
 
-`X.Y.Z` is the klt named in the newest `records/*/versions.txt` whose
-`request:` line is a place-and-route request (0.9.2 today, the pin of
-decision record 0009). Run it as one local unit; it is a single OpenROAD job,
+**Tool pin: klayout-tools `3b911230a3f9e12c2629740861bff294c120794c`**, the
+merge commit of [2AMLogic/klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341).
+As of 2026-12-10 the newest release, 0.10.0, accepts the `macros[].lib` map
+but loads only the standard-cell Liberty in its post-route STA session, so a
+release is not enough; use this commit or a published release that contains
+it, and update this pin when one ships. (Decision record 0009's 0.9.2 pin
+predates `macros[].lib`.) PR #353's `post_route_spef` / `post_route_sdf`
+flags edit this same invocation; whichever lands second carries the other's
+changes forward. Run it as one local unit; it is a single OpenROAD job,
 not a grid. Outputs go to `flow/.klt/place-and-route/` (gitignored). The
 committed request reads the derived netlist, so the old `link_design` name
 failure no longer applies; the full route is not yet re-run, see "Status"

@@ -43,7 +43,7 @@
     },
     {
       "from": "2AMLogic/gf180-sram",
-      "commit": "c9780f8b3853e66600edce33e20a1c339ff2e08a",
+      "commit": "a9c6ebae71c7b0b6692d5c48d76848026b107652",
       "mode": "vendored",
       "files": [
         {
@@ -57,6 +57,36 @@
           "local": "layout/macros/gf180-sram/sram_256x32.gds",
           "sha256": "6f676f00bea7d557c714a2cf58403ce512060a32fe4e0b88a5346166a3a9657c",
           "local_sha256": "6f676f00bea7d557c714a2cf58403ce512060a32fe4e0b88a5346166a3a9657c"
+        },
+        {
+          "upstream": "views/liberty/sram_256x32__ss_125C_2v97.lib",
+          "local": "layout/macros/gf180-sram/sram_256x32__ss_125C_2v97.lib",
+          "sha256": "ac8d522866c02bf1a2dd1e7537523036e8c86b8ffbf0988e36c59128e4d51895",
+          "local_sha256": "ac8d522866c02bf1a2dd1e7537523036e8c86b8ffbf0988e36c59128e4d51895"
+        },
+        {
+          "upstream": "views/liberty/sram_256x32__ss_n40C_2v97.lib",
+          "local": "layout/macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib",
+          "sha256": "5111d6400ea75e3657385181171b051079250975a44cc4e12e77ee36947b7c92",
+          "local_sha256": "5111d6400ea75e3657385181171b051079250975a44cc4e12e77ee36947b7c92"
+        },
+        {
+          "upstream": "views/liberty/sram_256x32__tt_025C_3v30.lib",
+          "local": "layout/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib",
+          "sha256": "383050a22d5ce066b151776cf3ee75a3c98b3f5a96de71827dc2b2e3a0e37c10",
+          "local_sha256": "383050a22d5ce066b151776cf3ee75a3c98b3f5a96de71827dc2b2e3a0e37c10"
+        },
+        {
+          "upstream": "views/liberty/sram_256x32__ff_n40C_3v63.lib",
+          "local": "layout/macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib",
+          "sha256": "32c3bf821ff87bc60cda20a7ecdf626f18adc516b3fd9a86097c94593f8e13c1",
+          "local_sha256": "32c3bf821ff87bc60cda20a7ecdf626f18adc516b3fd9a86097c94593f8e13c1"
+        },
+        {
+          "upstream": "views/liberty/sram_256x32__ff_125C_3v63.lib",
+          "local": "layout/macros/gf180-sram/sram_256x32__ff_125C_3v63.lib",
+          "sha256": "cbcec986c2d68c97d56d9d6187fa463963d51a19debce52b8c663e02d6df7f62",
+          "local_sha256": "cbcec986c2d68c97d56d9d6187fa463963d51a19debce52b8c663e02d6df7f62"
         }
       ]
     }
