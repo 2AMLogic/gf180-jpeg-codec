@@ -57,16 +57,22 @@ Remove this section once klayout-tools#6076 is fixed.
 
 ```sh
 . flow/pdk.env
-uvx --from "klayout-tools==X.Y.Z" klt place-and-route flow/place-and-route.json --format json
+uvx --from klayout-tools==0.10.0 klt place-and-route flow/place-and-route.json --format json
 ```
 
-`X.Y.Z` is the klt named in the newest `records/*/versions.txt` whose
-`request:` line is a place-and-route request (0.9.2 today, the pin of
-decision record 0009). Run it as one local unit; it is a single OpenROAD job,
-not a grid. Outputs go to `flow/.klt/place-and-route/` (gitignored). The
-committed request reads the derived netlist, so the old `link_design` name
-failure no longer applies; the full route is not yet re-run, see "Status"
-below.
+Run from the repository root on a worker with OpenROAD on `PATH` and enough
+time for detailed routing and extraction. The codec P&R request uses two
+OpenROAD threads and requests SPEF and SDF at `tt_025C_3v30`. A completed
+run writes its artifacts under `flow/.klt/place-and-route/` and reports the
+timing-file paths in `spef_sta.spef_path` and `spef_sta.sdf_path`.
+
+The previous two-hour window expired during detailed routing. Allow a
+second full run for `--check <report> --rerun`. On klt 0.10.0,
+`--backend batch` reads the 600-second capacity wait from the request,
+but its packager rejects the sibling `layout/macros/` inputs before job
+submission (`batch_input_outside_tree`). The upstream issue tracks this
+limitation and records two-thread routing times.
+[klayout-tools#9761](https://github.com/2AMLogic/klayout-tools/issues/9761)
 
 ## Option C size estimate (decision 0004, issue #115)
 

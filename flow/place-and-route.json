@@ -1,6 +1,7 @@
 {
   "schema": "klt.place_and_route.request/1",
   "engine": "openroad",
+  "threads": 2,
   "netlist": "netlist-pnr/jpeg_codec_top_pnr.v",
   "hdl_toplevel": "jpeg_codec_top",
   "pdk": {
@@ -107,5 +108,10 @@
     "clock_period_ns": 20.0
   },
   "seed": 1,
-  "target_stage": "route"
+  "target_stage": "route",
+  "post_route_spef": true,
+  "post_route_sdf": true,
+  "batch": {
+    "capacity_wait_s": 600
+  }
 }
