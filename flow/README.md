@@ -187,9 +187,11 @@ The decision was auto-selected under `--yolo`, not a human ruling.
 Not done here: the full route (multi-hour), the item 2 envelope and the
 `--rerun` check. A floorplan-stage run of the new request under klt 0.9.2 was
 attempted from an issue worktree and failed before reaching the netlist
-(`ORD-0001 .../layout/macros/gf180-sram/sram_256x32.lef does not exist`: the
-OpenROAD container did not see the vendored LEF although it exists on the
-host), so the request is not re-verified yet; run it from a normal checkout.
+(`ORD-0001 .../layout/macros/gf180-sram/sram_256x32.lef does not exist`). The
+LEF existed on the host. The OpenROAD container may not have mounted the
+directory containing it, but the invocation directory was not recorded, so
+the cause is unconfirmed. The [later full-route attempt](#full-route-attempt-2026-12-10-issue-31-not-evidence-item-2-still-unmet)
+re-verified the request through CTS from a worktree.
 
 ### Measured with the name bound (exploratory, not evidence)
 
@@ -244,13 +246,14 @@ committed. Neither that request nor its outputs are committed. Findings:
 ### Full-route attempt, 2026-12-10 (issue #31; not evidence, item 2 still unmet)
 
 `klt place-and-route flow/place-and-route.json --resume` (klt 0.9.2, run from
-an issue worktree at `26fcaa9`, one local unit) ran floorplan, placement and
-CTS cleanly, so the earlier `ORD-0001` on the vendored LEF did **not**
-reproduce from a worktree (that explanation is withdrawn). Detailed routing
-then ran past the 2 h background limit of the session and was killed with
-no routed output: iteration 0 ended at 31,272 violations after about 1 h 15
-min of routing, and iteration 1 was at 60 % (19,620 violations, 39 min in)
-when it was stopped. The stage does not checkpoint inside TritonRoute, so
+an issue worktree at `26fcaa9`, one local unit) completed floorplan, placement
+and CTS. A normal checkout was not required to pass those stages. The earlier
+`ORD-0001` did not recur, but this run did not test the container-mount
+hypothesis. Detailed routing was killed at the session's 2 h background
+limit with no routed output. The live transcript showed iteration 0 ending at
+31,272 violations after about 1 h 15 min of routing, and iteration 1 at 60 %
+(19,620 violations, 39 min in) when stopped. That transcript was not retained.
+The stage does not checkpoint inside TritonRoute, so
 `--resume` would restart routing from zero. One core is used throughout
 (tracked upstream as 2AMLogic/klayout-tools#6898). The route needs either a
 multi-threaded detailed route or an executor with a limit above 2 h; neither
