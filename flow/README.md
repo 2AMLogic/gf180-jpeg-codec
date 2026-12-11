@@ -84,19 +84,25 @@ uvx --from "git+https://github.com/2AMLogic/klayout-tools@3b911230a3f9e12c262974
   klt place-and-route flow/place-and-route.json --format json
 ```
 
-**Tool pin: klayout-tools `3b911230a3f9e12c2629740861bff294c120794c`**, the
-merge commit of [2AMLogic/klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341).
-As of 2026-12-10 the newest release, 0.10.0, accepts the `macros[].lib` map
-but loads only the standard-cell Liberty in its post-route STA session, so a
-release is not enough; use this commit or a published release that contains
-it, and update this pin when one ships. (Decision record 0009's 0.9.2 pin
-predates `macros[].lib`.) PR #353's `post_route_spef` / `post_route_sdf`
-flags edit this same invocation; whichever lands second carries the other's
-changes forward. Run it as one local unit; it is a single OpenROAD job,
-not a grid. Outputs go to `flow/.klt/place-and-route/` (gitignored). The
-committed request reads the derived netlist, so the old `link_design` name
-failure no longer applies; the full route is not yet re-run, see "Status"
-below.
+Versions 0.9.2 and 0.10.0 of klayout-tools accept the `macros[].lib` map.
+Post-route STA in 0.10.0 loads only the standard-cell Liberty. The pinned
+commit also loads the SRAM Liberty in that session.
+[klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341)
+
+Run from the repository root on a worker with OpenROAD on `PATH` and enough
+time for detailed routing and extraction. The codec P&R request uses two
+OpenROAD threads and enables `post_route_spef` and `post_route_sdf` at
+`tt_025C_3v30`. A completed run writes its artifacts under
+`flow/.klt/place-and-route/` and reports the timing-file paths in
+`spef_sta.spef_path` and `spef_sta.sdf_path`.
+
+The previous two-hour window expired during detailed routing. Allow a
+second full run for `--check <report> --rerun`. On klt 0.10.0,
+`--backend batch` reads the 600-second capacity wait from the request,
+but its packager rejects the sibling `layout/macros/` inputs before job
+submission (`batch_input_outside_tree`). The upstream issue tracks this
+limitation and records two-thread routing times.
+[klayout-tools#9761](https://github.com/2AMLogic/klayout-tools/issues/9761)
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -161,13 +167,14 @@ abstract existed; the next section is the current one.
 
 ## Status: item 2 is NOT met: macro name bound, but no full route and no envelope yet
 
-`gf180-sram` published the full-macro abstract on 2026-12-06 and this repo
-now pins it. `reuse.lock.json` imports `2AMLogic/gf180-sram` at `c9780f8`
-(decision 0004, "Consequences") and vendors two files byte for byte under
-`layout/macros/gf180-sram/`, sha256 in the lock: `views/sram_256x32.lef`
-(`MACRO sram_256x32`, `SIZE 669.33 BY 611.625`, 109 pins) and
-`layout/macro/sram_256x32.gds`. `place-and-route.json` declares the three
-instances against that LEF/GDS (`cell: sram_256x32`), in a row along the
+`gf180-sram` published the full-macro abstract on 2026-12-06.
+`reuse.lock.json` pins `2AMLogic/gf180-sram` at `a9c6ebae` and records
+the SHA-256 of all seven views vendored under `layout/macros/gf180-sram/`
+(decision 0004, "Consequences"). The physical views are
+`views/sram_256x32.lef` (`MACRO sram_256x32`, `SIZE 669.33 BY 611.625`,
+109 pins) and `layout/macro/sram_256x32.gds`. The five Liberty views are
+described under "Macro timing model" above. `place-and-route.json` declares
+the three instances against that LEF/GDS (`cell: sram_256x32`), in a row along the
 bottom of the core: `u_m0/u_macro` at (20.16, 40.32), `u_m1/u_macro` at
 (710.08, 40.32), `u_m2/u_macro` at (1400.0, 40.32), all `R0`, with a 2 um
 PDN `halo` and a 5 um placement `keepout` (why two numbers, below). Spec §13
