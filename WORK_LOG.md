@@ -9,7 +9,6 @@ Maintained by the Guide triage role.
 
 - **PR #355**: feat(flow): vendor gf180-sram Liberty and declare macro lib for post-route timing
 - **PR #353**: feat(flow): request routed SPEF and SDF with two OpenROAD threads
-- **Issue #354** (closed): Vendor the gf180-sram Liberty and declare macros[].lib: the post-route SPEF/SDF currently time nothing through the three memories
 
 ### 2026-12-10
 
