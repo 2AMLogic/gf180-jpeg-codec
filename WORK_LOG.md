@@ -5,6 +5,20 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-11
+
+- **PR #355**: feat(flow): vendor gf180-sram Liberty and declare macro lib for post-route timing
+- **PR #353**: feat(flow): request routed SPEF and SDF with two OpenROAD threads
+
+### 2026-12-10
+
+- **PR #352**: docs(flow): record full-route attempt for #31 (routing exceeds session limit)
+- **PR #351**: feat(flow): bind SRAM netlist name to LEF master for place-and-route
+
+### 2026-12-09
+
+- **PR #346**: feat(flow): pin the gf180-sram macro views and declare the SRAM macros in the P&R request; record the name mismatch that still blocks the route
+
 ### 2026-12-08
 
 - **PR #349**: chore(loom): resync installed Loom to v0.20.112
