@@ -53,18 +53,48 @@ TMPDIR=/tmp flow/synthesize.sh
 
 Remove this section once klayout-tools#6076 is fixed.
 
+## Macro timing model (SRAM Liberty)
+
+Each of the three SRAM instances declares
+`macros[].lib.tt_025C_3v30` = `layout/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib`,
+the nominal export corner of this request (`pdk.corner` is `tt_025C_3v30`).
+Without it OpenSTA treats the macro as an untimed blackbox and the routed
+SDF and slack omit the memory arcs. The other four views the codec's STA
+corners need (`ss_125C_2v97`, `ss_n40C_2v97`, `ff_n40C_3v63`, `ff_125C_3v63`)
+are vendored alongside it and hashed in `reuse.lock.json`; running the
+five-view STA is #34's job.
+
+Read the views for what they are. Per their own header notes they come from
+reduced-array schematic characterization (rows 0, 15 and 41 populated, a
+20 fF stand-in per bit line for the rest, no wire RC, nominal devices), with
+limited conditional timing arcs (CEN/GWEN `when` arcs only for the polarity
+each deck exercised). They omit Q output transition tables, pin
+capacitance, `max_capacitance`, `min_period` and power. Treat SRAM slack as
+indicative until a layout-extracted characterization replaces them.
+
+SPEF is the routed interconnect parasitics. SDF and `spef_sta` use the
+Liberty arcs that were loaded, so the SRAM clock-to-Q arcs appear only if
+the pinned tool loads the macro Liberty (see the tool pin under "Cold start").
+
 ## Cold start
 
 ```sh
 . flow/pdk.env
-uvx --from klayout-tools==0.10.0 klt place-and-route flow/place-and-route.json --format json
+uvx --from "git+https://github.com/2AMLogic/klayout-tools@3b911230a3f9e12c2629740861bff294c120794c" \
+  klt place-and-route flow/place-and-route.json --format json
 ```
+
+Versions 0.9.2 and 0.10.0 of klayout-tools accept the `macros[].lib` map.
+Post-route STA in 0.10.0 loads only the standard-cell Liberty. The pinned
+commit also loads the SRAM Liberty in that session.
+[klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341)
 
 Run from the repository root on a worker with OpenROAD on `PATH` and enough
 time for detailed routing and extraction. The codec P&R request uses two
-OpenROAD threads and requests SPEF and SDF at `tt_025C_3v30`. A completed
-run writes its artifacts under `flow/.klt/place-and-route/` and reports the
-timing-file paths in `spef_sta.spef_path` and `spef_sta.sdf_path`.
+OpenROAD threads and enables `post_route_spef` and `post_route_sdf` at
+`tt_025C_3v30`. A completed run writes its artifacts under
+`flow/.klt/place-and-route/` and reports the timing-file paths in
+`spef_sta.spef_path` and `spef_sta.sdf_path`.
 
 The previous two-hour window expired during detailed routing. Allow a
 second full run for `--check <report> --rerun`. On klt 0.10.0,
@@ -137,13 +167,14 @@ abstract existed; the next section is the current one.
 
 ## Status: item 2 is NOT met: macro name bound, but no full route and no envelope yet
 
-`gf180-sram` published the full-macro abstract on 2026-12-06 and this repo
-now pins it. `reuse.lock.json` imports `2AMLogic/gf180-sram` at `c9780f8`
-(decision 0004, "Consequences") and vendors two files byte for byte under
-`layout/macros/gf180-sram/`, sha256 in the lock: `views/sram_256x32.lef`
-(`MACRO sram_256x32`, `SIZE 669.33 BY 611.625`, 109 pins) and
-`layout/macro/sram_256x32.gds`. `place-and-route.json` declares the three
-instances against that LEF/GDS (`cell: sram_256x32`), in a row along the
+`gf180-sram` published the full-macro abstract on 2026-12-06.
+`reuse.lock.json` pins `2AMLogic/gf180-sram` at `a9c6ebae` and records
+the SHA-256 of all seven views vendored under `layout/macros/gf180-sram/`
+(decision 0004, "Consequences"). The physical views are
+`views/sram_256x32.lef` (`MACRO sram_256x32`, `SIZE 669.33 BY 611.625`,
+109 pins) and `layout/macro/sram_256x32.gds`. The five Liberty views are
+described under "Macro timing model" above. `place-and-route.json` declares
+the three instances against that LEF/GDS (`cell: sram_256x32`), in a row along the
 bottom of the core: `u_m0/u_macro` at (20.16, 40.32), `u_m1/u_macro` at
 (710.08, 40.32), `u_m2/u_macro` at (1400.0, 40.32), all `R0`, with a 2 um
 PDN `halo` and a 5 um placement `keepout` (why two numbers, below). Spec §13
