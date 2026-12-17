@@ -57,3 +57,9 @@ guide. Hygiene commands apply safe, reversible fixes by default and report each
 change; run with `--ask` to review first, and `--prune` to allow irreversible
 removals. Managed by `install.sh` — edit outside the markers only.
 <!-- END REPO-SKILLS -->
+
+This repository maintains the Bash guard at
+`.claude/skills/repo/hooks/guard-destructive.sh`. Claude Code invokes it directly,
+and Loom's Codex bridge selects it through the shared guard dispatcher. The
+`guardHook` setting in the Repo Skills install metadata disables installer
+management of this file so reinstalls preserve its protected-branch rules.

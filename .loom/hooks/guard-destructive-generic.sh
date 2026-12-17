@@ -10869,9 +10869,6 @@ ALWAYS_BLOCK_PATTERNS=(
     'git push -f origin master'
     'git push --force-with-lease origin main'
     'git push --force-with-lease origin master'
-    # Repo Skills repo#634 covers qualified destinations and force refspecs.
-    'git push (--force|-f|--force-with-lease)(=[^[:space:]]*)? origin \+?([^[:space:]:]*:)?refs/heads/(main|master)([[:space:];&|]|$)'
-    'git push ((--force|-f|--force-with-lease)(=[^[:space:]]*)? )?origin \+([^[:space:]:]*:)?(refs/heads/)?(main|master)([[:space:];&|]|$)'
 
     # Filesystem destruction — anchored to a *real* root/home target so that a
     # scoped path like `rm -rf /tmp/x` no longer trips the catastrophic rule,
