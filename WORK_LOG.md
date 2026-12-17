@@ -3,7 +3,20 @@
 Chronological record of merged PRs and closed issues, newest first.
 Maintained by the Guide triage role.
 
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
 ## Entries
+
+### 2026-12-16
+
+- **PR #360**: chore(loom): resync installed Loom to v0.20.144
+- **PR #359**: chore(loom): resync installed Loom to v0.20.136
+
+### 2026-12-13
+
+- **PR #357**: chore(loom): resync installed Loom to v0.20.125
 
 ### 2026-12-11
 
@@ -321,13 +334,3 @@ Maintained by the Guide triage role.
 
 - **PR #13**: fix(flow): make smoke-flow DRC clean via PDN cut and tapcell changes
 - **Issue #5** (closed): Pin the gf180mcu PDK and commit a smoke RTL-to-GDS flow run
-
-### 2026-10-17
-
-- **PR #11**: docs(spec): ratify the codec target spec and decision records
-- **PR #10**: feat(flow): pin gf180mcuD PDK and add smoke synth-to-STA flow
-- **PR #8**: feat(verification): vendor polysynth cocotb runner with smoke bench and reuse lock
-- **PR #2**: chore(loom): commit the Loom merge-driver .gitattributes
-- **PR #1**: chore(loom): Install Loom 0.19.1180
-- **Issue #6** (closed): Port of gf180-polysynth's cocotb runner and pinned-simulator harness (adopt-or-record)
-- **Issue #3** (closed): Draft and ratify the target spec
