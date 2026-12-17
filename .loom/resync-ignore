@@ -1,0 +1,3 @@
+# Keep Repo Skills' protected-ref rules in the fallback used by the Codex bridge.
+# Remove this pin when the shipped Loom fallback includes the repo#634 rules.
+hooks/guard-destructive-generic.sh
