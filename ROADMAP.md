@@ -28,13 +28,17 @@ Done and evidenced on `main`:
 - **Golden models** under `verification/golden/`, cross-checked against
   libjpeg-turbo and the vendored `qoi.h`
   (`verification/records/crosscheck-*.json`).
-- **RTL and byte-exactness**: top `jpeg_codec_top` under `rtl/`; the 180-case
-  top-level suite against the golden models, with a failing negative control
-  (`verification/records/top-golden-*.json`, #88), and the same 180 cases on
-  the gate-level netlist at zero delay
-  (`verification/records/20261106T1803Z-golden-gl-e32b0e8/`, #102).
-- **Gate-level netlist**: `flow/netlist/jpeg_codec_top_synth.v`, 73,127
-  instances, the three SRAM macros black-boxed (`flow/netlist/report.json`).
+- **RTL verification.** The 180-case top-level suite passed byte-for-byte
+  against the golden models on `jpeg_codec_top`. Its negative control failed
+  as expected (`verification/records/top-golden-*.json`, #88).
+- **Gate-level verification (#102).** On November 6, all 180 cases passed at zero
+  delay on synthesized netlist `e32b0e8b…` (SHA-256).
+  [180-case gate run](verification/records/20261106T1803Z-golden-gl-e32b0e8/README.md)
+- **Current netlist.** `flow/netlist/jpeg_codec_top_synth.v` (`6aa390d0…`,
+  SHA-256) has 73,127 instances with three black-boxed SRAM macros
+  (`flow/netlist/report.json`). On November 26, this netlist reached known
+  idle after reset and matched all 787 golden JPEG bytes in colour case 47
+  at zero delay. [Reset and case 47 results](verification/records/20261126T0320Z-reset-gl-6aa390d/README.md)
 - **Pre-route timing, cell delays only** (#114, `flow/README.md`). The first
   run missed the 20 ns clock by up to 31.07 ns; record 0007 answered with
   pipelining, and record 0014 (operator ruling, 2026-11-25) with a 13-cycle
@@ -85,13 +89,15 @@ two-hour session limit (`flow/README.md`, "Full-route attempt").
    cleared and its hold was lifted on 2026-12-20 (auto-selected in an
    attended decision round, not an operator ruling). Done when
    `klt place-and-route flow/place-and-route.json` reproduces a committed
-   routed GDS with `power.pdn: true`, the routed DEF, SPEF and SDF are
-   recorded, the `--check ... --rerun` pass succeeds and item 2 reads `met`.
+   routed GDS, the response reports `power.pdn: true`, and the routed DEF,
+   routed Verilog, SPEF and SDF are recorded. The `--check ... --rerun`
+   pass must succeed and item 2 must read `met`.
    The run needs a worker that allows more than two hours of detailed
    routing; `flow/README.md` "Cold start" has the invocation and tool pin.
-2. **#354, the remainder.** The Liberty is vendored and declared (PR #355);
-   what is left is confirming on #31's routed output that the SDF and slack
-   carry the SRAM arcs.
+2. **#354, the remainder.** The Liberty is vendored and declared (PR #355).
+   The #31 request specifies SDF export at the nominal `tt_025C_3v30` corner.
+   Check that the routed SDF contains clock-to-Q arcs for all three SRAMs
+   and that the reported slack includes the macro timing.
 3. **Bring the status text in line with `main`.** The body of #4 still
    describes the empty tree of 2026-10-17. `README.md` still says the macro
    naming decision is open and place-and-route stops at floorplanning, and
@@ -107,10 +113,14 @@ In dependency order once #31 lands, each already filed:
   off an unrouted DEF (`flow/README.md`); #33 and #40 grade it.
 - **#34 Five-view STA** with SPEF and the macro Liberty, cited together with
   the committed functional report so item 5 can grade. It also carries
-  record 0014's conditional +6.7 ns target for `jc_dct1d` and is the first
-  wire-aware answer on the five modules still negative before routing.
-- **#36** SDF-annotated re-run of the 180 cases on the post-route netlist,
-  then **#37** the characterization report (Fmax, area, power).
+  record 0014's conditional +6.7 ns target for `jc_dct1d`.
+  Decision 0007 defers the pipelining decision for `jc_bitpack`,
+  `jc_header_gen`, `jc_huff`, `jc_qoi` and `jc_table_load` until #34
+  measures their setup slack with routed interconnect.
+  [Decision 0007](spec/decision-records/0007-pre-route-setup-shortfall.md)
+- **#36 Post-layout verification** needs the routed Verilog and a slow-view
+  SDF from #31 to re-run #34's 180 cases with back-annotated timing.
+  **#37** then uses the results for the characterization report (Fmax, area, power).
 
 ## Later
 
@@ -157,14 +167,10 @@ interface, and designing an SRAM macro in this repo (README scope). Removing
    post-route evidence: the commit pinned in `flow/README.md`, or a release
    that contains it, with records `0001-pdk-pin.md` and
    `0009-klt-pin-and-attest-binding.md` ratified at the same time?
-3. Five modules (`jc_bitpack`, `jc_header_gen`, `jc_huff`, `jc_qoi`,
-   `jc_table_load`) miss setup at `ss_125C_3v00` before routing and no
-   decision record or open issue covers them (record 0007 names three other
-   modules). Pipeline them now, or wait for #34's post-route numbers?
-4. The vendored SRAM Liberty views come from reduced-array schematic
+3. The vendored SRAM Liberty views come from reduced-array schematic
    characterization and `flow/README.md` calls the resulting SRAM slack
    "indicative". Is STA on these views acceptable evidence for item 5, or
    does item 5 wait for a layout-extracted characterization of the macro?
-5. The top-level golden suite still defers non-MCU sizes (`odd_100x60`) and
+4. The top-level golden suite still defers non-MCU sizes (`odd_100x60`) and
    stalled-port runs to the smoke bench (`verification/README.md`). Should
    they become byte-exact cases before the post-layout re-run in #36?
