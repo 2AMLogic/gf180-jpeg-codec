@@ -9,28 +9,38 @@ open-source cocotb + Icarus, Yosys and OpenROAD flow.
 **Status: specification ratified.** The repository includes the software golden
 encoders (`verification/golden/`), encoder RTL (`rtl/jpeg_codec_top.v`) and
 synthesized netlist (`flow/netlist/jpeg_codec_top_synth.v`). The 180-case
-byte-exact suite passed at RTL on November 5 and at zero-delay gate level on
-November 6. [RTL results](verification/records/top-golden-20261105T050638Z.json)
-and [gate-level results](verification/records/20261106T1803Z-golden-gl-e32b0e8/).
+byte-exact suite passed at RTL on November 5. The November 6 zero-delay
+gate-level run passed all 180 cases on netlist `e32b0e8b…` (SHA-256).
+On November 26, the current netlist (`6aa390d0…`) reached idle after reset
+and matched all 787 golden JPEG bytes in colour case 47 at zero delay.
+[RTL suite](verification/records/top-golden-20261105T050638Z.json) ·
+[Gate-level suite](verification/records/20261106T1803Z-golden-gl-e32b0e8/README.md) ·
+[Reset and case 47](verification/records/20261126T0320Z-reset-gl-6aa390d/README.md).
 
-After the colour-path retime, the November 20 simulation on a clean checkout
-of the retime commit `3a19263` counted 1,383,296–1,383,350 cycles per frame
-on both reference images — byte-exact against the golden encoder on every
-row, 83.0% of the §9 frame period, a simulated 36.1 frames/s at the 50 MHz
-signoff clock. Pre-route STA on the retimed netlist (`3a19263`) found
-positive setup slack for `jc_downsample` and `jc_quant` at
-all five §10 views. At `ss_125C_3v00`, their setup slacks were +6.83 ns and
-+1.31 ns. Six modules missed setup at that view, with `jc_dct` worst at
-−15.00 ns. These per-module estimates cover cell delays only and exclude wire
-parasitics, SRAM paths and inter-module paths. [Frame-cycle results](verification/records/20261120T0232Z-frame-cycles-retime132-3a19263/cycles.json)
-and [five-view timing results](flow/records/20261118T170201Z-55a500a/summary.md)
-— both at `3a19263`.
+With the 13-cycle DCT (`c04ef09`), three simulated 640 × 480 colour frames
+on `scene_fbm` and `noise_max_entropy` took 1,498,496 to 1,498,550 cycles
+from frame start through `out_last`. All three matched the golden encoder
+byte for byte. The slowest case (`noise_max_entropy`, quality 95) used
+89.9% of the 1,666,667-cycle frame period, equivalent to a simulated
+33.37 frames/s at the 50 MHz signoff clock.
+[Frame-cycle results](verification/records/20261126T0054Z-frame-cycles-depth13-c04ef09/README.md).
 
-Place-and-route stops at floorplanning. The SRAM macro views are pinned and
-declared, but the netlist instantiates the macro as `gf180_sram_256x32` while
-the published LEF is `sram_256x32`, a naming decision still open on #31.
-Routed layout and post-route timing are still pending.
-[Floorplan run](flow/records/20261207T142028Z-498aefa/).
+In pre-route timing, `jc_dct` meets setup at all five §10 views, with
++0.63 ns of slack at `ss_125C_3v00`.
+[DCT timing](flow/records/20261126T000252Z-49ecc4e/summary.md).
+The earlier all-module run found negative setup slack at that view for
+`jc_bitpack` (−1.57 ns), `jc_header_gen` (−1.80 ns), `jc_huff` (−2.71 ns),
+`jc_qoi` (−2.36 ns) and `jc_table_load` (−4.87 ns). Both runs estimate cell
+delays only and exclude wire parasitics, SRAM paths and inter-module paths.
+[All-module timing](flow/records/20261118T170201Z-55a500a/summary.md).
+
+For place-and-route, `flow/bind-sram.sh` renames the SRAM macro type
+`gf180_sram_256x32` to the LEF master `sram_256x32` in a derived netlist.
+[SRAM binding script](flow/bind-sram.sh) · [PR #351](https://github.com/2AMLogic/gf180-jpeg-codec/pull/351).
+On December 10, 2026, floorplanning, placement and clock-tree synthesis
+completed before the two-hour session limit stopped detailed routing. The
+transcript was not retained. Routed layout and post-route timing are pending.
+[Full-route attempt notes](flow/README.md#full-route-attempt-2026-12-10-issue-31-not-evidence-item-2-still-unmet).
 
 **Built agent-native.** Every specification, decision record, testbench, and
 line of documentation here is produced by AI agents working from a ratified
