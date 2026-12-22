@@ -2,6 +2,14 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-21
+
+- **PR #15**: Bump Repo Skills 0.24.3 -> 0.24.7
+
+### 2026-10-18
+
+- **PR #13**: fix(flow): make smoke-flow DRC clean via PDN cut and tapcell changes
+- **Issue #5** (closed): Pin the gf180mcu PDK and commit a smoke RTL-to-GDS flow run
 ### 2026-10-17
 
 - **PR #11**: docs(spec): ratify the codec target spec and decision records

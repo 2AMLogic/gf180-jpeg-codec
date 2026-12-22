@@ -8,7 +8,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-20T21:59:23Z (snapshot; compare against live labels)_
+_Generated: 2026-12-22T08:52:26Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -19,13 +19,13 @@ _None._
 
 `loom:very-important` (one counts per workspace); every stage takes these first.
 
-- **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md)
+- **#31**: T1 item 2 (layout): place-and-route the encoder with the three SRAM macros to a committed routed GDS
 
 ## Important
 
 `loom:important`; taken before unlabelled work.
 
-- **#31**: T1 item 2 (layout): place-and-route the encoder with the three SRAM macros to a committed routed GDS *(held)*
+- **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md)
 
 ## Ready
 
@@ -62,7 +62,7 @@ _None._
 Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
-- **#31**: T1 item 2 (layout): place-and-route the encoder with the three SRAM macros to a committed routed GDS *(curated)* *(held)*
+- **#31**: T1 item 2 (layout): place-and-route the encoder with the three SRAM macros to a committed routed GDS *(curated)*
 - **#165**: Verify full synthesis reproduces the committed netlist on a provisioned worker *(curated)* *(held)*
 - **#354**: Vendor the gf180-sram Liberty and declare macros[].lib: the post-route SPEF/SDF currently time nothing through the three memories *(curated)* *(held)*
 
