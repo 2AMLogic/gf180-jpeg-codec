@@ -11,6 +11,7 @@ Maintained by the Guide triage role.
 
 ### 2026-12-22
 
+- **PR #371**: chore(loom): resync installed Loom to v0.20.165
 - **PR #369**: chore(loom): resync installed Loom to v0.20.164
 
 ### 2026-12-21
