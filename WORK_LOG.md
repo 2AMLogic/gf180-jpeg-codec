@@ -9,6 +9,16 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-22
+
+- **PR #369**: chore(loom): resync installed Loom to v0.20.164
+
+### 2026-12-21
+
+- **PR #368**: docs: refresh encoder verification, timing and route status
+- **PR #366**: docs: refresh the roadmap to 2026-12-21
+- **Issue #367** (closed): Bring README.md status text and the #4 tracker body in line with main (frame-cycle count, place-and-route state)
+
 ### 2026-12-16
 
 - **PR #360**: chore(loom): resync installed Loom to v0.20.144
@@ -326,11 +336,3 @@ Maintained by the Guide triage role.
 - **PR #20**: feat: add integer golden JPEG encoder with libjpeg-turbo cross-check
 - **Issue #18** (closed): Commit the integer JPEG golden model with scripted libjpeg-turbo cross-checks (spec §11)
 
-### 2026-10-21
-
-- **PR #15**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-18
-
-- **PR #13**: fix(flow): make smoke-flow DRC clean via PDN cut and tapcell changes
-- **Issue #5** (closed): Pin the gf180mcu PDK and commit a smoke RTL-to-GDS flow run
