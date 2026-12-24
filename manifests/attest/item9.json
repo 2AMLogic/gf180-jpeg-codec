@@ -94,14 +94,14 @@
         "role": "testbench",
         "path": "verification/klt/top_golden.negative_control.request.json",
         "passed": true,
-        "content_hash": "sha256:55c0665edbab2632abc47354ce3fe09c9034be158b7c7d3f945c878e6a4dbeea"
+        "content_hash": "sha256:7d8090282cc09713cad3e8888691171d8880737df820a9c15f1b0fc70db944f1"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "verification/klt/top_golden.request.json",
         "passed": true,
-        "content_hash": "sha256:57cfae4f63c61c9fa6de7e7e9fed82c4a6041a3cf5d66b60d9ee239d1b35816e"
+        "content_hash": "sha256:8e1747f26b54f5c8d80412f904a35bfed665839f64c2717178fe802afde9ea4d"
       },
       {
         "check": "present",
