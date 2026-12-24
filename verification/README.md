@@ -229,6 +229,15 @@ uvx --from "klayout-tools[functional-verification]==0.8.0" klt functional-verifi
 bash verification/klt/negative_control.sh      # mutant with 0xFF stuffing off must exit exactly 3
 ```
 
+Both request files hand-list the `top_golden` sources, so an `rtl/*.v` added,
+removed or renamed leaves them stale and klt dies in elaboration (exit 1).
+Lint step 12 (`bash .github/scripts/lint.sh`) compares each file's `sources`,
+resolved relative to `verification/klt/`, with `TOP_SOURCES` in
+`verification/rtl/run_stage.py`, order included (`negctl/jc_bitpack_nostuff.v`
+stands in for `rtl/jc_bitpack.v` in the negative control). When it fails, fix
+both request files as its missing/extra lines say and regenerate
+`manifests/attest/item9.json`, which pins both files' hashes.
+
 Reports of the committed runs are under `verification/records/`
 (`top-golden-*.json`, `top-golden-negctl-*.json`; append-only, run with Icarus
 13.0 and cocotb 2.1.0 on the host, not the pinned Icarus 14.0). Needs only

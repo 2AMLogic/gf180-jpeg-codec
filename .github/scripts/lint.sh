@@ -412,6 +412,80 @@ echo
 step "11. P&R netlist is a fresh derivation of the synthesized netlist (issue #31)"
 bash flow/bind-sram.sh --check || bad "bind-sram --check exited $?"
 
+step "12. klt top_golden requests list run_stage.py's TOP_SOURCES (issue #376)"
+# Both klt functional-verification requests hand-list the sources the
+# top_golden bench builds, and nothing else tied those lists to the bench:
+# from 5456ac0 to #375 they were stale and the two klt commands in
+# verification/README.md could not elaborate. Each request's `sources`,
+# resolved relative to verification/klt/, must equal TOP_SOURCES as imported
+# from run_stage.py (never copied), order included -- for the negative
+# control with negctl/jc_bitpack_nostuff.v where the bench has
+# rtl/jc_bitpack.v. run_stage.py does not import cocotb, so this needs no
+# simulator, no klt and no PDK.
+python3 - <<'PY' || bad "klt top_golden request sources"
+import importlib.util
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location(
+    "run_stage", "verification/rtl/run_stage.py")
+run_stage = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(run_stage)
+
+root = run_stage.ROOT
+klt = root / "verification" / "klt"
+bench = [Path(s).resolve() for s in run_stage.TOP_SOURCES]
+bitpack = (root / "rtl" / "jc_bitpack.v").resolve()
+mutant = (klt / "negctl" / "jc_bitpack_nostuff.v").resolve()
+
+
+def rel(p):
+    try:
+        return str(p.relative_to(root))
+    except ValueError:
+        return str(p)
+
+
+status = 0
+if bitpack not in bench:
+    print(f"FAIL {rel(bitpack)} is no longer in TOP_SOURCES, so the "
+          "negative-control substitution has nothing to replace")
+    status = 1
+negative = [mutant if s == bitpack else s for s in bench]
+
+for name, expected in (
+    ("top_golden.request.json", bench),
+    ("top_golden.negative_control.request.json", negative),
+):
+    path = klt / name
+    try:
+        actual = [(klt / s).resolve() for s in json.loads(path.read_text())["sources"]]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"FAIL {rel(path)}: could not read its sources list: {e!r}")
+        status = 1
+        continue
+    if actual == expected:
+        print(f"{rel(path)}: the expected {len(actual)} sources, order included")
+        continue
+    status = 1
+    missing = list((Counter(expected) - Counter(actual)).elements())
+    extra = list((Counter(actual) - Counter(expected)).elements())
+    if not missing and not extra:
+        print(f"FAIL {rel(path)}: the same sources as the expected list, "
+              "only in a different order")
+        continue
+    print(f"FAIL {rel(path)}: sources differ from the expected list")
+    for p in missing:
+        print(f"  missing: {rel(p)}")
+    for p in extra:
+        print(f"  extra: {rel(p)}")
+
+print("klt request sources: " + ("FAIL" if status else "OK"))
+sys.exit(status)
+PY
+
 echo
 if [ "$fail" -ne 0 ]; then echo "lint FAILED"; exit 1; fi
 echo "lint OK"
