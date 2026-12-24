@@ -9,6 +9,14 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-24
+
+- **PR #379**: fix(lint): check the klt top_golden requests against run_stage.py's TOP_SOURCES
+- **PR #378**: chore(loom): resync installed Loom to v0.20.176
+- **PR #375**: fix: add missing jc_cc_* sources to klt top_golden requests
+- **Issue #376** (closed): No check keeps the klt top_golden request source lists in step with run_stage.py's TOP_SOURCES
+- **Issue #373** (closed): klt requests omit jc_cc_pipe and its jc_cc_* modules, so negative_control.sh cannot run
+
 ### 2026-12-22
 
 - **PR #371**: chore(loom): resync installed Loom to v0.20.165
@@ -322,18 +330,4 @@ Maintained by the Guide triage role.
 - **Issue #17** (closed): Commit the reference image generator and the QOI golden model (spec §8, §11, §12)
 - **PR #49**: feat: attest T1 item 10 via klt signoff --attest, bump klt to 0.8.0
 - **Issue #39** (closed): T1 item 10 (repo hygiene): item 10 inventory and klt signoff --attest envelope
-
-### 2026-10-24
-
-- **PR #28**: fix: point run_tb.py golden-model path at verification/golden
-- **Issue #27** (closed): Fix stale golden-model path in run_tb.py: REFERENCE points at a directory that does not exist
-- **PR #9**: ci: add lint and klt signoff workflows with a committed T1 manifest
-- **Issue #7** (closed): Repo hygiene: CI plus a graded klt signoff manifest (T1 item 10)
-
-### 2026-10-23
-
-- **PR #24**: chore: remove no-op package.json scripts that always exit 0
-- **Issue #21** (closed): Remove no-op package.json check scripts that always exit 0
-- **PR #20**: feat: add integer golden JPEG encoder with libjpeg-turbo cross-check
-- **Issue #18** (closed): Commit the integer JPEG golden model with scripted libjpeg-turbo cross-checks (spec §11)
 
