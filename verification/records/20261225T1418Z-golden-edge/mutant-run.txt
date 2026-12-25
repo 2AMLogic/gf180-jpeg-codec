@@ -1,0 +1,40 @@
+8809540.03ns INFO     cocotb.regression                  *********************************************************************************************************************************
+** TEST                                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+*********************************************************************************************************************************
+** test_top_golden_edge.test_odd_colour_golden/quality=10                    PASS      391160.00          12.62      30998.23  **
+** test_top_golden_edge.test_odd_colour_golden/quality=50                    PASS      391170.00          12.17      32140.43  **
+** test_top_golden_edge.test_odd_colour_golden/quality=95                    PASS      391200.00          11.53      33921.88  **
+** test_top_golden_edge.test_odd_grey_golden/quality=10                      PASS      251250.00           6.97      36029.98  **
+** test_top_golden_edge.test_odd_grey_golden/quality=50                      PASS      251260.00           6.50      38671.75  **
+** test_top_golden_edge.test_odd_grey_golden/quality=95                      PASS      251390.00           6.61      38017.16  **
+** test_top_golden_edge.test_odd_qoi_golden                                  PASS      268550.00           2.67     100648.68  **
+** test_top_golden_edge.test_stalled_golden/mode=colour/image=0/stall=none   PASS      191920.00           6.57      29214.30  **
+** test_top_golden_edge.test_stalled_golden/mode=colour/image=0/stall=in     PASS      195180.00           6.12      31893.34  **
+** test_top_golden_edge.test_stalled_golden/mode=colour/image=0/stall=out    FAIL      195270.00           6.35      30729.62  **
+** test_top_golden_edge.test_stalled_golden/mode=colour/image=0/stall=both   FAIL      195310.00           7.19      27181.86  **
+** test_top_golden_edge.test_stalled_golden/mode=colour/image=1/stall=none   PASS      391200.00          12.56      31153.15  **
+** test_top_golden_edge.test_stalled_golden/mode=colour/image=1/stall=in     PASS      394460.00          11.00      35869.55  **
+** test_top_golden_edge.test_stalled_golden/mode=colour/image=1/stall=out    FAIL      393810.00          10.36      38008.62  **
+** test_top_golden_edge.test_stalled_golden/mode=colour/image=1/stall=both   FAIL      394550.00          10.70      36871.62  **
+** test_top_golden_edge.test_stalled_golden/mode=grey/image=0/stall=none     PASS      135830.00           4.96      27411.91  **
+** test_top_golden_edge.test_stalled_golden/mode=grey/image=0/stall=in       PASS      136020.00           4.62      29468.27  **
+** test_top_golden_edge.test_stalled_golden/mode=grey/image=0/stall=out      FAIL      138520.00           4.67      29651.10  **
+** test_top_golden_edge.test_stalled_golden/mode=grey/image=0/stall=both     FAIL      138520.00           5.36      25825.91  **
+** test_top_golden_edge.test_stalled_golden/mode=grey/image=1/stall=none     PASS      251390.00           7.49      33573.26  **
+** test_top_golden_edge.test_stalled_golden/mode=grey/image=1/stall=in       PASS      251580.00           7.11      35376.10  **
+** test_top_golden_edge.test_stalled_golden/mode=grey/image=1/stall=out      FAIL      253560.00           8.17      31017.37  **
+** test_top_golden_edge.test_stalled_golden/mode=grey/image=1/stall=both     FAIL      253530.00           8.36      30308.59  **
+** test_top_golden_edge.test_stalled_golden/mode=qoi/image=0/stall=none      PASS      151220.00           2.33      64852.04  **
+** test_top_golden_edge.test_stalled_golden/mode=qoi/image=0/stall=in        PASS      169910.00           2.31      73477.96  **
+** test_top_golden_edge.test_stalled_golden/mode=qoi/image=0/stall=out       FAIL      274280.00           3.71      73984.86  **
+** test_top_golden_edge.test_stalled_golden/mode=qoi/image=0/stall=both      FAIL      274340.00           3.56      77060.98  **
+** test_top_golden_edge.test_stalled_golden/mode=qoi/image=1/stall=none      PASS      268550.00           3.35      80047.47  **
+** test_top_golden_edge.test_stalled_golden/mode=qoi/image=1/stall=in        PASS      305170.00           3.91      78041.95  **
+** test_top_golden_edge.test_stalled_golden/mode=qoi/image=1/stall=out       FAIL      295900.00           3.49      84670.03  **
+** test_top_golden_edge.test_stalled_golden/mode=qoi/image=1/stall=both      FAIL      320840.00           3.88      82593.19  **
+** test_top_golden_edge.test_wrong_padding_is_detected/mode=colour           PASS      391220.00          12.93      30251.97  **
+** test_top_golden_edge.test_wrong_padding_is_detected/mode=grey             PASS      251480.00           7.32      34339.16  **
+*********************************************************************************************************************************
+** TESTS=33 PASS=21 FAIL=12 SKIP=0                                                    8809540.03         227.50      38724.03  **
+*********************************************************************************************************************************
+icarus: 21/33 passed
