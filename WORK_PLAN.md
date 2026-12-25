@@ -8,7 +8,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-25T04:15:48Z (snapshot; compare against live labels)_
+_Generated: 2026-12-25T16:34:56Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -33,7 +33,6 @@ _None._
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
 - **#382**: Re-run the 180-case golden suite on the current synthesized netlist before it is routed
-- **#383**: Add byte-exact golden cases for odd_100x60 and for stalled input and output ports
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -45,19 +44,19 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#380**: Retire the one-off option-C SRAM size-estimate runner (synthesize-optc.sh, sram_stdcell.v); keep its record
+_None._
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-_None._
+- **#387**: chore(loom): resync installed Loom to v0.20.184
 
 ## Approved (Awaiting Merge)
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-- **#384**: chore(flow): retire the option-C SRAM size-estimate runner — closes #380
+_None._
 
 ## Proposed
 
@@ -68,7 +67,6 @@ Issues carrying `loom:curated`.
 - **#165**: Verify full synthesis reproduces the committed netlist on a provisioned worker *(curated)* *(held)*
 - **#354**: Vendor the gf180-sram Liberty and declare macros[].lib: the post-route SPEF/SDF currently time nothing through the three memories *(curated)* *(held)*
 - **#382**: Re-run the 180-case golden suite on the current synthesized netlist before it is routed *(curated)*
-- **#383**: Add byte-exact golden cases for odd_100x60 and for stalled input and output ports *(curated)*
 
 ## Proposed (Architect / Hermit)
 
@@ -85,12 +83,12 @@ _None._
 | Operator merge-risk holds | 0 |
 | Very important | 1 |
 | Important | 2 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 2 |
-| In Progress (`loom:building`) | 1 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 8 |
-| PRs awaiting review | 0 |
-| Approved PRs awaiting merge | 1 |
-| Curated | 6 |
+| PRs awaiting review | 1 |
+| Approved PRs awaiting merge | 0 |
+| Curated | 5 |
 | Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
