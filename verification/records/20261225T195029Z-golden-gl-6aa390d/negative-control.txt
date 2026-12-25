@@ -1,0 +1,17 @@
+$ "fault_injected": "every xor2_1 instance in module jc_dct1d replaced by or2_1 in a temp copy"
+start 2026-12-25T20:43:23Z
+end 2026-12-25T20:44:30Z
+exit 1
+
+stderr, specify-block warnings removed and the PDK_ROOT value replaced by $PDK_ROOT:
+
+{
+  "PDK_ROOT": "$PDK_ROOT",
+  "PDK": "gf180mcuD",
+  "OPEN_PDKS_REV": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "library": "gf180mcu_fd_sc_mcu9t5v0",
+  "netlist_sha256": "eb77ef7106508af49861765f442ec6e7c1d1ec93336b90534870a6dde13af2db",
+  "netlist": "flow/netlist/jpeg_codec_top_synth.v",
+  "fault_injected": "every xor2_1 instance in module jc_dct1d replaced by or2_1 in a temp copy"
+}
+icarus: 0/1 passed

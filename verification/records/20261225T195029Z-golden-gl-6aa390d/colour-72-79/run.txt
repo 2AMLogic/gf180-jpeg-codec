@@ -1,0 +1,16 @@
+klt functional-verification exit 0; 2026-12-25T20:20:09Z to 2026-12-25T20:34:41Z; 8 tests, 858.7 s of per-test real time
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); klt 0.10.10; cocotb 2.1.0; Python 3.12.3; host loom-crew-4, load 21.53 24.76 24.31 at start
+983000.01ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_top_golden.test_colour_golden/case=72   PASS      191480.00         177.75       1077.27  **
+                                                        ** test_top_golden.test_colour_golden/case=73   PASS      191490.00         194.99        982.05  **
+                                                        ** test_top_golden.test_colour_golden/case=74   PASS      191530.00         177.43       1079.48  **
+                                                        ** test_top_golden.test_colour_golden/case=75   PASS      191570.00         195.85        978.14  **
+                                                        ** test_top_golden.test_colour_golden/case=76   PASS       54210.00          20.93       2590.34  **
+                                                        ** test_top_golden.test_colour_golden/case=77   PASS       54220.00          28.00       1936.46  **
+                                                        ** test_top_golden.test_colour_golden/case=78   PASS       54230.00          32.53       1667.24  **
+                                                        ** test_top_golden.test_colour_golden/case=79   PASS       54270.00          31.24       1737.41  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=8 PASS=8 FAIL=0 SKIP=0                           983000.01         858.72       1144.72  **
+                                                        ****************************************************************************************************

@@ -1,0 +1,66 @@
+{
+  "sources": [
+    "flow/netlist/jpeg_codec_top_synth.v",
+    "$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/verilog/gf180mcu_fd_sc_mcu9t5v0.v",
+    "$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/verilog/primitives.v",
+    "verification/rtl/sram_macro_model.v"
+  ],
+  "hdl_toplevel": "jpeg_codec_top",
+  "engine": "icarus",
+  "testbench": {
+    "module": "test_top_golden",
+    "search_path": "verification/rtl",
+    "testcase": [
+      "test_grey_golden/case=0",
+      "test_grey_golden/case=1",
+      "test_grey_golden/case=2",
+      "test_grey_golden/case=3",
+      "test_grey_golden/case=4",
+      "test_grey_golden/case=5",
+      "test_grey_golden/case=6",
+      "test_grey_golden/case=7",
+      "test_grey_golden/case=8",
+      "test_grey_golden/case=9",
+      "test_grey_golden/case=10",
+      "test_grey_golden/case=11",
+      "test_grey_golden/case=12",
+      "test_grey_golden/case=13",
+      "test_grey_golden/case=14",
+      "test_grey_golden/case=15",
+      "test_grey_golden/case=16",
+      "test_grey_golden/case=17",
+      "test_grey_golden/case=18",
+      "test_grey_golden/case=19",
+      "test_grey_golden/case=20",
+      "test_grey_golden/case=21",
+      "test_grey_golden/case=22",
+      "test_grey_golden/case=23",
+      "test_grey_golden/case=24",
+      "test_grey_golden/case=25",
+      "test_grey_golden/case=26",
+      "test_grey_golden/case=27",
+      "test_grey_golden/case=28",
+      "test_grey_golden/case=29",
+      "test_grey_golden/case=30",
+      "test_grey_golden/case=31",
+      "test_grey_golden/case=32",
+      "test_grey_golden/case=33",
+      "test_grey_golden/case=34",
+      "test_grey_golden/case=35",
+      "test_grey_golden/case=36",
+      "test_grey_golden/case=37",
+      "test_grey_golden/case=38",
+      "test_grey_golden/case=39"
+    ]
+  },
+  "options": {
+    "timescale": [
+      "1ns",
+      "1ps"
+    ],
+    "random_seed": 1,
+    "includes": [
+      "rtl"
+    ]
+  }
+}

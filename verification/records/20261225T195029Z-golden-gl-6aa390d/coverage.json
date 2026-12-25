@@ -1,0 +1,93 @@
+{
+  "test_module": "verification/rtl/test_top_golden.py",
+  "expected_count": 180,
+  "report_count": 10,
+  "reports": [
+    {
+      "status": "pass",
+      "test_count": 20,
+      "passed_count": 20,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/colour-0-19/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 20,
+      "passed_count": 20,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/colour-20-39/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 24,
+      "passed_count": 24,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/colour-40-63/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 8,
+      "passed_count": 8,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/colour-64-71/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 8,
+      "passed_count": 8,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/colour-72-79/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 40,
+      "passed_count": 40,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/grey-0-39/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 24,
+      "passed_count": 24,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/grey-40-63/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 8,
+      "passed_count": 8,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/grey-64-71/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 8,
+      "passed_count": 8,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/grey-72-79/report.json"
+    },
+    {
+      "status": "pass",
+      "test_count": 20,
+      "passed_count": 20,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "file": "verification/records/20261225T195029Z-golden-gl-6aa390d/qoi-0-19/report.json"
+    }
+  ],
+  "covered_count": 180,
+  "missing": [],
+  "repeated": [],
+  "unexpected": [],
+  "not_passed": [],
+  "ok": true
+}

@@ -9,7 +9,7 @@ encoders after layout, and timed at the five library views of
 `spec/codec.md` §10 against the 50 MHz signoff clock for 640 x 480 at
 30 frames/s.
 
-Status as of 2026-12-21, `main` @ `bcbc292`. This file orders the work. The
+Status as of 2026-12-25, `main` @ `da3871d`. This file orders the work. The
 evidence of record is `manifests/gf180-jpeg-codec.signoff.json` (the graded
 verdict), the run records under `flow/records/` and `verification/records/`,
 and the decision records under `spec/decision-records/`.
@@ -29,16 +29,22 @@ Done and evidenced on `main`:
   libjpeg-turbo and the vendored `qoi.h`
   (`verification/records/crosscheck-*.json`).
 - **RTL verification.** The 180-case top-level suite passed byte-for-byte
-  against the golden models on `jpeg_codec_top`. Its negative control failed
-  as expected (`verification/records/top-golden-*.json`, #88).
-- **Gate-level verification (#102).** On November 6, all 180 cases passed at zero
-  delay on synthesized netlist `e32b0e8b…` (SHA-256).
-  [180-case gate run](verification/records/20261106T1803Z-golden-gl-e32b0e8/README.md)
+  against the golden models on `jpeg_codec_top`, most recently on December 25
+  on `rtl/` at `da3871d`
+  ([record](verification/records/20261225T203443Z-golden-rtl-da3871d/README.md),
+  #382). Its negative control failed as expected (55 of 180 cases).
+- **Gate-level verification (#102, #382).** On December 25, all 180 cases
+  passed at zero delay on the current synthesized netlist `6aa390d0…`
+  (SHA-256), with the pinned Icarus 14.0.
+  [180-case gate run](verification/records/20261225T195029Z-golden-gl-6aa390d/README.md)
+  The November 6 run covered the earlier netlist `e32b0e8b…`
+  ([record](verification/records/20261106T1803Z-golden-gl-e32b0e8/README.md)).
 - **Current netlist.** `flow/netlist/jpeg_codec_top_synth.v` (`6aa390d0…`,
   SHA-256) has 73,127 instances with three black-boxed SRAM macros
   (`flow/netlist/report.json`). On November 26, this netlist reached known
   idle after reset and matched all 787 golden JPEG bytes in colour case 47
   at zero delay. [Reset and case 47 results](verification/records/20261126T0320Z-reset-gl-6aa390d/README.md)
+  On December 25 all 180 golden cases passed on it at zero delay (#382).
 - **Pre-route timing, cell delays only** (#114, `flow/README.md`). The first
   run missed the 20 ns clock by up to 31.07 ns; record 0007 answered with
   pipelining, and record 0014 (operator ruling, 2026-11-25) with a 13-cycle

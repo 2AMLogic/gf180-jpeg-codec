@@ -1,0 +1,16 @@
+klt functional-verification exit 0; 2026-12-25T20:47:07Z to 2026-12-25T20:56:34Z; 8 tests, 548.2 s of per-test real time
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); klt 0.10.10; cocotb 2.1.0; Python 3.12.3; host loom-crew-4, load 19.82 25.49 24.53 at start
+717400.01ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_top_golden.test_grey_golden/case=64   PASS      134920.00         154.12        875.45  **
+                                                        ** test_top_golden.test_grey_golden/case=65   PASS      135380.00         136.46        992.08  **
+                                                        ** test_top_golden.test_grey_golden/case=66   PASS      135630.00         107.09       1266.50  **
+                                                        ** test_top_golden.test_grey_golden/case=67   PASS      135830.00          90.39       1502.74  **
+                                                        ** test_top_golden.test_grey_golden/case=68   PASS       43400.00          13.79       3146.22  **
+                                                        ** test_top_golden.test_grey_golden/case=69   PASS       43780.00          15.29       2862.84  **
+                                                        ** test_top_golden.test_grey_golden/case=70   PASS       44010.00          16.02       2746.49  **
+                                                        ** test_top_golden.test_grey_golden/case=71   PASS       44450.00          15.06       2951.58  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=8 PASS=8 FAIL=0 SKIP=0                         717400.01         548.23       1308.56  **
+                                                        **************************************************************************************************

@@ -8,14 +8,14 @@ open-source cocotb + Icarus, Yosys and OpenROAD flow.
 
 **Status: specification ratified.** The repository includes the software golden
 encoders (`verification/golden/`), encoder RTL (`rtl/jpeg_codec_top.v`) and
-synthesized netlist (`flow/netlist/jpeg_codec_top_synth.v`). The 180-case
-byte-exact suite passed at RTL on November 5. The November 6 zero-delay
-gate-level run passed all 180 cases on netlist `e32b0e8b…` (SHA-256).
-On November 26, the current netlist (`6aa390d0…`) reached idle after reset
-and matched all 787 golden JPEG bytes in colour case 47 at zero delay.
-[RTL suite](verification/records/top-golden-20261105T050638Z.json) ·
-[Gate-level suite](verification/records/20261106T1803Z-golden-gl-e32b0e8/README.md) ·
-[Reset and case 47](verification/records/20261126T0320Z-reset-gl-6aa390d/README.md).
+synthesized netlist (`flow/netlist/jpeg_codec_top_synth.v`). On December 25,
+the 180-case byte-exact suite passed on the current RTL (`da3871d`) and, at
+zero delay, on the current netlist (`6aa390d0…`, SHA-256).
+[Gate-level suite](verification/records/20261225T195029Z-golden-gl-6aa390d/README.md) ·
+[RTL suite](verification/records/20261225T203443Z-golden-rtl-da3871d/README.md). Earlier records:
+[RTL suite, November 5](verification/records/top-golden-20261105T050638Z.json) ·
+[gate-level suite on `e32b0e8b…`, November 6](verification/records/20261106T1803Z-golden-gl-e32b0e8/README.md) ·
+[reset and case 47, November 26](verification/records/20261126T0320Z-reset-gl-6aa390d/README.md).
 
 With the 13-cycle DCT (`c04ef09`), three simulated 640 × 480 colour frames
 on `scene_fbm` and `noise_max_entropy` took 1,498,496 to 1,498,550 cycles

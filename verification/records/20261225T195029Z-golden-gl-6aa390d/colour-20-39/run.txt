@@ -1,0 +1,28 @@
+klt functional-verification exit 0; 2026-12-25T19:52:28Z to 2026-12-25T20:20:20Z; 20 tests, 1656.7 s of per-test real time
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); klt 0.10.10; cocotb 2.1.0; Python 3.12.3; host loom-crew-4, load 17.09 18.51 22.17 at start
+2182430.02ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_top_golden.test_colour_golden/case=20   PASS       54200.00          21.39       2533.75  **
+                                                        ** test_top_golden.test_colour_golden/case=21   PASS       54210.00          22.91       2365.74  **
+                                                        ** test_top_golden.test_colour_golden/case=22   PASS       54210.00          20.04       2705.31  **
+                                                        ** test_top_golden.test_colour_golden/case=23   PASS       54210.00          17.58       3084.44  **
+                                                        ** test_top_golden.test_colour_golden/case=24   PASS      191490.00         146.09       1310.78  **
+                                                        ** test_top_golden.test_colour_golden/case=25   PASS      191490.00         177.97       1075.95  **
+                                                        ** test_top_golden.test_colour_golden/case=26   PASS      191490.00         172.79       1108.24  **
+                                                        ** test_top_golden.test_colour_golden/case=27   PASS      191490.00         175.81       1089.17  **
+                                                        ** test_top_golden.test_colour_golden/case=28   PASS       54210.00          30.56       1774.12  **
+                                                        ** test_top_golden.test_colour_golden/case=29   PASS       54210.00          28.62       1894.19  **
+                                                        ** test_top_golden.test_colour_golden/case=30   PASS       54210.00          30.94       1751.99  **
+                                                        ** test_top_golden.test_colour_golden/case=31   PASS       54210.00          47.87       1132.48  **
+                                                        ** test_top_golden.test_colour_golden/case=32   PASS      191490.00         179.78       1065.15  **
+                                                        ** test_top_golden.test_colour_golden/case=33   PASS      191490.00         214.77        891.60  **
+                                                        ** test_top_golden.test_colour_golden/case=34   PASS      191490.00         148.42       1290.20  **
+                                                        ** test_top_golden.test_colour_golden/case=35   PASS      191490.00         142.04       1348.19  **
+                                                        ** test_top_golden.test_colour_golden/case=36   PASS       54210.00          17.96       3017.93  **
+                                                        ** test_top_golden.test_colour_golden/case=37   PASS       54210.00          22.38       2422.65  **
+                                                        ** test_top_golden.test_colour_golden/case=38   PASS       54210.00          20.33       2666.90  **
+                                                        ** test_top_golden.test_colour_golden/case=39   PASS       54210.00          18.45       2938.01  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=20 PASS=20 FAIL=0 SKIP=0                        2182430.02        1656.73       1317.32  **
+                                                        ****************************************************************************************************

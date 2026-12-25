@@ -1,0 +1,48 @@
+klt functional-verification exit 0; 2026-12-25T19:51:58Z to 2026-12-25T20:29:44Z; 40 tests, 2253.1 s of per-test real time
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); klt 0.10.10; cocotb 2.1.0; Python 3.12.3; host loom-crew-4, load 15.55 18.43 22.27 at start
+3560480.04ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_top_golden.test_grey_golden/case=0    PASS      134750.00          74.51       1808.45  **
+                                                        ** test_top_golden.test_grey_golden/case=1    PASS      134760.00          85.11       1583.43  **
+                                                        ** test_top_golden.test_grey_golden/case=2    PASS      134760.00          85.31       1579.57  **
+                                                        ** test_top_golden.test_grey_golden/case=3    PASS      134760.00          74.31       1813.45  **
+                                                        ** test_top_golden.test_grey_golden/case=4    PASS       43240.00          13.70       3155.60  **
+                                                        ** test_top_golden.test_grey_golden/case=5    PASS       43240.00          13.30       3252.15  **
+                                                        ** test_top_golden.test_grey_golden/case=6    PASS       43240.00          13.55       3190.16  **
+                                                        ** test_top_golden.test_grey_golden/case=7    PASS       43240.00          15.09       2866.32  **
+                                                        ** test_top_golden.test_grey_golden/case=8    PASS      134760.00          84.79       1589.26  **
+                                                        ** test_top_golden.test_grey_golden/case=9    PASS      134770.00          94.61       1424.41  **
+                                                        ** test_top_golden.test_grey_golden/case=10   PASS      134770.00          82.35       1636.64  **
+                                                        ** test_top_golden.test_grey_golden/case=11   PASS      134760.00          79.04       1704.87  **
+                                                        ** test_top_golden.test_grey_golden/case=12   PASS       43240.00          13.35       3237.95  **
+                                                        ** test_top_golden.test_grey_golden/case=13   PASS       43250.00          17.47       2475.25  **
+                                                        ** test_top_golden.test_grey_golden/case=14   PASS       43250.00          25.32       1708.10  **
+                                                        ** test_top_golden.test_grey_golden/case=15   PASS       43240.00          20.35       2124.87  **
+                                                        ** test_top_golden.test_grey_golden/case=16   PASS      134760.00          87.64       1537.62  **
+                                                        ** test_top_golden.test_grey_golden/case=17   PASS      134770.00         141.03        955.58  **
+                                                        ** test_top_golden.test_grey_golden/case=18   PASS      134760.00         127.68       1055.48  **
+                                                        ** test_top_golden.test_grey_golden/case=19   PASS      134760.00         126.56       1064.77  **
+                                                        ** test_top_golden.test_grey_golden/case=20   PASS       43240.00          19.40       2229.05  **
+                                                        ** test_top_golden.test_grey_golden/case=21   PASS       43250.00          21.11       2048.79  **
+                                                        ** test_top_golden.test_grey_golden/case=22   PASS       43240.00          18.94       2283.22  **
+                                                        ** test_top_golden.test_grey_golden/case=23   PASS       43240.00          17.34       2493.31  **
+                                                        ** test_top_golden.test_grey_golden/case=24   PASS      134760.00          97.29       1385.12  **
+                                                        ** test_top_golden.test_grey_golden/case=25   PASS      134790.00         122.18       1103.23  **
+                                                        ** test_top_golden.test_grey_golden/case=26   PASS      134780.00         102.53       1314.59  **
+                                                        ** test_top_golden.test_grey_golden/case=27   PASS      134780.00          88.33       1525.80  **
+                                                        ** test_top_golden.test_grey_golden/case=28   PASS       43270.00          17.05       2537.49  **
+                                                        ** test_top_golden.test_grey_golden/case=29   PASS       43260.00          19.63       2203.62  **
+                                                        ** test_top_golden.test_grey_golden/case=30   PASS       43270.00          17.91       2415.67  **
+                                                        ** test_top_golden.test_grey_golden/case=31   PASS       43260.00          18.33       2360.61  **
+                                                        ** test_top_golden.test_grey_golden/case=32   PASS      134760.00          95.50       1411.09  **
+                                                        ** test_top_golden.test_grey_golden/case=33   PASS      134780.00          94.80       1421.76  **
+                                                        ** test_top_golden.test_grey_golden/case=34   PASS      134780.00          77.39       1741.66  **
+                                                        ** test_top_golden.test_grey_golden/case=35   PASS      134840.00          82.31       1638.21  **
+                                                        ** test_top_golden.test_grey_golden/case=36   PASS       43270.00          12.90       3354.25  **
+                                                        ** test_top_golden.test_grey_golden/case=37   PASS       43260.00          15.72       2751.50  **
+                                                        ** test_top_golden.test_grey_golden/case=38   PASS       43260.00          19.48       2221.18  **
+                                                        ** test_top_golden.test_grey_golden/case=39   PASS       43310.00          19.83       2184.02  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=40 PASS=40 FAIL=0 SKIP=0                      3560480.04        2253.13       1580.24  **
+                                                        **************************************************************************************************
