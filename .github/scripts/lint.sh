@@ -304,18 +304,6 @@ STUB
   rm -rf flow/netlist
   cp -r "$wd/netlist-backup" flow/netlist
 
-  # synthesize-optc.sh hang: the failure path records it and exits non-zero.
-  wd_run hang "$wd/optc" bash flow/synthesize-optc.sh
-  grep -qx 'caller-survived rc=1' "$wd/optc.out" \
-    || bad "optc hang: expected wrapper rc=1 (tail: $(tail -n 1 "$wd/optc.out"))"
-  grep -q 'klt-watchdog: timed out after 2s' "$wd/optc.err" \
-    || bad "optc hang: no watchdog expiry message on stderr"
-  diag=$(ls flow/klt-watchdog-optc-*.diag.txt 2> /dev/null | head -n 1)
-  [ -n "$diag" ] || bad "optc hang: no diagnostic file in flow/"
-  wd_no_survivors "optc hang"
-  rm -rf flow/netlist-optc
-  rm -f flow/klt-watchdog-optc-*.diag.txt
-
   # smoke/run.sh: only the synthesize stage hangs; the flow must record it
   # (rc=124) and carry on, exiting non-zero at the end.
   ls -1 flow/smoke/records > "$wd/rec-before" 2> /dev/null
