@@ -9,6 +9,13 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-25
+
+- **PR #386**: test(top): byte-exact golden cases for odd_100x60 and stalled ports
+- **PR #384**: chore(flow): retire the option-C SRAM size-estimate runner
+- **Issue #383** (closed): Add byte-exact golden cases for odd_100x60 and for stalled input and output ports
+- **Issue #380** (closed): Retire the one-off option-C SRAM size-estimate runner (synthesize-optc.sh, sram_stdcell.v); keep its record
+
 ### 2026-12-24
 
 - **PR #379**: fix(lint): check the klt top_golden requests against run_stage.py's TOP_SOURCES
