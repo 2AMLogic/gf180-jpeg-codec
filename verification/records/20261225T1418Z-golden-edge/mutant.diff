@@ -1,0 +1,17 @@
+--- rtl/jc_out_mux.v	2026-12-25 11:30:48.297470250 +0000
++++ scratch/jc_out_mux.v	2026-12-25 14:14:24.949861064 +0000
+@@ -59,8 +59,12 @@
+   assign out_last  = in_trl & h_last & h_valid;
+ 
+   assign h_ready   = (in_hdr | in_trl) & out_ready;
+-  assign bp_ready  = in_scan & ~qoi_m & out_ready;
+-  assign qoi_ready = in_scan &  qoi_m & out_ready;
++  // MUTANT: at the first output stall in the scan, accept (lose) one byte.
++  reg dropped;
++  wire drop = in_scan & s_valid & ~out_ready & ~dropped;
++  always @(posedge clk) if (!rst_n) dropped <= 1'b0; else if (drop) dropped <= 1'b1;
++  assign bp_ready  = in_scan & ~qoi_m & (out_ready | drop);
++  assign qoi_ready = in_scan &  qoi_m & (out_ready | drop);
+   assign trl_go    = in_trl;
+ 
+   wire xfer = out_valid & out_ready;

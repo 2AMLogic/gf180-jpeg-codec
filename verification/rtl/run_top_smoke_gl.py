@@ -43,7 +43,7 @@ NETLIST = ROOT / "flow" / "netlist" / "jpeg_codec_top_synth.v"
 PDK_ENV = ROOT / "flow" / "pdk.env"
 MACRO_MODEL = HERE / "sram_macro_model.v"
 TOPLEVEL = "jpeg_codec_top"
-TEST_MODULES = ("test_top_smoke", "test_top_golden")
+TEST_MODULES = ("test_top_smoke", "test_top_golden", "test_top_golden_edge")
 
 EXIT_DID_NOT_RUN = 2
 

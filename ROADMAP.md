@@ -171,6 +171,6 @@ interface, and designing an SRAM macro in this repo (README scope). Removing
    characterization and `flow/README.md` calls the resulting SRAM slack
    "indicative". Is STA on these views acceptable evidence for item 5, or
    does item 5 wait for a layout-extracted characterization of the macro?
-4. The top-level golden suite still defers non-MCU sizes (`odd_100x60`) and
-   stalled-port runs to the smoke bench (`verification/README.md`). Should
-   they become byte-exact cases before the post-layout re-run in #36?
+4. `odd_100x60` and stalled-port runs are byte-exact RTL cases in
+   `verification/rtl/test_top_golden_edge.py` (#383), beside the 180-case
+   suite. Should the post-layout re-run in #36 include them?

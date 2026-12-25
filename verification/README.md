@@ -217,8 +217,8 @@ sizes) for colour 4:2:0 and grey at qualities 10, 50, 75 and 95 (host-scaled
 Annex K, both DQT windows loaded through the configuration port and
 committed), and for QOI. Deferred: 640 x 480 (a 180-case sweep at that size
 would be hours of simulator time — three 640 x 480 colour rows have their own
-bench below, issue #113), `odd_100x60` and other non-MCU sizes (the smoke
-bench covers 20 x 18), and stalled-port runs (smoke bench). Cycle counts are
+bench below, issue #113). `odd_100x60` and
+stalled-port runs have their own module (below, issue #383). Cycle counts are
 not a result here.
 
 ```sh
@@ -242,6 +242,30 @@ Reports of the committed runs are under `verification/records/`
 (`top-golden-*.json`, `top-golden-negctl-*.json`; append-only, run with Icarus
 13.0 and cocotb 2.1.0 on the host, not the pinned Icarus 14.0). Needs only
 cocotb and a simulator; Pillow is not used by this suite.
+
+### Non-MCU size and stalled ports (issue #383)
+
+`verification/rtl/test_top_golden_edge.py` compares the same top with the same
+golden models on what the 180-case suite leaves out (33 cases):
+
+- `odd_100x60` in colour and grey at qualities 10, 50 and 95, and in QOI.
+  Colour and grey host streams are edge-replicated (spec §2), QOI is raster
+  at the true size, and SOF0 must say 100 x 60.
+- `noise_max_entropy` 64 x 48 and `odd_100x60`, colour, grey (both q95) and
+  QOI, each with no stalls, input gaps, output stalls and both, at seed 383.
+  All must equal the golden bytes. Stall cycles are counted from the port
+  signals and must be non-zero exactly where a port was stalled.
+- A negative control: a zero-padded colour or grey stream must mismatch.
+
+```sh
+python3 verification/rtl/run_stage.py top_golden --test-module test_top_golden_edge
+# GOLDEN_EDGE_JSON=<path> also writes the per-case bytes, cycles and stall counts
+```
+
+`run_top_smoke_gl.py --test-module test_top_golden_edge` selects it for the
+gate-level run; no gate-level result is recorded for it. The RTL record,
+including a mutant that loses a byte on an output stall, is
+`verification/records/20261225T1418Z-golden-edge/`.
 
 ### Gate-level golden run (issue #102)
 
