@@ -1,0 +1,46 @@
+{
+  "sources": [
+    "flow/netlist/jpeg_codec_top_synth.v",
+    "$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/verilog/gf180mcu_fd_sc_mcu9t5v0.v",
+    "$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/verilog/primitives.v",
+    "verification/rtl/sram_macro_model.v"
+  ],
+  "hdl_toplevel": "jpeg_codec_top",
+  "engine": "icarus",
+  "testbench": {
+    "module": "test_top_golden",
+    "search_path": "verification/rtl",
+    "testcase": [
+      "test_colour_golden/case=20",
+      "test_colour_golden/case=21",
+      "test_colour_golden/case=22",
+      "test_colour_golden/case=23",
+      "test_colour_golden/case=24",
+      "test_colour_golden/case=25",
+      "test_colour_golden/case=26",
+      "test_colour_golden/case=27",
+      "test_colour_golden/case=28",
+      "test_colour_golden/case=29",
+      "test_colour_golden/case=30",
+      "test_colour_golden/case=31",
+      "test_colour_golden/case=32",
+      "test_colour_golden/case=33",
+      "test_colour_golden/case=34",
+      "test_colour_golden/case=35",
+      "test_colour_golden/case=36",
+      "test_colour_golden/case=37",
+      "test_colour_golden/case=38",
+      "test_colour_golden/case=39"
+    ]
+  },
+  "options": {
+    "timescale": [
+      "1ns",
+      "1ps"
+    ],
+    "random_seed": 1,
+    "includes": [
+      "rtl"
+    ]
+  }
+}

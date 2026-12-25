@@ -180,7 +180,7 @@ exits 2 before simulating if the PDK pin does not match.
 
 ```sh
 python3 verification/rtl/run_top_smoke_gl.py --testcase test_colour_decodes,test_grey_decodes
-python3 verification/rtl/run_top_smoke_gl.py --inject-fault --testcase test_grey_decodes   # expect exit 1
+python3 verification/rtl/run_top_smoke_gl.py --inject-fault --testcase test_grey_decodes   # expect exit 1 (unconfirmed on 6aa390d0…, #390)
 python3 verification/rtl/run_top_smoke_gl.py --klt-request OUT --testcase ...             # klt request
 ```
 
@@ -197,6 +197,9 @@ reset; the fix resets them, and the smoke bench's
 netlist regresses that way. The current netlist (`6aa390d0…`) includes
 the depth-13 DCT. It reached known idle at 26.84 µs and matched all 787
 golden JPEG bytes in colour case 47. [Gate and RTL results](records/20261126T0320Z-reset-gl-6aa390d/README.md).
+On December 25, 2026, all 180 golden cases passed on it at zero delay with the
+pinned Icarus 14.0:
+[180-case gate run](records/20261225T195029Z-golden-gl-6aa390d/README.md).
 The [reset diagnosis](records/20261126T0215Z-reset-gl-c99a0cd/README.md)
 compares the failing netlist with the first reset fix (`c99a0cd2…`).
 The earlier [180-case gate run](records/20261106T1803Z-golden-gl-e32b0e8/)
@@ -239,8 +242,10 @@ both request files as its missing/extra lines say and regenerate
 `manifests/attest/item9.json`, which pins both files' hashes.
 
 Reports of the committed runs are under `verification/records/`
-(`top-golden-*.json`, `top-golden-negctl-*.json`; append-only, run with Icarus
-13.0 and cocotb 2.1.0 on the host, not the pinned Icarus 14.0). Needs only
+(append-only): the November 5 pair `top-golden-*.json` and
+`top-golden-negctl-*.json` (Icarus 13.0 and cocotb 2.1.0 on the host, not the
+pinned Icarus 14.0), and the December 25 run on the current sources
+([records/20261225T203443Z-golden-rtl-da3871d](records/20261225T203443Z-golden-rtl-da3871d/README.md), Icarus 14.0 and cocotb 2.1.0). Needs only
 cocotb and a simulator; Pillow is not used by this suite.
 
 ### Non-MCU size and stalled ports (issue #383)
@@ -281,6 +286,24 @@ script needs cocotb importable: without it the run dies in a traceback that
 also exits 1, so a negative control must check for the test summary, not the
 exit code alone. A mismatch between gate level and RTL is an RTL/netlist finding;
 the golden model is never adjusted.
+
+The current record is
+`verification/records/20261225T195029Z-golden-gl-6aa390d/` (netlist `6aa390d0…`,
+180 of 180, Icarus 14.0). The suite took 223 min of simulator time on a
+shared host that day (66 min of wall time with four groups at once), so it
+was split into ten groups selected by test name. Each
+group's request is the one `--klt-request` writes plus a `testbench.testcase`
+list, and the reports were checked together with
+`python3 verification/rtl/golden_coverage.py OUT.json REPORT.json ...`, which
+passes only when the reports hold each of the 180 case names exactly once, all
+passed and none skipped. An archived request runs from the repository root
+with `--base-dir .`. Run `--inject-fault` directly, never through
+`--klt-request`: the corrupted netlist lives in a temporary directory that is
+removed when the script exits. On this netlist the whole-netlist fault
+reached no verdict on the five cases tried: the bench waits on its cycle cap
+(#390). The record's control limits the fault to the DCT datapath,
+`--inject-fault --fault-scope jc_dct1d` on a JPEG case, which fails in about a
+minute.
 
 ## Cycles per frame at 640 x 480 (issue #113, spec §9)
 

@@ -21,6 +21,13 @@ does.
         # write OUTDIR/request.json and OUTDIR/netlist.sha256, for
         #   klt functional-verification OUTDIR/request.json -o OUTDIR/run
 
+--inject-fault replaces xor2_1 with or2_1 in a temporary copy of the netlist;
+--fault-scope MODULE limits that to the instances inside one netlist module.
+Over the whole netlist the fault also reaches control logic; on netlist
+6aa390d0 the four cases tried (two JPEG, two QOI) did not finish, because the
+bench waits on its 4 000 000 cycle cap, which is no verdict (#390). Limited
+to the jc_dct1d datapath, a JPEG case finishes and fails.
+
 Exit status as verification/common/run_tb.py: 0 pass, 1 a test failed, 2 the
 suite did not run (including a PDK pin mismatch or a missing source).
 """
@@ -84,37 +91,62 @@ def sources(netlist: Path) -> tuple[list[Path], dict]:
     return srcs, {**pdk, "library": lib, "netlist_sha256": hashlib.sha256(netlist.read_bytes()).hexdigest()}
 
 
-def faulty_netlist(tmp: Path) -> Path:
-    """A copy of the netlist with every xor2_1 turned into or2_1 (negative control)."""
+def faulty_netlist(tmp: Path, scope: str | None = None) -> Path:
+    """A copy of the netlist with xor2_1 turned into or2_1 (negative control).
+
+    In every module, or only inside `scope` when given. Module names are the
+    netlist's own (`module <name> ...` lines); an untouched module is an error.
+    """
     text = NETLIST.read_text()
     lib = netlist_library(NETLIST)
     old, new = f"{lib}__xor2_1 ", f"{lib}__or2_1 "
     if old not in text:
         raise SetupError(f"no {old.strip()} instance to corrupt")
+    if scope is None:
+        text = text.replace(old, new)
+    else:
+        module, replaced, lines = None, 0, []
+        for line in text.splitlines(keepends=True):
+            found = re.match(r"module (\w+)", line)
+            if found:
+                module = found.group(1)
+            if module == scope:
+                replaced += line.count(old)
+                line = line.replace(old, new)
+            lines.append(line)
+        if not replaced:
+            raise SetupError(f"no {old.strip()} instance in module {scope}")
+        text = "".join(lines)
     path = tmp / NETLIST.name
-    path.write_text(text.replace(old, new))
+    path.write_text(text)
     return path
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--inject-fault", action="store_true", help="negative control: corrupt a temp copy of the netlist; expect exit 1")
+    ap.add_argument("--fault-scope", metavar="MODULE", default=None,
+                    help="with --inject-fault: corrupt only the xor2_1 instances inside netlist module MODULE")
     ap.add_argument("--klt-request", metavar="OUTDIR", help="write a klt functional-verification request instead of running")
     ap.add_argument("--test-module", choices=TEST_MODULES, default="test_top_smoke", help="cocotb module to run against the netlist (default: test_top_smoke)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--testcase", default=None, help="comma-separated test names to run (default: all)")
     args = ap.parse_args()
+    if args.fault_scope and not args.inject_fault:
+        print("run_top_smoke_gl: --fault-scope needs --inject-fault", file=sys.stderr)
+        return EXIT_DID_NOT_RUN
 
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            netlist = faulty_netlist(Path(tmp)) if args.inject_fault else NETLIST
+            netlist = faulty_netlist(Path(tmp), args.fault_scope) if args.inject_fault else NETLIST
             srcs, info = sources(netlist)
         except SetupError as exc:
             print(f"run_top_smoke_gl: {exc}", file=sys.stderr)
             return EXIT_DID_NOT_RUN
         info["netlist"] = str(NETLIST.relative_to(ROOT))
         if args.inject_fault:
-            info["fault_injected"] = "every xor2_1 instance replaced by or2_1 in a temp copy"
+            where = f"module {args.fault_scope}" if args.fault_scope else "the netlist"
+            info["fault_injected"] = f"every xor2_1 instance in {where} replaced by or2_1 in a temp copy"
         print(json.dumps(info, indent=2), file=sys.stderr)
 
         if args.klt_request:

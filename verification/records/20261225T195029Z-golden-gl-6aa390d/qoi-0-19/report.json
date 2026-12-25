@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "jpeg_codec_top",
+  "testbench": "test_top_golden",
+  "status": "pass",
+  "test_count": 20,
+  "passed_count": 20,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "test_qoi_golden/case=0",
+      "status": "passed",
+      "sim_time_ns": 120470.0,
+      "real_time_s": 44.388
+    },
+    {
+      "name": "test_qoi_golden/case=1",
+      "status": "passed",
+      "sim_time_ns": 35999.999999999985,
+      "real_time_s": 11.411
+    },
+    {
+      "name": "test_qoi_golden/case=2",
+      "status": "passed",
+      "sim_time_ns": 120479.99999999997,
+      "real_time_s": 42.927
+    },
+    {
+      "name": "test_qoi_golden/case=3",
+      "status": "passed",
+      "sim_time_ns": 36000.0,
+      "real_time_s": 22.242
+    },
+    {
+      "name": "test_qoi_golden/case=4",
+      "status": "passed",
+      "sim_time_ns": 120470.0,
+      "real_time_s": 45.26
+    },
+    {
+      "name": "test_qoi_golden/case=5",
+      "status": "passed",
+      "sim_time_ns": 35990.0,
+      "real_time_s": 10.765
+    },
+    {
+      "name": "test_qoi_golden/case=6",
+      "status": "passed",
+      "sim_time_ns": 132420.00000000006,
+      "real_time_s": 44.312
+    },
+    {
+      "name": "test_qoi_golden/case=7",
+      "status": "passed",
+      "sim_time_ns": 36160.0,
+      "real_time_s": 10.829
+    },
+    {
+      "name": "test_qoi_golden/case=8",
+      "status": "passed",
+      "sim_time_ns": 121890.0,
+      "real_time_s": 44.291
+    },
+    {
+      "name": "test_qoi_golden/case=9",
+      "status": "passed",
+      "sim_time_ns": 36450.0,
+      "real_time_s": 13.183
+    },
+    {
+      "name": "test_qoi_golden/case=10",
+      "status": "passed",
+      "sim_time_ns": 121440.0,
+      "real_time_s": 42.238
+    },
+    {
+      "name": "test_qoi_golden/case=11",
+      "status": "passed",
+      "sim_time_ns": 36320.0,
+      "real_time_s": 15.445
+    },
+    {
+      "name": "test_qoi_golden/case=12",
+      "status": "passed",
+      "sim_time_ns": 128050.00000000012,
+      "real_time_s": 60.76
+    },
+    {
+      "name": "test_qoi_golden/case=13",
+      "status": "passed",
+      "sim_time_ns": 36610.0,
+      "real_time_s": 16.138
+    },
+    {
+      "name": "test_qoi_golden/case=14",
+      "status": "passed",
+      "sim_time_ns": 128210.0,
+      "real_time_s": 40.323
+    },
+    {
+      "name": "test_qoi_golden/case=15",
+      "status": "passed",
+      "sim_time_ns": 38610.0,
+      "real_time_s": 11.409
+    },
+    {
+      "name": "test_qoi_golden/case=16",
+      "status": "passed",
+      "sim_time_ns": 151220.0,
+      "real_time_s": 46.597
+    },
+    {
+      "name": "test_qoi_golden/case=17",
+      "status": "passed",
+      "sim_time_ns": 38580.0,
+      "real_time_s": 12.201
+    },
+    {
+      "name": "test_qoi_golden/case=18",
+      "status": "passed",
+      "sim_time_ns": 151220.0,
+      "real_time_s": 49.906
+    },
+    {
+      "name": "test_qoi_golden/case=19",
+      "status": "passed",
+      "sim_time_ns": 38500.0,
+      "real_time_s": 13.386
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "14.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:0634ca851bc6f37f5ce83ffdb5a47f1931786bce659a78e8fc698c9240d9d485"
+    },
+    "test_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:72e4272afd310d977b77136b248c5d3df0fd39c816b4cb8b477b9458ef3d757c"
+    },
+    "build_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:677355d48d3b6f81a847ab64f096390746ff5dd74e4d12108cf8f2e687c9e250"
+    },
+    "random_seed": 1,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": "flow/netlist/jpeg_codec_top_synth.v",
+        "scope": "repo",
+        "sha256": "6aa390d0340fb57f977a7a89c1d8508e0e3d087ccd9664c252f6ac4108acb69c"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+      },
+      {
+        "path": "verification/rtl/sram_macro_model.v",
+        "scope": "repo",
+        "sha256": "d0a450d222b844606a41bb85d1750ebe563f55e74c932cf58bb71ecd773b0864"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:30e2c9885a93303a1edbc7255491c4a4914df2c516543de13273ff2389cfaff1"
+    },
+    "request_sha256": "6b250d8ad79594b438f4c81b7111628cbcd49854f96d16a3ffa6ba4a44c89409"
+  }
+}
