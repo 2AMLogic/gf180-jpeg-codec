@@ -15,7 +15,6 @@ evidence about the codec. Item 2 is not met; "Status" below says why.
 Every `klt` invocation in the flow scripts runs under a watchdog
 (`flow/klt-watchdog.sh`, sourced by each wrapper): `synthesize.sh` (both the
 main run and `--check`, which no longer `exec`s for exactly that reason),
-`synthesize-optc.sh` (the watchdog wraps the whole `/usr/bin/time -v` run),
 `sta-preroute.sh`'s per-module `klt sta`, and all six `smoke/run.sh` stages
 via its `stage()` helper.
 
@@ -106,26 +105,16 @@ limitation and records two-thread routing times.
 
 ## Option C size estimate (decision 0004, issue #115)
 
-`synthesize-optc.sh` + `sram_stdcell.v` size decision record 0004's **option
-C** (standard-cell RAM), whose options table leaves the 9-track area "not
-estimated here (unverified)". The script derives its request from
-`synthesize.json` at run time into the gitignored `synthesize-optc.request.json`,
-with two fields changed -- `sram_blackbox.v` becomes
-`sram_stdcell.v`, and `outputs.dir` becomes `netlist-optc` -- so the figures are
+Decision record 0004's **option C** is standard-cell RAM in place of the
+`gf180-sram` macros; its options table leaves the 9-track area "not estimated
+here (unverified)". The estimate below was recorded on 2026-11-14 from a
+synthesis run whose request was `synthesize.json` with two fields changed --
+`sram_blackbox.v` replaced by a standard-cell body for `gf180_sram_256x32`, and
+`outputs.dir` pointed away from the committed `netlist/` -- so the figures are
 like-for-like on library (`gf180mcu_fd_sc_mcu9t5v0`), corner (`ss_125C_3v00`)
-and clock (20 ns), and the derived request cannot drift from the baseline it is
-compared against. Nothing under `rtl/` changes: `jc_sram_wrap.v` instantiates
+and clock (20 ns). Nothing under `rtl/` changed: `jc_sram_wrap.v` instantiates
 `gf180_sram_256x32` by module name, so giving that name a synthesizable body is
 the whole substitution.
-
-```sh
-. flow/pdk.env
-flow/synthesize-optc.sh       # writes flow/netlist-optc/ (gitignored, ~10 MB)
-```
-
-One local Yosys job, not a grid: 51 s and 653 MB peak when recorded. There is
-deliberately no `--check` mode; `synthesize.sh --check` remains the only
-freshness contract here.
 
 | `report.json` key | baseline (3 black boxes) | option C | delta |
 |---|---|---|---|
@@ -134,16 +123,21 @@ freshness contract here.
 | `sequential_area_um2` | 394,661.84 | 2,344,420.92 | +1,949,759.08 (5.94x) |
 
 **Option C costs about 3.77 mm² of extra cell area (1.12 -> 4.89 mm²).** The
-newest record is `records/20261114T084338Z-17614fc/`; read its `README.md`
-before quoting any number from it.
+record is `records/20261114T084338Z-17614fc/`; read its `README.md` before
+quoting any number from it.
 
 **Synthesis only** -- no placement, no routing, no STA, so not evidence for any
 maturity rung. **It does not invoke decision 0004's fallback gate**: 0004 still
-adopts option A, `netlist/` is untouched (`synthesize.sh --check` exits 0 after
-an option-C run), `manifests/` is unchanged, and switching to option C would
-still need a new decision record. The option-C netlist and its derived request
-are not committed; the request is regenerated from `synthesize.json` on each
-run.
+adopts option A, `netlist/` is untouched, `manifests/` is unchanged, and
+switching to option C would still need a new decision record.
+
+**The runner is retired (#380).** The estimate was a one-off input to decision
+0004's standard-cell fallback, which applied if the macro lacked LEF and
+Liberty views; both are now vendored under `layout/macros/gf180-sram/`. The
+runner (`synthesize-optc.sh` and `sram_stdcell.v`) is no longer in the tree,
+and the record is kept as written, including its instructions for re-running
+it. To re-estimate option C against current RTL, restore both files from git
+history (`b223047` carries them) and record the result in a new directory.
 
 ## History: item 2 before the full-macro abstract (PR #77, 2026-10-28)
 
