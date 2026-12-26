@@ -153,6 +153,7 @@ else
 #              write $STUB_NEGCTL_ENVELOPE to stderr and exit 1, only when
 #              the request's hdl_toplevel is jpeg_codec_top; every other
 #              child exits 0 (issue #274's engine-failure envelope replays)
+#   sta-replay print the saved response for the requested module
 #   pass       exit 0 immediately, creating the request's outputs.dir with a
 #              report.json and a .ys so synthesize.sh's post-processing runs
 #   fail       exit 7 immediately (the watchdog must not mask a real status)
@@ -176,6 +177,10 @@ if [ "$mode" = fail ]; then
   exit 7
 fi
 if [ "$mode" = synthesize ] && [ "${1:-}" != synthesize ]; then exit 0; fi
+if [ "$mode" = sta-replay ]; then
+  top=$(jq -er '.hdl_toplevel' "$2") || exit 1
+  exec cat "${STUB_STA_RESPONSES:?}/$top.json"
+fi
 if [ "$mode" = negctl-fail ]; then
   f="${2:-}"
   if [ -f "$f" ] && grep -q '"hdl_toplevel": "jpeg_codec_top"' "$f"; then
@@ -359,6 +364,8 @@ STUB
     "$STUB_NEGCTL_ENVELOPE" > "$wd/near-match.stderr" || bad "could not build near-match envelope"
   jq '.error.message = ["ORD-2013", "gf180_sram_256x32"]' \
     "$STUB_NEGCTL_ENVELOPE" > "$wd/array.stderr" || bad "could not build array envelope"
+  # Not an envelope at all: the whole document is a JSON array (issue #398).
+  printf '[]\n' > "$wd/top-array.stderr"
   check_rejected_envelope() {
     local replay="$1"
     STUB_NEGCTL_ENVELOPE="$2"
@@ -377,7 +384,83 @@ STUB
   check_rejected_envelope array "$wd/array.stderr"
   grep -q 'negative-control-jpeg_codec_top.json' "$wd/rec-array/summary.md" \
     || bad "sta-preroute array replay: failure missing from summary"
+  check_rejected_envelope top-array "$wd/top-array.stderr"
+  # The stub leaves every other child's response empty, so those files read
+  # as unreadable too. Both reports must call the control unreadable, and
+  # the provenance pass must still reach the entries sorted after it.
+  grep -q 'negative-control-jpeg_codec_top.json.* | unreadable response |$' "$wd/rec-top-array/summary.md" \
+    || bad "sta-preroute top-level array replay: no unreadable-response failure row in summary"
+  grep -q '^  negative-control-jpeg_codec_top *UNREADABLE RESPONSE: ' "$wd/rec-top-array/versions.txt" \
+    || bad "sta-preroute top-level array replay: no unreadable-response provenance line"
+  awk '/^  negative-control-jpeg_codec_top / { seen = 1 }
+       seen && /^  paramod_jc_sram_arb_N_s32_00000000000000000000000000000100 / { found = 1 }
+       END { exit !found }' "$wd/rec-top-array/versions.txt" \
+    || bad "sta-preroute top-level array replay: no provenance entry sorted after the control"
   unset STUB_NEGCTL_ENVELOPE
+
+  # A bad provenance block must leave the module's timing usable and allow
+  # subsequent modules to contribute to both reports.
+  responses="$wd/sta-responses"
+  rec="$wd/rec-provenance"
+  mkdir -p "$responses"
+  jq '.provenance = []' "$records/jc_bitpack.json" > "$responses/jc_bitpack.json"
+  jq '.provenance.pdk = "gf180mcuD"' "$records/jc_dct.json" > "$responses/jc_dct.json"
+  jq '.provenance.input = false' "$records/jc_huff.json" > "$responses/jc_huff.json"
+  cp "$records/jc_qoi.json" "$responses/"
+  STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/provenance" bash flow/sta-preroute.sh \
+    --out "$rec" --only jc_bitpack --only jc_dct --only jc_huff --only jc_qoi
+  grep -qx 'caller-survived rc=0' "$wd/provenance.out" || bad "malformed provenance lost usable timing"
+  for pair in 'jc_bitpack provenance' 'jc_dct provenance.pdk' 'jc_huff provenance.input'; do
+    read -r module field <<< "$pair"
+    grep -F "  $module " "$rec/versions.txt" | grep -Fq "INVALID PROVENANCE: $field must be an object" \
+      || bad "missing $field diagnostic for $module"
+  done
+  grep '^  jc_qoi ' "$records/versions.txt" | grep -Fxq -f - "$rec/versions.txt" \
+    || bad "valid provenance after malformed responses was lost"
+  timing_rows="^[|] \`(jc_bitpack|jc_dct|jc_huff|jc_qoi)\` [|]"
+  grep -E "$timing_rows" "$records/summary.md" > "$wd/expected-rows" || bad "missing recorded timing rows"
+  grep -E "$timing_rows" "$rec/summary.md" | diff -u "$wd/expected-rows" - \
+    || bad "malformed provenance changed the reported timing rows"
+
+  # A malformed timing field fails the run and costs only that module's rows:
+  # the diagnostic, later provenance and later timing must all survive.
+  qoi_rows="^[|] \`jc_qoi\` [|]"
+  grep -E "$qoi_rows" "$records/summary.md" > "$wd/expected-qoi-rows" || bad "missing recorded jc_qoi rows"
+  for mutation in '.corners = 5' '.corners = [5]' \
+      '.corners[1].worst_slack_ns = "x"' '.corners[1].worst_hold_slack_ns = false' '.corners[1].worst_setup_path = 5' \
+      '.corners[1].constraint_completeness.unclocked_registers = 5'; do
+    rm -rf "$wd/rec-timing"
+    jq "$mutation" "$records/jc_dct.json" > "$responses/jc_dct.json"
+    STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/timing" bash flow/sta-preroute.sh \
+      --out "$wd/rec-timing" --only jc_dct --only jc_qoi
+    grep -qx 'caller-survived rc=1' "$wd/timing.out" || bad "$mutation: expected wrapper rc=1"
+    grep -Eq '^[|] `jc_dct.json` [|].*invalid timing: corners' "$wd/rec-timing/summary.md" \
+      || bad "$mutation: no timing failure row for jc_dct"
+    for module in jc_dct jc_qoi; do
+      grep "^  $module " "$records/versions.txt" | grep -Fxq -f - "$wd/rec-timing/versions.txt" \
+        || bad "$mutation: $module provenance lost"
+    done
+    grep -E "$qoi_rows" "$wd/rec-timing/summary.md" | diff -u "$wd/expected-qoi-rows" - \
+      || bad "$mutation: later timing rows changed"
+  done
+
+  # A successful timing command cannot mask failure to write a report, and
+  # the report that can still be written must be complete.
+  cp "$records/jc_dct.json" "$responses/"
+  wr_rows="^[|] \`(jc_dct|jc_qoi)\` [|]"
+  grep -E "$wr_rows" "$records/summary.md" > "$wd/expected-wr-rows" || bad "missing recorded jc_dct/jc_qoi rows"
+  for blocked in summary.md versions.txt; do
+    mkdir -p "$wd/rec-write-$blocked/$blocked"
+    STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/write-$blocked" bash flow/sta-preroute.sh \
+      --out "$wd/rec-write-$blocked" --only jc_dct --only jc_qoi
+    grep -qx 'caller-survived rc=1' "$wd/write-$blocked.out" || bad "unwritable $blocked reported success"
+  done
+  for module in jc_dct jc_qoi; do
+    grep "^  $module " "$records/versions.txt" | grep -Fxq -f - "$wd/rec-write-summary.md/versions.txt" \
+      || bad "unwritable summary.md: $module provenance lost"
+  done
+  grep -E "$wr_rows" "$wd/rec-write-versions.txt/summary.md" | diff -u "$wd/expected-wr-rows" - \
+    || bad "unwritable versions.txt: timing rows lost"
 
   # Nothing the stub runs did may survive into the worktree.
   if ! diff \

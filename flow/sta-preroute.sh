@@ -256,52 +256,120 @@ fi
   echo "request:  flow/$BASE (verilog mode, no macros[]; no gf180_sram_256x32 LEF published)"
   echo
   echo "# As reported by the responses themselves, not recomputed here:"
-  python3 -I - "$REC" <<'PY'
-import glob, json, os, sys
-for f in sorted(glob.glob(os.path.join(sys.argv[1], '*.json'))):
-    if f.endswith('.request.json'):
-        continue
-    try:
-        d = json.load(open(f))
-    except (ValueError, OSError) as exc:
-        print('  %-34s UNREADABLE RESPONSE: %s' % (os.path.basename(f)[:-5], exc))
-        continue
-    name = os.path.basename(f)[:-5]
-    if 'error' in d:
-        print('  %-34s failure envelope only (no provenance block); see %s.stderr'
-              % (name, name))
-        continue
-    p = d.get('provenance') or {}
-    print('  %-34s klt %s / engine %s / pdk %s / input %s (%s)'
-          % (name, p.get('klt_version'), d.get('engine_version'),
-             (p.get('pdk') or {}).get('version'),
-             (p.get('input') or {}).get('content_hash'),
-             (p.get('input') or {}).get('role')))
-PY
-} > "$REC/versions.txt"
+} > "$REC/versions.txt" || rc=1
 
-python3 -I - "$REC" <<'PY' > "$REC/summary.md"
-import json, glob, os, sys
-rec = sys.argv[1]
-rows, failed = [], []
+# One sorted pass over the saved responses, each decoded once, feeds both
+# reports: the provenance lines appended to versions.txt and the timing
+# summary in summary.md. The pass opens both itself, each on its own, so a
+# report that cannot be written does not cost the other one. A response that is not a JSON object -- klt's failure
+# envelope always is one -- is unreadable for both reports alike, and the
+# pass continues with the next file (issue #398).
+python3 -I - "$REC" "$REC/versions.txt" "$REC/summary.md" <<'PY' || rc=1
+import glob, io, json, os, sys
+rec, versions, summary = sys.argv[1:4]
+rows, failed, provenance = [], [], []
+
+
+def read_response(path):
+    try:
+        with open(path) as fh:
+            d = json.load(fh)
+    except (ValueError, OSError) as exc:
+        return None, str(exc)
+    if not isinstance(d, dict):
+        return None, 'top-level JSON %s, expected an object' % type(d).__name__
+    return d, None
+
+
+def read_request(name):
+    try:
+        with open(os.path.join(rec, name + '.request.json')) as fh:
+            return json.load(fh)
+    except (ValueError, OSError):
+        return {}
+
+
+def invalid_timing(d):
+    # Everything the tables below index, call .get() on or compare must have
+    # the right shape before any of this response's rows are accepted.
+    corners = d.get('corners')
+    if corners is None:
+        return None
+    if not isinstance(corners, list):
+        return 'corners must be an array'
+    for i, c in enumerate(corners):
+        at = 'corners[%d]' % i
+        if not isinstance(c, dict) or 'corner' not in c:
+            return '%s must be an object naming its corner' % at
+        for key in ('worst_slack_ns', 'worst_hold_slack_ns'):
+            value = c.get(key)
+            # bool is an int subclass, but false is not a slack of zero.
+            if isinstance(value, bool) or not isinstance(value, (int, float, type(None))):
+                return '%s.%s must be a number or null' % (at, key)
+        cc = c.get('constraint_completeness')
+        nested = [(key, c.get(key)) for key in
+                  ('worst_setup_path', 'worst_hold_path', 'constraint_completeness')]
+        if isinstance(cc, dict):
+            nested += [('constraint_completeness.%s' % key, cc.get(key)) for key in
+                       ('unconstrained_endpoints', 'unclocked_registers')]
+        for key, value in nested:
+            if not isinstance(value, (dict, type(None))):
+                return '%s.%s must be an object or null' % (at, key)
+    return None
+
+
+def describe_provenance(name, d):
+    if 'error' in d:
+        return 'failure envelope only (no provenance block); see %s.stderr' % name
+    p = d.get('provenance', {})
+    if not isinstance(p, dict):
+        return 'INVALID PROVENANCE: provenance must be an object'
+    pdk = p.get('pdk', {})
+    source = p.get('input', {})
+    for field, value in (('pdk', pdk), ('input', source)):
+        if not isinstance(value, dict):
+            return 'INVALID PROVENANCE: provenance.%s must be an object' % field
+    return 'klt %s / engine %s / pdk %s / input %s (%s)' % (
+        p.get('klt_version'), d.get('engine_version'), pdk.get('version'),
+        source.get('content_hash'), source.get('role'))
+
+
+def write_report(path, mode, text):
+    try:
+        with open(path, mode) as fh:
+            fh.write(text)
+    except OSError as exc:
+        sys.stderr.write('!!! cannot write report: %s\n' % exc)
+        return False
+    return True
+
+
+bad_timing = False
 for f in sorted(glob.glob(os.path.join(rec, '*.json'))):
     if f.endswith('.request.json'):
         continue
     name = os.path.basename(f)[:-5]
-    try:
-        d = json.load(open(f))
-    except (ValueError, OSError):
+    d, why = read_response(f)
+    if d is None:
+        detail = 'UNREADABLE RESPONSE: %s' % why
         d = {'status': 'unreadable response'}
-    if not isinstance(d, dict) or d.get('status') != 'ok' or not d.get('corners'):
-        try:
-            req = json.load(open(os.path.join(rec, name + '.request.json')))
-        except (ValueError, OSError):
-            req = {}
-        failed.append((name, d if isinstance(d, dict) else {}, req))
+    else:
+        detail = describe_provenance(name, d)
+    provenance.append('  %-34s %s\n' % (name, detail))
+    problem = invalid_timing(d) if d.get('status') == 'ok' else None
+    if problem:
+        bad_timing = True
+        d = {'status': 'invalid timing: %s' % problem}
+    if d.get('status') != 'ok' or not d.get('corners'):
+        failed.append((name, d, read_request(name)))
         continue
     for c in d['corners']:
         rows.append((name, d.get('hdl_toplevel'), c))
 
+written = write_report(versions, 'a', ''.join(provenance))
+
+# Everything printed from here on is the timing summary.
+sys.stdout = report = io.StringIO()
 print('# Pre-route STA summary: cell delays only, no wire parasitics\n')
 print('Generated by `flow/sta-preroute.sh`. `klt sta` verilog mode,')
 print('`geometry_source: netlist_estimate`, 20 ns clock, 2 ns input and output')
@@ -390,6 +458,13 @@ else:
         print('| `%s.json` | `%s` | `%s` | %s |'
               % (name, req.get('hdl_toplevel', '?'), tag,
                  msg.replace('|', '\\|').replace('\n', ' ')))
+
+written = write_report(summary, 'w', report.getvalue()) and written
+
+# Every writable report is complete by now; lost timing or a lost report
+# still fails the run.
+if bad_timing or not written:
+    sys.exit(1)
 PY
 
 # Responses carry repo-relative paths already; normalise anything host-specific
