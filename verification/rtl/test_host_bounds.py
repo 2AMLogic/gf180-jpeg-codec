@@ -29,6 +29,7 @@ import json
 import sys
 import types
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 for sub in (HERE, HERE.parent / "golden"):
@@ -65,7 +66,6 @@ class Sim:
         cocotb.triggers, cocotb.clock, cocotb.utils = triggers, clock, utils
         cocotb.test = lambda *args, **kwargs: (lambda func: func)
         cocotb.parametrize = cocotb.test
-        cocotb.start_soon = lambda coro: coro.close()         # no stage sampler here
         for name, mod in (("cocotb", cocotb), ("cocotb.triggers", triggers),
                           ("cocotb.clock", clock), ("cocotb.utils", utils)):
             sys.modules[name] = mod
@@ -87,14 +87,20 @@ class Sig:
 
 
 class Dut:
-    """The ports of jpeg_codec_top that `Host` drives and watches."""
+    """The host ports and internal signals read by the stage sampler."""
 
     def __init__(self, **values):
         self.clk = Sig(0)
-        for name in ("rst_n", "pix_valid", "pix_data", "pix_ready", "cfg_valid",
-                     "cfg_addr", "cfg_wdata", "cfg_ready", "out_valid", "out_ready",
-                     "out_data", "out_last", "status_idle", "status_busy",
-                     "status_error", "err_cause"):
+        signals = {"rst_n", "pix_valid", "pix_data", "pix_ready", "cfg_valid",
+                   "cfg_addr", "cfg_wdata", "cfg_ready", "out_valid", "out_ready",
+                   "out_data", "out_last", "status_idle", "status_busy",
+                   "status_error", "err_cause"}
+        for pair in test_top_frame_cycles.BOUNDARIES.values():
+            signals.update(pair)
+        for pair in test_top_frame_cycles.ARB_PAIRS.values():
+            signals.update(pair)
+        signals.update(test_top_frame_cycles.SRAM_PORTS)
+        for name in signals:
             setattr(self, name, Sig(values.get(name, 0)))
 
 
@@ -103,38 +109,46 @@ def rises_at(edge):
     return lambda: int(Sim.edges >= edge)
 
 
-def drive(*coros):
-    """Run the last coroutine as the main one, the rest as helpers.
-
-    One step of each, then one clock edge, until the main coroutine returns
-    (its value is the result) or raises. A step runs a coroutine to its next
-    `RisingEdge` or to its end; every coroutine resumes after the edge.
-    """
+def drive(*coros, main_first=False):
+    """Step the driver, monitor and any spawned sampler once per clock edge."""
     helpers, main = list(coros[:-1]), coros[-1]
-    # A driver that regresses to an unbounded wait must fail the check, not
-    # hang it: past this many edges the wait is declared unbounded.
+
+    def start_soon(coro):
+        coro.send(None)  # arm the sampler's first RisingEdge on this clock
+        helpers.append(coro)
+
+        def cancel():
+            if coro in helpers:
+                helpers.remove(coro)
+                coro.close()
+
+        return types.SimpleNamespace(cancel=cancel)
+
+    # An unbounded driver must fail the test instead of hanging it.
     limit = max(1_000_000, 20 * cfg_host.IDLE_CAP)
     try:
-        while Sim.edges < limit:
-            for c in helpers[:]:
-                try:
-                    c.send(None)
-                except StopIteration:
-                    helpers.remove(c)
-            try:
-                main.send(None)
-            except StopIteration as done:
-                return done.value
-            Sim.edges += 1
+        with patch.object(test_top_smoke.cocotb, "start_soon", start_soon, create=True):
+            while Sim.edges < limit:
+                scheduled = [main, *helpers] if main_first else [*helpers, main]
+                for coro in scheduled:
+                    if coro is not main and coro not in helpers:
+                        continue  # cancelled by the driver on this edge
+                    try:
+                        coro.send(None)
+                    except StopIteration as done:
+                        if coro is main:
+                            return done.value
+                        helpers.remove(coro)
+                Sim.edges += 1
         raise AssertionError(f"the driver waited {Sim.edges} clock edges: a wait is unbounded")
     finally:
-        for c in (*helpers, main):
-            c.close()
+        for coro in (*helpers, main):
+            coro.close()
 
 
-def run(*coros):
+def run(*coros, main_first=False):
     Sim.edges = 0
-    return drive(*coros)
+    return drive(*coros, main_first=main_first)
 
 
 def fails(coro, cap, signal):
@@ -243,52 +257,38 @@ def test_run_frame_passes_when_out_last_comes():
     assert host.cycles == 7, host.cycles
 
 
-def last_beat_on(driver, edge, stream, monitor_first):
+def last_beat_on(driver, edge, stream, main_first):
     """A frame of `driver` whose only `out_last` beat is on frame edge `edge`.
 
-    `monitor_first` picks which coroutine resumes first after each edge: the
-    verdict must not depend on it. Returns the bytes or the AssertionError.
+    Run the frame driver before or after both observers on each edge.
+    Return the host and its bytes or failure.
     """
     at = WRITES + edge
     dut = Dut(cfg_ready=1, pix_ready=1, out_data=0x5A, status_idle=1,
               out_valid=lambda: int(Sim.edges == at), out_last=1)
     host = driver(dut)
-    frame_coro, monitor = host.run_frame(1, 2, 2, stream), host.out_monitor()
-    Sim.edges = 0
     try:
-        if monitor_first:
-            return drive(monitor, frame_coro)
-        return drive(Swapped(frame_coro, monitor))
+        got = run(host.out_monitor(), host.run_frame(1, 2, 2, stream),
+                  main_first=main_first)
     except AssertionError as exc:
-        return exc
-
-
-class Swapped:
-    """`main` stepped ahead of `helper` on every edge, as one coroutine."""
-
-    def __init__(self, main, helper):
-        self.main, self.helper = main, helper
-
-    def send(self, value):
-        try:
-            self.main.send(value)
-        finally:
-            self.helper.send(value)
-
-    def close(self):
-        self.main.close()
-        self.helper.close()
+        got = exc
+    return host, got
 
 
 def test_out_last_on_the_last_allowed_edge():
     stream = bytes(range(4))
     cap = test_top_smoke.frame_cap(len(stream))
     for driver in (test_top_smoke.Host, test_top_frame_cycles.CycleHost):
-        for monitor_first in (True, False):
-            where = (driver.__name__, monitor_first)
-            got = last_beat_on(driver, cap, stream, monitor_first)
+        for main_first in (True, False):
+            where = (driver.__name__, "driver first" if main_first else "observers first")
+            host, got = last_beat_on(driver, cap, stream, main_first)
             assert got == bytes([0x5A]), (where, str(got))
-            late = last_beat_on(driver, cap + 1, stream, monitor_first)
+            if driver is test_top_frame_cycles.CycleHost:
+                assert host.sampler_last_ps == host.beat_ps, (
+                    where, host.sampler_last_ps, host.beat_ps)
+                assert host.stage_sample_cycles == host.out_last_cycles == cap, where
+                assert host.stage_counts["out"]["transferred"] == len(got), where
+            _, late = last_beat_on(driver, cap + 1, stream, main_first)
             assert isinstance(late, AssertionError), (where, late)
             assert "waiting for out_last;" in str(late), (where, str(late))
 
@@ -296,7 +296,7 @@ def test_out_last_on_the_last_allowed_edge():
 def test_timeout_names_what_is_outstanding():
     # `out_last` came, but the design stopped taking pixels.
     for driver in (test_top_smoke.Host, test_top_frame_cycles.CycleHost):
-        got = last_beat_on(driver, 1, bytes(range(4)), True)
+        _, got = last_beat_on(driver, 1, bytes(range(4)), main_first=False)
         assert not isinstance(got, AssertionError), str(got)
         dut = Dut(cfg_ready=1, pix_ready=0, out_valid=1, out_last=1)
         host = driver(dut)
@@ -313,7 +313,11 @@ def test_stalled_host_gets_a_longer_finite_bound():
     base = fc(128)
     assert fc(128, 0.0, 0.0) == base
     assert base * 19 < fc(128, out_gap=0.95) <= base * 20 + 1
-    assert fc(128, in_gap=0.5, out_gap=0.5) == base * 4
+    # Independent input and output beats do not require both ports to open
+    # together. The seed-13 grey case with 99% stalls took 33,918 cycles.
+    for in_gap, out_gap in ((0.5, 0.5), (0.25, 0.5), (0.5, 0.25)):
+        assert fc(128, in_gap, out_gap) == base * 2
+    assert 33_918 < fc(128, 0.99, 0.99) <= base * 100
     assert fc(10_000_000, out_gap=0.5) == 2 * test_top_smoke.CAP      # ceiling scales too
     assert fc(128, out_gap=0.95) > 6915     # grey 16 x 8, seed 13: the run that timed out
     for gaps in ((1.0, 0.0), (0.0, 1.0)):

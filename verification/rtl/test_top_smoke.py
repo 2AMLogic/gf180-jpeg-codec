@@ -40,9 +40,9 @@ import qoi_ref_dec
 # (verification/records/20261225T1418Z-golden-edge/edge.json), is 5.0x. The
 # absolute ceiling keeps the bound of the 640 x 480 bench where it was, at
 # 2.7x its longest frame. A host that stalls a port on purpose stretches the
-# frame, so the bound, ceiling included, is divided by the fraction of cycles
-# each port is left open. The wait maxima cited here and in cfg_host.py were
-# counted by waits_instrumentation.py and the frames' log lines, both in
+# frame, so scale the bound, ceiling included, by the slower port. The wait
+# maxima come from waits_instrumentation.py and the frame counts from the
+# benches' log lines, both in
 # verification/records/20261225T232126Z-inject-fault-6aa390d/.
 CAP = 4_000_000                 # ceiling on the cycles of one frame, any size
 FRAME_SLACK = 4096              # cycles a frame may take beyond its pixel bytes
@@ -57,7 +57,9 @@ def frame_cap(nbytes, in_gap=0.0, out_gap=0.0):
     """
     assert 0.0 <= in_gap < 1.0 and 0.0 <= out_gap < 1.0, (in_gap, out_gap)
     unstalled = min(CAP, FRAME_SLACK + FRAME_CYCLES_PER_BYTE * nbytes)
-    return math.ceil(unstalled / ((1.0 - in_gap) * (1.0 - out_gap)))
+    # Input and output transfers can occur on different clocks. Allow every
+    # cycle in the budget the wait of the less frequently open port.
+    return math.ceil(unstalled / (1.0 - max(in_gap, out_gap)))
 
 
 # ---------------------------------------------------------------- images --

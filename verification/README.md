@@ -325,13 +325,14 @@ at 4 000 000 cycles.
 |---|---|---|---|
 | `cfg_ready` (`cfg_host.cfg_write`) | 256 | 4 | 64x |
 | `status_idle` (`cfg_host.wait_idle`) | 16 384 | 2 681 | 6.1x |
-| `out_last` (`Host.run_frame`) | the lesser of 4 000 000 and 4096 + 16 per pixel byte, divided by (1 - `in_gap`)(1 - `out_gap`) | 22 079 cycles for 6 656 bytes | 5.0x or more |
+| `out_last` (`Host.run_frame`) | the lesser of 4 000 000 and 4096 + 16 per pixel byte, divided by `1 - max(in_gap, out_gap)` | 22 079 cycles for 6 656 bytes | 5.0x or more |
 
 - `cfg_ready` is low only for one table-word read-modify-write; 4 cycles is
   the longest over the 4 917 writes of `config_header` with its memory
   stalls.
 - `status_idle`: the Annex K reset load is the longest, 2 681 cycles; a
-  commit is shorter, and a frame is idle two cycles after `out_last`.
+  commit is shorter. After the final frame transfer the host starts checking
+  for idle on the next clock edge.
 - `out_last`: over the 216 frames of the smoke, golden and edge suites on
   `rtl/` whose cycle count the benches log, the least margin is the grey
   `odd_100x60` with output stalls, 22 079 cycles for 6 656 bytes against a
@@ -341,8 +342,10 @@ at 4 000 000 cycles.
 
 A host that stalls a port on purpose (`in_gap`, `out_gap`: the probability
 of holding it closed on a cycle) stretches the frame, so the frame bound,
-ceiling included, is scaled by the fraction of cycles each port is left open.
-The margins above are against the unscaled bound.
+ceiling included, uses the open fraction of the slower port. Input and output
+bytes can transfer on different edges. For the 16 x 8 grey frame at 99% stalls
+on both ports (seed 13), the bound is 614 400 cycles and the byte-exact RTL
+run takes 33 918. The margins above are against the unscaled bound.
 
 The bound is in cycles, not wall time, so it holds on any host; a stalled
 frame now ends in about the time a legitimate frame of its size takes. The

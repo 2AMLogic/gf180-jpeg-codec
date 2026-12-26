@@ -213,7 +213,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_host_bounds.py",
         "passed": true,
-        "content_hash": "sha256:30c101d73d3d820f2a09cddbbd1d019fc7defd94246c7c5bdc612316297625f9"
+        "content_hash": "sha256:f1b0973ddafe099b933df8c556037eab9274b05f370317f9a6458c1329a7a21b"
       },
       {
         "check": "present",
@@ -234,7 +234,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_frame_cycles.py",
         "passed": true,
-        "content_hash": "sha256:0ba235641eff3cb270081c8903f794301f85c2c8efda9ebadaf6d5702fc627de"
+        "content_hash": "sha256:99db150783e76c324493cb94f2f47faf7095d5442c575677cf3da6283ebaab88"
       },
       {
         "check": "present",
@@ -255,7 +255,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_smoke.py",
         "passed": true,
-        "content_hash": "sha256:97f77ef6b29172154be4529ce26a029c58ef204c043650a99cc6f7690d0e2503"
+        "content_hash": "sha256:386004513d50f7607c3686e8dcb7caab789a0cb36df7f1c6652a4892e65ee0d4"
       },
       {
         "check": "command",

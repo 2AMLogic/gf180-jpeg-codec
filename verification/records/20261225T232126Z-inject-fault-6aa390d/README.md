@@ -183,3 +183,36 @@ changed it:
 edge suite 33/33 and `config_header` 11/11, longest waits cfg_ready 4 and
 status_idle 2681. The gate-level control was not re-run; the wait it fails on,
 `cfg_host.wait_idle`, is unchanged. The 640 x 480 frame-cycle bench was started on noise_max_entropy q95 and stopped before it finished, for lack of time: the `CycleHost` change is covered by the contract test only.
+
+### Frame sampler recheck
+
+On `85cbb91`, the 16 x 8 grey frame at seed 13 returned all 347 golden
+bytes. The stage sampler counted 346 output transfers over 652 clocks. The
+driver stopped the sampler on the final transfer edge before it sampled that
+edge. With the sampler counting through its own accepted `out_last`, the
+same frame recorded 347 transfers over 653 clocks. The final sample and the
+output monitor both timestamped the beat at 33 430 ns (Icarus 13.0,
+cocotb 2.1.0).
+
+The standalone host contract runs the sampler and output monitor with the
+driver. It checks the beat on the deadline with the driver scheduled first
+and with the observers scheduled first. Running that test against `85cbb91`
+reproduced the missing clock in the driver-first order.
+
+The frame bound now scales with the slower port's open fraction. At 99%
+stalls on both ports the same grey frame completed byte-for-byte in 33 918
+clocks against a limit of 614 400. With 95% stalls on the output alone it
+completed in 6 914 clocks.
+
+The previously failing 640 x 480 `test_noise_max_entropy_q95` case passed
+and wrote its frame record. Its 1 498 550 sampled clocks and 360 997 output
+transfers matched the timestamp interval and the golden byte count. Every
+stage bucket, SRAM occupancy count and arbitration stall count matched the
+[depth-13 record](../20261126T0054Z-frame-cycles-depth13-c04ef09/cycles.json).
+The driver completed on the beat and observed idle on the following edge
+(1 498 551 clocks from frame start).
+
+```sh
+python3 verification/rtl/run_stage.py top_golden --test-module test_top_frame_cycles \
+    --testcase test_noise_max_entropy_q95
+```
