@@ -26,3 +26,22 @@ result table:
                                                         **********************************************************************************************************
                                                         ** TESTS=3 PASS=3 FAIL=0 SKIP=0                               45053780.00        1344.43      33511.51  **
                                                         **********************************************************************************************************
+
+2026-12-26, reviewed sampler at 6c0132be17035eb1500a69ee64c4f6c3e975ea84
+Icarus Verilog 13.0 (stable), cocotb 2.1.0. Each invocation used its own
+empty TEST_DIR. The following lines are from the individual run logs.
+
+$ FRAME_CYCLES_JSON="$TEST_DIR/frame.json" python3 verification/rtl/run_stage.py top_golden --test-module test_top_frame_cycles --testcase test_scene_fbm_q50 --test-dir "$TEST_DIR"
+15017720.00ns INFO     cocotb.jpeg_codec_top              colour scene_fbm 640x480 q50: 18616 bytes, 1498496 cycles to out_last (89.9% of the 1666667-cycle frame period, 99.7% of the record 0005 bound), 1498497 cycles to status_idle (simulated)
+icarus: 1/1 passed
+exit status 0
+
+$ FRAME_CYCLES_JSON="$TEST_DIR/frame.json" python3 verification/rtl/run_stage.py top_golden --test-module test_top_frame_cycles --testcase test_noise_max_entropy_q50 --test-dir "$TEST_DIR"
+15017750.00ns INFO     cocotb.jpeg_codec_top              colour noise_max_entropy 640x480 q50: 126543 bytes, 1498499 cycles to out_last (89.9% of the 1666667-cycle frame period, 99.7% of the record 0005 bound), 1498500 cycles to status_idle (simulated)
+icarus: 1/1 passed
+exit status 0
+
+$ FRAME_CYCLES_JSON="$TEST_DIR/frame.json" python3 verification/rtl/run_stage.py top_golden --test-module test_top_frame_cycles --testcase test_noise_max_entropy_q95 --test-dir "$TEST_DIR"
+15018260.00ns INFO     cocotb.jpeg_codec_top              colour noise_max_entropy 640x480 q95: 360997 bytes, 1498550 cycles to out_last (89.9% of the 1666667-cycle frame period, 99.7% of the record 0005 bound), 1498551 cycles to status_idle (simulated)
+icarus: 1/1 passed
+exit status 0

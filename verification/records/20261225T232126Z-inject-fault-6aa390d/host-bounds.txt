@@ -71,3 +71,23 @@ ok   test_frame_cap_is_proportional_up_to_the_ceiling
 ok   test_frame_cap_covers_every_recorded_frame
 host bounds contract: 9/9 checks passed
 exit status 0
+
+Reviewed benches at 6c0132be17035eb1500a69ee64c4f6c3e975ea84
+2026-12-26, Python 3.12.3, standalone host contract.
+
+$ python3 verification/rtl/test_host_bounds.py
+ok   test_cfg_write_fails_naming_cfg_ready
+ok   test_cfg_write_returns_the_edges_waited
+ok   test_wait_idle_fails_naming_status_idle
+ok   test_wait_idle_returns_the_edges_waited
+ok   test_host_waits_use_the_shared_bounds
+ok   test_run_frame_fails_naming_out_last
+ok   test_run_frame_passes_when_out_last_comes
+ok   test_out_last_on_the_last_allowed_edge
+ok   test_timeout_names_what_is_outstanding
+ok   test_stalled_host_gets_a_longer_finite_bound
+ok   test_frame_cap_is_proportional_up_to_the_ceiling
+     least margin over the 34 recorded frames: 2.67x
+ok   test_frame_cap_covers_every_recorded_frame
+host bounds contract: 12/12 checks passed
+exit status 0

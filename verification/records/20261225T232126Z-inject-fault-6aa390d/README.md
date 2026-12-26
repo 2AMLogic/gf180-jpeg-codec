@@ -216,3 +216,26 @@ The driver completed on the beat and observed idle on the following edge
 python3 verification/rtl/run_stage.py top_golden --test-module test_top_frame_cycles \
     --testcase test_noise_max_entropy_q95
 ```
+
+### Reviewed benches at 6c0132b
+
+The first block of [sha256.txt](sha256.txt) identifies the sources used for
+the original simulations. The last block lists the same 23 paths at
+`6c0132be17035eb1500a69ee64c4f6c3e975ea84`, after the driver and sampler
+changes. This command checks the snapshot from the repository root when
+those source files are checked out.
+
+```sh
+record=verification/records/20261225T232126Z-inject-fault-6aa390d
+sed '1,/^Reviewed sources at 6c0132b/d' "$record/sha256.txt" | sha256sum --check
+```
+
+The final run in [host-bounds.txt](host-bounds.txt) passed all 12 checks on
+that revision with Python 3.12.3. The earlier 9-check runs and scratch
+mutant results in the same file used the original benches.
+
+On the same revision, all three 640 x 480 cases passed individually with
+Icarus 13.0 and cocotb 2.1.0. The sampler counted every golden byte through
+the accepted `out_last` edge. The stage counters, SRAM occupancy and
+arbitration stalls for each case matched the depth-13 record. The commands,
+cycle counts and byte counts are at the end of [rtl-frame_cycles.txt](rtl-frame_cycles.txt).
