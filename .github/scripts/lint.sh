@@ -359,6 +359,8 @@ STUB
     "$STUB_NEGCTL_ENVELOPE" > "$wd/near-match.stderr" || bad "could not build near-match envelope"
   jq '.error.message = ["ORD-2013", "gf180_sram_256x32"]' \
     "$STUB_NEGCTL_ENVELOPE" > "$wd/array.stderr" || bad "could not build array envelope"
+  # Not an envelope at all: the whole document is a JSON array (issue #398).
+  printf '[]\n' > "$wd/top-array.stderr"
   check_rejected_envelope() {
     local replay="$1"
     STUB_NEGCTL_ENVELOPE="$2"
@@ -377,6 +379,18 @@ STUB
   check_rejected_envelope array "$wd/array.stderr"
   grep -q 'negative-control-jpeg_codec_top.json' "$wd/rec-array/summary.md" \
     || bad "sta-preroute array replay: failure missing from summary"
+  check_rejected_envelope top-array "$wd/top-array.stderr"
+  # The stub leaves every other child's response empty, so those files read
+  # as unreadable too. Both reports must call the control unreadable, and
+  # the provenance pass must still reach the entries sorted after it.
+  grep -q 'negative-control-jpeg_codec_top.json.* | unreadable response |$' "$wd/rec-top-array/summary.md" \
+    || bad "sta-preroute top-level array replay: no unreadable-response failure row in summary"
+  grep -q '^  negative-control-jpeg_codec_top *UNREADABLE RESPONSE: ' "$wd/rec-top-array/versions.txt" \
+    || bad "sta-preroute top-level array replay: no unreadable-response provenance line"
+  awk '/^  negative-control-jpeg_codec_top / { seen = 1 }
+       seen && /^  paramod_jc_sram_arb_N_s32_00000000000000000000000000000100 / { found = 1 }
+       END { exit !found }' "$wd/rec-top-array/versions.txt" \
+    || bad "sta-preroute top-level array replay: no provenance entry sorted after the control"
   unset STUB_NEGCTL_ENVELOPE
 
   # Nothing the stub runs did may survive into the worktree.
