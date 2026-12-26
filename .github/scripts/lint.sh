@@ -427,7 +427,7 @@ STUB
   qoi_rows="^[|] \`jc_qoi\` [|]"
   grep -E "$qoi_rows" "$records/summary.md" > "$wd/expected-qoi-rows" || bad "missing recorded jc_qoi rows"
   for mutation in '.corners = 5' '.corners = [5]' \
-      '.corners[1].worst_slack_ns = "x"' '.corners[1].worst_setup_path = 5' \
+      '.corners[1].worst_slack_ns = "x"' '.corners[1].worst_hold_slack_ns = false' '.corners[1].worst_setup_path = 5' \
       '.corners[1].constraint_completeness.unclocked_registers = 5'; do
     rm -rf "$wd/rec-timing"
     jq "$mutation" "$records/jc_dct.json" > "$responses/jc_dct.json"
@@ -444,11 +444,23 @@ STUB
       || bad "$mutation: later timing rows changed"
   done
 
-  # A successful timing command cannot mask failure to write a report.
-  mkdir -p "$wd/rec-write-failure/summary.md"
-  STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/write-failure" bash flow/sta-preroute.sh \
-    --out "$wd/rec-write-failure" --only jc_qoi
-  grep -qx 'caller-survived rc=1' "$wd/write-failure.out" || bad "unwritable summary reported success"
+  # A successful timing command cannot mask failure to write a report, and
+  # the report that can still be written must be complete.
+  cp "$records/jc_dct.json" "$responses/"
+  wr_rows="^[|] \`(jc_dct|jc_qoi)\` [|]"
+  grep -E "$wr_rows" "$records/summary.md" > "$wd/expected-wr-rows" || bad "missing recorded jc_dct/jc_qoi rows"
+  for blocked in summary.md versions.txt; do
+    mkdir -p "$wd/rec-write-$blocked/$blocked"
+    STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/write-$blocked" bash flow/sta-preroute.sh \
+      --out "$wd/rec-write-$blocked" --only jc_dct --only jc_qoi
+    grep -qx 'caller-survived rc=1' "$wd/write-$blocked.out" || bad "unwritable $blocked reported success"
+  done
+  for module in jc_dct jc_qoi; do
+    grep "^  $module " "$records/versions.txt" | grep -Fxq -f - "$wd/rec-write-summary.md/versions.txt" \
+      || bad "unwritable summary.md: $module provenance lost"
+  done
+  grep -E "$wr_rows" "$wd/rec-write-versions.txt/summary.md" | diff -u "$wd/expected-wr-rows" - \
+    || bad "unwritable versions.txt: timing rows lost"
 
   # Nothing the stub runs did may survive into the worktree.
   if ! diff \
