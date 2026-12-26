@@ -75,33 +75,38 @@ def resolve_pdk() -> dict:
     return {"PDK_ROOT": pdk_root, "PDK": pdk, "OPEN_PDKS_REV": rev}
 
 
-def netlist_library(netlist: Path) -> str:
-    """The standard-cell library the netlist instantiates (must be exactly one)."""
-    libs = set(re.findall(r"\bgf180mcu_fd_sc_(mcu\d+t\d+v\d+)__", netlist.read_text()))
+def netlist_library(netlist: Path, text: str) -> str:
+    """The standard-cell library the netlist text instantiates (must be exactly one)."""
+    libs = set(re.findall(r"\bgf180mcu_fd_sc_(mcu\d+t\d+v\d+)__", text))
     if len(libs) != 1:
         raise SetupError(f"{netlist} instantiates {sorted(libs) or 'no'} gf180mcu_fd_sc libraries, expected one")
     return f"gf180mcu_fd_sc_{libs.pop()}"
 
 
-def sources(netlist: Path) -> tuple[list[Path], dict]:
+def sources(netlist: Path, lib: str, data: bytes) -> tuple[list[Path], dict]:
+    """The simulator sources and the run info.
+
+    `netlist` is the file the simulator opens by path and `data` the bytes it
+    holds, hashed as given rather than read again: the original's for a normal
+    run, the faulted copy's for a fault. `lib` is its one standard-cell library.
+    """
     pdk = resolve_pdk()
-    lib = netlist_library(netlist)
     vdir = Path(pdk["PDK_ROOT"]) / pdk["PDK"] / "libs.ref" / lib / "verilog"
     srcs = [netlist, vdir / f"{lib}.v", vdir / "primitives.v", MACRO_MODEL]
     for s in srcs:
         if not s.is_file():
             raise SetupError(f"missing source {s}")
-    return srcs, {**pdk, "library": lib, "netlist_sha256": hashlib.sha256(netlist.read_bytes()).hexdigest()}
+    return srcs, {**pdk, "library": lib, "netlist_sha256": hashlib.sha256(data).hexdigest()}
 
 
-def faulty_netlist(tmp: Path, scope: str | None = None) -> Path:
+def faulty_netlist(tmp: Path, text: str, lib: str, scope: str | None = None) -> tuple[Path, bytes]:
     """A copy of the netlist with xor2_1 turned into or2_1 (negative control).
 
-    In every module, or only inside `scope` when given. Module names are the
-    netlist's own (`module <name> ...` lines); an untouched module is an error.
+    `text` is the netlist as read and `lib` its library. In every module, or
+    only inside `scope` when given. Module names are the netlist's own
+    (`module <name> ...` lines); an untouched module is an error. Returns the
+    copy and the exact bytes written to it.
     """
-    text = NETLIST.read_text()
-    lib = netlist_library(NETLIST)
     old, new = f"{lib}__xor2_1 ", f"{lib}__or2_1 "
     if old not in text:
         raise SetupError(f"no {old.strip()} instance to corrupt")
@@ -120,9 +125,10 @@ def faulty_netlist(tmp: Path, scope: str | None = None) -> Path:
         if not replaced:
             raise SetupError(f"no {old.strip()} instance in module {scope}")
         text = "".join(lines)
+    data = text.encode("utf-8")
     path = tmp / NETLIST.name
-    path.write_text(text)
-    return path
+    path.write_bytes(data)
+    return path, data
 
 
 def main() -> int:
@@ -141,8 +147,13 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            netlist = faulty_netlist(Path(tmp), args.fault_scope) if args.inject_fault else NETLIST
-            srcs, info = sources(netlist)
+            data = NETLIST.read_bytes()
+            text = data.decode("utf-8")
+            lib = netlist_library(NETLIST, text)
+            netlist = NETLIST
+            if args.inject_fault:
+                netlist, data = faulty_netlist(Path(tmp), text, lib, args.fault_scope)
+            srcs, info = sources(netlist, lib, data)
         except SetupError as exc:
             print(f"run_top_smoke_gl: {exc}", file=sys.stderr)
             return EXIT_DID_NOT_RUN
