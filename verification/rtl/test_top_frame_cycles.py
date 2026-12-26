@@ -85,7 +85,7 @@ if HERE not in sys.path:
 import jpeg_golden  # noqa: E402
 from cfg_host import REG_CMD  # noqa: E402
 from test_top_smoke import (  # noqa: E402
-    Host, CAP, colour_stream, decode_jpeg,
+    Host, colour_stream, decode_jpeg, frame_cap,
 )
 from test_top_golden import first_diff, load_image, load_quant  # noqa: E402
 
@@ -313,7 +313,8 @@ class CycleHost(Host):
         cocotb.start_soon(self.stage_sampler())
         try:
             i = 0
-            for cyc in range(CAP):
+            cap = frame_cap(len(stream))
+            for cyc in range(cap):
                 feeding = i < len(stream)
                 if feeding:
                     d.pix_valid.value = 1
@@ -328,8 +329,9 @@ class CycleHost(Host):
                     break
             else:
                 raise AssertionError(
-                    "frame did not finish: sent %d of %d pixel bytes, %d output bytes"
-                    % (i, len(stream), len(self.out)))
+                    "frame did not finish: out_last did not come within %d cycles, "
+                    "sent %d of %d pixel bytes, %d output bytes"
+                    % (cap, i, len(stream), len(self.out)))
         finally:
             self.sampler_stop = True
         d.pix_valid.value = 0

@@ -14,6 +14,7 @@
     "verification/images/SHA256SUMS",
     "verification/rtl/test_top_golden.py",
     "verification/rtl/test_top_golden_edge.py",
+    "verification/rtl/test_host_bounds.py",
     "verification/rtl/test_top_smoke.py",
     "verification/rtl/cfg_host.py",
     "verification/rtl/colour_ref.py",

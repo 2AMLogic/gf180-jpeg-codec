@@ -1,0 +1,562 @@
+python3 verification/rtl/run_stage.py top_golden
+start 2026-12-25T23:31:37Z UTC, end 2026-12-25T23:36:35Z UTC, wall clock 4:58.05
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty)
+ 23:31:37 up 23 days, 17:25,  0 user,  load average: 32.31, 38.44, 42.11
+exit status: 0
+
+per-case lines:
+
+colour flat_gray_128 64x48 q10: 673 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_gray_128 64x48 q50: 673 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_gray_128 64x48 q75: 673 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_gray_128 64x48 q95: 673 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_gray_128 16x16 q10: 629 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_gray_128 16x16 q50: 629 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_gray_128 16x16 q75: 629 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_gray_128 16x16 q95: 629 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_white 64x48 q10: 674 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_white 64x48 q50: 675 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_white 64x48 q75: 675 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_white 64x48 q95: 675 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_white 16x16 q10: 630 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_white 16x16 q50: 631 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_white 16x16 q75: 631 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_white 16x16 q95: 631 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_black 64x48 q10: 674 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_black 64x48 q50: 675 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_black 64x48 q75: 675 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_black 64x48 q95: 675 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_black 16x16 q10: 630 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_black 16x16 q50: 631 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_black 16x16 q75: 631 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour flat_black 16x16 q95: 631 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_h 64x48 q10: 706 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_h 64x48 q50: 760 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_h 64x48 q75: 790 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_h 64x48 q95: 959 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_h 16x16 q10: 634 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_h 16x16 q50: 639 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_h 16x16 q75: 645 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_h 16x16 q95: 675 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_v 64x48 q10: 697 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_v 64x48 q50: 755 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_v 64x48 q75: 791 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_v 64x48 q95: 991 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_v 16x16 q10: 636 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_v 16x16 q50: 643 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_v 16x16 q75: 649 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour ramp_v 16x16 q95: 685 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_1px 64x48 q10: 1177 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_1px 64x48 q50: 1741 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_1px 64x48 q75: 1958 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_1px 64x48 q95: 2558 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_1px 16x16 q10: 671 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_1px 16x16 q50: 721 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_1px 16x16 q75: 737 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_1px 16x16 q95: 787 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_8px 64x48 q10: 692 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_8px 64x48 q50: 711 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_8px 64x48 q75: 711 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_8px 64x48 q95: 735 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_8px 16x16 q10: 632 bytes, 2146 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_8px 16x16 q50: 634 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_8px 16x16 q75: 634 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour checker_8px 16x16 q95: 636 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour colour_bars 64x48 q10: 734 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour colour_bars 64x48 q50: 815 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour colour_bars 64x48 q75: 891 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour colour_bars 64x48 q95: 1038 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour colour_bars 16x16 q10: 643 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour colour_bars 16x16 q50: 666 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour colour_bars 16x16 q75: 677 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour colour_bars 16x16 q95: 707 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour noise_max_entropy 64x48 q10: 958 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour noise_max_entropy 64x48 q50: 1876 bytes, 15878 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour noise_max_entropy 64x48 q75: 2471 bytes, 15881 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour noise_max_entropy 64x48 q95: 4222 bytes, 15916 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour noise_max_entropy 16x16 q10: 654 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour noise_max_entropy 16x16 q50: 727 bytes, 2149 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour noise_max_entropy 16x16 q75: 776 bytes, 2152 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour noise_max_entropy 16x16 q95: 920 bytes, 2196 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour scene_fbm 64x48 q10: 690 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour scene_fbm 64x48 q50: 806 bytes, 15873 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour scene_fbm 64x48 q75: 902 bytes, 15877 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour scene_fbm 64x48 q95: 1283 bytes, 15881 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour scene_fbm 16x16 q10: 631 bytes, 2145 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour scene_fbm 16x16 q50: 642 bytes, 2146 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour scene_fbm 16x16 q75: 651 bytes, 2147 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour scene_fbm 16x16 q95: 684 bytes, 2151 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_gray_128 64x48 q10: 366 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_gray_128 64x48 q50: 366 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_gray_128 64x48 q75: 366 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_gray_128 64x48 q95: 366 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_gray_128 16x16 q10: 333 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_gray_128 16x16 q50: 333 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_gray_128 16x16 q75: 333 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_gray_128 16x16 q95: 333 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_white 64x48 q10: 367 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_white 64x48 q50: 368 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_white 64x48 q75: 368 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_white 64x48 q95: 368 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_white 16x16 q10: 334 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_white 16x16 q50: 335 bytes, 1049 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_white 16x16 q75: 335 bytes, 1049 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_white 16x16 q95: 335 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_black 64x48 q10: 367 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_black 64x48 q50: 368 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_black 64x48 q75: 368 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_black 64x48 q95: 368 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_black 16x16 q10: 334 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_black 16x16 q50: 335 bytes, 1049 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_black 16x16 q75: 335 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey flat_black 16x16 q95: 335 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_h 64x48 q10: 378 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_h 64x48 q50: 413 bytes, 10203 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_h 64x48 q75: 420 bytes, 10202 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_h 64x48 q95: 546 bytes, 10202 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_h 16x16 q10: 337 bytes, 1051 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_h 16x16 q50: 339 bytes, 1050 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_h 16x16 q75: 344 bytes, 1051 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_h 16x16 q95: 362 bytes, 1050 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_v 64x48 q10: 367 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_v 64x48 q50: 399 bytes, 10202 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_v 64x48 q75: 412 bytes, 10202 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_v 64x48 q95: 537 bytes, 10208 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_v 16x16 q10: 337 bytes, 1051 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_v 16x16 q50: 338 bytes, 1050 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_v 16x16 q75: 344 bytes, 1050 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey ramp_v 16x16 q95: 368 bytes, 1055 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_1px 64x48 q10: 870 bytes, 10204 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_1px 64x48 q50: 1434 bytes, 10217 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_1px 64x48 q75: 1651 bytes, 10218 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_1px 64x48 q95: 2251 bytes, 10218 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_1px 16x16 q10: 375 bytes, 1052 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_1px 16x16 q50: 425 bytes, 1066 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_1px 16x16 q75: 441 bytes, 1066 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_1px 16x16 q95: 491 bytes, 1066 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_8px 64x48 q10: 399 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_8px 64x48 q50: 431 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_8px 64x48 q75: 437 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_8px 64x48 q95: 458 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_8px 16x16 q10: 336 bytes, 1049 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_8px 16x16 q50: 338 bytes, 1049 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_8px 16x16 q75: 338 bytes, 1049 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey checker_8px 16x16 q95: 340 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey colour_bars 64x48 q10: 389 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey colour_bars 64x48 q50: 404 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey colour_bars 64x48 q75: 414 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey colour_bars 64x48 q95: 435 bytes, 10200 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey colour_bars 16x16 q10: 339 bytes, 1051 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey colour_bars 16x16 q50: 355 bytes, 1053 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey colour_bars 16x16 q75: 363 bytes, 1052 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey colour_bars 16x16 q95: 390 bytes, 1050 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey noise_max_entropy 64x48 q10: 653 bytes, 10217 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey noise_max_entropy 64x48 q50: 1415 bytes, 10262 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey noise_max_entropy 64x48 q75: 1801 bytes, 10287 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey noise_max_entropy 64x48 q95: 3029 bytes, 10307 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey noise_max_entropy 16x16 q10: 358 bytes, 1064 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey noise_max_entropy 16x16 q50: 420 bytes, 1102 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey noise_max_entropy 16x16 q75: 448 bytes, 1125 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey noise_max_entropy 16x16 q95: 551 bytes, 1169 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey scene_fbm 64x48 q10: 376 bytes, 10201 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey scene_fbm 64x48 q50: 456 bytes, 10206 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey scene_fbm 64x48 q75: 520 bytes, 10208 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey scene_fbm 64x48 q95: 789 bytes, 10220 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey scene_fbm 16x16 q10: 334 bytes, 1048 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey scene_fbm 16x16 q50: 342 bytes, 1053 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey scene_fbm 16x16 q75: 348 bytes, 1057 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey scene_fbm 16x16 q95: 370 bytes, 1068 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi flat_gray_128 64x48: 76 bytes, 9357 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi flat_gray_128 16x16: 31 bytes, 909 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi flat_white 64x48: 73 bytes, 9357 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi flat_white 16x16: 28 bytes, 909 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi flat_black 64x48: 72 bytes, 9356 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi flat_black 16x16: 27 bytes, 908 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi ramp_h 64x48: 6670 bytes, 10551 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi ramp_h 16x16: 326 bytes, 925 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi ramp_v 64x48: 253 bytes, 9498 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi ramp_v 16x16: 99 bytes, 954 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi checker_1px 64x48: 3094 bytes, 9453 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi checker_1px 16x16: 278 bytes, 941 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi checker_8px 64x48: 780 bytes, 10114 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi checker_8px 16x16: 84 bytes, 970 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi colour_bars 64x48: 790 bytes, 10130 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi colour_bars 16x16: 278 bytes, 1170 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi noise_max_entropy 64x48: 12306 bytes, 12431 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi noise_max_entropy 16x16: 1046 bytes, 1167 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi scene_fbm 64x48: 5405 bytes, 12431 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi scene_fbm 16x16: 530 bytes, 1159 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+
+summary:
+
+cfg_host waits: longest {'cfg_ready': 4, 'status_idle': 2681}, counts {'cfg_ready': 21720, 'status_idle': 520}
+icarus: 180/180 passed
+
+result table:
+
+18622450.18ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_top_golden.test_colour_golden/case=0    PASS      191480.00           2.15      89021.34  **
+                                                        ** test_top_golden.test_colour_golden/case=1    PASS      191490.00           2.19      87384.40  **
+                                                        ** test_top_golden.test_colour_golden/case=2    PASS      191490.00           2.17      88430.58  **
+                                                        ** test_top_golden.test_colour_golden/case=3    PASS      191490.00           2.04      93903.00  **
+                                                        ** test_top_golden.test_colour_golden/case=4    PASS       54210.00           0.59      91779.12  **
+                                                        ** test_top_golden.test_colour_golden/case=5    PASS       54210.00           0.54     101095.43  **
+                                                        ** test_top_golden.test_colour_golden/case=6    PASS       54210.00           0.63      85744.97  **
+                                                        ** test_top_golden.test_colour_golden/case=7    PASS       54210.00           0.68      79235.85  **
+                                                        ** test_top_golden.test_colour_golden/case=8    PASS      191490.00           2.44      78568.57  **
+                                                        ** test_top_golden.test_colour_golden/case=9    PASS      191490.00           2.05      93317.91  **
+                                                        ** test_top_golden.test_colour_golden/case=10   PASS      191490.00           2.15      88896.86  **
+                                                        ** test_top_golden.test_colour_golden/case=11   PASS      191490.00           2.08      92103.15  **
+                                                        ** test_top_golden.test_colour_golden/case=12   PASS       54210.00           0.58      92720.94  **
+                                                        ** test_top_golden.test_colour_golden/case=13   PASS       54210.00           0.55      98851.02  **
+                                                        ** test_top_golden.test_colour_golden/case=14   PASS       54210.00           0.50     107568.43  **
+                                                        ** test_top_golden.test_colour_golden/case=15   PASS       54210.00           0.58      92668.53  **
+                                                        ** test_top_golden.test_colour_golden/case=16   PASS      191490.00           2.37      80903.52  **
+                                                        ** test_top_golden.test_colour_golden/case=17   PASS      191490.00           2.47      77387.78  **
+                                                        ** test_top_golden.test_colour_golden/case=18   PASS      191490.00           2.11      90674.07  **
+                                                        ** test_top_golden.test_colour_golden/case=19   PASS      191490.00           2.41      79371.08  **
+                                                        ** test_top_golden.test_colour_golden/case=20   PASS       54210.00           0.51     105542.66  **
+                                                        ** test_top_golden.test_colour_golden/case=21   PASS       54210.00           0.63      85994.22  **
+                                                        ** test_top_golden.test_colour_golden/case=22   PASS       54210.00           0.56      96551.82  **
+                                                        ** test_top_golden.test_colour_golden/case=23   PASS       54210.00           0.62      86802.28  **
+                                                        ** test_top_golden.test_colour_golden/case=24   PASS      191490.00           3.68      52017.16  **
+                                                        ** test_top_golden.test_colour_golden/case=25   PASS      191490.00           4.38      43686.63  **
+                                                        ** test_top_golden.test_colour_golden/case=26   PASS      191490.00           4.71      40658.96  **
+                                                        ** test_top_golden.test_colour_golden/case=27   PASS      191490.00           5.37      35647.15  **
+                                                        ** test_top_golden.test_colour_golden/case=28   PASS       54210.00           0.92      59110.72  **
+                                                        ** test_top_golden.test_colour_golden/case=29   PASS       54210.00           0.99      54744.49  **
+                                                        ** test_top_golden.test_colour_golden/case=30   PASS       54210.00           0.94      57488.40  **
+                                                        ** test_top_golden.test_colour_golden/case=31   PASS       54210.00           0.92      58692.37  **
+                                                        ** test_top_golden.test_colour_golden/case=32   PASS      191490.00           4.15      46191.82  **
+                                                        ** test_top_golden.test_colour_golden/case=33   PASS      191490.00           4.27      44822.37  **
+                                                        ** test_top_golden.test_colour_golden/case=34   PASS      191490.00           5.76      33256.20  **
+                                                        ** test_top_golden.test_colour_golden/case=35   PASS      191490.00           4.60      41585.41  **
+                                                        ** test_top_golden.test_colour_golden/case=36   PASS       54210.00           1.11      48777.23  **
+                                                        ** test_top_golden.test_colour_golden/case=37   PASS       54210.00           1.22      44447.12  **
+                                                        ** test_top_golden.test_colour_golden/case=38   PASS       54210.00           1.06      51214.64  **
+                                                        ** test_top_golden.test_colour_golden/case=39   PASS       54210.00           1.07      50819.90  **
+                                                        ** test_top_golden.test_colour_golden/case=40   PASS      191490.00           4.87      39291.67  **
+                                                        ** test_top_golden.test_colour_golden/case=41   PASS      191490.00           4.91      38991.33  **
+                                                        ** test_top_golden.test_colour_golden/case=42   PASS      191490.00           4.15      46181.56  **
+                                                        ** test_top_golden.test_colour_golden/case=43   PASS      191490.00           3.07      62305.82  **
+                                                        ** test_top_golden.test_colour_golden/case=44   PASS       54210.00           0.72      75040.62  **
+                                                        ** test_top_golden.test_colour_golden/case=45   PASS       54210.00           0.99      54630.48  **
+                                                        ** test_top_golden.test_colour_golden/case=46   PASS       54210.00           0.82      65868.14  **
+                                                        ** test_top_golden.test_colour_golden/case=47   PASS       54210.00           0.74      73035.73  **
+                                                        ** test_top_golden.test_colour_golden/case=48   PASS      191490.00           2.64      72403.39  **
+                                                        ** test_top_golden.test_colour_golden/case=49   PASS      191490.00           3.05      62838.92  **
+                                                        ** test_top_golden.test_colour_golden/case=50   PASS      191490.00           3.55      53974.01  **
+                                                        ** test_top_golden.test_colour_golden/case=51   PASS      191490.00           3.39      56568.79  **
+                                                        ** test_top_golden.test_colour_golden/case=52   PASS       54220.00           0.75      72072.01  **
+                                                        ** test_top_golden.test_colour_golden/case=53   PASS       54210.00           0.80      68098.29  **
+                                                        ** test_top_golden.test_colour_golden/case=54   PASS       54210.00           0.73      73975.51  **
+                                                        ** test_top_golden.test_colour_golden/case=55   PASS       54210.00           0.85      63925.15  **
+                                                        ** test_top_golden.test_colour_golden/case=56   PASS      191490.00           2.23      85907.05  **
+                                                        ** test_top_golden.test_colour_golden/case=57   PASS      191490.00           2.17      88356.92  **
+                                                        ** test_top_golden.test_colour_golden/case=58   PASS      191490.00           2.94      65171.36  **
+                                                        ** test_top_golden.test_colour_golden/case=59   PASS      191490.00           3.21      59713.34  **
+                                                        ** test_top_golden.test_colour_golden/case=60   PASS       54210.00           0.87      61977.93  **
+                                                        ** test_top_golden.test_colour_golden/case=61   PASS       54210.00           0.77      70044.05  **
+                                                        ** test_top_golden.test_colour_golden/case=62   PASS       54210.00           0.67      81012.27  **
+                                                        ** test_top_golden.test_colour_golden/case=63   PASS       54210.00           0.70      76951.63  **
+                                                        ** test_top_golden.test_colour_golden/case=64   PASS      191490.00           3.93      48678.34  **
+                                                        ** test_top_golden.test_colour_golden/case=65   PASS      191540.00           4.15      46099.20  **
+                                                        ** test_top_golden.test_colour_golden/case=66   PASS      191570.00           4.65      41205.48  **
+                                                        ** test_top_golden.test_colour_golden/case=67   PASS      191920.00           4.42      43384.84  **
+                                                        ** test_top_golden.test_colour_golden/case=68   PASS       54210.00           0.69      78050.22  **
+                                                        ** test_top_golden.test_colour_golden/case=69   PASS       54250.00           0.88      61573.02  **
+                                                        ** test_top_golden.test_colour_golden/case=70   PASS       54280.00           0.86      62984.48  **
+                                                        ** test_top_golden.test_colour_golden/case=71   PASS       54720.00           0.99      55132.44  **
+                                                        ** test_top_golden.test_colour_golden/case=72   PASS      191490.00           4.24      45207.50  **
+                                                        ** test_top_golden.test_colour_golden/case=73   PASS      191490.00           4.72      40570.40  **
+                                                        ** test_top_golden.test_colour_golden/case=74   PASS      191530.00           4.19      45764.66  **
+                                                        ** test_top_golden.test_colour_golden/case=75   PASS      191570.00           4.04      47474.65  **
+                                                        ** test_top_golden.test_colour_golden/case=76   PASS       54210.00           0.81      66753.58  **
+                                                        ** test_top_golden.test_colour_golden/case=77   PASS       54220.00           0.78      69435.40  **
+                                                        ** test_top_golden.test_colour_golden/case=78   PASS       54230.00           0.82      65990.75  **
+                                                        ** test_top_golden.test_colour_golden/case=79   PASS       54270.00           0.83      65352.52  **
+                                                        ** test_top_golden.test_grey_golden/case=0      PASS      134760.00           2.07      64989.43  **
+                                                        ** test_top_golden.test_grey_golden/case=1      PASS      134760.00           2.05      65703.54  **
+                                                        ** test_top_golden.test_grey_golden/case=2      PASS      134760.00           2.20      61138.53  **
+                                                        ** test_top_golden.test_grey_golden/case=3      PASS      134760.00           2.11      63801.47  **
+                                                        ** test_top_golden.test_grey_golden/case=4      PASS       43240.00           0.54      79493.26  **
+                                                        ** test_top_golden.test_grey_golden/case=5      PASS       43240.00           0.63      68727.79  **
+                                                        ** test_top_golden.test_grey_golden/case=6      PASS       43240.00           0.67      64289.88  **
+                                                        ** test_top_golden.test_grey_golden/case=7      PASS       43240.00           0.63      69096.57  **
+                                                        ** test_top_golden.test_grey_golden/case=8      PASS      134760.00           2.17      62172.46  **
+                                                        ** test_top_golden.test_grey_golden/case=9      PASS      134770.00           2.17      62111.06  **
+                                                        ** test_top_golden.test_grey_golden/case=10     PASS      134770.00           2.28      59103.33  **
+                                                        ** test_top_golden.test_grey_golden/case=11     PASS      134760.00           2.32      58087.80  **
+                                                        ** test_top_golden.test_grey_golden/case=12     PASS       43240.00           0.55      78325.90  **
+                                                        ** test_top_golden.test_grey_golden/case=13     PASS       43250.00           0.64      67596.47  **
+                                                        ** test_top_golden.test_grey_golden/case=14     PASS       43250.00           0.81      53532.06  **
+                                                        ** test_top_golden.test_grey_golden/case=15     PASS       43240.00           0.60      71930.00  **
+                                                        ** test_top_golden.test_grey_golden/case=16     PASS      134760.00           2.21      61105.81  **
+                                                        ** test_top_golden.test_grey_golden/case=17     PASS      134770.00           2.28      59163.53  **
+                                                        ** test_top_golden.test_grey_golden/case=18     PASS      134760.00           2.18      61842.51  **
+                                                        ** test_top_golden.test_grey_golden/case=19     PASS      134760.00           1.99      67612.23  **
+                                                        ** test_top_golden.test_grey_golden/case=20     PASS       43240.00           0.55      78020.52  **
+                                                        ** test_top_golden.test_grey_golden/case=21     PASS       43250.00           0.55      78024.35  **
+                                                        ** test_top_golden.test_grey_golden/case=22     PASS       43240.00           0.54      79363.36  **
+                                                        ** test_top_golden.test_grey_golden/case=23     PASS       43240.00           0.59      72737.39  **
+                                                        ** test_top_golden.test_grey_golden/case=24     PASS      134760.00           2.74      49133.41  **
+                                                        ** test_top_golden.test_grey_golden/case=25     PASS      134790.00           2.64      51051.38  **
+                                                        ** test_top_golden.test_grey_golden/case=26     PASS      134780.00           2.52      53543.60  **
+                                                        ** test_top_golden.test_grey_golden/case=27     PASS      134780.00           1.93      69664.16  **
+                                                        ** test_top_golden.test_grey_golden/case=28     PASS       43270.00           0.58      73998.68  **
+                                                        ** test_top_golden.test_grey_golden/case=29     PASS       43260.00           0.49      87720.39  **
+                                                        ** test_top_golden.test_grey_golden/case=30     PASS       43270.00           0.53      82336.94  **
+                                                        ** test_top_golden.test_grey_golden/case=31     PASS       43260.00           0.63      68922.80  **
+                                                        ** test_top_golden.test_grey_golden/case=32     PASS      134760.00           2.06      65435.65  **
+                                                        ** test_top_golden.test_grey_golden/case=33     PASS      134780.00           1.57      85643.65  **
+                                                        ** test_top_golden.test_grey_golden/case=34     PASS      134780.00           1.92      70310.64  **
+                                                        ** test_top_golden.test_grey_golden/case=35     PASS      134840.00           1.77      76320.97  **
+                                                        ** test_top_golden.test_grey_golden/case=36     PASS       43270.00           0.42     102844.62  **
+                                                        ** test_top_golden.test_grey_golden/case=37     PASS       43260.00           0.48      89843.49  **
+                                                        ** test_top_golden.test_grey_golden/case=38     PASS       43260.00           0.38     112796.83  **
+                                                        ** test_top_golden.test_grey_golden/case=39     PASS       43310.00           0.41     104386.65  **
+                                                        ** test_top_golden.test_grey_golden/case=40     PASS      134800.00           2.56      52560.94  **
+                                                        ** test_top_golden.test_grey_golden/case=41     PASS      134930.00           2.33      58000.55  **
+                                                        ** test_top_golden.test_grey_golden/case=42     PASS      134940.00           2.25      59877.32  **
+                                                        ** test_top_golden.test_grey_golden/case=43     PASS      134940.00           2.52      53638.91  **
+                                                        ** test_top_golden.test_grey_golden/case=44     PASS       43280.00           0.45      96689.86  **
+                                                        ** test_top_golden.test_grey_golden/case=45     PASS       43420.00           0.61      71388.50  **
+                                                        ** test_top_golden.test_grey_golden/case=46     PASS       43420.00           0.64      68291.66  **
+                                                        ** test_top_golden.test_grey_golden/case=47     PASS       43420.00           0.63      68720.30  **
+                                                        ** test_top_golden.test_grey_golden/case=48     PASS      134770.00           1.66      81068.59  **
+                                                        ** test_top_golden.test_grey_golden/case=49     PASS      134770.00           1.35      99558.16  **
+                                                        ** test_top_golden.test_grey_golden/case=50     PASS      134770.00           1.30     103412.20  **
+                                                        ** test_top_golden.test_grey_golden/case=51     PASS      134760.00           1.23     109878.49  **
+                                                        ** test_top_golden.test_grey_golden/case=52     PASS       43250.00           0.34     125792.51  **
+                                                        ** test_top_golden.test_grey_golden/case=53     PASS       43250.00           0.39     110206.78  **
+                                                        ** test_top_golden.test_grey_golden/case=54     PASS       43250.00           0.35     124430.08  **
+                                                        ** test_top_golden.test_grey_golden/case=55     PASS       43240.00           0.47      92564.21  **
+                                                        ** test_top_golden.test_grey_golden/case=56     PASS      134770.00           1.59      84954.33  **
+                                                        ** test_top_golden.test_grey_golden/case=57     PASS      134770.00           1.84      73410.03  **
+                                                        ** test_top_golden.test_grey_golden/case=58     PASS      134760.00           1.85      72806.71  **
+                                                        ** test_top_golden.test_grey_golden/case=59     PASS      134760.00           1.78      75629.68  **
+                                                        ** test_top_golden.test_grey_golden/case=60     PASS       43270.00           0.58      74204.88  **
+                                                        ** test_top_golden.test_grey_golden/case=61     PASS       43290.00           0.56      76691.51  **
+                                                        ** test_top_golden.test_grey_golden/case=62     PASS       43280.00           0.53      81994.38  **
+                                                        ** test_top_golden.test_grey_golden/case=63     PASS       43260.00           0.43     101243.38  **
+                                                        ** test_top_golden.test_grey_golden/case=64     PASS      134930.00           3.05      44300.73  **
+                                                        ** test_top_golden.test_grey_golden/case=65     PASS      135380.00           2.98      45441.64  **
+                                                        ** test_top_golden.test_grey_golden/case=66     PASS      135630.00           2.65      51172.98  **
+                                                        ** test_top_golden.test_grey_golden/case=67     PASS      135830.00           2.59      52439.51  **
+                                                        ** test_top_golden.test_grey_golden/case=68     PASS       43400.00           0.62      69931.37  **
+                                                        ** test_top_golden.test_grey_golden/case=69     PASS       43780.00           0.67      65017.71  **
+                                                        ** test_top_golden.test_grey_golden/case=70     PASS       44010.00           0.69      63680.19  **
+                                                        ** test_top_golden.test_grey_golden/case=71     PASS       44450.00           0.62      71457.19  **
+                                                        ** test_top_golden.test_grey_golden/case=72     PASS      134770.00           2.42      55701.18  **
+                                                        ** test_top_golden.test_grey_golden/case=73     PASS      134820.00           2.18      61932.61  **
+                                                        ** test_top_golden.test_grey_golden/case=74     PASS      134840.00           2.18      61856.85  **
+                                                        ** test_top_golden.test_grey_golden/case=75     PASS      134960.00           2.55      52981.85  **
+                                                        ** test_top_golden.test_grey_golden/case=76     PASS       43240.00           0.46      94846.02  **
+                                                        ** test_top_golden.test_grey_golden/case=77     PASS       43290.00           0.44      99508.67  **
+                                                        ** test_top_golden.test_grey_golden/case=78     PASS       43330.00           0.49      87812.16  **
+                                                        ** test_top_golden.test_grey_golden/case=79     PASS       43440.00           0.60      72420.57  **
+                                                        ** test_top_golden.test_qoi_golden/case=0       PASS      120480.00           1.10     109599.73  **
+                                                        ** test_top_golden.test_qoi_golden/case=1       PASS       36000.00           0.36     101359.76  **
+                                                        ** test_top_golden.test_qoi_golden/case=2       PASS      120480.00           1.00     120724.62  **
+                                                        ** test_top_golden.test_qoi_golden/case=3       PASS       36000.00           0.36     101257.98  **
+                                                        ** test_top_golden.test_qoi_golden/case=4       PASS      120470.00           1.18     102246.97  **
+                                                        ** test_top_golden.test_qoi_golden/case=5       PASS       35990.00           0.56      64096.12  **
+                                                        ** test_top_golden.test_qoi_golden/case=6       PASS      132420.00           2.25      58965.89  **
+                                                        ** test_top_golden.test_qoi_golden/case=7       PASS       36160.00           0.50      71898.78  **
+                                                        ** test_top_golden.test_qoi_golden/case=8       PASS      121890.00           1.31      93116.22  **
+                                                        ** test_top_golden.test_qoi_golden/case=9       PASS       36450.00           0.37      97439.86  **
+                                                        ** test_top_golden.test_qoi_golden/case=10      PASS      121440.00           1.47      82872.84  **
+                                                        ** test_top_golden.test_qoi_golden/case=11      PASS       36320.00           0.35     103779.34  **
+                                                        ** test_top_golden.test_qoi_golden/case=12      PASS      128050.00           1.32      96913.13  **
+                                                        ** test_top_golden.test_qoi_golden/case=13      PASS       36610.00           0.40      92314.29  **
+                                                        ** test_top_golden.test_qoi_golden/case=14      PASS      128210.00           1.44      89288.48  **
+                                                        ** test_top_golden.test_qoi_golden/case=15      PASS       38610.00           0.50      77070.42  **
+                                                        ** test_top_golden.test_qoi_golden/case=16      PASS      151220.00           2.20      68822.74  **
+                                                        ** test_top_golden.test_qoi_golden/case=17      PASS       38580.00           0.43      89415.51  **
+                                                        ** test_top_golden.test_qoi_golden/case=18      PASS      151220.00           2.24      67533.40  **
+                                                        ** test_top_golden.test_qoi_golden/case=19      PASS       38500.00           0.40      96948.71  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=180 PASS=180 FAIL=0 SKIP=0                     18622450.18         297.08      62684.55  **
+                                                        ****************************************************************************************************

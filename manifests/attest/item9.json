@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 37/37 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 38/38 attestation checks passed (klt signoff --attest)",
   "source": "manifests/attest/item9.inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 37,
-    "passed_count": 37,
+    "check_count": 38,
+    "passed_count": 38,
     "checks": [
       {
         "check": "present",
@@ -115,7 +115,7 @@
         "role": "testbench",
         "path": "verification/rtl/cfg_host.py",
         "passed": true,
-        "content_hash": "sha256:0c99c8b4c92ab370d169609fb4041dfb045f066694baaa6ebdd3f845b36c41c0"
+        "content_hash": "sha256:d3450a21109b3800436e583c518f95c848f30a480c49cb0b063d8faba24880de"
       },
       {
         "check": "present",
@@ -211,6 +211,13 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "verification/rtl/test_host_bounds.py",
+        "passed": true,
+        "content_hash": "sha256:b845366ceb9e242136f22f3478778cc2c7e0ed09dcf0aa767ee4e6aa612dcbde"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "verification/rtl/test_qoi.py",
         "passed": true,
         "content_hash": "sha256:aaaabfebf04bc41f9642981b286e93ffb12f26573ed660ca6368c1be5ba1fe6e"
@@ -227,14 +234,14 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_frame_cycles.py",
         "passed": true,
-        "content_hash": "sha256:f8cc721a0917ac6c72f5a71f894ef77e249f03a838ef833f355c08b91b110dac"
+        "content_hash": "sha256:036e7957a71f39c1c0f08e834038cd3c848fd3a4449cae1df58b202feae3c10f"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "verification/rtl/test_top_golden.py",
         "passed": true,
-        "content_hash": "sha256:0b34891b6aed5e23f6ad7f81219a86727ca38c4594b105b27b749590d35b5c67"
+        "content_hash": "sha256:629f3bea0dae1c0d2eb459b3ddc7f28bfc0e2a94481d87e419708f65c4b23b10"
       },
       {
         "check": "present",
@@ -248,7 +255,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_smoke.py",
         "passed": true,
-        "content_hash": "sha256:47814511f68281e103162a5cd1dd1b4db82560987c0c55b12347d4aa0298dad7"
+        "content_hash": "sha256:22d4f19fbbb78abb383512736e1c04945fa4ecb26ff360fe5b288a94922c8273"
       },
       {
         "check": "command",
@@ -299,7 +306,7 @@
         "path": "manifests/attest/item9.inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:00a28c8cbb860e4b6e4b8f6bdbd72ddd118db407cc8a59298720250797f09f3b"
+      "content_hash": "sha256:d37ba789124378e91fbfc78572359766834933a286c3b37a6a12a230a2a882d6"
     }
   }
 }

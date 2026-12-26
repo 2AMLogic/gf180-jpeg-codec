@@ -23,10 +23,13 @@ does.
 
 --inject-fault replaces xor2_1 with or2_1 in a temporary copy of the netlist;
 --fault-scope MODULE limits that to the instances inside one netlist module.
-Over the whole netlist the fault also reaches control logic; on netlist
-6aa390d0 the four cases tried (two JPEG, two QOI) did not finish, because the
-bench waits on its 4 000 000 cycle cap, which is no verdict (#390). Limited
-to the jc_dct1d datapath, a JPEG case finishes and fails.
+The default is the whole netlist, where the fault also reaches control logic
+that every mode uses, so the control does not depend on where synthesis put
+the XOR cells or on which mode a case runs. On netlist 6aa390d0 that fault
+keeps status_idle low after reset: the bench's waits are bounded (#390), so
+a case fails in IDLE_CAP cycles with a message naming status_idle instead of
+hanging. Limited to the jc_dct1d datapath, a JPEG case runs its frame to the
+end and fails on the bytes.
 
 Exit status as verification/common/run_tb.py: 0 pass, 1 a test failed, 2 the
 suite did not run (including a PDK pin mismatch or a missing source).

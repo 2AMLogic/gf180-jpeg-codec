@@ -180,15 +180,16 @@ exits 2 before simulating if the PDK pin does not match.
 
 ```sh
 python3 verification/rtl/run_top_smoke_gl.py --testcase test_colour_decodes,test_grey_decodes
-python3 verification/rtl/run_top_smoke_gl.py --inject-fault --testcase test_grey_decodes   # expect exit 1 (unconfirmed on 6aa390d0…, #390)
+python3 verification/rtl/run_top_smoke_gl.py --inject-fault --testcase test_grey_decodes   # expect exit 1
 python3 verification/rtl/run_top_smoke_gl.py --klt-request OUT --testcase ...             # klt request
 ```
 
 Four of the five tests pass at gate level on the netlist this run recorded
 (`verification/records/20261105T053856Z-24bab41/`, netlist sha256
 `871dc5df…` — a netlist no longer in the tree); `test_qoi_decodes` diverges
-there (it never finishes) and, with no `--testcase`, the run only ends at the
-bench's 4 000 000 cycle cap, about an hour. Keep it out of any required job.
+there (it never finishes) and, with no `--testcase`, the run only ended at
+the 4 000 000 cycle cap the bench had at the time, about an hour (the waits
+are bounded per frame now, see below). Keep it out of any required job.
 That gate-level X was filed as #93 and fixed by PR #95. A second gate-level
 startup X (#277: the status pins go unknown at 3.78 us, before any host
 write) was traced to registers of `jc_table_load` outside the synchronous
@@ -300,10 +301,64 @@ passed and none skipped. An archived request runs from the repository root
 with `--base-dir .`. Run `--inject-fault` directly, never through
 `--klt-request`: the corrupted netlist lives in a temporary directory that is
 removed when the script exits. On this netlist the whole-netlist fault
-reached no verdict on the five cases tried: the bench waits on its cycle cap
-(#390). The record's control limits the fault to the DCT datapath,
-`--inject-fault --fault-scope jc_dct1d` on a JPEG case, which fails in about a
-minute.
+reaches its verdict in one to two minutes of wall time on a shared host:
+`status_idle` stays low after reset and the case fails at its 16 384-cycle
+bound (see "Bounds on the host's waits" below, issue #390;
+[record](records/20261225T232126Z-inject-fault-6aa390d/README.md)).
+`--fault-scope` stays available for a fault limited to one module: limited
+to the DCT datapath
+(`--inject-fault --fault-scope jc_dct1d`) a JPEG case runs its frame to the
+end and fails on the bytes, in about a minute. A scope the case's mode does
+not use leaves that case passing, so a scoped control is valid only for a
+case that exercises the module.
+
+### Bounds on the host's waits (issue #390)
+
+The top-level benches wait on the design in three places, and each wait is
+bounded: a design that never answers fails its case with a message naming
+the signal instead of hanging the simulator. At gate level, a few hundred
+cycles a second on a shared host, a hang is not a detection. Before this,
+`cfg_host.cfg_write` had no bound at all and the other two waits ended only
+at 4 000 000 cycles.
+
+| Wait | Bound, in clock cycles | Longest legitimate wait | Margin |
+|---|---|---|---|
+| `cfg_ready` (`cfg_host.cfg_write`) | 256 | 4 | 64x |
+| `status_idle` (`cfg_host.wait_idle`) | 16 384 | 2 681 | 6.1x |
+| `out_last` (`Host.run_frame`) | the lesser of 4 000 000 and 4096 + 16 per pixel byte | 22 079 cycles for 6 656 bytes | 5.0x |
+
+- `cfg_ready` is low only for one table-word read-modify-write; 4 cycles is
+  the longest over the 4 917 writes of `config_header` with its memory
+  stalls.
+- `status_idle`: the Annex K reset load is the longest, 2 681 cycles; a
+  commit is shorter, and a frame is idle two cycles after `out_last`.
+- `out_last`: over the 216 frames of the smoke, golden and edge suites on
+  `rtl/` whose cycle count the benches log, the least margin is the grey
+  `odd_100x60` with output stalls, 22 079 cycles for 6 656 bytes against a
+  bound of 110 592. Only the 128- and 256-byte grey frames take more than
+  3.44 cycles per pixel byte, and their fixed cost sits inside the slack.
+  The three 640 x 480 rows stay under the unchanged ceiling, at 2.7x.
+
+The bound is in cycles, not wall time, so it holds on any host; a stalled
+frame now ends in about the time a legitimate frame of its size takes. The
+whole-netlist fault keeps `status_idle` low after reset, so the control
+fails in `Host.reset`:
+
+```sh
+python3 verification/rtl/run_top_smoke_gl.py --inject-fault --test-module test_top_golden \
+    --testcase test_colour_golden/case=4
+#   AssertionError: timeout: status_idle did not rise within 16384 cycles
+#   icarus: 0/1 passed, exit 1
+```
+
+`verification/rtl/test_host_bounds.py` pins the contract with no cocotb, no
+simulator and no PDK, and lint step 13 runs it. With a stub `cocotb` and
+hand-stepped coroutines, a design that never raises `cfg_ready`, `status_idle`
+or `out_last` fails after exactly its bound with the signal named, and the
+frame bound stays at least 2x above every frame of the committed `edge.json`
+and `cycles.json` records. The gate-level control's wall times, the margins
+and the RTL suites as run with the bounds are in the
+[record](records/20261225T232126Z-inject-fault-6aa390d/README.md).
 
 ## Cycles per frame at 640 x 480 (issue #113, spec §9)
 

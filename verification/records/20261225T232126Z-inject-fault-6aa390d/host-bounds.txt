@@ -1,0 +1,73 @@
+python3 verification/rtl/test_host_bounds.py on the driver as committed and on three scratch
+mutants of it (applied to a copy of rtl/ and verification/, not committed).
+System Python 3.12.3, no cocotb, no simulator, no PDK. 2026-12-25.
+
+$ python3 verification/rtl/test_host_bounds.py      # the driver as committed
+ok   test_cfg_write_fails_naming_cfg_ready
+ok   test_cfg_write_returns_the_edges_waited
+ok   test_wait_idle_fails_naming_status_idle
+ok   test_wait_idle_returns_the_edges_waited
+ok   test_host_waits_use_the_shared_bounds
+ok   test_run_frame_fails_naming_out_last
+ok   test_run_frame_passes_when_out_last_comes
+ok   test_frame_cap_is_proportional_up_to_the_ceiling
+     least margin over the 34 recorded frames: 2.67x
+ok   test_frame_cap_covers_every_recorded_frame
+host bounds contract: 9/9 checks passed
+exit status 0
+
+$ python3 verification/rtl/test_host_bounds.py      # mutant 1: cfg_write waits while True on cfg_ready again (the #390 defect)
+FAIL test_cfg_write_fails_naming_cfg_ready: the failure does not name cfg_ready: 'the driver waited 1000000 clock edges: a wait is unbounded'
+FAIL test_cfg_write_returns_the_edges_waited: 
+ok   test_wait_idle_fails_naming_status_idle
+ok   test_wait_idle_returns_the_edges_waited
+FAIL test_host_waits_use_the_shared_bounds: the failure does not name cfg_ready: 'the driver waited 1000000 clock edges: a wait is unbounded'
+ok   test_run_frame_fails_naming_out_last
+ok   test_run_frame_passes_when_out_last_comes
+ok   test_frame_cap_is_proportional_up_to_the_ceiling
+     least margin over the 34 recorded frames: 2.67x
+ok   test_frame_cap_covers_every_recorded_frame
+host bounds contract: 6/9 checks passed -- 3 FAILED
+exit status 1
+
+$ python3 verification/rtl/test_host_bounds.py      # mutant 2: the frame loop back to the fixed 4 000 000 cycle CAP
+ok   test_cfg_write_fails_naming_cfg_ready
+ok   test_cfg_write_returns_the_edges_waited
+ok   test_wait_idle_fails_naming_status_idle
+ok   test_wait_idle_returns_the_edges_waited
+ok   test_host_waits_use_the_shared_bounds
+FAIL test_run_frame_fails_naming_out_last: the driver waited 1000000 clock edges: a wait is unbounded
+ok   test_run_frame_passes_when_out_last_comes
+ok   test_frame_cap_is_proportional_up_to_the_ceiling
+     least margin over the 34 recorded frames: 2.67x
+ok   test_frame_cap_covers_every_recorded_frame
+host bounds contract: 8/9 checks passed -- 1 FAILED
+exit status 1
+
+$ python3 verification/rtl/test_host_bounds.py      # mutant 3: the frame bound four times looser
+ok   test_cfg_write_fails_naming_cfg_ready
+ok   test_cfg_write_returns_the_edges_waited
+ok   test_wait_idle_fails_naming_status_idle
+ok   test_wait_idle_returns_the_edges_waited
+ok   test_host_waits_use_the_shared_bounds
+ok   test_run_frame_fails_naming_out_last
+ok   test_run_frame_passes_when_out_last_comes
+FAIL test_frame_cap_is_proportional_up_to_the_ceiling: 
+     least margin over the 34 recorded frames: 2.67x
+ok   test_frame_cap_covers_every_recorded_frame
+host bounds contract: 8/9 checks passed -- 1 FAILED
+exit status 1
+
+$ python3 verification/rtl/test_host_bounds.py      # the driver as committed, again
+ok   test_cfg_write_fails_naming_cfg_ready
+ok   test_cfg_write_returns_the_edges_waited
+ok   test_wait_idle_fails_naming_status_idle
+ok   test_wait_idle_returns_the_edges_waited
+ok   test_host_waits_use_the_shared_bounds
+ok   test_run_frame_fails_naming_out_last
+ok   test_run_frame_passes_when_out_last_comes
+ok   test_frame_cap_is_proportional_up_to_the_ceiling
+     least margin over the 34 recorded frames: 2.67x
+ok   test_frame_cap_covers_every_recorded_frame
+host bounds contract: 9/9 checks passed
+exit status 0

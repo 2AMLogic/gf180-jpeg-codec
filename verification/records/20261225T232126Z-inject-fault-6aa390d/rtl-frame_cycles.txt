@@ -1,0 +1,28 @@
+python3 verification/rtl/run_stage.py top_golden --test-module test_top_frame_cycles
+start 2026-12-25T23:40:04Z UTC, end 2026-12-26T00:02:30Z UTC, wall clock 22:25.89
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty)
+ 23:40:04 up 23 days, 17:34,  0 user,  load average: 31.06, 33.76, 38.40
+exit status: 0
+
+per-case lines:
+
+colour scene_fbm 640x480 q50: 18616 bytes, 1498496 cycles to out_last (89.9% of the 1666667-cycle frame period, 99.7% of the record 0005 bound), 1498498 cycles to status_idle (simulated)
+colour noise_max_entropy 640x480 q50: 126543 bytes, 1498499 cycles to out_last (89.9% of the 1666667-cycle frame period, 99.7% of the record 0005 bound), 1498501 cycles to status_idle (simulated)
+colour noise_max_entropy 640x480 q95: 360997 bytes, 1498550 cycles to out_last (89.9% of the 1666667-cycle frame period, 99.7% of the record 0005 bound), 1498552 cycles to status_idle (simulated)
+
+summary:
+
+cfg_host waits: longest {'cfg_ready': 4, 'status_idle': 2681}, counts {'cfg_ready': 405, 'status_idle': 9}
+icarus: 3/3 passed
+
+result table:
+
+45053780.00ns INFO     cocotb.regression                  **********************************************************************************************************
+                                                        ** TEST                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************************
+                                                        ** test_top_frame_cycles.test_scene_fbm_q50           PASS    15017730.00         417.98      35929.23  **
+                                                        ** test_top_frame_cycles.test_noise_max_entropy_q50   PASS    15017770.00         401.63      37391.79  **
+                                                        ** test_top_frame_cycles.test_noise_max_entropy_q95   PASS    15018280.00         524.81      28616.83  **
+                                                        **********************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                               45053780.00        1344.43      33511.51  **
+                                                        **********************************************************************************************************

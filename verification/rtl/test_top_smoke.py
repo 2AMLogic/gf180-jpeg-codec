@@ -29,7 +29,24 @@ import jpeg_golden
 import qoi_golden
 import qoi_ref_dec
 
-CAP = 4_000_000
+# Every wait of `Host` on the design is bounded, and a bound that fires
+# names the signal it waited for (#390). The frame bound is proportional to
+# the pixel stream. Over the 216 frames of the smoke, golden and edge
+# suites, only the 128- and 256-byte grey frames take more than 3.44 cycles
+# per pixel byte (at most 5.12, a short frame's fixed cost, which the slack
+# holds: 655 cycles for the smoke bench's 16 x 8 grey frame), so the least
+# margin, the grey `odd_100x60` with output stalls
+# (verification/records/20261225T1418Z-golden-edge/edge.json), is 5.0x. The
+# absolute ceiling keeps the bound of the 640 x 480 bench where it was, at
+# 2.7x its longest frame.
+CAP = 4_000_000                 # ceiling on the cycles of one frame, any size
+FRAME_SLACK = 4096              # cycles a frame may take beyond its pixel bytes
+FRAME_CYCLES_PER_BYTE = 16
+
+
+def frame_cap(nbytes):
+    """Cycles a frame of `nbytes` pixel bytes may take to its `out_last` beat."""
+    return min(CAP, FRAME_SLACK + FRAME_CYCLES_PER_BYTE * nbytes)
 
 
 # ---------------------------------------------------------------- images --
@@ -97,6 +114,7 @@ class Host:
         self.out = []
         self.last_seen = False
         self.cycles = 0
+        self.longest = {"cfg_ready": 0, "status_idle": 0}     # longest wait, in cycles
 
     async def out_monitor(self):
         d = self.dut
@@ -126,10 +144,12 @@ class Host:
         await self.wait_idle()
 
     async def wait_idle(self):
-        await cfg_host.wait_idle(self.dut, cap=CAP)
+        n = await cfg_host.wait_idle(self.dut)
+        self.longest["status_idle"] = max(self.longest["status_idle"], n)
 
     async def cfg_write(self, addr, val):
-        await cfg_host.cfg_write(self.dut, addr, val)
+        n = await cfg_host.cfg_write(self.dut, addr, val)
+        self.longest["cfg_ready"] = max(self.longest["cfg_ready"], n)
 
     async def configure(self, mode, w, h):
         await cfg_host.configure(self.dut, mode, w, h)
@@ -142,7 +162,8 @@ class Host:
         assert d.status_error.value == 0, "start raised an error: cause %d" % int(d.err_cause.value)
         start_ps = cocotb.utils.get_sim_time()
         i = 0
-        for cyc in range(CAP):
+        cap = frame_cap(len(stream))
+        for _ in range(cap):
             if i < len(stream) and self.rng.random() >= self.in_gap:
                 d.pix_valid.value = 1
                 d.pix_data.value = stream[i]
@@ -154,8 +175,9 @@ class Host:
             if self.last_seen and i == len(stream):
                 break
         else:
-            raise AssertionError("frame did not finish: sent %d of %d pixel bytes, %d output bytes"
-                                 % (i, len(stream), len(self.out)))
+            raise AssertionError("frame did not finish: out_last did not come within %d cycles, "
+                                 "sent %d of %d pixel bytes, %d output bytes"
+                                 % (cap, i, len(stream), len(self.out)))
         d.pix_valid.value = 0
         await self.wait_idle()
         self.cycles = (cocotb.utils.get_sim_time() - start_ps) // 10_000
@@ -190,6 +212,8 @@ async def jpeg_case(dut, mode_name, w, h, seed, in_gap=0.0, out_gap=0.0):
     want = jpeg_golden.encode(flat, w, h, mode_name, q_luma, q_chroma)
     dut._log.info("%s %dx%d: %d bytes, %d cycles (simulated, in_gap=%.2f out_gap=%.2f)",
                   mode_name, w, h, len(got), host.cycles, in_gap, out_gap)
+    dut._log.info("longest waits: cfg_ready %d, status_idle %d cycles",
+                  host.longest["cfg_ready"], host.longest["status_idle"])
     assert got == want, "bytes differ from the golden encoder at index %d" % next(
         (i for i in range(min(len(got), len(want))) if got[i] != want[i]),
         min(len(got), len(want)))
@@ -223,6 +247,8 @@ async def test_qoi_decodes(dut):
     rgb = img_colour(w, h, 15)
     got = await host.run_frame(2, w, h, rgb)
     dut._log.info("qoi %dx%d: %d bytes, %d cycles (simulated)", w, h, len(got), host.cycles)
+    dut._log.info("longest waits: cfg_ready %d, status_idle %d cycles",
+                  host.longest["cfg_ready"], host.longest["status_idle"])
     with tempfile.TemporaryDirectory() as tmp:
         dec = qoi_ref_dec.QoiRefDec(tmp)      # one compile for the whole test
         assert dec.decode(got, bytes(rgb), w, h) == 0, "qoi.h reference rejected the output"
@@ -234,10 +260,10 @@ async def test_reset_reaches_known_idle(dut):
     """Reset-only: the Annex K default load completes and status stays known.
 
     The same stimulus as Host.reset but bounded to the 80 us diagnostic
-    window of issue #277 (8000 cycles) instead of CAP, and with every status
-    pin required to be known on every cycle, so a gate-level run that goes
-    unknown before the first configuration write fails here fast and named
-    instead of as a 4M-cycle wait_idle timeout.
+    window of issue #277 (8000 cycles) instead of cfg_host.IDLE_CAP, and with
+    every status pin required to be known on every cycle, so a gate-level run
+    that goes unknown before the first configuration write fails here fast
+    and named instead of as a wait_idle timeout.
     """
     d = dut
     cocotb.start_soon(Clock(d.clk, 10, unit="ns").start())

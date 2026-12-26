@@ -1,0 +1,27 @@
+python3 verification/rtl/run_top_smoke_gl.py --test-module test_top_golden --testcase test_colour_golden/case=4
+start 2026-12-25T23:19:14Z UTC, end 2026-12-25T23:21:26Z UTC, wall clock 2:12.39 (compile and run)
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty)
+ 23:19:14 up 23 days, 17:13,  0 user,  load average: 59.09, 45.38, 41.25
+exit status: 0
+
+script output on stderr:
+{
+  "PDK_ROOT": "$PDK_ROOT",
+  "PDK": "gf180mcuD",
+  "OPEN_PDKS_REV": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "library": "gf180mcu_fd_sc_mcu9t5v0",
+  "netlist_sha256": "6aa390d0340fb57f977a7a89c1d8508e0e3d087ccd9664c252f6ac4108acb69c",
+  "netlist": "flow/netlist/jpeg_codec_top_synth.v"
+}
+icarus: 1/1 passed
+
+transcript:
+
+     0.00ns INFO     cocotb.regression                  running test_top_golden.test_colour_golden/case=4 (1/1)
+ 54200.00ns INFO     cocotb.regression                  test_top_golden.test_colour_golden/case=4 passed
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_top_golden.test_colour_golden/case=4   PASS       54200.00          88.77        610.58  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                           54200.00          88.77        610.57  **
+                                                        ***************************************************************************************************

@@ -474,6 +474,15 @@ print("klt request sources: " + ("FAIL" if status else "OK"))
 sys.exit(status)
 PY
 
+step "13. Top-level host waits are bounded (issue #390; no cocotb, simulator or PDK)"
+# cfg_host.cfg_write waited `while True` on cfg_ready, so a design that never
+# raised it hung the top-level benches, and at gate level a hang is not a
+# detection. The contract test steps the driver's coroutines by hand against
+# a stub cocotb: each wait (cfg_ready, status_idle, out_last) is bounded, a
+# bound that fires names its signal, and the frame bound stays above every
+# frame in the committed records.
+python3 verification/rtl/test_host_bounds.py || bad "host bounds contract test"
+
 echo
 if [ "$fail" -ne 0 ]; then echo "lint FAILED"; exit 1; fi
 echo "lint OK"
