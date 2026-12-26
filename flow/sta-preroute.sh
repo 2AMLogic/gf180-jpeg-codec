@@ -288,6 +288,33 @@ def read_request(name):
         return {}
 
 
+def invalid_timing(d):
+    # Everything the tables below index, call .get() on or compare must have
+    # the right shape before any of this response's rows are accepted.
+    corners = d.get('corners')
+    if corners is None:
+        return None
+    if not isinstance(corners, list):
+        return 'corners must be an array'
+    for i, c in enumerate(corners):
+        at = 'corners[%d]' % i
+        if not isinstance(c, dict) or 'corner' not in c:
+            return '%s must be an object naming its corner' % at
+        for key in ('worst_slack_ns', 'worst_hold_slack_ns'):
+            if not isinstance(c.get(key), (int, float, type(None))):
+                return '%s.%s must be a number or null' % (at, key)
+        cc = c.get('constraint_completeness')
+        nested = [(key, c.get(key)) for key in
+                  ('worst_setup_path', 'worst_hold_path', 'constraint_completeness')]
+        if isinstance(cc, dict):
+            nested += [('constraint_completeness.%s' % key, cc.get(key)) for key in
+                       ('unconstrained_endpoints', 'unclocked_registers')]
+        for key, value in nested:
+            if not isinstance(value, (dict, type(None))):
+                return '%s.%s must be an object or null' % (at, key)
+    return None
+
+
 def describe_provenance(name, d):
     if 'error' in d:
         return 'failure envelope only (no provenance block); see %s.stderr' % name
@@ -304,6 +331,7 @@ def describe_provenance(name, d):
         source.get('content_hash'), source.get('role'))
 
 
+bad_timing = False
 with open(versions, 'a') as out:
     for f in sorted(glob.glob(os.path.join(rec, '*.json'))):
         if f.endswith('.request.json'):
@@ -316,6 +344,10 @@ with open(versions, 'a') as out:
         else:
             detail = describe_provenance(name, d)
         print('  %-34s %s' % (name, detail), file=out)
+        problem = invalid_timing(d) if d.get('status') == 'ok' else None
+        if problem:
+            bad_timing = True
+            d = {'status': 'invalid timing: %s' % problem}
         if d.get('status') != 'ok' or not d.get('corners'):
             failed.append((name, d, read_request(name)))
             continue
@@ -410,6 +442,10 @@ else:
         print('| `%s.json` | `%s` | `%s` | %s |'
               % (name, req.get('hdl_toplevel', '?'), tag,
                  msg.replace('|', '\\|').replace('\n', ' ')))
+
+# Both reports are complete by now; lost timing still fails the run.
+if bad_timing:
+    sys.exit(1)
 PY
 
 # Responses carry repo-relative paths already; normalise anything host-specific

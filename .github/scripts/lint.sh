@@ -422,6 +422,28 @@ STUB
   grep -E "$timing_rows" "$rec/summary.md" | diff -u "$wd/expected-rows" - \
     || bad "malformed provenance changed the reported timing rows"
 
+  # A malformed timing field fails the run and costs only that module's rows:
+  # the diagnostic, later provenance and later timing must all survive.
+  qoi_rows="^[|] \`jc_qoi\` [|]"
+  grep -E "$qoi_rows" "$records/summary.md" > "$wd/expected-qoi-rows" || bad "missing recorded jc_qoi rows"
+  for mutation in '.corners = 5' '.corners = [5]' \
+      '.corners[1].worst_slack_ns = "x"' '.corners[1].worst_setup_path = 5' \
+      '.corners[1].constraint_completeness.unclocked_registers = 5'; do
+    rm -rf "$wd/rec-timing"
+    jq "$mutation" "$records/jc_dct.json" > "$responses/jc_dct.json"
+    STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/timing" bash flow/sta-preroute.sh \
+      --out "$wd/rec-timing" --only jc_dct --only jc_qoi
+    grep -qx 'caller-survived rc=1' "$wd/timing.out" || bad "$mutation: expected wrapper rc=1"
+    grep -Eq '^[|] `jc_dct.json` [|].*invalid timing: corners' "$wd/rec-timing/summary.md" \
+      || bad "$mutation: no timing failure row for jc_dct"
+    for module in jc_dct jc_qoi; do
+      grep "^  $module " "$records/versions.txt" | grep -Fxq -f - "$wd/rec-timing/versions.txt" \
+        || bad "$mutation: $module provenance lost"
+    done
+    grep -E "$qoi_rows" "$wd/rec-timing/summary.md" | diff -u "$wd/expected-qoi-rows" - \
+      || bad "$mutation: later timing rows changed"
+  done
+
   # A successful timing command cannot mask failure to write a report.
   mkdir -p "$wd/rec-write-failure/summary.md"
   STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/write-failure" bash flow/sta-preroute.sh \
