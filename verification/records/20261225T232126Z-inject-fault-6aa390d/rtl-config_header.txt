@@ -1,0 +1,33 @@
+python3 verification/rtl/run_stage.py config_header
+start 2026-12-25T23:39:54Z UTC, end 2026-12-25T23:40:04Z UTC, wall clock 0:10.66
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty)
+ 23:39:54 up 23 days, 17:34,  0 user,  load average: 30.92, 33.86, 38.50
+exit status: 0
+
+per-case lines:
+
+
+summary:
+
+cfg_host waits: longest {'cfg_ready': 4, 'status_idle': 2681}, counts {'cfg_ready': 4917, 'status_idle': 97}
+icarus: 11/11 passed
+
+result table:
+
+988538.01ns INFO     cocotb.regression                  *******************************************************************************************************************
+                                                        ** TEST                                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************************************
+                                                        ** test_config_header.test_reset_defaults                      PASS       36720.00           0.31     120065.54  **
+                                                        ** test_config_header.test_header_sizes_and_modes              PASS      134210.00           1.17     114380.02  **
+                                                        ** test_config_header.test_header_with_stalls                  PASS       54730.00           0.46     117872.62  **
+                                                        ** test_config_header.test_canonical_codes_and_replay          PASS      209760.00           2.43      86236.67  **
+                                                        ** test_config_header.test_partial_commit_keeps_other_tables   PASS       36706.00           0.38      97666.17  **
+                                                        ** test_config_header.test_zero_quant_rejected                 PASS      112520.00           1.26      89125.15  **
+                                                        ** test_config_header.test_bad_huffman_rejected                PASS      253536.00           2.51     101114.85  **
+                                                        ** test_config_header.test_valid_boundaries_accepted           PASS       43920.00           0.34     129285.25  **
+                                                        ** test_config_header.test_config_errors                       PASS       29090.00           0.26     111000.53  **
+                                                        ** test_config_header.test_write_while_busy                    PASS       49920.00           0.47     106860.74  **
+                                                        ** test_config_header.test_cfg_ready_only_during_rmw           PASS       27426.00           0.20     137308.33  **
+                                                        *******************************************************************************************************************
+                                                        ** TESTS=11 PASS=11 FAIL=0 SKIP=0                                        988538.01           9.80     100839.71  **
+                                                        *******************************************************************************************************************

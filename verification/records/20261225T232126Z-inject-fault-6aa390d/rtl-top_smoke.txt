@@ -1,0 +1,38 @@
+python3 verification/rtl/run_stage.py top_smoke
+start 2026-12-25T23:31:32Z UTC, end 2026-12-25T23:31:37Z UTC, wall clock 0:05.24
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty)
+ 23:31:32 up 23 days, 17:25,  0 user,  load average: 33.29, 38.74, 42.22
+exit status: 0
+
+per-case lines:
+
+ 60840.00ns INFO     cocotb.jpeg_codec_top              colour 32x16: 706 bytes, 3394 cycles (simulated, in_gap=0.00 out_gap=0.00)
+ 60840.00ns INFO     cocotb.jpeg_codec_top              longest waits: cfg_ready 1, status_idle 2681 cycles
+colour 20x18: 739 bytes, 5889 cycles (simulated, in_gap=0.00 out_gap=0.00)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+grey 16x8: 347 bytes, 655 cycles (simulated, in_gap=0.00 out_gap=0.00)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+colour 32x16: 706 bytes, 3692 cycles (simulated, in_gap=0.30 out_gap=0.50)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+qoi 12x9: 454 bytes, 575 cycles (simulated)
+longest waits: cfg_ready 1, status_idle 2681 cycles
+
+summary:
+
+cfg_host waits: longest {'cfg_ready': 1, 'status_idle': 2681}, counts {'cfg_ready': 30, 'status_idle': 10}
+icarus: 6/6 passed
+
+result table:
+
+303440.01ns INFO     cocotb.regression                  ******************************************************************************************************
+                                                        ** TEST                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************
+                                                        ** test_top_smoke.test_colour_decodes             PASS       60840.00           1.05      58006.09  **
+                                                        ** test_top_smoke.test_colour_padded_size         PASS       85800.00           1.18      72614.16  **
+                                                        ** test_top_smoke.test_grey_decodes               PASS       33460.00           0.31     107660.29  **
+                                                        ** test_top_smoke.test_colour_with_stalls         PASS       63830.00           0.83      76958.06  **
+                                                        ** test_top_smoke.test_qoi_decodes                PASS       32660.00           0.46      71100.51  **
+                                                        ** test_top_smoke.test_reset_reaches_known_idle   PASS       26850.00           0.22     120059.21  **
+                                                        ******************************************************************************************************
+                                                        ** TESTS=6 PASS=6 FAIL=0 SKIP=0                             303440.01           4.06      74794.04  **
+                                                        ******************************************************************************************************

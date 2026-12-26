@@ -1,0 +1,41 @@
+python3 verification/rtl/run_top_smoke_gl.py --inject-fault --test-module test_top_golden --testcase test_colour_golden/case=64
+start 2026-12-25T23:24:11Z UTC, end 2026-12-25T23:25:47Z UTC, wall clock 1:35.53 (compile and run)
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty)
+ 23:24:11 up 23 days, 17:18,  0 user,  load average: 57.03, 55.36, 46.92
+exit status: 1
+
+script output on stderr:
+{
+  "PDK_ROOT": "$PDK_ROOT",
+  "PDK": "gf180mcuD",
+  "OPEN_PDKS_REV": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "library": "gf180mcu_fd_sc_mcu9t5v0",
+  "netlist_sha256": "6c301931ddfb4d5716f0169c3ae7f0986d927b5f75ff732687687eb2fb95efde",
+  "netlist": "flow/netlist/jpeg_codec_top_synth.v",
+  "fault_injected": "every xor2_1 instance in the netlist replaced by or2_1 in a temp copy"
+}
+icarus: 0/1 passed
+
+transcript:
+
+     0.00ns INFO     cocotb.regression                  running test_top_golden.test_colour_golden/case=64 (1/1)
+163870.00ns WARNING  cocotb.regression                  test_top_golden.test_colour_golden/case=64 failed
+                                                        Traceback (most recent call last):
+                                                          File "verification/rtl/test_top_golden.py", line 130, in test_colour_golden
+                                                            await jpeg_case(dut, "colour", *case)
+                                                          File "verification/rtl/test_top_golden.py", line 92, in jpeg_case
+                                                            await host.reset()
+                                                          File "verification/rtl/test_top_smoke.py", line 143, in reset
+                                                            await self.wait_idle()
+                                                          File "verification/rtl/test_top_smoke.py", line 146, in wait_idle
+                                                            n = await cfg_host.wait_idle(self.dut)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "verification/rtl/cfg_host.py", line 53, in wait_idle
+                                                            raise AssertionError("timeout: status_idle did not rise within %d cycles" % cap)
+                                                        AssertionError: timeout: status_idle did not rise within 16384 cycles
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_top_golden.test_colour_golden/case=64   FAIL      163870.00          74.39       2202.75  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                           163870.00          74.40       2202.69  **
+                                                        ****************************************************************************************************

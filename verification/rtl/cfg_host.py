@@ -31,23 +31,45 @@ WIN = {"q0": 0x040, "q1": 0x080, "dc0": 0x100, "ac0": 0x140,
 WIN_LEN = {"q0": 64, "q1": 64, "dc0": 28, "ac0": 178, "dc1": 28, "ac1": 178}
 
 
-async def wait_idle(dut, cap=60000):
-    for _ in range(cap):
+# Bounds, in clock cycles, on the two waits of this driver. Each is well
+# above the longest legitimate wait of the benches (cfg_ready 4 cycles, over
+# the 4 917 writes of test_config_header.py with its memory stalls;
+# status_idle 2 681 cycles, the Annex K reset load) and small enough that a
+# design which never answers fails in about the time a legitimate case takes
+# (#390).
+IDLE_CAP = 16384   # status_idle: the six-table Annex K reset load is about 2700 cycles
+CFG_CAP = 256      # cfg_ready: low only for one table-word read-modify-write
+
+
+async def wait_idle(dut, cap=IDLE_CAP):
+    """Wait for `status_idle`; return the clock edges waited.
+
+    Fails, naming `status_idle`, when it is still low after `cap` edges.
+    """
+    for n in range(cap):
         await RisingEdge(dut.clk)
         if dut.status_idle.value == 1:
-            return
-    raise AssertionError("timeout waiting for idle")
+            return n + 1
+    raise AssertionError("timeout: status_idle did not rise within %d cycles" % cap)
 
 
-async def cfg_write(dut, addr, val):
+async def cfg_write(dut, addr, val, cap=CFG_CAP):
+    """One configuration-port write; return the clock edges `cfg_ready` took.
+
+    Fails, naming `cfg_ready`, when the write is still unaccepted after `cap`
+    edges.
+    """
     dut.cfg_valid.value = 1
     dut.cfg_addr.value = addr
     dut.cfg_wdata.value = val
-    while True:
+    for n in range(cap):
         await RisingEdge(dut.clk)
         if dut.cfg_ready.value == 1:
-            break
+            dut.cfg_valid.value = 0
+            return n + 1
     dut.cfg_valid.value = 0
+    raise AssertionError("timeout: cfg_ready did not rise within %d cycles "
+                         "(write of 0x%02X to 0x%03X)" % (cap, val, addr))
 
 
 async def write_reg16(dut, addr, v):

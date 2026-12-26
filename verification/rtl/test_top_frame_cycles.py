@@ -85,7 +85,7 @@ if HERE not in sys.path:
 import jpeg_golden  # noqa: E402
 from cfg_host import REG_CMD  # noqa: E402
 from test_top_smoke import (  # noqa: E402
-    Host, CAP, colour_stream, decode_jpeg,
+    Host, colour_stream, decode_jpeg, frame_cap,
 )
 from test_top_golden import first_diff, load_image, load_quant  # noqa: E402
 
@@ -158,8 +158,8 @@ class CycleHost(Host):
     """`Host` that timestamps the `out_last` beat and forbids host stalls.
 
     `Host.cycles` is frame start to `status_idle`, a strict superset of the
-    figure spec section 9 asks for: `Host.out_monitor` sets `last_seen` on the
-    `out_last` beat but takes no timestamp, and `run_frame` computes `cycles`
+    figure spec section 9 asks for: `Host.out_monitor` takes no timestamp of the
+    `out_last` beat, and `run_frame` computes `cycles`
     only after `wait_idle()`. Reusing it would report a number slightly larger
     than this record claims - exactly the near-miss spec section 11 warns
     about. So this subclass records the sim time of the `out_last` beat and the
@@ -182,8 +182,6 @@ class CycleHost(Host):
         self.sram_occupancy = None
         self.arb_stalls = None
         self.stage_sample_cycles = None
-        self.sampler_stop = False
-        self.sampler_deadline_ps = None
         self.sampler_first_ps = None
         self.sampler_last_ps = None
 
@@ -196,20 +194,7 @@ class CycleHost(Host):
             if d.out_valid.value == 1 and d.out_ready.value == 1:
                 self.out.append(int(d.out_data.value))
                 if d.out_last.value == 1 and self.beat_ps is None:
-                    self.last_seen = True
-                    # Integer-ps stamp of the `out_last` beat: it derives
-                    # `cycles_to_out_last` (issue #208) and arms the
-                    # sampler's backstop deadline a fraction of one
-                    # clock period past the beat. The sampler's primary stop
-                    # is its own `out_last` handshake check, so this deadline
-                    # only has to let the sampler, resuming on the same
-                    # simulation step as this monitor, still sample the beat
-                    # edge: the deadline test is strict and the next real
-                    # edge is a full period away, so any margin shorter than
-                    # one period is the same program. Integer ps, so no
-                    # float rounding can bite.
                     self.beat_ps = cocotb.utils.get_sim_time()
-                    self.sampler_deadline_ps = self.beat_ps + 3000
 
     async def stage_sampler(self):
         """Classify every boundary handshake once per clock of the frame.
@@ -220,20 +205,10 @@ class CycleHost(Host):
         four buckets sum to the window length and `out.transferred` equals
         the output byte count.
 
-        The stop is deterministic, not racy. This coroutine's primary stop
-        is its own `out_last` handshake check at the bottom of the loop,
-        which breaks on the beat edge itself; the deadline `out_monitor`
-        arms a fraction of one clock period past the beat is only a
-        backstop. The deadline test is strict, and counted edges must be
-        at least 9.5 ns apart, so once the beat edge is counted no later
-        edge can pass the guards before the deadline: the margin exists so
-        that the sampler, resuming on the same simulation step as
-        `out_monitor`, still samples the beat edge. After `run_frame`
-        returns, `frame_cycle_case` asserts that `sampler_last_ps` equals
-        `beat_ps` - the same edge that defined `cycles_to_out_last` - so
-        the window is verified to end at the `out_last` beat.
-        (`cycles_to_out_last` is the same integer-ps interval since
-        issue #208, so the two counts must agree on every row.)
+        Count the accepted `out_last` edge before stopping. If the output
+        monitor timestamps it first, only a strictly later edge is outside
+        the window. `frame_cycle_case` checks both the endpoint and the
+        number of sampled edges against that timestamp.
 
         Two artifacts of a long cocotb session are filtered explicitly,
         both invisible to the DUT (whose cycle counts stay exact):
@@ -272,9 +247,7 @@ class CycleHost(Host):
                 # not see a transition on.
                 self._phantom += 1
                 continue
-            if self.sampler_stop or (
-                    self.sampler_deadline_ps is not None
-                    and now > self.sampler_deadline_ps):
+            if self.beat_ps is not None and now > self.beat_ps:
                 break
             prev_ps = now
             self.sampler_last_ps = now
@@ -298,11 +271,9 @@ class CycleHost(Host):
 
     async def run_frame(self, mode, w, h, stream):
         d = self.dut
-        self.out, self.last_seen = [], False
+        self.out = []
         self.drive_cycles = 0
-        self.sampler_stop = False
         self.beat_ps = None
-        self.sampler_deadline_ps = None
         self.sampler_first_ps = None
         self.sampler_last_ps = None
         await self.configure(mode, w, h)
@@ -310,10 +281,12 @@ class CycleHost(Host):
         assert d.status_error.value == 0, "start raised an error: cause %d" % int(
             d.err_cause.value)
         self.start_ps = cocotb.utils.get_sim_time()
-        cocotb.start_soon(self.stage_sampler())
+        sampler = cocotb.start_soon(self.stage_sampler())
         try:
             i = 0
-            for cyc in range(CAP):
+            last = False
+            cap = frame_cap(len(stream))
+            for cyc in range(cap):
                 feeding = i < len(stream)
                 if feeding:
                     d.pix_valid.value = 1
@@ -323,17 +296,18 @@ class CycleHost(Host):
                 await RisingEdge(d.clk)
                 if d.pix_valid.value == 1 and d.pix_ready.value == 1:
                     i += 1
-                if self.last_seen and i == len(stream):
+                last = last or self.last_beat()
+                if last and i == len(stream):
                     self.drive_cycles = cyc + 1
                     break
             else:
-                raise AssertionError(
-                    "frame did not finish: sent %d of %d pixel bytes, %d output bytes"
-                    % (i, len(stream), len(self.out)))
+                raise self.frame_timeout(cap, last, i, len(stream))
+            d.pix_valid.value = 0
+            # wait_idle yields to the other tasks on the final transfer edge.
+            # The sampler counts that transfer and exits on its own handshake.
+            await self.wait_idle()
         finally:
-            self.sampler_stop = True
-        d.pix_valid.value = 0
-        await self.wait_idle()
+            sampler.cancel()  # also clean up when a bounded wait fails
         self.cycles = (cocotb.utils.get_sim_time() - self.start_ps) // 10_000
         assert d.status_error.value == 0, "frame ended with status_error set"
         return bytes(self.out)

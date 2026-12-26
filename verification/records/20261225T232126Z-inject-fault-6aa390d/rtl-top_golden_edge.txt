@@ -1,0 +1,86 @@
+python3 verification/rtl/run_stage.py top_golden --test-module test_top_golden_edge
+start 2026-12-25T23:36:35Z UTC, end 2026-12-25T23:39:54Z UTC, wall clock 3:18.51
+Icarus Verilog version 14.0 (devel) (s20260301-451-gc9ed76463-dirty); Icarus Verilog runtime version 14.0 (devel) (s20260301-451-gc9ed76463-dirty)
+ 23:36:35 up 23 days, 17:30,  0 user,  load average: 30.45, 35.29, 39.89
+exit status: 0
+
+per-case lines:
+
+mode=colour image=odd_100x60 width=100 height=60 quality=10 stall=none seed=383 bytes=777 golden_bytes=777 sha256=4e1f7b829bae670d8bad9e1ab80ba574758660329c2b320ab4d53ce3d28a2ad8 cycles=35841 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=colour image=odd_100x60 width=100 height=60 quality=50 stall=none seed=383 bytes=1028 golden_bytes=1028 sha256=b89b068ebd652b2df2d189c1215122f02281ee4f27e562cfbd6dbb25e9d0c8c1 cycles=35841 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=colour image=odd_100x60 width=100 height=60 quality=95 stall=none seed=383 bytes=2103 golden_bytes=2103 sha256=f71c9e6245ab5568a2e81c8284f020f6fd5eec7ac551d79f0a22f0ca835152f9 cycles=35844 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=grey image=odd_100x60 width=100 height=60 quality=10 stall=none seed=383 bytes=431 golden_bytes=431 sha256=1470b838b22c7539557c8db630c0569b2d7f48efd36277108643e1546a1a0cd4 cycles=21849 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=grey image=odd_100x60 width=100 height=60 quality=50 stall=none seed=383 bytes=598 golden_bytes=598 sha256=c563895dcba4c6c856d84f3a242e344b7d8c912906e358ef9bb2422a814c675a cycles=21850 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=grey image=odd_100x60 width=100 height=60 quality=95 stall=none seed=383 bytes=1307 golden_bytes=1307 sha256=3c5c46965d7d59a49c5d01e5042d19cbb33ab450e0c19372a620d56f6c28b67f cycles=21863 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=qoi image=odd_100x60 width=100 height=60 quality=None stall=none seed=383 bytes=10364 golden_bytes=10364 sha256=127546d9137257374244a13ce270076807f1da31286bdb367a3fa2004abe516b cycles=24164 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=colour image=noise_max_entropy width=64 height=48 quality=95 stall=none seed=383 bytes=4222 golden_bytes=4222 sha256=37b5b68ac395c2852e34b247c6e1cb3ef7f338393212a4944b229f29749a4818 cycles=15916 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=colour image=noise_max_entropy width=64 height=48 quality=95 stall=in seed=383 bytes=4222 golden_bytes=4222 sha256=37b5b68ac395c2852e34b247c6e1cb3ef7f338393212a4944b229f29749a4818 cycles=16242 in_gap_cycles=3913 out_stall_cycles=0 match=True
+mode=colour image=noise_max_entropy width=64 height=48 quality=95 stall=out seed=383 bytes=4222 golden_bytes=4222 sha256=37b5b68ac395c2852e34b247c6e1cb3ef7f338393212a4944b229f29749a4818 cycles=16251 in_gap_cycles=0 out_stall_cycles=4236 match=True
+mode=colour image=noise_max_entropy width=64 height=48 quality=95 stall=both seed=383 bytes=4222 golden_bytes=4222 sha256=37b5b68ac395c2852e34b247c6e1cb3ef7f338393212a4944b229f29749a4818 cycles=16248 in_gap_cycles=3913 out_stall_cycles=4227 match=True
+mode=colour image=odd_100x60 width=100 height=60 quality=95 stall=none seed=383 bytes=2103 golden_bytes=2103 sha256=f71c9e6245ab5568a2e81c8284f020f6fd5eec7ac551d79f0a22f0ca835152f9 cycles=35844 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=colour image=odd_100x60 width=100 height=60 quality=95 stall=in seed=383 bytes=2103 golden_bytes=2103 sha256=f71c9e6245ab5568a2e81c8284f020f6fd5eec7ac551d79f0a22f0ca835152f9 cycles=36170 in_gap_cycles=9165 out_stall_cycles=0 match=True
+mode=colour image=odd_100x60 width=100 height=60 quality=95 stall=out seed=383 bytes=2103 golden_bytes=2103 sha256=f71c9e6245ab5568a2e81c8284f020f6fd5eec7ac551d79f0a22f0ca835152f9 cycles=36111 in_gap_cycles=0 out_stall_cycles=2136 match=True
+mode=colour image=odd_100x60 width=100 height=60 quality=95 stall=both seed=383 bytes=2103 golden_bytes=2103 sha256=f71c9e6245ab5568a2e81c8284f020f6fd5eec7ac551d79f0a22f0ca835152f9 cycles=36179 in_gap_cycles=9165 out_stall_cycles=2179 match=True
+mode=grey image=noise_max_entropy width=64 height=48 quality=95 stall=none seed=383 bytes=3029 golden_bytes=3029 sha256=a3ce9cee23313cf9c72cdd560e3a5a80a1bd61e3ea39914a10ba4147953da160 cycles=10307 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=grey image=noise_max_entropy width=64 height=48 quality=95 stall=in seed=383 bytes=3029 golden_bytes=3029 sha256=a3ce9cee23313cf9c72cdd560e3a5a80a1bd61e3ea39914a10ba4147953da160 cycles=10326 in_gap_cycles=1359 out_stall_cycles=0 match=True
+mode=grey image=noise_max_entropy width=64 height=48 quality=95 stall=out seed=383 bytes=3029 golden_bytes=3029 sha256=a3ce9cee23313cf9c72cdd560e3a5a80a1bd61e3ea39914a10ba4147953da160 cycles=10576 in_gap_cycles=0 out_stall_cycles=3053 match=True
+mode=grey image=noise_max_entropy width=64 height=48 quality=95 stall=both seed=383 bytes=3029 golden_bytes=3029 sha256=a3ce9cee23313cf9c72cdd560e3a5a80a1bd61e3ea39914a10ba4147953da160 cycles=10576 in_gap_cycles=1336 out_stall_cycles=3036 match=True
+mode=grey image=odd_100x60 width=100 height=60 quality=95 stall=none seed=383 bytes=1307 golden_bytes=1307 sha256=3c5c46965d7d59a49c5d01e5042d19cbb33ab450e0c19372a620d56f6c28b67f cycles=21863 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=grey image=odd_100x60 width=100 height=60 quality=95 stall=in seed=383 bytes=1307 golden_bytes=1307 sha256=3c5c46965d7d59a49c5d01e5042d19cbb33ab450e0c19372a620d56f6c28b67f cycles=21882 in_gap_cycles=2858 out_stall_cycles=0 match=True
+mode=grey image=odd_100x60 width=100 height=60 quality=95 stall=out seed=383 bytes=1307 golden_bytes=1307 sha256=3c5c46965d7d59a49c5d01e5042d19cbb33ab450e0c19372a620d56f6c28b67f cycles=22079 in_gap_cycles=0 out_stall_cycles=1305 match=True
+mode=grey image=odd_100x60 width=100 height=60 quality=95 stall=both seed=383 bytes=1307 golden_bytes=1307 sha256=3c5c46965d7d59a49c5d01e5042d19cbb33ab450e0c19372a620d56f6c28b67f cycles=22078 in_gap_cycles=2917 out_stall_cycles=1295 match=True
+mode=qoi image=noise_max_entropy width=64 height=48 quality=None stall=none seed=383 bytes=12306 golden_bytes=12306 sha256=55b13a487399ff49a0f7e0c5c6e0748d0c318fc904b86144151bdee33371e76e cycles=12431 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=qoi image=noise_max_entropy width=64 height=48 quality=None stall=in seed=383 bytes=12306 golden_bytes=12306 sha256=55b13a487399ff49a0f7e0c5c6e0748d0c318fc904b86144151bdee33371e76e cycles=14300 in_gap_cycles=3895 out_stall_cycles=0 match=True
+mode=qoi image=noise_max_entropy width=64 height=48 quality=None stall=out seed=383 bytes=12306 golden_bytes=12306 sha256=55b13a487399ff49a0f7e0c5c6e0748d0c318fc904b86144151bdee33371e76e cycles=24737 in_gap_cycles=0 out_stall_cycles=12323 match=True
+mode=qoi image=noise_max_entropy width=64 height=48 quality=None stall=both seed=383 bytes=12306 golden_bytes=12306 sha256=55b13a487399ff49a0f7e0c5c6e0748d0c318fc904b86144151bdee33371e76e cycles=24743 in_gap_cycles=3862 out_stall_cycles=12322 match=True
+mode=qoi image=odd_100x60 width=100 height=60 quality=None stall=none seed=383 bytes=10364 golden_bytes=10364 sha256=127546d9137257374244a13ce270076807f1da31286bdb367a3fa2004abe516b cycles=24164 in_gap_cycles=0 out_stall_cycles=0 match=True
+mode=qoi image=odd_100x60 width=100 height=60 quality=None stall=in seed=383 bytes=10364 golden_bytes=10364 sha256=127546d9137257374244a13ce270076807f1da31286bdb367a3fa2004abe516b cycles=27826 in_gap_cycles=7572 out_stall_cycles=0 match=True
+mode=qoi image=odd_100x60 width=100 height=60 quality=None stall=out seed=383 bytes=10364 golden_bytes=10364 sha256=127546d9137257374244a13ce270076807f1da31286bdb367a3fa2004abe516b cycles=26899 in_gap_cycles=0 out_stall_cycles=10406 match=True
+mode=qoi image=odd_100x60 width=100 height=60 quality=None stall=both seed=383 bytes=10364 golden_bytes=10364 sha256=127546d9137257374244a13ce270076807f1da31286bdb367a3fa2004abe516b cycles=29393 in_gap_cycles=7573 out_stall_cycles=10393 match=True
+
+summary:
+
+cfg_host waits: longest {'cfg_ready': 4, 'status_idle': 2681}, counts {'cfg_ready': 3294, 'status_idle': 90}
+icarus: 33/33 passed
+
+result table:
+
+8809530.03ns INFO     cocotb.regression                  *********************************************************************************************************************************
+                                                        ** TEST                                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************************************
+                                                        ** test_top_golden_edge.test_odd_colour_golden/quality=10                    PASS      391160.00          11.94      32768.58  **
+                                                        ** test_top_golden_edge.test_odd_colour_golden/quality=50                    PASS      391170.00           8.08      48383.17  **
+                                                        ** test_top_golden_edge.test_odd_colour_golden/quality=95                    PASS      391200.00          10.81      36198.99  **
+                                                        ** test_top_golden_edge.test_odd_grey_golden/quality=10                      PASS      251250.00           4.97      50601.77  **
+                                                        ** test_top_golden_edge.test_odd_grey_golden/quality=50                      PASS      251260.00           5.20      48297.40  **
+                                                        ** test_top_golden_edge.test_odd_grey_golden/quality=95                      PASS      251390.00           5.25      47928.12  **
+                                                        ** test_top_golden_edge.test_odd_qoi_golden                                  PASS      268550.00           4.29      62561.36  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=colour/image=0/stall=none   PASS      191920.00           5.60      34290.15  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=colour/image=0/stall=in     PASS      195180.00           5.13      38042.42  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=colour/image=0/stall=out    PASS      195270.00           5.34      36586.88  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=colour/image=0/stall=both   PASS      195240.00           5.51      35431.50  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=colour/image=1/stall=none   PASS      391200.00           7.97      49064.70  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=colour/image=1/stall=in     PASS      394460.00           8.38      47073.69  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=colour/image=1/stall=out    PASS      393870.00           8.70      45297.97  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=colour/image=1/stall=both   PASS      394550.00           9.16      43092.30  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=grey/image=0/stall=none     PASS      135830.00           4.49      30220.31  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=grey/image=0/stall=in       PASS      136020.00           4.77      28486.02  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=grey/image=0/stall=out      PASS      138520.00           4.28      32339.51  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=grey/image=0/stall=both     PASS      138520.00           4.25      32620.50  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=grey/image=1/stall=none     PASS      251390.00           7.70      32665.58  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=grey/image=1/stall=in       PASS      251580.00           6.88      36582.46  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=grey/image=1/stall=out      PASS      253550.00           7.05      35948.91  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=grey/image=1/stall=both     PASS      253540.00           7.29      34784.81  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=qoi/image=0/stall=none      PASS      151220.00           2.93      51558.07  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=qoi/image=0/stall=in        PASS      169910.00           2.75      61736.16  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=qoi/image=0/stall=out       PASS      274280.00           3.98      68915.63  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=qoi/image=0/stall=both      PASS      274340.00           3.46      79253.65  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=qoi/image=1/stall=none      PASS      268550.00           3.70      72550.18  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=qoi/image=1/stall=in        PASS      305170.00           4.22      72320.04  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=qoi/image=1/stall=out       PASS      295900.00           4.18      70828.34  **
+                                                        ** test_top_golden_edge.test_stalled_golden/mode=qoi/image=1/stall=both      PASS      320840.00           4.94      64907.25  **
+                                                        ** test_top_golden_edge.test_wrong_padding_is_detected/mode=colour           PASS      391220.00           8.63      45348.97  **
+                                                        ** test_top_golden_edge.test_wrong_padding_is_detected/mode=grey             PASS      251480.00           5.30      47410.53  **
+                                                        *********************************************************************************************************************************
+                                                        ** TESTS=33 PASS=33 FAIL=0 SKIP=0                                                     8809530.03         197.15      44684.54  **
+                                                        *********************************************************************************************************************************
