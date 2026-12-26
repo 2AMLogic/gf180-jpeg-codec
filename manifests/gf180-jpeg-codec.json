@@ -20,7 +20,7 @@
     },
     "9": {
       "file": "manifests/attest/item9.json",
-      "content_hash": "sha256:d37ba789124378e91fbfc78572359766834933a286c3b37a6a12a230a2a882d6"
+      "content_hash": "sha256:023d67a52ab200dfb39c64bd52ca88a718384c95b883bc5cf81bf9568ef02db4"
     },
     "10": {
       "file": "manifests/attest/item10.json",

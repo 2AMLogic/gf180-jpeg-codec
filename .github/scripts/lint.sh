@@ -481,7 +481,25 @@ step "13. Top-level host waits are bounded (issue #390; no cocotb, simulator or 
 # a stub cocotb: each wait (cfg_ready, status_idle, out_last) is bounded, a
 # bound that fires names its signal, and the frame bound stays above every
 # frame in the committed records.
-python3 verification/rtl/test_host_bounds.py || bad "host bounds contract test"
+# Run from the files item 9 ships so a missing measurement or helper fails CI.
+python3 -I - <<'PY' || bad "host bounds contract test from item 9 inventory"
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+inventory = json.loads(Path("manifests/attest/item9.inventory.json").read_text())
+with tempfile.TemporaryDirectory() as tmp:
+    for member in inventory["testbenches"]:
+        relative = Path(member).resolve().relative_to(Path.cwd())
+        target = Path(tmp) / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(member, target)
+    subprocess.run([sys.executable, "-I", "verification/rtl/test_host_bounds.py"],
+                   cwd=tmp, check=True)
+PY
 
 echo
 if [ "$fail" -ne 0 ]; then echo "lint FAILED"; exit 1; fi

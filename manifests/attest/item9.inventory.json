@@ -15,6 +15,7 @@
     "verification/rtl/test_top_golden.py",
     "verification/rtl/test_top_golden_edge.py",
     "verification/rtl/test_host_bounds.py",
+    "verification/records/20261225T1418Z-golden-edge/edge.json",
     "verification/rtl/test_top_smoke.py",
     "verification/rtl/cfg_host.py",
     "verification/rtl/colour_ref.py",
