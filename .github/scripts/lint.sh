@@ -502,25 +502,36 @@ with tempfile.TemporaryDirectory() as tmp:
 PY
 
 step "14. negctl/jc_bitpack_nostuff.v is rtl/jc_bitpack.v plus its one change (issue #396)"
-# The negative-control mutant is the bitpack RTL with line 55, the n_ff
-# byte-stuffing wire, replaced. negative_control.sh compares the two before it
-# runs, but no workflow runs that script, and step 12 only swaps the mutant's
-# path into a sources list, so an RTL edit could leave the copy stale
-# unnoticed. The same comparison, text only, on every lint: needs no klt and
-# no PDK. Line 55 is addressed by number and the replacement copied verbatim
-# because negative_control.sh (hashed in manifests/attest/item9.json) does
-# both: a mutation sitting anywhere else is stale by definition, and an RTL
-# edit that pushes n_ff off line 55 fails here rather than there.
-negctl_fresh() {  # negctl_fresh <rtl> <mutant>: exit 0 iff mutant is rtl with line 55 mutated
-  diff -U0 -L "$1 with line 55 mutated" -L "$2" \
-    <(sed "55s/.*/  wire        n_ff      = 1'b0;/" "$1") "$2"
+# The attested negative_control.sh replaces line 55 by number. Check what
+# that line contains before deriving the expected mutant.
+negctl_fresh() {
+  python3 - "$1" "$2" <<'PY'
+import sys
+from difflib import diff_bytes, unified_diff
+from pathlib import Path
+
+rtl, mutant = map(Path, sys.argv[1:])
+with rtl.open("rb") as source:
+    expected = source.readlines()
+if expected[54:55] != [b"  wire        n_ff      = (nbyte == 8'hFF);\n"]:
+    print(f"{rtl}:55: expected the n_ff byte-stuffing assignment")
+    sys.exit(1)
+expected[54] = b"  wire        n_ff      = 1'b0;\n"
+with mutant.open("rb") as copy:
+    actual = copy.readlines()
+if actual != expected:
+    sys.stdout.buffer.writelines(diff_bytes(
+        unified_diff, expected, actual, bytes(rtl) + b" with line 55 mutated",
+        bytes(mutant), n=0))
+    sys.exit(1)
+PY
 }
 neg_rtl=rtl/jc_bitpack.v
 neg_mut=verification/klt/negctl/jc_bitpack_nostuff.v
 if negctl_fresh "$neg_rtl" "$neg_mut"; then
   echo "$neg_mut: $neg_rtl with line 55 mutated"
 else
-  bad "$neg_mut is not $neg_rtl with line 55 mutated (diff above)"
+  bad "$neg_mut is not $neg_rtl with the n_ff assignment on line 55 disabled"
 fi
 # Negative controls on the check itself: every pair below is stale and must
 # be rejected. Process substitution feeds the edited text, so the committed
@@ -529,6 +540,13 @@ negctl_fresh <(sed '54s/.*/  wire an_rtl_edit_the_copy_lacks;/' "$neg_rtl") "$ne
   && bad "negative control passed: an RTL edit outside line 55 left the copy stale"
 negctl_fresh <(sed '54d' "$neg_rtl") "$neg_mut" > /dev/null \
   && bad "negative control passed: an RTL edit that moves n_ff off line 55 left the copy stale"
+# Move n_ff below a block comment. A blind refresh now changes only the comment.
+shifted_rtl() { sed '54i\
+  /*\
+   * padding\
+   */' "$neg_rtl"; }
+negctl_fresh <(shifted_rtl) <(shifted_rtl | sed "55s/.*/  wire        n_ff      = 1'b0;/") > /dev/null \
+  && bad "negative control passed: a refreshed copy still performs byte stuffing"
 negctl_fresh "$neg_rtl" <(sed '54s/.*/  wire a_second_difference;/' "$neg_mut") > /dev/null \
   && bad "negative control passed: a copy carrying a second difference"
 negctl_fresh "$neg_rtl" "$neg_rtl" > /dev/null \
