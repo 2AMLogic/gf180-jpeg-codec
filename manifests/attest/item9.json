@@ -213,7 +213,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_host_bounds.py",
         "passed": true,
-        "content_hash": "sha256:b845366ceb9e242136f22f3478778cc2c7e0ed09dcf0aa767ee4e6aa612dcbde"
+        "content_hash": "sha256:30c101d73d3d820f2a09cddbbd1d019fc7defd94246c7c5bdc612316297625f9"
       },
       {
         "check": "present",
@@ -234,14 +234,14 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_frame_cycles.py",
         "passed": true,
-        "content_hash": "sha256:036e7957a71f39c1c0f08e834038cd3c848fd3a4449cae1df58b202feae3c10f"
+        "content_hash": "sha256:0ba235641eff3cb270081c8903f794301f85c2c8efda9ebadaf6d5702fc627de"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "verification/rtl/test_top_golden.py",
         "passed": true,
-        "content_hash": "sha256:629f3bea0dae1c0d2eb459b3ddc7f28bfc0e2a94481d87e419708f65c4b23b10"
+        "content_hash": "sha256:0b34891b6aed5e23f6ad7f81219a86727ca38c4594b105b27b749590d35b5c67"
       },
       {
         "check": "present",
@@ -255,7 +255,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_smoke.py",
         "passed": true,
-        "content_hash": "sha256:22d4f19fbbb78abb383512736e1c04945fa4ecb26ff360fe5b288a94922c8273"
+        "content_hash": "sha256:97f77ef6b29172154be4529ce26a029c58ef204c043650a99cc6f7690d0e2503"
       },
       {
         "check": "command",

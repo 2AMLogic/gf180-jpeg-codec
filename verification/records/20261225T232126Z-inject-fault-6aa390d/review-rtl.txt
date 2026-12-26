@@ -1,0 +1,26 @@
+== top_smoke
+                                                        ** TESTS=6 PASS=6 FAIL=0 SKIP=0                             303390.01           4.81      63089.54  **
+cfg_host waits: longest {'cfg_ready': 1, 'status_idle': 2681}, counts {'cfg_ready': 30, 'status_idle': 10}
+icarus: 6/6 passed
+Sat Dec 26 01:25:35 UTC 2026
+== top_golden --test-module test_doctor_stall
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                     96040.00           1.06      90410.26  **
+cfg_host waits: longest {'cfg_ready': 1, 'status_idle': 2681}, counts {'cfg_ready': 6, 'status_idle': 2}
+icarus: 1/1 passed
+Sat Dec 26 01:25:37 UTC 2026
+== top_golden
+                                                        ** TESTS=180 PASS=180 FAIL=0 SKIP=0                     18620650.18         370.77      50221.06  **
+cfg_host waits: longest {'cfg_ready': 4, 'status_idle': 2681}, counts {'cfg_ready': 21720, 'status_idle': 520}
+icarus: 180/180 passed
+Sat Dec 26 01:31:48 UTC 2026
+== top_golden --test-module test_top_golden_edge
+                                                        ** TESTS=33 PASS=33 FAIL=0 SKIP=0                                                     8809200.03         263.06      33487.60  **
+cfg_host waits: longest {'cfg_ready': 4, 'status_idle': 2681}, counts {'cfg_ready': 3294, 'status_idle': 90}
+icarus: 33/33 passed
+Sat Dec 26 01:36:13 UTC 2026
+== config_header
+                                                        ** TESTS=11 PASS=11 FAIL=0 SKIP=0                                        988538.01           6.29     157070.44  **
+cfg_host waits: longest {'cfg_ready': 4, 'status_idle': 2681}, counts {'cfg_ready': 4917, 'status_idle': 97}
+icarus: 11/11 passed
+Sat Dec 26 01:36:22 UTC 2026
+== top_golden --test-module test_top_frame_cycles --testcase test_noise_max_entropy_q95

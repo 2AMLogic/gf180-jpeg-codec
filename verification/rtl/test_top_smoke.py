@@ -16,6 +16,7 @@ whole MCU are padded by edge replication on the host (spec section 2).
 """
 
 import io
+import math
 import random
 import tempfile
 import warnings
@@ -38,15 +39,25 @@ import qoi_ref_dec
 # margin, the grey `odd_100x60` with output stalls
 # (verification/records/20261225T1418Z-golden-edge/edge.json), is 5.0x. The
 # absolute ceiling keeps the bound of the 640 x 480 bench where it was, at
-# 2.7x its longest frame.
+# 2.7x its longest frame. A host that stalls a port on purpose stretches the
+# frame, so the bound, ceiling included, is divided by the fraction of cycles
+# each port is left open. The wait maxima cited here and in cfg_host.py were
+# counted by waits_instrumentation.py and the frames' log lines, both in
+# verification/records/20261225T232126Z-inject-fault-6aa390d/.
 CAP = 4_000_000                 # ceiling on the cycles of one frame, any size
 FRAME_SLACK = 4096              # cycles a frame may take beyond its pixel bytes
 FRAME_CYCLES_PER_BYTE = 16
 
 
-def frame_cap(nbytes):
-    """Cycles a frame of `nbytes` pixel bytes may take to its `out_last` beat."""
-    return min(CAP, FRAME_SLACK + FRAME_CYCLES_PER_BYTE * nbytes)
+def frame_cap(nbytes, in_gap=0.0, out_gap=0.0):
+    """Cycles a frame of `nbytes` pixel bytes may take to its `out_last` beat.
+
+    `in_gap` / `out_gap` are the host's stall probabilities. A gap of 1 never
+    opens the port, so no finite bound fits it and it is refused.
+    """
+    assert 0.0 <= in_gap < 1.0 and 0.0 <= out_gap < 1.0, (in_gap, out_gap)
+    unstalled = min(CAP, FRAME_SLACK + FRAME_CYCLES_PER_BYTE * nbytes)
+    return math.ceil(unstalled / ((1.0 - in_gap) * (1.0 - out_gap)))
 
 
 # ---------------------------------------------------------------- images --
@@ -112,9 +123,7 @@ class Host:
         self.in_gap, self.out_gap = in_gap, out_gap
         self.rng = random.Random(seed)
         self.out = []
-        self.last_seen = False
         self.cycles = 0
-        self.longest = {"cfg_ready": 0, "status_idle": 0}     # longest wait, in cycles
 
     async def out_monitor(self):
         d = self.dut
@@ -123,8 +132,26 @@ class Host:
             await RisingEdge(d.clk)
             if d.out_valid.value == 1 and d.out_ready.value == 1:
                 self.out.append(int(d.out_data.value))
-                if d.out_last.value == 1:
-                    self.last_seen = True
+
+    def last_beat(self):
+        """Is an `out_last` beat accepted on the edge just waited for?
+
+        Read from the ports, not from a flag `out_monitor` sets: which of two
+        coroutines resumes first on an edge is not defined, so a flag can lag
+        by a cycle and report a beat on the last allowed edge as missing.
+        """
+        d = self.dut
+        return d.out_valid.value == 1 and d.out_ready.value == 1 and d.out_last.value == 1
+
+    def frame_timeout(self, cap, last, sent, total):
+        """The failure of a frame that used its `cap` cycles."""
+        waiting = [] if last else ["out_last"]
+        if sent < total:
+            waiting.append("pix_ready")
+        return AssertionError(
+            "frame did not finish within %d cycles: still waiting for %s; "
+            "sent %d of %d pixel bytes, %d output bytes"
+            % (cap, " and ".join(waiting), sent, total, len(self.out)))
 
     async def reset(self):
         d = self.dut
@@ -144,25 +171,24 @@ class Host:
         await self.wait_idle()
 
     async def wait_idle(self):
-        n = await cfg_host.wait_idle(self.dut)
-        self.longest["status_idle"] = max(self.longest["status_idle"], n)
+        await cfg_host.wait_idle(self.dut)
 
     async def cfg_write(self, addr, val):
-        n = await cfg_host.cfg_write(self.dut, addr, val)
-        self.longest["cfg_ready"] = max(self.longest["cfg_ready"], n)
+        await cfg_host.cfg_write(self.dut, addr, val)
 
     async def configure(self, mode, w, h):
         await cfg_host.configure(self.dut, mode, w, h)
 
     async def run_frame(self, mode, w, h, stream):
         d = self.dut
-        self.out, self.last_seen = [], False
+        self.out = []
         await self.configure(mode, w, h)
         await self.cfg_write(cfg_host.REG_CMD, 1)
         assert d.status_error.value == 0, "start raised an error: cause %d" % int(d.err_cause.value)
         start_ps = cocotb.utils.get_sim_time()
         i = 0
-        cap = frame_cap(len(stream))
+        last = False
+        cap = frame_cap(len(stream), self.in_gap, self.out_gap)
         for _ in range(cap):
             if i < len(stream) and self.rng.random() >= self.in_gap:
                 d.pix_valid.value = 1
@@ -172,12 +198,11 @@ class Host:
             await RisingEdge(d.clk)
             if d.pix_valid.value == 1 and d.pix_ready.value == 1:
                 i += 1
-            if self.last_seen and i == len(stream):
+            last = last or self.last_beat()
+            if last and i == len(stream):
                 break
         else:
-            raise AssertionError("frame did not finish: out_last did not come within %d cycles, "
-                                 "sent %d of %d pixel bytes, %d output bytes"
-                                 % (cap, i, len(stream), len(self.out)))
+            raise self.frame_timeout(cap, last, i, len(stream))
         d.pix_valid.value = 0
         await self.wait_idle()
         self.cycles = (cocotb.utils.get_sim_time() - start_ps) // 10_000
@@ -212,8 +237,6 @@ async def jpeg_case(dut, mode_name, w, h, seed, in_gap=0.0, out_gap=0.0):
     want = jpeg_golden.encode(flat, w, h, mode_name, q_luma, q_chroma)
     dut._log.info("%s %dx%d: %d bytes, %d cycles (simulated, in_gap=%.2f out_gap=%.2f)",
                   mode_name, w, h, len(got), host.cycles, in_gap, out_gap)
-    dut._log.info("longest waits: cfg_ready %d, status_idle %d cycles",
-                  host.longest["cfg_ready"], host.longest["status_idle"])
     assert got == want, "bytes differ from the golden encoder at index %d" % next(
         (i for i in range(min(len(got), len(want))) if got[i] != want[i]),
         min(len(got), len(want)))
@@ -247,8 +270,6 @@ async def test_qoi_decodes(dut):
     rgb = img_colour(w, h, 15)
     got = await host.run_frame(2, w, h, rgb)
     dut._log.info("qoi %dx%d: %d bytes, %d cycles (simulated)", w, h, len(got), host.cycles)
-    dut._log.info("longest waits: cfg_ready %d, status_idle %d cycles",
-                  host.longest["cfg_ready"], host.longest["status_idle"])
     with tempfile.TemporaryDirectory() as tmp:
         dec = qoi_ref_dec.QoiRefDec(tmp)      # one compile for the whole test
         assert dec.decode(got, bytes(rgb), w, h) == 0, "qoi.h reference rejected the output"

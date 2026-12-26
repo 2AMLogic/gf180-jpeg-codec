@@ -325,7 +325,7 @@ at 4 000 000 cycles.
 |---|---|---|---|
 | `cfg_ready` (`cfg_host.cfg_write`) | 256 | 4 | 64x |
 | `status_idle` (`cfg_host.wait_idle`) | 16 384 | 2 681 | 6.1x |
-| `out_last` (`Host.run_frame`) | the lesser of 4 000 000 and 4096 + 16 per pixel byte | 22 079 cycles for 6 656 bytes | 5.0x |
+| `out_last` (`Host.run_frame`) | the lesser of 4 000 000 and 4096 + 16 per pixel byte, divided by (1 - `in_gap`)(1 - `out_gap`) | 22 079 cycles for 6 656 bytes | 5.0x or more |
 
 - `cfg_ready` is low only for one table-word read-modify-write; 4 cycles is
   the longest over the 4 917 writes of `config_header` with its memory
@@ -338,6 +338,11 @@ at 4 000 000 cycles.
   bound of 110 592. Only the 128- and 256-byte grey frames take more than
   3.44 cycles per pixel byte, and their fixed cost sits inside the slack.
   The three 640 x 480 rows stay under the unchanged ceiling, at 2.7x.
+
+A host that stalls a port on purpose (`in_gap`, `out_gap`: the probability
+of holding it closed on a cycle) stretches the frame, so the frame bound,
+ceiling included, is scaled by the fraction of cycles each port is left open.
+The margins above are against the unscaled bound.
 
 The bound is in cycles, not wall time, so it holds on any host; a stalled
 frame now ends in about the time a legitimate frame of its size takes. The

@@ -100,8 +100,6 @@ async def jpeg_case(dut, mode_name, name, w, h, quality):
         want = jpeg_golden.encode(grey, w, h, "grey", q_luma, q_chroma)
     dut._log.info("%s %s %dx%d q%d: %d bytes, %d cycles (simulated)",
                   mode_name, name, w, h, quality, len(got), host.cycles)
-    dut._log.info("longest waits: cfg_ready %d, status_idle %d cycles",
-                  host.longest["cfg_ready"], host.longest["status_idle"])
     assert got == want, "%d bytes vs golden %d, first difference at index %d" % (
         len(got), len(want), first_diff(got, want))
 
@@ -114,8 +112,6 @@ async def qoi_case(dut, name, w, h):
     want = qoi_golden.qoi_encode(bytes(rgb), w, h)
     dut._log.info("qoi %s %dx%d: %d bytes, %d cycles (simulated)",
                   name, w, h, len(got), host.cycles)
-    dut._log.info("longest waits: cfg_ready %d, status_idle %d cycles",
-                  host.longest["cfg_ready"], host.longest["status_idle"])
     assert got == want, "%d bytes vs golden %d, first difference at index %d" % (
         len(got), len(want), first_diff(got, want))
 

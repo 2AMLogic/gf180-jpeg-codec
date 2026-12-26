@@ -13,7 +13,9 @@ This file pins that contract with no cocotb, no simulator and no PDK, so CI
 (`.github/scripts/lint.sh`) can run it anywhere. `cocotb` is replaced on
 `sys.modules` by a stub whose `RisingEdge` yields once per clock edge, the
 coroutines are stepped by hand, the design is a plain object whose signals
-hold ints, and the frame bound is checked against the cycle counts of the
+hold ints (the stub is taken off `sys.modules` again after the import, so a
+process that collects this file with real benches keeps its own cocotb), and
+the frame bound is checked against the cycle counts of the
 committed records.
 
     python3 verification/rtl/test_host_bounds.py
@@ -22,6 +24,7 @@ Exit 0 every contract held, 1 otherwise. No test framework: CI has no pytest,
 and lint.sh is already the repo's CI check idiom.
 """
 
+import importlib
 import json
 import sys
 import types
@@ -61,6 +64,8 @@ class Sim:
         utils.get_sim_time = lambda: Sim.edges * 10_000        # a 10 ns cycle, in ps
         cocotb.triggers, cocotb.clock, cocotb.utils = triggers, clock, utils
         cocotb.test = lambda *args, **kwargs: (lambda func: func)
+        cocotb.parametrize = cocotb.test
+        cocotb.start_soon = lambda coro: coro.close()         # no stage sampler here
         for name, mod in (("cocotb", cocotb), ("cocotb.triggers", triggers),
                           ("cocotb.clock", clock), ("cocotb.utils", utils)):
             sys.modules[name] = mod
@@ -146,10 +151,25 @@ def fails(coro, cap, signal):
     assert Sim.edges == cap, f"the wait on {signal} took {Sim.edges} edges, not {cap}"
 
 
-Sim().install()
+# Every module that binds names from cocotb when it is imported.
+STUBBED = ("cocotb", "cocotb.triggers", "cocotb.clock", "cocotb.utils", "cfg_host",
+           "test_top_smoke", "test_top_golden", "test_top_frame_cycles")
 
-import cfg_host  # noqa: E402
-import test_top_smoke  # noqa: E402
+
+def import_against_stub():
+    """The driver modules bound to the stub; `sys.modules` is left as found."""
+    saved = {name: sys.modules.pop(name) for name in STUBBED if name in sys.modules}
+    try:
+        Sim().install()
+        return [importlib.import_module(n)
+                for n in ("cfg_host", "test_top_smoke", "test_top_frame_cycles")]
+    finally:
+        for name in STUBBED:
+            sys.modules.pop(name, None)
+        sys.modules.update(saved)
+
+
+cfg_host, test_top_smoke, test_top_frame_cycles = import_against_stub()
 
 WRITES = 6      # configuration writes before a frame: MODE, WIDTH, HEIGHT, CMD
 
@@ -197,10 +217,6 @@ def test_host_waits_use_the_shared_bounds():
     # longer than cfg_host does (it used to pass the 4 000 000 cycle CAP).
     fails(test_top_smoke.Host(Dut(status_idle=0)).wait_idle(), cfg_host.IDLE_CAP, "status_idle")
     fails(test_top_smoke.Host(Dut(cfg_ready=0)).cfg_write(0, 0), cfg_host.CFG_CAP, "cfg_ready")
-    host = test_top_smoke.Host(Dut(cfg_ready=rises_at(3), status_idle=rises_at(2)))
-    run(host.cfg_write(0, 0))
-    run(host.wait_idle())
-    assert host.longest == {"cfg_ready": 3, "status_idle": 2}, host.longest
 
 
 def test_run_frame_fails_naming_out_last():
@@ -225,7 +241,99 @@ def test_run_frame_passes_when_out_last_comes():
     assert not isinstance(got, AssertionError), str(got)
     assert got == bytes([0x5A] * 7), got                  # the beat, then idle one cycle on
     assert host.cycles == 7, host.cycles
-    assert host.longest == {"cfg_ready": 1, "status_idle": 1}, host.longest
+
+
+def last_beat_on(driver, edge, stream, monitor_first):
+    """A frame of `driver` whose only `out_last` beat is on frame edge `edge`.
+
+    `monitor_first` picks which coroutine resumes first after each edge: the
+    verdict must not depend on it. Returns the bytes or the AssertionError.
+    """
+    at = WRITES + edge
+    dut = Dut(cfg_ready=1, pix_ready=1, out_data=0x5A, status_idle=1,
+              out_valid=lambda: int(Sim.edges == at), out_last=1)
+    host = driver(dut)
+    frame_coro, monitor = host.run_frame(1, 2, 2, stream), host.out_monitor()
+    Sim.edges = 0
+    try:
+        if monitor_first:
+            return drive(monitor, frame_coro)
+        return drive(Swapped(frame_coro, monitor))
+    except AssertionError as exc:
+        return exc
+
+
+class Swapped:
+    """`main` stepped ahead of `helper` on every edge, as one coroutine."""
+
+    def __init__(self, main, helper):
+        self.main, self.helper = main, helper
+
+    def send(self, value):
+        try:
+            self.main.send(value)
+        finally:
+            self.helper.send(value)
+
+    def close(self):
+        self.main.close()
+        self.helper.close()
+
+
+def test_out_last_on_the_last_allowed_edge():
+    stream = bytes(range(4))
+    cap = test_top_smoke.frame_cap(len(stream))
+    for driver in (test_top_smoke.Host, test_top_frame_cycles.CycleHost):
+        for monitor_first in (True, False):
+            where = (driver.__name__, monitor_first)
+            got = last_beat_on(driver, cap, stream, monitor_first)
+            assert got == bytes([0x5A]), (where, str(got))
+            late = last_beat_on(driver, cap + 1, stream, monitor_first)
+            assert isinstance(late, AssertionError), (where, late)
+            assert "waiting for out_last;" in str(late), (where, str(late))
+
+
+def test_timeout_names_what_is_outstanding():
+    # `out_last` came, but the design stopped taking pixels.
+    for driver in (test_top_smoke.Host, test_top_frame_cycles.CycleHost):
+        got = last_beat_on(driver, 1, bytes(range(4)), True)
+        assert not isinstance(got, AssertionError), str(got)
+        dut = Dut(cfg_ready=1, pix_ready=0, out_valid=1, out_last=1)
+        host = driver(dut)
+        try:
+            run(host.out_monitor(), host.run_frame(1, 2, 2, bytes(range(4))))
+        except AssertionError as exc:
+            assert "waiting for pix_ready;" in str(exc), str(exc)
+        else:
+            raise AssertionError("a frame with no pixel accepted ended")
+
+
+def test_stalled_host_gets_a_longer_finite_bound():
+    fc = test_top_smoke.frame_cap
+    base = fc(128)
+    assert fc(128, 0.0, 0.0) == base
+    assert base * 19 < fc(128, out_gap=0.95) <= base * 20 + 1
+    assert fc(128, in_gap=0.5, out_gap=0.5) == base * 4
+    assert fc(10_000_000, out_gap=0.5) == 2 * test_top_smoke.CAP      # ceiling scales too
+    assert fc(128, out_gap=0.95) > 6915     # grey 16 x 8, seed 13: the run that timed out
+    for gaps in ((1.0, 0.0), (0.0, 1.0)):
+        try:
+            fc(128, *gaps)
+        except AssertionError:
+            continue
+        raise AssertionError(f"a port that never opens was given a bound: {gaps}")
+    # A design that never answers a stalling host still fails, at that bound.
+    stream = bytes(range(4))
+    cap = fc(len(stream), 0.3, 0.5)
+    dut = Dut(cfg_ready=1, pix_ready=1, out_valid=1)
+    host = test_top_smoke.Host(dut, in_gap=0.3, out_gap=0.5)
+    try:
+        run(host.out_monitor(), host.run_frame(1, 2, 2, stream))
+    except AssertionError as exc:
+        assert str(cap) in str(exc) and "out_last" in str(exc), str(exc)
+    else:
+        raise AssertionError("a stalled design passed")
+    assert Sim.edges == WRITES + cap, (Sim.edges, cap)
 
 
 def test_frame_cap_is_proportional_up_to_the_ceiling():
@@ -284,6 +392,9 @@ def main():
         test_host_waits_use_the_shared_bounds,
         test_run_frame_fails_naming_out_last,
         test_run_frame_passes_when_out_last_comes,
+        test_out_last_on_the_last_allowed_edge,
+        test_timeout_names_what_is_outstanding,
+        test_stalled_host_gets_a_longer_finite_bound,
         test_frame_cap_is_proportional_up_to_the_ceiling,
         test_frame_cap_covers_every_recorded_frame,
     ]

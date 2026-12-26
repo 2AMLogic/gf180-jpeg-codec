@@ -158,8 +158,8 @@ class CycleHost(Host):
     """`Host` that timestamps the `out_last` beat and forbids host stalls.
 
     `Host.cycles` is frame start to `status_idle`, a strict superset of the
-    figure spec section 9 asks for: `Host.out_monitor` sets `last_seen` on the
-    `out_last` beat but takes no timestamp, and `run_frame` computes `cycles`
+    figure spec section 9 asks for: `Host.out_monitor` takes no timestamp of the
+    `out_last` beat, and `run_frame` computes `cycles`
     only after `wait_idle()`. Reusing it would report a number slightly larger
     than this record claims - exactly the near-miss spec section 11 warns
     about. So this subclass records the sim time of the `out_last` beat and the
@@ -196,7 +196,6 @@ class CycleHost(Host):
             if d.out_valid.value == 1 and d.out_ready.value == 1:
                 self.out.append(int(d.out_data.value))
                 if d.out_last.value == 1 and self.beat_ps is None:
-                    self.last_seen = True
                     # Integer-ps stamp of the `out_last` beat: it derives
                     # `cycles_to_out_last` (issue #208) and arms the
                     # sampler's backstop deadline a fraction of one
@@ -298,7 +297,7 @@ class CycleHost(Host):
 
     async def run_frame(self, mode, w, h, stream):
         d = self.dut
-        self.out, self.last_seen = [], False
+        self.out = []
         self.drive_cycles = 0
         self.sampler_stop = False
         self.beat_ps = None
@@ -313,6 +312,7 @@ class CycleHost(Host):
         cocotb.start_soon(self.stage_sampler())
         try:
             i = 0
+            last = False
             cap = frame_cap(len(stream))
             for cyc in range(cap):
                 feeding = i < len(stream)
@@ -324,14 +324,12 @@ class CycleHost(Host):
                 await RisingEdge(d.clk)
                 if d.pix_valid.value == 1 and d.pix_ready.value == 1:
                     i += 1
-                if self.last_seen and i == len(stream):
+                last = last or self.last_beat()
+                if last and i == len(stream):
                     self.drive_cycles = cyc + 1
                     break
             else:
-                raise AssertionError(
-                    "frame did not finish: out_last did not come within %d cycles, "
-                    "sent %d of %d pixel bytes, %d output bytes"
-                    % (cap, i, len(stream), len(self.out)))
+                raise self.frame_timeout(cap, last, i, len(stream))
         finally:
             self.sampler_stop = True
         d.pix_valid.value = 0

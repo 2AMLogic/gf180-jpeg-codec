@@ -162,3 +162,24 @@ Check for the `0/1 passed` line, not the exit status alone: a missing cocotb
 also exits 1. `--inject-fault` must be run directly, never through
 `--klt-request`; the corrupted netlist lives in a temporary directory.
 
+
+## Addendum 2026-12-26: review changes to the driver
+
+The sections above describe the driver as of the runs they list. Review then
+changed it:
+
+- The frame bound is divided by (1 - `in_gap`)(1 - `out_gap`), so a host that
+  stalls on purpose does not fail a correct frame (grey 16 x 8, seed 13,
+  `out_gap` 0.95 timed out at 6 144 cycles; it now passes at 6 914).
+- Both drivers read the `out_last` handshake from the ports, so a beat on the
+  last allowed edge counts whichever coroutine resumes first.
+- The per-case `longest waits` log lines are removed: they missed the
+  configuration writes made through `cfg_host` directly, and in
+  `rtl-top_golden.txt` read cfg_ready 1 where the longest was 4. The maxima
+  in this record's tables come from `waits_instrumentation.py`.
+
+`review-rtl.txt` is the changed driver under that instrumentation:
+`top_smoke` 6/6, the stalled grey case above 1/1, `top_golden` 180/180, the
+edge suite 33/33 and `config_header` 11/11, longest waits cfg_ready 4 and
+status_idle 2681. The gate-level control was not re-run; the wait it fails on,
+`cfg_host.wait_idle`, is unchanged. The 640 x 480 frame-cycle bench was started on noise_max_entropy q95 and stopped before it finished, for lack of time: the `CycleHost` change is covered by the contract test only.
