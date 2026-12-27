@@ -1,5 +1,0 @@
-BEFORE: rtl/jc_qoi.v at a86ad08 (sha256 0317b035ff61aad5b7b39e7ab0e0c40e2b3c799f5001532467e60074b215fb75), generic netlist sha256 d7364237e86fbb23585d45c3e9d469df94d54db03b70e33f10af43d57befa73c
-python3 verification/rtl/run_generic_gl.py --test-module test_top_golden --testcase test_qoi_golden/case=1  -> exit 1; 2026-12-27 20:00:49Z
-0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
-AssertionError: frame did not finish within 16384 cycles: still waiting for out_last and pix_ready; sent 3 of 768 pixel bytes, 14 output bytes
-** test_top_golden.test_qoi_golden/case=1   FAIL      190740.00          88.65       2151.60  **

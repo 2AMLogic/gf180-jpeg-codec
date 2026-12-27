@@ -1,0 +1,14 @@
+Baseline QOI case 1, four-state generic gates with three SRAM black boxes
+run_generic_gl: Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0); verification/rtl/sim_build/generic/netlist.v sha256 89c7e959138d58d1ab84283d86c7853c34f60e8a29e722ca6e98c62213cec32f
+0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+AssertionError: frame did not finish within 16384 cycles: still waiting for out_last and pix_ready; sent 3 of 768 pixel bytes, 14 output bytes
+** test_top_golden.test_qoi_golden/case=1   FAIL      190740.00          29.79       6402.97  **
+icarus: 0/1 passed
+
+Passive trace of the accepted start on the same baseline netlist
+Before clear: state=0000 idx=xxxxxx S=0 E=0 inverse_product=x hash_disabled=1 D4=x
+After clear: state=0001 idx=0x0000
+
+SRAM guard negative control with the behavioral model included as a design source
+yosys exited 1: ERROR: Assertion failed: selection contains 0 elements instead of the asserted 3: jpeg_codec_top/t:gf180_sram_256x32
+Selection contains:

@@ -8,9 +8,13 @@ open-source cocotb + Icarus, Yosys and OpenROAD flow.
 
 **Status: specification ratified.** The repository includes the software golden
 encoders (`verification/golden/`), encoder RTL (`rtl/jpeg_codec_top.v`) and
-synthesized netlist (`flow/netlist/jpeg_codec_top_synth.v`). On December 25,
-the 180-case byte-exact suite passed on the current RTL (`da3871d`) and, at
-zero delay, on the current netlist (`6aa390d0…`, SHA-256).
+synthesized netlist (`flow/netlist/jpeg_codec_top_synth.v`). On December 27,
+all 180 RTL cases passed after the QOI index reset (#408). The 20 QOI cases
+and two JPEG controls also passed at zero delay on the generic gate mapping
+and the regenerated GF180 netlist (`cb65e6fc…`, SHA-256).
+[QOI reset verification](verification/records/20261227T2048Z-generic-gl-666b440a/README.md).
+On December 25, the full suite passed on RTL (`da3871d`) and on the
+GF180 netlist of that revision (`6aa390d0…`) at zero delay.
 [Gate-level suite](verification/records/20261225T195029Z-golden-gl-6aa390d/README.md) ·
 [RTL suite](verification/records/20261225T203443Z-golden-rtl-da3871d/README.md). Earlier records:
 [RTL suite, November 5](verification/records/top-golden-20261105T050638Z.json) ·
