@@ -120,32 +120,26 @@ the pinned tool loads the macro Liberty (see the tool pin under "Cold start").
 
 Run from the repository root on a host runtime with the pinned PDK, the AWS
 CLI, the `batch-runner-submit` profile and `KLT_BATCH_PROVISION_SCRIPT` set
-to the fleet's `infra/aws/batch-fleet-provision.sh`. Use the 0.10.13 release
-for the route and its rerun. It includes macro Liberty loading during
-post-route STA and supports collecting a batch job from a later session.
+to the fleet's `infra/aws/batch-fleet-provision.sh`. `flow/route-batch.sh` uses
+the 0.10.13 client for submission, status and collection. It checks
+`flow/pdk.env` and passes `--pdk gf180mcuD` explicitly so the job selects the
+codec's metal stack on the worker. The heavy image build pins runner klt
+0.10.9 for the OpenROAD flow and post-route STA. Keep the compatibility
+check enabled. It compares major and minor versions, so it permits this
+patch version difference.
 [Route tool pin](../spec/decision-records/0015-route-tool-pin.md)
 
 ```sh
 set -e
-. flow/pdk.env
 flow/bind-sram.sh --check
 request=flow/place-and-route.json
-route() {
-  uvx --from klayout-tools==0.10.13 klt place-and-route "$request" --backend batch "$@"
-}
-route --wait-for-capacity 600 --submit-only --format json
-manifest="$(dirname "$request")/.klt/place-and-route/par-submit.json"
-route --job-status "$(jq -er '.job_id' "$manifest")" --format json
-route --attach "$manifest" --format json > route-response.json
 ```
 
-Keep the submission manifest for collection. In a later session, load the
-same PDK, request and `route` function and use the saved manifest to attach.
 The `heavy` job requests two OpenROAD threads and 7,200 seconds. The
 600-second wait covers launch capacity. The bound netlist and vendored macro
 views resolve inside the request directory, which klt uploads as a tree.
 If `flow/records/` makes that tree exceed klt's 256 MiB input limit, export
-the committed inputs and set `request` before submitting or rerunning:
+the committed inputs and set `request` before submitting.
 
 ```sh
 bundle=$(mktemp -d)
@@ -153,15 +147,32 @@ git archive HEAD:flow place-and-route.json netlist-pnr macros | tar -x -C "$bund
 request="$bundle/place-and-route.json"
 ```
 
+```sh
+flow/route-batch.sh "$request" --wait-for-capacity 600 --submit-only --format json
+manifest="$(dirname "$request")/.klt/place-and-route/par-submit.json"
+job_id=$(jq -er '.job_id' "$manifest")
+flow/route-batch.sh "$request" --job-status "$job_id" --format json
+flow/route-batch.sh "$request" --attach "$manifest" --format json > route-response.json
+```
+
+Keep the submission manifest and the request tree for collection. To attach
+from a later session, set `request` to the same request and `manifest` to
+the saved manifest before running the attach command.
+
 On success, preserve the response and the routed GDS, DEF, Verilog, SPEF
 and SDF from the request's `.klt/place-and-route/` directory under
-`flow/records/`. Check `power.pdn`, and inspect the nominal SDF for
-clock-to-Q arcs on each of the three SRAMs. Then run the independent
-reproduction check on the same pin:
+`flow/records/`. Record the client and runner versions from
+`environment.remote.client_klt_version` and `environment.remote.runner_klt_version`
+and the OpenROAD version from `engine_version` alongside the fleet job ID
+and wall time. Check `provenance.pdk.name` is `gf180mcuD` and `power.pdn` is
+`true`, then inspect the nominal SDF for clock-to-Q arcs on all three SRAMs.
 
-```sh
-route --wait-for-capacity 600 --check route-response.json --rerun --format json
-```
+**Independent batch rerun is pending on #31.** Client 0.10.13 compares
+`environment.remote.job_id` during `--check route-response.json --rerun`.
+Each submission gets a fresh ID, so even replaying the same worker report
+returns exit 3 for drift. Preserve the original reports and use a released
+client that handles per-job metadata for both the reference run and the
+independent rerun before recording a reproduction pass.
 
 The [December 27 submission](records/20261227T181940Z-batch-submit-ed59aaf/)
 reached upload and stopped before launch on a Codex container without the

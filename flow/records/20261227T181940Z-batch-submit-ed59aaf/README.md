@@ -9,7 +9,7 @@ profile required for upload.
 | Starting revision | `ed59aaf38e1f751e18e6674072c2965f75f5dd2a` plus this change to the request and macro paths |
 | Request SHA-256 | `13b2fd097b90d54ce70bc316d2fbf323a20e1c5d3a70c186feefdbef5068ff04` |
 | Bound netlist SHA-256 | `29816b8200a4361eac9e0cd65cf607bbf6a473e0d8b76366e63a744a1c89e64d` |
-| Client / PDK | klayout-tools 0.10.13, gf180mcuD from `flow/pdk.env` |
+| Client / local PDK | klayout-tools 0.10.13, gf180mcuD from `flow/pdk.env` |
 | Requested work | Full route, 2 OpenROAD threads, 7,200 s job limit, 600 s capacity wait |
 | Client submission attempt ID | `klt-par-c6935a00be1a` |
 | Start / client wall time / exit | 18:19:40 UTC / 9.817 s / 1 |

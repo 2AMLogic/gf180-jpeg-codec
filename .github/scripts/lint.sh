@@ -111,7 +111,7 @@ step "8. run_tb.py contract test (no cocotb or simulator needed)"
 # exit-code contract and executed-test counting without cocotb installed.
 python3 verification/common/test_run_tb.py || bad "run_tb.py contract test"
 
-step "9. flow watchdog bounds every klt call; synthesize.sh's klt version guard (stub-driven, PDK-free; issues #156, #405)"
+step "9. Flow watchdog and tool pins (stub-driven, PDK-free; issues #31, #156, #405)"
 # Every "$KLT" call in the flow wrappers is bounded by flow/klt-watchdog.sh.
 # Driven here with a stub klt that records its pids and hangs (or exits) on
 # command, so no engine, no PDK and no klt install is involved. pdk.env
@@ -141,6 +141,21 @@ else
   wd_dirty_before=$(git status --porcelain -- flow/)
   printf 'open_pdks %s\n' "$(sed -n 's/^export OPEN_PDKS_REV=//p' flow/pdk.env)" \
     > "$wd/pdk/gf180mcuD/SOURCES"
+
+  # The batch job only forwards the CLI's --pdk to the worker. The parent's
+  # PDK environment alone cannot pin the worker's GF180 variant.
+  cat > "$wd/bin/uvx" <<'STUB'
+#!/usr/bin/env bash
+printf '%s\n' "$@"
+STUB
+  chmod +x "$wd/bin/uvx"
+  PATH="$wd/bin:$PATH" PDK_ROOT="$wd/pdk" PDK=gf180mcuA \
+    flow/route-batch.sh "route inputs/place-and-route.json" \
+    --submit-only --format json > "$wd/route-args" || bad "batch route invocation"
+  diff -u <(printf '%s\n' --from klayout-tools==0.10.13 klt place-and-route \
+      "route inputs/place-and-route.json" --submit-only --format json \
+      --backend batch --pdk gf180mcuD) "$wd/route-args" \
+    || bad "batch route must pass the pinned client and explicit GF180 variant"
 
   cat > "$wd/bin/stub" <<'STUB'
 #!/usr/bin/env bash

@@ -1,17 +1,24 @@
-# 0015. Use klayout-tools 0.10.13 for the codec route
+# 0015. Use klayout-tools 0.10.13 as the codec batch client
 
 - **Status**: proposed
 - **Date**: 2026-12-27
 - **Scope**: the place-and-route request, its collection and its reproduction check (#31)
 
-Pin the P&R client to the PyPI release `klayout-tools==0.10.13`. The previous
-cold start pinned a Git commit for SRAM Liberty loading during post-route STA.
-This release includes that change and supports submitting a route on the
-`heavy` fleet, disconnecting and collecting the results by manifest. Keep
-the runner version check enabled and record the actual runner and OpenROAD
-versions with the results.
+Pin the P&R client to the PyPI release `klayout-tools==0.10.13` for
+submission, status and collection by manifest. The `heavy` fleet's image
+build pins klt 0.10.9 to run the OpenROAD flow, including the SRAM Liberty
+load during post-route STA. The runner version check permits patch version
+differences within 0.10. Keep it enabled and record the actual client,
+runner and OpenROAD versions from the collected response.
 [Macro timing support](https://github.com/2AMLogic/klayout-tools/pull/9341)
-and [batch collection](https://github.com/2AMLogic/klayout-tools/pull/9767).
+· [Batch collection](https://github.com/2AMLogic/klayout-tools/pull/9767)
+· [Heavy image pin](https://github.com/2AMLogic/2am/blob/9b1cbc33f0708a65f410cbb221690248e7c7d3ad/infra/aws/batch-image-pins-heavy.env#L26)
+
+The independent batch reproduction check for #31 needs a released client
+whose `--check --rerun` comparison handles per-job metadata. Version
+0.10.13 compares `environment.remote.job_id`, which changes with each
+submission even when the worker reports match.
+[Cold start and rerun status](../../flow/README.md#cold-start)
 
 Synthesis and the T1 grader use the 0.9.2 baseline in
 [decision 0009](0009-klt-pin-and-attest-binding.md). In an isolated test
