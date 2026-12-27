@@ -1,0 +1,27 @@
+# live process monitor, 15 s samples: load average + every yosys/yosys-abc process on the host (all sweeps).
+# Columns: pid ppid pgid stat wchan pcpu etime args. This run's engine has 'issue-165' in its args.
+# (lines matching other tools' 'klt' invocations — batch-fleet launches, other verbs — filtered out; sample headers kept)
+### 2026-12-27T16:33:10Z load average: 29.03, 36.70, 28.86
+ 406240  406169  403048 R    -                     101       00:22 /OpenROAD-flow-scripts/tools/install/yosys/bin/yosys -v 3 -c /home/ubuntu/GitHub/gf180-parasynth/.loom/worktrees/issue-1049/pnr/orfs/
+ 429300  426310  429300 S    sigsuspend            0.0       00:03 timeout 120 yosys -q -s s16.ys
+ 429306  429300  429300 R    -                    89.9       00:03 /home/ubuntu/.cache/yosys-0.67/bin/yosys -q -s s16.ys
+### 2026-12-27T16:33:25Z load average: 31.96, 36.95, 29.07
+ 406240  406169  403048 R    -                     109       00:37 /OpenROAD-flow-scripts/tools/install/yosys/bin/yosys -v 3 -c /home/ubuntu/GitHub/gf180-parasynth/.loom/worktrees/issue-1049/pnr/orfs/
+ 429300  426310  429300 S    sigsuspend            0.0       00:19 timeout 120 yosys -q -s s16.ys
+ 429306  429300  429300 R    -                    82.6       00:19 /home/ubuntu/.cache/yosys-0.67/bin/yosys -q -s s16.ys
+ 435583  434840  434840 Rl   -                    81.3       00:13 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165/flow/netlist/synth_jpeg_co
+### 2026-12-27T16:33:40Z load average: 31.88, 36.66, 29.10
+ 406240  406169  403048 R    -                     106       00:52 /OpenROAD-flow-scripts/tools/install/yosys/bin/yosys -v 3 -c /home/ubuntu/GitHub/gf180-parasynth/.loom/worktrees/issue-1049/pnr/orfs/
+ 429300  426310  429300 S    sigsuspend            0.0       00:34 timeout 120 yosys -q -s s16.ys
+ 429306  429300  429300 R    -                    85.2       00:34 /home/ubuntu/.cache/yosys-0.67/bin/yosys -q -s s16.ys
+ 435583  434840  434840 R    -                    63.1       00:28 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165/flow/netlist/synth_jpeg_co
+### 2026-12-27T16:33:55Z load average: 31.50, 36.35, 29.12
+ 406240  406169  403048 R    -                     104       01:07 /OpenROAD-flow-scripts/tools/install/yosys/bin/yosys -v 3 -c /home/ubuntu/GitHub/gf180-parasynth/.loom/worktrees/issue-1049/pnr/orfs/
+ 429300  426310  429300 S    sigsuspend            0.0       00:49 timeout 120 yosys -q -s s16.ys
+ 429306  429300  429300 R    -                    88.2       00:49 /home/ubuntu/.cache/yosys-0.67/bin/yosys -q -s s16.ys
+ 435583  434840  434840 R    -                    50.1       00:43 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165/flow/netlist/synth_jpeg_co
+### 2026-12-27T16:34:10Z load average: 30.91, 35.97, 29.11
+ 406240  406169  403048 S    -                     102       01:22 /OpenROAD-flow-scripts/tools/install/yosys/bin/yosys -v 3 -c /home/ubuntu/GitHub/gf180-parasynth/.loom/worktrees/issue-1049/pnr/orfs/
+ 429300  426310  429300 S    sigsuspend            0.0       01:04 timeout 120 yosys -q -s s16.ys
+ 429306  429300  429300 R    -                    89.6       01:04 /home/ubuntu/.cache/yosys-0.67/bin/yosys -q -s s16.ys
+ 500443  406240  403048 R    -                     100       00:03 /OpenROAD-flow-scripts/tools/install/yosys/bin/yosys-abc -s

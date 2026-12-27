@@ -1,0 +1,35 @@
+## provision.sh check --section eda (2AMLogic/2am @ f900f37ae), run 2026-12-27T16:28:28Z
+== loom-worker spec check on loom-crew-11 as loom-crew-11
+-- eda
+ok      yosys -> /home/ubuntu/.cache/yosys-0.67/bin/yosys via the #7445 COLUMNS wrapper
+ok      yosys ABC completes with a 49-char TMPDIR (#7289)
+ok      yosys ABC completes under a narrow COLUMNS=20 (#7445)
+ok      yosys-abc -> /home/ubuntu/.cache/yosys-0.67/bin/yosys-abc
+ok      yosys-config -> /home/ubuntu/.cache/yosys-0.67/bin/yosys-config
+ok      verilator -> /home/ubuntu/.cache/verilator-5.050/bin/verilator
+ok      verilator_bin -> /home/ubuntu/.cache/verilator-5.050/bin/verilator_bin
+ok      magic -> /home/ubuntu/.cache/magic-8.3.683/bin/magic
+ok      iverilog -> /home/ubuntu/.cache/icarus-13.0/bin/iverilog
+ok      vvp -> /home/ubuntu/.cache/icarus-13.0/bin/vvp
+ok      eda manifest: /home/ubuntu/.local/share/loom-worker/tool-manifest.json matches the binaries on disk
+== 0 drift item(s)
+exit=0
+
+## tool versions
+klt (host PATH): /home/ubuntu/.local/bin/klt -> klt 0.10.14.dev890+g7f510ae0cc2a
+klt host env klayout: /home/ubuntu/.local/share/loom-worker/klt-envs/20261227T140219Z-7f510ae0cc2a.O48Grp/tools/klayout-tools/bin/python -c 'import klayout.db; print(klayout.db.__version__)' -> 0.30.14
+klt (throwaway venv, tool of record): /tmp/klt-092-venv-issue165/bin/klt -> klt 0.9.2
+klt venv klayout: 0.30.14
+klayout standalone: /usr/bin/klayout -> KLayout 0.30.12
+yosys: /home/ubuntu/.local/bin/yosys -> Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+yosys-abc: /home/ubuntu/.local/bin/yosys-abc
+PDK_ROOT (default): /home/ubuntu/.ciel ; PDK=gf180mcuD ; open_pdks pin f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+SOURCES: open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+ambient TMPDIR: /tmp/loom-nt/3f84648090c7445c (overridden to /tmp per flow/README.md + test plan)
+COLUMNS ambient: <unset>; yosys wrapper pins COLUMNS=1000 (2am#7445)
+nproc: 16
+
+## host load before step 1: 2026-12-27T16:28:47Z
+ 16:28:47 up 1 day,  9:49,  0 user,  load average: 48.26, 42.61, 27.21
+## yosys/abc processes before step 1:
+(end)

@@ -1,0 +1,5 @@
+ M flow/netlist/jpeg_codec_top_stats.json
+ M flow/netlist/jpeg_codec_top_synth.v
+ M flow/netlist/report.json
+ M flow/netlist/synth_jpeg_codec_top.ys
+?? flow/netlist/jpeg_codec_top_pre_map_stats.json

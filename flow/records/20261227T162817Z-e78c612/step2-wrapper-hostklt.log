@@ -1,0 +1,49 @@
+# step2-wrapper-hostklt — full wrapper, repository root /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165
+klt: /home/ubuntu/.local/bin/klt -> klt 0.10.14.dev890+g7f510ae0cc2a
+TMPDIR=/tmp (exported for the wrapper)
+--- git status --porcelain -- flow/netlist (before):
+(end)
+--- sha256sum flow/netlist/jpeg_codec_top_synth.v (before, committed):
+6aa390d0340fb57f977a7a89c1d8508e0e3d087ccd9664c252f6ac4108acb69c  flow/netlist/jpeg_codec_top_synth.v
+--- start: 2026-12-27T16:34:56Z  TMPDIR=/tmp KLT=/home/ubuntu/.local/bin/klt bash flow/synthesize.sh
+netlist in flow/netlist/jpeg_codec_top_synth.v
+--- wrapper exit: 0   end: 2026-12-27T16:35:54Z
+
+=== PRE-CLEANUP (captured immediately after regeneration, before any restore) ===
+--- sha256sum flow/netlist/jpeg_codec_top_synth.v:
+3159ac71a1db17d4589a640aac2b3ad6353501fb424bc3db6f52acff8621627f  flow/netlist/jpeg_codec_top_synth.v
+--- git status --porcelain -- flow/netlist:
+ M flow/netlist/jpeg_codec_top_stats.json
+ M flow/netlist/jpeg_codec_top_synth.v
+ M flow/netlist/report.json
+ M flow/netlist/synth_jpeg_codec_top.ys
+?? flow/netlist/jpeg_codec_top_pre_map_stats.json
+(end — empty above means clean)
+--- git diff --stat -- flow/netlist:
+ flow/netlist/jpeg_codec_top_stats.json |    280 +-
+ flow/netlist/jpeg_codec_top_synth.v    | 591566 ++++++++++++++----------------
+ flow/netlist/report.json               |    309 +-
+ flow/netlist/synth_jpeg_codec_top.ys   |      4 +
+ 4 files changed, 266881 insertions(+), 325278 deletions(-)
+(end — empty above means clean)
+--- ls -la flow/netlist:
+total 10916
+drwxrwxr-x 2 ubuntu ubuntu    4096 Dec 27 16:35 .
+drwxrwxr-x 7 ubuntu ubuntu    4096 Dec 27 16:34 ..
+-rw-rw-r-- 1 ubuntu ubuntu      63 Dec 27 16:34 jpeg_codec_top_abc.constr
+-rw-rw-r-- 1 ubuntu ubuntu  163429 Dec 27 16:35 jpeg_codec_top_abc.log
+-rw-rw-r-- 1 ubuntu ubuntu   37758 Dec 27 16:35 jpeg_codec_top_blackboxes.txt
+-rw-rw-r-- 1 ubuntu ubuntu   37591 Dec 27 16:35 jpeg_codec_top_library_cells.txt
+-rw-rw-r-- 1 ubuntu ubuntu   27391 Dec 27 16:35 jpeg_codec_top_memory_elaborated.json
+-rw-rw-r-- 1 ubuntu ubuntu 1278536 Dec 27 16:35 jpeg_codec_top_memory_evidence.log
+-rw-rw-r-- 1 ubuntu ubuntu    1605 Dec 27 16:35 jpeg_codec_top_memory_evidence.ys
+-rw-rw-r-- 1 ubuntu ubuntu   27849 Dec 27 16:35 jpeg_codec_top_memory_pre_lowering.json
+-rw-rw-r-- 1 ubuntu ubuntu   28927 Dec 27 16:35 jpeg_codec_top_pre_map_stats.json
+-rw-rw-r-- 1 ubuntu ubuntu   63065 Dec 27 16:35 jpeg_codec_top_stats.json
+-rw-rw-r-- 1 ubuntu ubuntu 7165681 Dec 27 16:35 jpeg_codec_top_synth.v
+-rw------- 1 ubuntu ubuntu   18415 Dec 27 16:35 report.json
+-rw-rw-r-- 1 ubuntu ubuntu 2279183 Dec 27 16:35 synth_jpeg_codec_top.run.log
+-rw-rw-r-- 1 ubuntu ubuntu    2619 Dec 27 16:35 synth_jpeg_codec_top.run.ys
+-rw-rw-r-- 1 ubuntu ubuntu    2713 Dec 27 16:35 synth_jpeg_codec_top.ys
+--- watchdog diag files in flow/ (written only on expiry):
+(none)

@@ -1,0 +1,25 @@
+# git diff --stat / --porcelain -- flow/netlist, captured pre-cleanup after the host-klt 0.10.14
+# full-wrapper run (regenerated with KLT unset -> host klt 0.10.14.dev890 on PATH).
+# The full unified diff of flow/netlist/jpeg_codec_top_synth.v (14 MB) is omitted from this record
+# for size: its sha256 is in step2-wrapper-hostklt.precleanup.sha256.txt, and the report.json /
+# synth_jpeg_codec_top.ys / stats.json diffs are preserved in hostklt-0.10.14-fullwrapper/.
+
+# diff headers:
+diff --git a/flow/netlist/jpeg_codec_top_stats.json b/flow/netlist/jpeg_codec_top_stats.json
+diff --git a/flow/netlist/jpeg_codec_top_synth.v b/flow/netlist/jpeg_codec_top_synth.v
+diff --git a/flow/netlist/report.json b/flow/netlist/report.json
+diff --git a/flow/netlist/synth_jpeg_codec_top.ys b/flow/netlist/synth_jpeg_codec_top.ys
+
+# git diff --stat -- flow/netlist  (pre-cleanup) — from step2-wrapper-hostklt.log:
+ flow/netlist/jpeg_codec_top_stats.json |    280 +-
+ flow/netlist/jpeg_codec_top_synth.v    | 591566 ++++++++++++++----------------
+ flow/netlist/report.json               |    309 +-
+ flow/netlist/synth_jpeg_codec_top.ys   |      4 +
+ 4 files changed, 266881 insertions(+), 325278 deletions(-)
+
+# git status --porcelain -- flow/netlist  (pre-cleanup):
+ M flow/netlist/jpeg_codec_top_stats.json
+ M flow/netlist/jpeg_codec_top_synth.v
+ M flow/netlist/report.json
+ M flow/netlist/synth_jpeg_codec_top.ys
+?? flow/netlist/jpeg_codec_top_pre_map_stats.json

@@ -1,0 +1,39 @@
+# Issue #165 evidence — run 2026-12-27T16:28:18Z
+host: loom-crew-11
+worktree HEAD: e78c61278824f063ebfd1545e3d116b8bd590612
+branch: feature/issue-165
+origin/main: e78c61278824f063ebfd1545e3d116b8bd590612
+--- git status --porcelain -- flow/netlist (initial):
+(end — empty above means clean)
+--- git diff --stat -- flow/netlist (initial):
+(end — empty above means clean)
+--- sha256sum flow/netlist/jpeg_codec_top_synth.v (committed):
+6aa390d0340fb57f977a7a89c1d8508e0e3d087ccd9664c252f6ac4108acb69c  flow/netlist/jpeg_codec_top_synth.v
+--- baseline: git show HEAD:flow/netlist/report.json | jq '{netlist_sha256, instance_count, area_um2, provenance}'
+{
+  "netlist_sha256": "6aa390d0340fb57f977a7a89c1d8508e0e3d087ccd9664c252f6ac4108acb69c",
+  "instance_count": 73127,
+  "area_um2": 2337195.5712,
+  "provenance": {
+    "klt_version": "0.9.2",
+    "klt_git_commit": "046ba74652fc096bd97071fc3237f7159dd40183",
+    "klt_reinstall_spec": "klayout-tools==0.9.2",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "gf180mcuD",
+      "source": "PDK_ROOT environment variable",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "deck": {
+      "name": "gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00",
+      "content_hash": "sha256:d83917f827021eadb159f6011905bf20de632533b2953abba89266a88c2b24af",
+      "released": false
+    },
+    "input": {
+      "content_hash": "sha256:44a8cf3280033fed6b226beb3ee7c7205c19d635ebd4fe8747805d21e85fb23d",
+      "role": "source"
+    },
+    "parameters": {},
+    "defines": {}
+  }
+}

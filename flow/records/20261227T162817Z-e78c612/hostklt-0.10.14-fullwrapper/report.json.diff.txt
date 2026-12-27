@@ -1,0 +1,367 @@
+diff --git a/flow/netlist/report.json b/flow/netlist/report.json
+index 8124b91..f164e76 100644
+--- a/flow/netlist/report.json
++++ b/flow/netlist/report.json
+@@ -7,9 +7,270 @@
+   "defines": {},
+   "run_id": "netlist",
+   "status": "ok",
+-  "instance_count": 73127,
+-  "area_um2": 2337195.5712,
++  "instance_count": 59129,
++  "area_um2": 2179163.7504,
+   "sequential_area_um2": 940265.6256,
++  "modules": [
++    {
++      "module": "$paramod\\jc_cc_np\\NN=s32'00000000000000000000000000000011",
++      "instances": 3,
++      "area_um2": 1253.1456,
++      "sequential_area_um2": 0.0,
++      "instance_count": 42
++    },
++    {
++      "module": "$paramod\\jc_cc_np\\NN=s32'00000000000000000000000000000100",
++      "instances": 3,
++      "area_um2": 1670.8608,
++      "sequential_area_um2": 0.0,
++      "instance_count": 56
++    },
++    {
++      "module": "$paramod\\jc_cc_ns\\NN=s32'00000000000000000000000000000011",
++      "instances": 3,
++      "area_um2": 434.6496,
++      "sequential_area_um2": 0.0,
++      "instance_count": 17
++    },
++    {
++      "module": "$paramod\\jc_cc_ns\\NN=s32'00000000000000000000000000000100",
++      "instances": 3,
++      "area_um2": 699.9552,
++      "sequential_area_um2": 0.0,
++      "instance_count": 28
++    },
++    {
++      "module": "$paramod\\jc_sram_arb\\N=s32'00000000000000000000000000000010",
++      "instances": 1,
++      "area_um2": 2641.7664,
++      "sequential_area_um2": 237.0816,
++      "instance_count": 146
++    },
++    {
++      "module": "$paramod\\jc_sram_arb\\N=s32'00000000000000000000000000000011",
++      "instances": 1,
++      "area_um2": 3985.2288,
++      "sequential_area_um2": 316.1088,
++      "instance_count": 200
++    },
++    {
++      "module": "$paramod\\jc_sram_arb\\N=s32'00000000000000000000000000000100",
++      "instances": 1,
++      "area_um2": 6223.392,
++      "sequential_area_um2": 395.136,
++      "instance_count": 272
++    },
++    {
++      "module": "jc_bitpack",
++      "instances": 1,
++      "area_um2": 16889.2416,
++      "sequential_area_um2": 4662.6048,
++      "instance_count": 536
++    },
++    {
++      "module": "jc_cc_add",
++      "instances": 1,
++      "area_um2": 38345.1264,
++      "sequential_area_um2": 0.0,
++      "instance_count": 1288
++    },
++    {
++      "module": "jc_cc_mul_a",
++      "instances": 1,
++      "area_um2": 38706.3936,
++      "sequential_area_um2": 0.0,
++      "instance_count": 2346
++    },
++    {
++      "module": "jc_cc_mul_b",
++      "instances": 1,
++      "area_um2": 103359.1104,
++      "sequential_area_um2": 0.0,
++      "instance_count": 3708
++    },
++    {
++      "module": "jc_cc_mul_c",
++      "instances": 1,
++      "area_um2": 58982.5152,
++      "sequential_area_um2": 0.0,
++      "instance_count": 1962
++    },
++    {
++      "module": "jc_cc_pipe",
++      "instances": 1,
++      "area_um2": 681516.4608,
++      "sequential_area_um2": 284260.8384,
++      "instance_count": 17607
++    },
++    {
++      "module": "jc_cc_rnd",
++      "instances": 1,
++      "area_um2": 304.8192,
++      "sequential_area_um2": 0.0,
++      "instance_count": 9
++    },
++    {
++      "module": "jc_cc_t3a",
++      "instances": 1,
++      "area_um2": 13174.9632,
++      "sequential_area_um2": 0.0,
++      "instance_count": 462
++    },
++    {
++      "module": "jc_cc_t3b",
++      "instances": 1,
++      "area_um2": 3403.8144,
++      "sequential_area_um2": 0.0,
++      "instance_count": 135
++    },
++    {
++      "module": "jc_cc_t4",
++      "instances": 1,
++      "area_um2": 2111.1552,
++      "sequential_area_um2": 0.0,
++      "instance_count": 83
++    },
++    {
++      "module": "jc_cfg_regs",
++      "instances": 1,
++      "area_um2": 11077.92,
++      "sequential_area_um2": 3635.2512,
++      "instance_count": 377
++    },
++    {
++      "module": "jc_dct",
++      "instances": 1,
++      "area_um2": 666633.9456,
++      "sequential_area_um2": 284181.8112,
++      "instance_count": 18488
++    },
++    {
++      "module": "jc_dct1d",
++      "instances": 1,
++      "area_um2": 503874.6048,
++      "sequential_area_um2": 196777.728,
++      "instance_count": 15410
++    },
++    {
++      "module": "jc_downsample",
++      "instances": 1,
++      "area_um2": 816128.0064,
++      "sequential_area_um2": 366607.1808,
++      "instance_count": 20623
++    },
++    {
++      "module": "jc_header_gen",
++      "instances": 1,
++      "area_um2": 28122.3936,
++      "sequential_area_um2": 10826.7264,
++      "instance_count": 820
++    },
++    {
++      "module": "jc_huff",
++      "instances": 1,
++      "area_um2": 42496.8768,
++      "sequential_area_um2": 15094.1952,
++      "instance_count": 1445
++    },
++    {
++      "module": "jc_mb_ctrl",
++      "instances": 1,
++      "area_um2": 15590.9376,
++      "sequential_area_um2": 7981.7472,
++      "instance_count": 375
++    },
++    {
++      "module": "jc_out_mux",
++      "instances": 1,
++      "area_um2": 1718.8416,
++      "sequential_area_um2": 395.136,
++      "instance_count": 57
++    },
++    {
++      "module": "jc_qoi",
++      "instances": 1,
++      "area_um2": 45200.736,
++      "sequential_area_um2": 15489.3312,
++      "instance_count": 1403
++    },
++    {
++      "module": "jc_quant",
++      "instances": 1,
++      "area_um2": 138972.1536,
++      "sequential_area_um2": 52632.1152,
++      "instance_count": 4890
++    },
++    {
++      "module": "jc_quant_clamp",
++      "instances": 1,
++      "area_um2": 987.84,
++      "sequential_area_um2": 0.0,
++      "instance_count": 45
++    },
++    {
++      "module": "jc_quant_mul",
++      "instances": 1,
++      "area_um2": 22531.2192,
++      "sequential_area_um2": 0.0,
++      "instance_count": 901
++    },
++    {
++      "module": "jc_quant_rom_rows",
++      "instances": 1,
++      "area_um2": 7640.2368,
++      "sequential_area_um2": 0.0,
++      "instance_count": 461
++    },
++    {
++      "module": "jc_quant_sum_windows",
++      "instances": 1,
++      "area_um2": 5811.3216,
++      "sequential_area_um2": 0.0,
++      "instance_count": 210
++    },
++    {
++      "module": "jc_sram_wrap",
++      "instances": 3,
++      "area_um2": 383.8464,
++      "sequential_area_um2": 0.0,
++      "instance_count": 35
++    },
++    {
++      "module": "jc_table_load",
++      "instances": 1,
++      "area_um2": 78107.0976,
++      "sequential_area_um2": 23233.9968,
++      "instance_count": 2867
++    },
++    {
++      "module": "jc_table_load_rom",
++      "instances": 1,
++      "area_um2": 12215.3472,
++      "sequential_area_um2": 0.0,
++      "instance_count": 573
++    },
++    {
++      "module": "jc_xpose_rf",
++      "instances": 1,
++      "area_um2": 130304.5632,
++      "sequential_area_um2": 70808.3712,
++      "instance_count": 2297
++    },
++    {
++      "module": "jc_zigzag",
++      "instances": 1,
++      "area_um2": 301034.3616,
++      "sequential_area_um2": 153944.9856,
++      "instance_count": 6319
++    },
++    {
++      "module": "jpeg_codec_top",
++      "instances": 1,
++      "area_um2": 2179163.7504,
++      "sequential_area_um2": 940265.6256,
++      "instance_count": 59129
++    }
++  ],
+   "instance_counts_by_type": {
+     "gf180_sram_256x32": 3,
+     "gf180mcu_fd_sc_mcu9t5v0__and2_1": 1383,
+@@ -65,8 +326,8 @@
+     "gf180mcu_fd_sc_mcu9t5v0__or4_1": 24,
+     "gf180mcu_fd_sc_mcu9t5v0__or4_2": 4,
+     "gf180mcu_fd_sc_mcu9t5v0__or4_4": 1,
+-    "gf180mcu_fd_sc_mcu9t5v0__tieh": 253,
+-    "gf180mcu_fd_sc_mcu9t5v0__tiel": 15589,
++    "gf180mcu_fd_sc_mcu9t5v0__tieh": 17,
++    "gf180mcu_fd_sc_mcu9t5v0__tiel": 1827,
+     "gf180mcu_fd_sc_mcu9t5v0__xnor2_1": 1806,
+     "gf180mcu_fd_sc_mcu9t5v0__xnor2_2": 3,
+     "gf180mcu_fd_sc_mcu9t5v0__xnor2_4": 1,
+@@ -234,7 +495,10 @@
+         "module": "jpeg_codec_top",
+         "critical_path_ps": 3171.51
+       }
+-    ]
++    ],
++    "scope": "region_local",
++    "scope_note": "ABC uses the configured output load in place of actual sink load across region boundaries. Design-wide timing closure requires a separate check even when every region meets the target.",
++    "wire_load_reported": true
+   },
+   "clock_targets": {
+     "clocks": [],
+@@ -278,6 +542,20 @@
+       }
+     ]
+   },
++  "sources_unused": [
++    {
++      "path": "../rtl/colour_convert.v",
++      "scope": "request"
++    },
++    {
++      "path": "../rtl/jc_quant_core.v",
++      "scope": "request"
++    },
++    {
++      "path": "../rtl/jc_quant_recip.v",
++      "scope": "request"
++    }
++  ],
+   "memory_mapping": {
+     "status": "lowered_to_logic",
+     "reason": null,
+@@ -343,7 +621,8 @@
+     "path": "flow/netlist/jpeg_codec_top_synth.v",
+     "scope": "repo"
+   },
+-  "netlist_sha256": "6aa390d0340fb57f977a7a89c1d8508e0e3d087ccd9664c252f6ac4108acb69c",
++  "netlist_sha256": "3159ac71a1db17d4589a640aac2b3ad6353501fb424bc3db6f52acff8621627f",
++  "netlist_sha256_banner_normalised": "1dc98ce75d4a9e14c3a8805a0842a86cd36dd230f7b26854ab447bca45dc48f9",
+   "script_path": {
+     "path": "flow/netlist/synth_jpeg_codec_top.ys",
+     "scope": "repo"
+@@ -353,14 +632,21 @@
+     "scope": "repo"
+   },
+   "provenance": {
+-    "klt_version": "0.9.2",
+-    "klt_git_commit": "046ba74652fc096bd97071fc3237f7159dd40183",
+-    "klt_reinstall_spec": "klayout-tools==0.9.2",
++    "klt_version": "0.10.14.dev890+g7f510ae0cc2a",
++    "klt_git_commit": "7f510ae0cc2a12e3ebf0d8e7bf0e272eac5e2bd1",
++    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@7f510ae0cc2a12e3ebf0d8e7bf0e272eac5e2bd1",
+     "klayout_version": "0.30.14",
+     "pdk": {
+       "name": "gf180mcuD",
+       "source": "PDK_ROOT environment variable",
+-      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
++      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
++      "install": {
++        "sha256": "307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918",
++        "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
++        "via": "artifact-broker",
++        "synced": "2026-12-26T06:20:08Z"
++      },
++      "store_layout": "manager_family"
+     },
+     "deck": {
+       "name": "gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00",
+@@ -368,7 +654,8 @@
+       "released": false
+     },
+     "input": {
+-      "content_hash": "sha256:44a8cf3280033fed6b226beb3ee7c7205c19d635ebd4fe8747805d21e85fb23d",
++      "content_hash": "sha256:ad1e5840b878e65e6e169d39a984f3ef94f6ff75cb85430d72ec496a12d68798",
++      "ordered_content_hash": "sha256:0bc8f1448525d0f2b1e48d0ec5ca25f9ea92ce230ad35989a56a185de211d39b",
+       "role": "source"
+     },
+     "parameters": {},

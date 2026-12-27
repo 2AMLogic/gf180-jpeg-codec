@@ -1,0 +1,15 @@
+# live process monitor, 15 s samples: load average + every yosys/yosys-abc process on the host (all sweeps).
+# Columns: pid ppid pgid stat wchan pcpu etime args. This run's engine has 'issue-165' in its args.
+# (lines matching other tools' 'klt' invocations — batch-fleet launches, other verbs — filtered out; sample headers kept)
+### 2026-12-27T16:31:49Z load average: 34.20, 40.25, 29.23
+ 319712  242629  319712 Rs   -                    95.0       00:08 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /tmp/b11227/repro/.klt/equiv/runs/run-i0av_ep9/equiv_seq_transition.ys
+### 2026-12-27T16:32:04Z load average: 30.23, 39.08, 29.02
+ 319712  242629  319712 Rs   -                    95.2       00:23 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /tmp/b11227/repro/.klt/equiv/runs/run-i0av_ep9/equiv_seq_transition.ys
+ 330360  329564  329564 R    -                    96.6       00:13 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165/flow/.klt/synthesize/run-c
+### 2026-12-27T16:32:19Z load average: 28.16, 38.21, 28.90
+ 319712  242629  319712 Rs   -                    94.8       00:38 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /tmp/b11227/repro/.klt/equiv/runs/run-i0av_ep9/equiv_seq_transition.ys
+ 330360  329564  329564 S    anon_pipe_read       65.1       00:29 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165/flow/.klt/synthesize/run-c
+ 370657  330360  329564 R    -                     100       00:00 /home/ubuntu/.cache/yosys-0.67/bin/yosys-abc -s
+### 2026-12-27T16:32:34Z load average: 26.65, 37.37, 28.77
+ 319712  242629  319712 Rs   -                    95.3       00:53 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /tmp/b11227/repro/.klt/equiv/runs/run-i0av_ep9/equiv_seq_transition.ys
+ 386033  329564  329564 R    -                    97.8       00:01 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165/flow/.klt/synthesize/run-c

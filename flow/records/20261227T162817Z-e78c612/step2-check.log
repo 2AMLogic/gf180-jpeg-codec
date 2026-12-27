@@ -1,0 +1,40 @@
+# wrapper --check on the regenerated output (klt 0.9.2 and host klt 0.10.14), 2026-12-27T16:34:36Z
+--- regenerated report provenance:
+{"klt_version":"0.9.2","klt_git_commit":"046ba74652fc096bd97071fc3237f7159dd40183","klt_reinstall_spec":"klayout-tools==0.9.2","klayout_version":"0.30.14"}
+--- cmp regenerated vs committed report.json:
+identical
+--- cmp regenerated vs committed synth .ys:
+identical
+--- cmp regenerated vs committed stats.json:
+identical
+--- all tracked files in flow/netlist vs HEAD:
+(end — empty means all identical)
+
+=== bash flow/synthesize.sh --check  with KLT=klt 0.9.2 ===
+$ TMPDIR=/tmp KLT=/tmp/klt-092-venv-issue165/bin/klt bash flow/synthesize.sh --check
+report: netlist/report.json
+status: match
+  [OK] provenance.input.content_hash
+  [OK] provenance.deck.content_hash
+  [OK] parameters
+  [OK] defines
+  [OK] netlist_sha256
+exit: 0
+
+=== bash flow/synthesize.sh --check  with host KLT=klt 0.10.14.dev890 (PATH default) ===
+$ TMPDIR=/tmp bash flow/synthesize.sh --check
+report: netlist/report.json
+status: match
+  [OK] provenance.input.content_hash
+  [OK] provenance.deck.content_hash
+  [OK] parameters
+  [OK] defines
+  [OK] synthesis
+  [OK] netlist_sha256
+  [SKIPPED] provenance.input.ordered_content_hash: report records no provenance.input.ordered_content_hash: source bytes were verified, their order was not (predates issue #10945); rerun klt synthesize and commit the new report to pin the order
+exit: 0
+
+--- post-check git status --porcelain -- flow/netlist:
+(end)
+--- watchdog diag files:
+(none)

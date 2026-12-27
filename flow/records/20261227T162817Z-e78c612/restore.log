@@ -1,0 +1,35 @@
+# restore of flow/netlist after the host-klt (0.10.14) full-wrapper run, 2026-12-27T16:37:34Z
+--- before restore: git status --porcelain -- flow/netlist
+ M flow/netlist/jpeg_codec_top_stats.json
+ M flow/netlist/jpeg_codec_top_synth.v
+ M flow/netlist/report.json
+ M flow/netlist/synth_jpeg_codec_top.ys
+?? flow/netlist/jpeg_codec_top_pre_map_stats.json
+--- git clean dry-run (untracked under flow/netlist, incl. ignored):
+Would remove flow/netlist/jpeg_codec_top_abc.log
+Would remove flow/netlist/jpeg_codec_top_memory_evidence.log
+Would remove flow/netlist/jpeg_codec_top_pre_map_stats.json
+Would remove flow/netlist/synth_jpeg_codec_top.run.log
+Would remove flow/netlist/synth_jpeg_codec_top.run.ys
+--- restore: git checkout -- flow/netlist ; git clean -fx -- flow/netlist
+checkout exit=0
+Removing flow/netlist/jpeg_codec_top_abc.log
+Removing flow/netlist/jpeg_codec_top_memory_evidence.log
+Removing flow/netlist/jpeg_codec_top_pre_map_stats.json
+Removing flow/netlist/synth_jpeg_codec_top.run.log
+Removing flow/netlist/synth_jpeg_codec_top.run.ys
+clean exit=0
+--- after restore: git status --porcelain -- flow/netlist
+(end — empty means clean)
+--- after restore: sha256sum flow/netlist/jpeg_codec_top_synth.v
+6aa390d0340fb57f977a7a89c1d8508e0e3d087ccd9664c252f6ac4108acb69c  flow/netlist/jpeg_codec_top_synth.v
+--- cmp vs HEAD report.json:
+identical
+--- cmp vs HEAD netlist:
+identical
+--- flow/.klt scratch (gitignored, from the two --rerun runs):
+23M	flow/.klt
+removed
+--- final git status --porcelain (whole worktree):
+?? flow/records/20261227T162817Z-e78c612/
+(end)
