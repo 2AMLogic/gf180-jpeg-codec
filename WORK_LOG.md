@@ -9,10 +9,27 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-26
+
+- **PR #400**: fix(flow): parse each pre-route STA response once for both reports
+- **PR #399**: refactor(verify): read the gate-level netlist once for library, fault and digest
+- **PR #397**: fix(lint): fail when the jc_bitpack mutant is not the RTL plus its one change
+- **PR #394**: chore(loom): resync installed Loom to v0.20.187
+- **PR #392**: test(top): bound every host wait so the gate-level inject-fault control reaches a verdict (#390)
+- **PR #393**: chore(loom): resync installed Loom to v0.20.186
+- **Issue #398** (closed): Parse each pre-route STA response once for provenance and timing summaries
+- **Issue #395** (closed): Read the gate-level netlist once for library selection, fault injection and hashing
+- **Issue #396** (closed): lint.sh: check that the jc_bitpack mutant is still the RTL plus its one change
+- **Issue #389** (closed): Generate the jc_bitpack negative-control mutant at run time instead of committing a copy of the RTL
+- **Issue #390** (closed): Gate-level --inject-fault (every xor2_1 to or2_1) does not reach a verdict on netlist 6aa390d0
+
 ### 2026-12-25
 
+- **PR #391**: test(top): record the 180-case golden suite on the current netlist and RTL (#382)
+- **PR #387**: chore(loom): resync installed Loom to v0.20.184
 - **PR #386**: test(top): byte-exact golden cases for odd_100x60 and stalled ports
 - **PR #384**: chore(flow): retire the option-C SRAM size-estimate runner
+- **Issue #382** (closed): Re-run the 180-case golden suite on the current synthesized netlist before it is routed
 - **Issue #383** (closed): Add byte-exact golden cases for odd_100x60 and for stalled input and output ports
 - **Issue #380** (closed): Retire the one-off option-C SRAM size-estimate runner (synthesize-optc.sh, sram_stdcell.v); keep its record
 
@@ -299,42 +316,4 @@ Maintained by the Guide triage role.
 ### 2026-10-28
 
 - **PR #77**: flow: add codec place-and-route request, record missing SRAM macro LEF
-
-### 2026-10-27
-
-- **PR #76**: refactor(verification): merge three SRAM test models into one
-- **PR #75**: refactor(verification): replace four cocotb stage wrappers with one table-driven run_stage.py
-- **PR #74**: refactor(rtl): remove unused chroma_downsample module and its unit test
-- **Issue #73** (closed): Remove chroma_downsample: unused by the chip, jc_downsample reimplements it
-- **Issue #68** (closed): Consolidate four near-identical run_*.py cocotb runner wrappers in verification/rtl
-- **Issue #67** (closed): Consolidate three duplicate SRAM test models in verification/rtl
-- **Issue #30** (closed): T1 item 1 (design sources): encoder RTL per spec §2–§8 and its synthesized gate-level netlist
-- **PR #71**: fix: make stage RTL Verilator -Wall clean without changing arithmetic
-- **PR #70**: feat(rtl): integrate jpeg_codec_top with SRAM wrappers, netlist and item-1 attestation
-- **PR #66**: feat(rtl): config, table-load, header and output-mux stage with cocotb bench
-- **PR #63**: feat: add jc_qoi QOI chunk encoder with cocotb bench
-- **Issue #69** (closed): lint: Verilator -Wall fails on main (39 warnings), item-10 attestation no longer reproduces
-- **Issue #48** (closed): Encoder RTL integration: top level, synthesis flow, gate-level netlist and item 1 attestation
-- **Issue #47** (closed): Encoder RTL stage: QOI lossless path (spec §8)
-- **Issue #46** (closed): Encoder RTL stage: configuration, table load/validation and file framing (spec §3, §5–§7)
-- **PR #60**: refactor: run libjpeg cross-check on gen_images.py reference set
-- **PR #58**: feat: add rounding quantizer stage with exhaustive check
-- **PR #57**: feat: add zig-zag, Huffman symbol path and bit packer RTL with cocotb bench
-- **PR #56**: feat: add DCT stage RTL with transpose register file and cocotb test
-- **PR #54**: feat: attest T1 item 9 testbenches via klt signoff --attest
-- **PR #52**: docs: add RTL microarchitecture decision record 0005
-- **PR #51**: feat(rtl): add colour converter and 4:2:0 chroma downsampler (spec §4)
-- **PR #50**: feat: grade T1 item 6 as not_applicable and pin klt 0.8.0
-- **PR #22**: feat(verification): add reference image generator and QOI golden model
-- **Issue #55** (closed): Remove inline image generators from crosscheck_libjpeg.py: use gen_images.py (#17 landed)
-- **Issue #45** (closed): Encoder RTL stage: zig-zag, DC prediction, Huffman coding and bit packer (spec §6)
-- **Issue #44** (closed): Encoder RTL stage: quantizer with exhaustive check (spec §5)
-- **Issue #43** (closed): Encoder RTL stage: 2-D DCT and transpose register file (record 0003)
-- **Issue #42** (closed): Encoder RTL stage: colour conversion and 4:2:0 downsample (spec §4)
-- **Issue #41** (closed): RTL microarchitecture decision record: stage split, pin-level interface, cycle budget
-- **Issue #38** (closed): T1 item 9 (testbenches shipped): item 9 inventory and attestation for the codec testbenches
-- **Issue #35** (closed): T1 item 6 (Monte Carlo): cite spec §11's no-statistical-rows statement as the item 6 not-applicable entry
-- **Issue #17** (closed): Commit the reference image generator and the QOI golden model (spec §8, §11, §12)
-- **PR #49**: feat: attest T1 item 10 via klt signoff --attest, bump klt to 0.8.0
-- **Issue #39** (closed): T1 item 10 (repo hygiene): item 10 inventory and klt signoff --attest envelope
 
