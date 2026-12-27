@@ -36,6 +36,47 @@ stages. Diagnostics from ad-hoc runs land in `flow/klt-watchdog-*.diag.txt`
 (gitignored); runs that write into a record directory keep the diag beside
 that run's other artifacts.
 
+## klt version guard (issue #405)
+
+`synthesize.sh` runs whatever `klt` is on `PATH` (`KLT` names another
+executable), and the host tool moves. On 2026-12-27 a dispatch worker's klt
+`0.10.14.dev890` regenerated `netlist/` from unchanged RTL with 13,998 fewer
+tie cells (59,129 instances instead of 73,127) than the committed baseline
+produced by klt **0.9.2**, the tool of record
+([decision record 0009](../spec/decision-records/0009-klt-pin-and-attest-binding.md)).
+Only the mapping script differs. The cheap `--check` passes under both builds
+because it only re-hashes inputs, so it cannot warn of this; the wrapper
+compares versions itself:
+
+- The pin is `provenance.klt_version` in `netlist/report.json`: the baseline
+  pins whatever produced it, and nothing is hardcoded in the script. It is
+  read from the working tree or, when an earlier run timed out after
+  `rm -rf netlist`, from `HEAD`.
+- Before touching `netlist/`, the regeneration asks `$KLT --version` (through
+  the watchdog, like every other `klt` call). Any other version, or a `$KLT`
+  that does not answer, exits **2** with both versions named, before
+  `rm -rf netlist`: `flow/netlist/` stays exactly as committed.
+- `--check` still runs under any klt and still propagates klt's own exit
+  status; a mismatch is a warning on stderr and nothing more.
+- `KLT_ALLOW_VERSION_MISMATCH=1` lifts the refusal for a deliberate re-pin and
+  says so on stderr. The regenerated report then records the new version,
+  which becomes the pin. A re-pin changes the netlist every downstream flow
+  sees (`bind-sram.sh` → `netlist-pnr/` → place-and-route) and needs a
+  decision record plus a `manifests/` refresh (decision 0009, "Consequences").
+
+Under klt 0.9.2 the regeneration reproduces `flow/netlist/` byte-identically
+(`git status --porcelain -- flow/netlist` empty). To run the pinned release
+where the host `klt` is newer:
+
+```sh
+pip install klayout-tools==0.9.2      # as README.md and manifests/README.md do, or
+printf '#!/bin/sh\nexec uvx --from klayout-tools==0.9.2 klt "$@"\n' > /tmp/klt-0.9.2 && chmod +x /tmp/klt-0.9.2
+KLT=/tmp/klt-0.9.2 TMPDIR=/tmp bash flow/synthesize.sh   # a shim leaves the host tool alone
+```
+
+`sta-preroute.sh` and `smoke/run.sh` also default to the host `klt`; they
+write records, never `netlist/`, and are not guarded.
+
 ## TMPDIR on dispatch hosts (klayout-tools#6076)
 
 On a dispatch host a session inherits a deep per-session temp directory

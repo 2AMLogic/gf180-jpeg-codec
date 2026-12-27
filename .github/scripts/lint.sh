@@ -111,7 +111,7 @@ step "8. run_tb.py contract test (no cocotb or simulator needed)"
 # exit-code contract and executed-test counting without cocotb installed.
 python3 verification/common/test_run_tb.py || bad "run_tb.py contract test"
 
-step "9. flow watchdog bounds every klt call (stub-driven, PDK-free; issue #156)"
+step "9. flow watchdog bounds every klt call; synthesize.sh's klt version guard (stub-driven, PDK-free; issues #156, #405)"
 # Every "$KLT" call in the flow wrappers is bounded by flow/klt-watchdog.sh.
 # Driven here with a stub klt that records its pids and hangs (or exits) on
 # command, so no engine, no PDK and no klt install is involved. pdk.env
@@ -157,10 +157,21 @@ else
 #   pass       exit 0 immediately, creating the request's outputs.dir with a
 #              report.json and a .ys so synthesize.sh's post-processing runs
 #   fail       exit 7 immediately (the watchdog must not mask a real status)
+# `--version` answers like the real tool, `klt <STUB_KLT_VERSION>`: the harness
+# defaults it to the pin the committed report records, so a stub run passes
+# synthesize.sh's klt version guard exactly as a pinned klt would (issue #405);
+# STUB_KLT_VERSION_FAIL=1 makes the probe fail instead.
 # Leader and child pids are appended to KLT_STUB_PIDFILE for the
 # no-surviving-descendant assertions.
 set -u
-case "${1:-}" in --version) exit 0 ;; esac
+case "${1:-}" in --version)
+  if [ "${STUB_KLT_VERSION_FAIL:-}" = 1 ]; then
+    echo "stub version failure" >&2
+    exit 1
+  fi
+  echo "klt ${STUB_KLT_VERSION:?}"
+  exit 0 ;;
+esac
 mode="${STUB_MODE:-hang}"
 if [ "$mode" = pass ]; then
   d=$(jq -r '.outputs.dir // empty' "${2:-}" 2> /dev/null)
@@ -236,6 +247,74 @@ STUB
   # contract protects. Snapshot and restore it around them.
   cp -r flow/netlist "$wd/netlist-backup"
 
+  # klt version guard (issue #405): synthesize.sh regenerates netlist/ only
+  # under the klt that produced the committed report. These cases run while
+  # the committed baseline is still in place, so "intact" is checked against
+  # the snapshot and against git. The stub's version defaults to the pin read
+  # from the report (never hardcoded here either), so every stub run below
+  # that does not override it is the matching-version case.
+  STUB_KLT_VERSION=$(jq -er '.provenance.klt_version' flow/netlist/report.json) \
+    || bad "version guard: flow/netlist/report.json records no provenance.klt_version"
+  export STUB_KLT_VERSION
+  other_klt=0.10.14.dev890+g7f510ae0cc2a
+  wd_intact() {  # wd_intact <label>: netlist/ still equals its snapshot, and git agrees
+    diff -r "$wd/netlist-backup" flow/netlist > "$wd/intact.diff" 2>&1 \
+      || bad "$1: flow/netlist/ was modified or deleted: $(head -n 3 "$wd/intact.diff")"
+    [ -z "$(git status --porcelain -- flow/netlist)" ] \
+      || bad "$1: git sees flow/netlist/ changed: $(git status --porcelain -- flow/netlist | head -n 3)"
+  }
+
+  # Mismatched version: refused with rc=2, both versions and the way to the
+  # pinned release named, and nothing under netlist/ touched (the stub is in
+  # pass mode, so had it been reached it would have rewritten netlist/).
+  STUB_KLT_VERSION=$other_klt wd_run pass "$wd/verbad" bash flow/synthesize.sh
+  grep -qx 'caller-survived rc=2' "$wd/verbad.out" \
+    || bad "version mismatch: expected refusal rc=2 (tail: $(tail -n 1 "$wd/verbad.out"))"
+  grep -qF "klt '$other_klt'" "$wd/verbad.err" \
+    || bad "version mismatch: refusal does not name the klt on hand"
+  grep -qF "klt '$STUB_KLT_VERSION'" "$wd/verbad.err" \
+    || bad "version mismatch: refusal does not name the pinned klt"
+  grep -qF "klayout-tools==$STUB_KLT_VERSION" "$wd/verbad.err" \
+    || bad "version mismatch: refusal does not say how to get the pinned klt"
+  grep -q 'KLT_ALLOW_VERSION_MISMATCH=1' "$wd/verbad.err" \
+    || bad "version mismatch: refusal does not name the override"
+  wd_intact "version mismatch"
+
+  # The pin is read from the report, not hardcoded in the wrapper: with the
+  # report claiming another klt, the really-pinned stub is the one refused.
+  jq --arg v "$other_klt" '.provenance.klt_version = $v' \
+    "$wd/netlist-backup/report.json" > flow/netlist/report.json
+  wd_run pass "$wd/verpin" bash flow/synthesize.sh
+  cp "$wd/netlist-backup/report.json" flow/netlist/report.json
+  grep -qx 'caller-survived rc=2' "$wd/verpin.out" \
+    || bad "version pin source: expected refusal rc=2 against a re-pinned report (tail: $(tail -n 1 "$wd/verpin.out"))"
+  grep -qF "klt '$STUB_KLT_VERSION' is not the klt '$other_klt' that produced" "$wd/verpin.err" \
+    || bad "version pin source: refusal does not name the report's version as the pin"
+  wd_intact "version pin source"
+
+  # A klt that does not answer --version is refused the same way.
+  STUB_KLT_VERSION_FAIL=1 wd_run pass "$wd/verfail" bash flow/synthesize.sh
+  grep -qx 'caller-survived rc=2' "$wd/verfail.out" \
+    || bad "version unreadable: expected refusal rc=2 (tail: $(tail -n 1 "$wd/verfail.out"))"
+  grep -q 'did not report a version' "$wd/verfail.err" \
+    || bad "version unreadable: refusal does not say the klt on hand is the problem"
+  grep -qF "klt '$STUB_KLT_VERSION'" "$wd/verfail.err" \
+    || bad "version unreadable: refusal does not name the pinned klt"
+  wd_intact "version unreadable"
+
+  # --check under a mismatched klt: klt's own status still propagates (the
+  # stub exits 7), the warning names both versions, and nothing is written.
+  STUB_KLT_VERSION=$other_klt wd_run fail "$wd/verchk" bash flow/synthesize.sh --check
+  grep -qx 'caller-survived rc=7' "$wd/verchk.out" \
+    || bad "--check version mismatch: klt's exit status 7 not propagated (tail: $(tail -n 1 "$wd/verchk.out"))"
+  grep -q '^synthesize.sh: warning: ' "$wd/verchk.err" \
+    || bad "--check version mismatch: no warning on stderr"
+  grep -qF "klt '$other_klt'" "$wd/verchk.err" \
+    || bad "--check version mismatch: warning does not name the klt on hand"
+  grep -qF "klt '$STUB_KLT_VERSION'" "$wd/verchk.err" \
+    || bad "--check version mismatch: warning does not name the pinned klt"
+  wd_intact "--check version mismatch"
+
   # --check hang: bounded despite no longer exec'ing; 124; diagnostics that
   # name the stub and its child; the caller (this lint) survived the kill.
   wd_run hang "$wd/chk" bash flow/synthesize.sh --check
@@ -298,7 +377,11 @@ STUB
     || bad "synthesize fail: stub stderr did not reach the caller's stderr via '-'"
 
   # Main path, stub exits 0 fast, well inside the bound: exit 0, no
-  # diagnostics, no watchdog output at all.
+  # diagnostics, no watchdog output at all. The stub's version is the pin, so
+  # this is also the matching-version case: the guard lets a pinned klt
+  # through without a word. netlist/ has been gone since the hang case (the
+  # fail case ran the same way), so here the pin is the committed report at
+  # HEAD: the fallback must be as quiet as the working-tree pin.
   wd_run pass "$wd/mainp" bash flow/synthesize.sh
   grep -qx 'caller-survived rc=0' "$wd/mainp.out" \
     || bad "synthesize pass: healthy stub run did not exit 0 (tail: $(tail -n 1 "$wd/mainp.out"))"
@@ -306,6 +389,25 @@ STUB
     && bad "synthesize pass: healthy run wrote diagnostic files"
   grep -q 'klt-watchdog' "$wd/mainp.err" \
     && bad "synthesize pass: healthy run printed watchdog output"
+  grep -q '^synthesize.sh:' "$wd/mainp.err" \
+    && bad "synthesize pass: the version guard spoke on a matching klt"
+
+  # The override lets the mismatched klt through on purpose and says so:
+  # netlist/ is cleared first, so the stub's pass-mode output can only have
+  # landed there if the regeneration actually ran.
+  rm -rf flow/netlist
+  KLT_ALLOW_VERSION_MISMATCH=1 STUB_KLT_VERSION=$other_klt \
+    wd_run pass "$wd/verover" bash flow/synthesize.sh
+  grep -qx 'caller-survived rc=0' "$wd/verover.out" \
+    || bad "version override: the regeneration did not run (tail: $(tail -n 1 "$wd/verover.out"))"
+  grep -q 'KLT_ALLOW_VERSION_MISMATCH=1' "$wd/verover.err" \
+    || bad "version override: no notice on stderr"
+  grep -qF "klt '$other_klt'" "$wd/verover.err" \
+    || bad "version override: the notice does not name the klt on hand"
+  grep -qF "klt '$STUB_KLT_VERSION'" "$wd/verover.err" \
+    || bad "version override: the notice does not name the pinned klt"
+  [ -f flow/netlist/stub.ys ] \
+    || bad "version override: the stub's regeneration did not reach netlist/"
   rm -rf flow/netlist
   cp -r "$wd/netlist-backup" flow/netlist
 
