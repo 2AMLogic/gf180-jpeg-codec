@@ -1,13 +1,10 @@
-# layout
+# Layout
 
-Physical views and layout evidence, klayout-tools driven.
+The [vendored SRAM views](../flow/macros/gf180-sram/) include the LEF used
+for placement, the GDS used for stream-out and five Liberty timing views.
+They live under `flow/` so the batch route can upload them. The previous
+`layout/macros/gf180-sram/` path links to the same files. Their SHA-256
+hashes are in [the reuse lock](../reuse.lock.json).
 
-- `macros/gf180-sram/` - the vendored `gf180-sram` 256 x 32 1RW macro views
-  this block places (decision record 0004): `sram_256x32.lef` (the abstract
-  `klt place-and-route` reads) and `sram_256x32.gds` (the stream-out merge
-  input). Pinned by sha256 in `reuse.lock.json`; never edited here. The
-  request that places them is `flow/place-and-route.json` (see
-  `flow/README.md`).
-
-No routed GDS of this block is committed yet: T1 item 2 is unmet, and
-`flow/README.md` records why.
+T1 item 2 is unmet. The codec still needs a committed routed GDS.
+[Route request and run history](../flow/README.md)

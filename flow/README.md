@@ -7,7 +7,7 @@ which `bind-sram.sh` derives from the synthesized netlist
 Library `gf180mcu_fd_sc_mcu9t5v0`, corner `tt_025C_3v30` (spec §10), 20 ns clock,
 PDN as in `smoke/place-and-route.json`, and the three `gf180-sram` macros of
 spec §13 declared in `macros[]` against the views vendored under
-`layout/macros/gf180-sram/`. The `smoke/` flow is separate and is not
+`flow/macros/gf180-sram/`. The `smoke/` flow is separate and is not
 evidence about the codec. Item 2 is not met; "Status" below says why.
 
 ## Watchdog (issue #156)
@@ -96,8 +96,8 @@ Remove this section once klayout-tools#6076 is fixed.
 ## Macro timing model (SRAM Liberty)
 
 Each of the three SRAM instances declares
-`macros[].lib.tt_025C_3v30` = `layout/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib`,
-the nominal export corner of this request (`pdk.corner` is `tt_025C_3v30`).
+`macros/gf180-sram/sram_256x32__tt_025C_3v30.lib` relative to the request
+directory. Its `macros[].lib` key matches the export corner, `tt_025C_3v30`.
 Without it OpenSTA treats the macro as an untimed blackbox and the routed
 SDF and slack omit the memory arcs. The other four views the codec's STA
 corners need (`ss_125C_2v97`, `ss_n40C_2v97`, `ff_n40C_3v63`, `ff_125C_3v63`)
@@ -118,31 +118,54 @@ the pinned tool loads the macro Liberty (see the tool pin under "Cold start").
 
 ## Cold start
 
+Run from the repository root on a host runtime with the pinned PDK, the AWS
+CLI, the `batch-runner-submit` profile and `KLT_BATCH_PROVISION_SCRIPT` set
+to the fleet's `infra/aws/batch-fleet-provision.sh`. Use the 0.10.13 release
+for the route and its rerun. It includes macro Liberty loading during
+post-route STA and supports collecting a batch job from a later session.
+[Route tool pin](../spec/decision-records/0015-route-tool-pin.md)
+
 ```sh
+set -e
 . flow/pdk.env
-uvx --from "git+https://github.com/2AMLogic/klayout-tools@3b911230a3f9e12c2629740861bff294c120794c" \
-  klt place-and-route flow/place-and-route.json --format json
+flow/bind-sram.sh --check
+request=flow/place-and-route.json
+route() {
+  uvx --from klayout-tools==0.10.13 klt place-and-route "$request" --backend batch "$@"
+}
+route --wait-for-capacity 600 --submit-only --format json
+manifest="$(dirname "$request")/.klt/place-and-route/par-submit.json"
+route --job-status "$(jq -er '.job_id' "$manifest")" --format json
+route --attach "$manifest" --format json > route-response.json
 ```
 
-Versions 0.9.2 and 0.10.0 of klayout-tools accept the `macros[].lib` map.
-Post-route STA in 0.10.0 loads only the standard-cell Liberty. The pinned
-commit also loads the SRAM Liberty in that session.
-[klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341)
+Keep the submission manifest for collection. In a later session, load the
+same PDK, request and `route` function and use the saved manifest to attach.
+The `heavy` job requests two OpenROAD threads and 7,200 seconds. The
+600-second wait covers launch capacity. The bound netlist and vendored macro
+views resolve inside the request directory, which klt uploads as a tree.
+If `flow/records/` makes that tree exceed klt's 256 MiB input limit, export
+the committed inputs and set `request` before submitting or rerunning:
 
-Run from the repository root on a worker with OpenROAD on `PATH` and enough
-time for detailed routing and extraction. The codec P&R request uses two
-OpenROAD threads and enables `post_route_spef` and `post_route_sdf` at
-`tt_025C_3v30`. A completed run writes its artifacts under
-`flow/.klt/place-and-route/` and reports the timing-file paths in
-`spef_sta.spef_path` and `spef_sta.sdf_path`.
+```sh
+bundle=$(mktemp -d)
+git archive HEAD:flow place-and-route.json netlist-pnr macros | tar -x -C "$bundle"
+request="$bundle/place-and-route.json"
+```
 
-The previous two-hour window expired during detailed routing. Allow a
-second full run for `--check <report> --rerun`. On klt 0.10.0,
-`--backend batch` reads the 600-second capacity wait from the request,
-but its packager rejects the sibling `layout/macros/` inputs before job
-submission (`batch_input_outside_tree`). The upstream issue tracks this
-limitation and records two-thread routing times.
-[klayout-tools#9761](https://github.com/2AMLogic/klayout-tools/issues/9761)
+On success, preserve the response and the routed GDS, DEF, Verilog, SPEF
+and SDF from the request's `.klt/place-and-route/` directory under
+`flow/records/`. Check `power.pdn`, and inspect the nominal SDF for
+clock-to-Q arcs on each of the three SRAMs. Then run the independent
+reproduction check on the same pin:
+
+```sh
+route --wait-for-capacity 600 --check route-response.json --rerun --format json
+```
+
+The [December 27 submission](records/20261227T181940Z-batch-submit-ed59aaf/)
+reached upload and stopped before launch on a Codex container without the
+submit profile. Fleet routing time is still unmeasured.
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -174,7 +197,7 @@ switching to option C would still need a new decision record.
 
 **The runner is retired (#380).** The estimate was a one-off input to decision
 0004's standard-cell fallback, which applied if the macro lacked LEF and
-Liberty views; both are now vendored under `layout/macros/gf180-sram/`. The
+Liberty views; both are now vendored under `flow/macros/gf180-sram/`. The
 runner (`synthesize-optc.sh` and `sram_stdcell.v`) is no longer in the tree,
 and the record is kept as written, including its instructions for re-running
 it. To re-estimate option C against current RTL, restore both files from git
@@ -204,7 +227,7 @@ abstract existed; the next section is the current one.
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `a9c6ebae` and records
-the SHA-256 of all seven views vendored under `layout/macros/gf180-sram/`
+the SHA-256 of all seven views vendored under `flow/macros/gf180-sram/`
 (decision 0004, "Consequences"). The physical views are
 `views/sram_256x32.lef` (`MACRO sram_256x32`, `SIZE 669.33 BY 611.625`,
 109 pins) and `layout/macro/sram_256x32.gds`. The five Liberty views are
