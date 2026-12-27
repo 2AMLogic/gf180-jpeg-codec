@@ -1,0 +1,21 @@
+# live process monitor, 15 s samples: load average + every yosys/yosys-abc process on the host (all sweeps).
+# Columns: pid ppid pgid stat wchan pcpu etime args. This run's engine has 'issue-165' in its args.
+# (lines matching other tools' 'klt' invocations — batch-fleet launches, other verbs — filtered out; sample headers kept)
+### 2026-12-27T16:34:55Z load average: 26.84, 34.29, 28.87
+ 520344  520342  520344 S    sigsuspend            0.0       00:32 timeout 150 yosys -s s16.ys
+ 520356  520344  520344 R    -                    97.3       00:32 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s s16.ys
+### 2026-12-27T16:35:10Z load average: 26.12, 33.74, 28.78
+ 520344  520342  520344 S    sigsuspend            0.0       00:48 timeout 150 yosys -s s16.ys
+ 520356  520344  520344 R    -                    96.0       00:48 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s s16.ys
+ 570836  569437  570836 Rs   -                    93.3       00:12 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165/flow/netlist/synth_jpeg_co
+### 2026-12-27T16:35:25Z load average: 25.27, 33.19, 28.68
+ 570836  569437  570836 Ss   anon_pipe_read       67.9       00:28 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-165/flow/netlist/synth_jpeg_co
+ 603265  570836  570836 R    -                    94.1       00:00 /home/ubuntu/.cache/yosys-0.67/bin/yosys-abc -s
+ 603408  603406  603408 S    sigsuspend            0.0       00:00 timeout 150 yosys -s s24.ys
+ 603410  603408  603408 R    -                     100       00:00 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s s24.ys
+### 2026-12-27T16:35:40Z load average: 27.14, 33.22, 28.76
+ 603408  603406  603408 S    sigsuspend            0.0       00:15 timeout 150 yosys -s s24.ys
+ 603410  603408  603408 R    -                    95.8       00:15 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s s24.ys
+### 2026-12-27T16:35:55Z load average: 25.38, 32.53, 28.61
+ 603408  603406  603408 S    sigsuspend            0.0       00:30 timeout 150 yosys -s s24.ys
+ 603410  603408  603408 R    -                    97.3       00:30 /home/ubuntu/.cache/yosys-0.67/bin/yosys -s s24.ys

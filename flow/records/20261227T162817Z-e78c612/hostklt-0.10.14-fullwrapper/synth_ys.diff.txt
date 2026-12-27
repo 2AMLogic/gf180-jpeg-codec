@@ -1,0 +1,20 @@
+diff --git a/flow/netlist/synth_jpeg_codec_top.ys b/flow/netlist/synth_jpeg_codec_top.ys
+index 6c0fb22..05308f7 100644
+--- a/flow/netlist/synth_jpeg_codec_top.ys
++++ b/flow/netlist/synth_jpeg_codec_top.ys
+@@ -40,11 +40,15 @@ read_verilog rtl/jc_out_mux.v
+ read_verilog rtl/jc_qoi.v
+ read_verilog flow/sram_blackbox.v
+ hierarchy -check -top jpeg_codec_top
++proc
++setattr -set keep 1 w:* a:keep %i %ci1:+[Q] c:* %i
+ synth -top jpeg_codec_top
++tee -q -o flow/netlist/jpeg_codec_top_pre_map_stats.json stat -json -top jpeg_codec_top
+ dfflibmap -liberty $PDK_ROOT/ciel/gf180mcu/versions/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib
+ tee -q -o flow/netlist/jpeg_codec_top_abc.log abc -liberty $PDK_ROOT/ciel/gf180mcu/versions/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib -constr flow/netlist/jpeg_codec_top_abc.constr -D 20000
+ clean
+ setundef -zero
+ hilomap -hicell gf180mcu_fd_sc_mcu9t5v0__tieh Z -locell gf180mcu_fd_sc_mcu9t5v0__tiel ZN
++clean
+ tee -q -o flow/netlist/jpeg_codec_top_stats.json stat -liberty $PDK_ROOT/ciel/gf180mcu/versions/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib -json -top jpeg_codec_top
+ write_verilog -noattr flow/netlist/jpeg_codec_top_synth.v
