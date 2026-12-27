@@ -95,11 +95,19 @@ Remove this section once klayout-tools#6076 is fixed.
 
 ## Macro timing model (SRAM Liberty)
 
-Each of the three SRAM instances declares
-`macros/gf180-sram/sram_256x32__tt_025C_3v30.lib` relative to the request
-directory. Its `macros[].lib` key matches the export corner, `tt_025C_3v30`.
-Without it OpenSTA treats the macro as an untimed blackbox and the routed
-SDF and slack omit the memory arcs. The other four views the codec's STA
+Each of the three SRAM instances binds the nominal export corner
+`tt_025C_3v30` through `macros[].lib` to
+`macros/gf180-sram/sram_256x32__tt_025C_3v30.lib`, relative to the request.
+The earlier view lacked Q output transition tables. Six fleet jobs with
+that view exited `-11` in `place`, consistent with the resizer failure in
+[2AMLogic/klayout-tools#10204](https://github.com/2AMLogic/klayout-tools/issues/10204).
+The current pin includes measured `rise_transition` and `fall_transition`
+tables on the clock-to-Q arc. The upstream one-SRAM wrapper reached `route`
+with `timing_status: constrained` using this view and klt 0.10.9. A full
+codec route and the SRAM arcs in its SDF remain to be verified.
+[gf180-sram wrapper report](https://github.com/2AMLogic/gf180-sram/blob/6727ff0e4d8e65fc68b8f70c29145aa78ce2c01d/views/route/reports/sram_256x32_wrap.place-and-route.json)
+
+The other four views the codec's STA
 corners need (`ss_125C_2v97`, `ss_n40C_2v97`, `ff_n40C_3v63`, `ff_125C_3v63`)
 are vendored alongside it and hashed in `reuse.lock.json`; running the
 five-view STA is #34's job.
@@ -107,14 +115,14 @@ five-view STA is #34's job.
 Read the views for what they are. Per their own header notes they come from
 reduced-array schematic characterization (rows 0, 15 and 41 populated, a
 20 fF stand-in per bit line for the rest, no wire RC, nominal devices), with
-limited conditional timing arcs (CEN/GWEN `when` arcs only for the polarity
-each deck exercised). They omit Q output transition tables, pin
-capacitance, `max_capacitance`, `min_period` and power. Treat SRAM slack as
+limited conditional timing arcs (`CEN`/`GWEN` `when` arcs for the measured
+polarities). The output delays and transitions use a single input slew and
+two output loads. The views omit pin capacitance, `max_capacitance`,
+`min_period` and power. Treat SRAM slack as
 indicative until a layout-extracted characterization replaces them.
 
 SPEF is the routed interconnect parasitics. SDF and `spef_sta` use the
-Liberty arcs that were loaded, so the SRAM clock-to-Q arcs appear only if
-the pinned tool loads the macro Liberty (see the tool pin under "Cold start").
+Liberty arcs loaded for the nominal corner, including the SRAM timing arcs.
 
 ## Cold start
 
@@ -135,11 +143,14 @@ flow/bind-sram.sh --check
 request=flow/place-and-route.json
 ```
 
-The `heavy` job requests two OpenROAD threads and 7,200 seconds. The
+The `heavy` job requests sixteen OpenROAD threads and 7,200 seconds (the
+profile's own ceiling; a larger `job_timeout_s` does not lift it). The
 600-second wait covers launch capacity. The bound netlist and vendored macro
 views resolve inside the request directory, which klt uploads as a tree.
-If `flow/records/` makes that tree exceed klt's 256 MiB input limit, export
-the committed inputs and set `request` before submitting.
+`flow/` in a checkout is over 1 GB, so export the committed inputs and set
+`request` to the copy before submitting. The archive includes the locked
+SRAM views under `macros/`, which the copied request uses for all three
+instances.
 
 ```sh
 bundle=$(mktemp -d)
@@ -167,16 +178,27 @@ and the OpenROAD version from `engine_version` alongside the fleet job ID
 and wall time. Check `provenance.pdk.name` is `gf180mcuD` and `power.pdn` is
 `true`, then inspect the nominal SDF for clock-to-Q arcs on all three SRAMs.
 
-**Independent batch rerun is pending on #31.** Client 0.10.13 compares
-`environment.remote.job_id` during `--check route-response.json --rerun`.
-Each submission gets a fresh ID, so even replaying the same worker report
-returns exit 3 for drift. Preserve the original reports and use a released
-client that handles per-job metadata for both the reference run and the
-independent rerun before recording a reproduction pass.
+**Measured on the fleet, 2026-12-27**
+([record](records/20261227T194625Z-batch-route-a86ad08/)). All six jobs with
+the old Liberty ended in `place` with OpenROAD `-11`. The two 16-thread
+jobs without Liberty hit the 7,200 s heavy ceiling on bound netlist SHA-256
+`29816b82…` (`timeout`, exit 124, 7,208 s and 7,211 s end to end). The only
+timeout attach envelope contains a KLayout DEF layer-mapping warning from
+the GDS merge reader. It gives neither the active operation at timeout nor
+any per-stage duration. The current bound netlist `57dbe8c4…` with the
+measured SRAM Liberty has no fleet runtime measurement yet.
 
-The [December 27 submission](records/20261227T181940Z-batch-submit-ed59aaf/)
+**The independent `--check … --rerun` pass is still open on #31.** Client
+0.10.13 compares `environment.remote.job_id` during
+`--check route-response.json --rerun`. Each submission gets a fresh ID, so
+even replaying the same worker report returns exit 3 for drift. Preserve the
+original reports and use a released client that handles per-job metadata for
+both the reference run and the independent rerun before recording a
+reproduction pass.
+
+The [earlier December 27 submission](records/20261227T181940Z-batch-submit-ed59aaf/)
 reached upload and stopped before launch on a Codex container without the
-submit profile. Fleet routing time is still unmeasured.
+submit profile.
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -236,11 +258,15 @@ abstract existed; the next section is the current one.
 
 ## Status: item 2 is NOT met: macro name bound, but no full route and no envelope yet
 
+The [December 27 fleet record](records/20261227T194625Z-batch-route-a86ad08/)
+covers eight jobs on the earlier netlist and macro pin. Fleet runtime for
+the current netlist with the measured SRAM Liberty is unknown.
+
 `gf180-sram` published the full-macro abstract on 2026-12-06.
-`reuse.lock.json` pins `2AMLogic/gf180-sram` at `a9c6ebae` and records
+`reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records
 the SHA-256 of all seven views vendored under `flow/macros/gf180-sram/`
 (decision 0004, "Consequences"). The physical views are
-`views/sram_256x32.lef` (`MACRO sram_256x32`, `SIZE 669.33 BY 611.625`,
+`views/sram_256x32.lef` (`MACRO sram_256x32`, `SIZE 676.53 BY 611.625`,
 109 pins) and `layout/macro/sram_256x32.gds`. The five Liberty views are
 described under "Macro timing model" above. `place-and-route.json` declares
 the three instances against that LEF/GDS (`cell: sram_256x32`), in a row along the
@@ -286,8 +312,8 @@ exists. `flow/bind-sram.sh --check` exits 0 iff the committed derived netlist
 equals a fresh derivation; lint step 11 (`.github/scripts/lint.sh`) runs
 that check, so CI fails if the synthesized netlist changes without
 re-deriving. `place-and-route.json` now reads the derived
-netlist; RTL, simulation model, the item 1 netlist/report and the vendored
-LEF/GDS are unchanged, so no re-synthesis or attest refresh is involved.
+netlist. The name binding itself requires no re-synthesis or attestation
+refresh.
 The decision was auto-selected under `--yolo`, not a human ruling.
 
 Not done here: the full route (multi-hour), the item 2 envelope and the

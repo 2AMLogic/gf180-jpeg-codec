@@ -1,0 +1,5 @@
+{
+  "command": "place-and-route",
+  "message": "batch job klt-par-51fbb30b16db finished 'failed' (exit 1): the runner's klt reported: openroad 'place' stage exited with code -11: 20# 0x000000000002A1CA in /lib/x86_64-linux-gnu/libc.so.6 21# __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6 22# 0x0000000001FE9A3A in openroad -- openroad invocation: {\"container_id\": null, \"directory\": {\"path\": null, \"scope\": \"external\"}, \"invocation_id\": \"0cda387e9cb24b3d8df3e67757ba8a43\", \"metadata_path\": {\"path\": null, \"scope\": \"external\"}, \"metrics_path\": {\"path\": null, \"scope\": \"external\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": -11, \"script_name\": \"pnr_jpeg_codec_top_place.tcl\", \"script_path\": {\"path\": null, \"scope\": \"external\"}, \"script_sha256\": \"6688af695b8b00b7e8050dd061cb2403d44e241bfa645caa4732b95ff9db2d0d\", \"stderr_path\": {\"path\": null, \"scope\": \"external\"}, \"stdout_path\": {\"path\": null, \"scope\": \"external\"}} (no local fallback: OpenROAD was not run on this host)",
+  "code": "batch_job_failed"
+}

@@ -23,7 +23,7 @@
           "upstream": ".github/scripts/lint.sh",
           "local": ".github/scripts/lint.sh",
           "sha256": "3f9684081e7c7fad72fc3f6e84ca6ec0fb01c1db88fe0495b891ed546976eca1",
-          "local_sha256": "1c3f6be9314c5fa0abce2f8ea27dfec4ede60689e543217d7231b205110b9936",
+          "local_sha256": "b9fe01efb8185cca58db3ffc827becfb81eacebec944890ecd47839ada8a33a8",
           "diverged": "spec/decision-records/0001-harness-divergence.md"
         }
       ]
@@ -43,50 +43,50 @@
     },
     {
       "from": "2AMLogic/gf180-sram",
-      "commit": "a9c6ebae71c7b0b6692d5c48d76848026b107652",
+      "commit": "6727ff0e4d8e65fc68b8f70c29145aa78ce2c01d",
       "mode": "vendored",
       "files": [
         {
           "upstream": "views/sram_256x32.lef",
           "local": "flow/macros/gf180-sram/sram_256x32.lef",
-          "sha256": "795ec4d49e4a212353daefb85189eeae3297e1c9d940dad5a7c44d5af789f110",
-          "local_sha256": "795ec4d49e4a212353daefb85189eeae3297e1c9d940dad5a7c44d5af789f110"
+          "sha256": "c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a",
+          "local_sha256": "c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a"
         },
         {
           "upstream": "layout/macro/sram_256x32.gds",
           "local": "flow/macros/gf180-sram/sram_256x32.gds",
-          "sha256": "6f676f00bea7d557c714a2cf58403ce512060a32fe4e0b88a5346166a3a9657c",
-          "local_sha256": "6f676f00bea7d557c714a2cf58403ce512060a32fe4e0b88a5346166a3a9657c"
+          "sha256": "3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260",
+          "local_sha256": "3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260"
         },
         {
           "upstream": "views/liberty/sram_256x32__ss_125C_2v97.lib",
           "local": "flow/macros/gf180-sram/sram_256x32__ss_125C_2v97.lib",
-          "sha256": "ac8d522866c02bf1a2dd1e7537523036e8c86b8ffbf0988e36c59128e4d51895",
-          "local_sha256": "ac8d522866c02bf1a2dd1e7537523036e8c86b8ffbf0988e36c59128e4d51895"
+          "sha256": "0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168",
+          "local_sha256": "0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168"
         },
         {
           "upstream": "views/liberty/sram_256x32__ss_n40C_2v97.lib",
           "local": "flow/macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib",
-          "sha256": "5111d6400ea75e3657385181171b051079250975a44cc4e12e77ee36947b7c92",
-          "local_sha256": "5111d6400ea75e3657385181171b051079250975a44cc4e12e77ee36947b7c92"
+          "sha256": "9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc",
+          "local_sha256": "9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc"
         },
         {
           "upstream": "views/liberty/sram_256x32__tt_025C_3v30.lib",
           "local": "flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib",
-          "sha256": "383050a22d5ce066b151776cf3ee75a3c98b3f5a96de71827dc2b2e3a0e37c10",
-          "local_sha256": "383050a22d5ce066b151776cf3ee75a3c98b3f5a96de71827dc2b2e3a0e37c10"
+          "sha256": "dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165",
+          "local_sha256": "dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165"
         },
         {
           "upstream": "views/liberty/sram_256x32__ff_n40C_3v63.lib",
           "local": "flow/macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib",
-          "sha256": "32c3bf821ff87bc60cda20a7ecdf626f18adc516b3fd9a86097c94593f8e13c1",
-          "local_sha256": "32c3bf821ff87bc60cda20a7ecdf626f18adc516b3fd9a86097c94593f8e13c1"
+          "sha256": "b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721",
+          "local_sha256": "b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721"
         },
         {
           "upstream": "views/liberty/sram_256x32__ff_125C_3v63.lib",
           "local": "flow/macros/gf180-sram/sram_256x32__ff_125C_3v63.lib",
-          "sha256": "cbcec986c2d68c97d56d9d6187fa463963d51a19debce52b8c663e02d6df7f62",
-          "local_sha256": "cbcec986c2d68c97d56d9d6187fa463963d51a19debce52b8c663e02d6df7f62"
+          "sha256": "7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e",
+          "local_sha256": "7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e"
         }
       ]
     }

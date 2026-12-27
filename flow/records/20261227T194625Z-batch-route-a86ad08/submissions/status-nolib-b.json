@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "job_id": "klt-par-66c7173be8fe",
+  "bucket": "2am-batch-jobs-221082181346",
+  "region": "us-east-1",
+  "job_uri": "s3://2am-batch-jobs-221082181346/jobs/klt-par-66c7173be8fe",
+  "state": "timeout",
+  "terminal": true,
+  "known_state": true,
+  "detail": "job exceeded 7200s",
+  "started_at": "2026-12-27T20:10:53Z",
+  "updated_at": "2026-12-27T22:11:04Z",
+  "elapsed_seconds": 7211,
+  "exit_code": "124",
+  "tool": "openroad",
+  "instance": {
+    "instance_type": "m6i.4xlarge",
+    "region": "us-east-1",
+    "lifecycle": "spot",
+    "spot": true,
+    "concurrency": "8",
+    "physical_cores": "8",
+    "vcpus": "16"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "klt.place_and_route.request/1",
+  "engine": "openroad",
+  "threads": 16,
+  "netlist": "netlist-pnr/jpeg_codec_top_pnr.v",
+  "hdl_toplevel": "jpeg_codec_top",
+  "pdk": {
+    "cell_library": "gf180mcu_fd_sc_mcu9t5v0",
+    "corner": "tt_025C_3v30"
+  },
+  "floorplan": {
+    "method": "utilization",
+    "utilization_pct": 30,
+    "aspect_ratio": 1.0,
+    "core_margin_um": 2.0,
+    "site": "GF018hv5v_green_sc9"
+  },
+  "io": {
+    "layer_h": "Metal3",
+    "layer_v": "Metal4"
+  },
+  "macros": [
+    {
+      "instance": "u_m0/u_macro",
+      "cell": "sram_256x32",
+      "lef": "macros/gf180-sram/sram_256x32.lef",
+      "gds": "macros/gf180-sram/sram_256x32.gds",
+      "lib": {
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+      },
+      "x_um": 20.16,
+      "y_um": 40.32,
+      "orientation": "R0",
+      "halo": 2.0,
+      "keepout": 5.0
+    },
+    {
+      "instance": "u_m1/u_macro",
+      "cell": "sram_256x32",
+      "lef": "macros/gf180-sram/sram_256x32.lef",
+      "gds": "macros/gf180-sram/sram_256x32.gds",
+      "lib": {
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+      },
+      "x_um": 710.08,
+      "y_um": 40.32,
+      "orientation": "R0",
+      "halo": 2.0,
+      "keepout": 5.0
+    },
+    {
+      "instance": "u_m2/u_macro",
+      "cell": "sram_256x32",
+      "lef": "macros/gf180-sram/sram_256x32.lef",
+      "gds": "macros/gf180-sram/sram_256x32.gds",
+      "lib": {
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+      },
+      "x_um": 1400.0,
+      "y_um": 40.32,
+      "orientation": "R0",
+      "halo": 2.0,
+      "keepout": 5.0
+    }
+  ],
+  "power": {
+    "power_net": "VDD",
+    "ground_net": "VSS",
+    "tapcell": {
+      "distance_um": 30
+    },
+    "straps": [
+      {
+        "layer": "Metal1",
+        "width_um": 0.9,
+        "pitch_um": 5.04,
+        "offset_um": 0,
+        "followpins": true
+      },
+      {
+        "layer": "Metal4",
+        "width_um": 4.48,
+        "spacing_um": 0.56,
+        "pitch_um": 44.8,
+        "offset_um": 22.4
+      },
+      {
+        "layer": "Metal5",
+        "width_um": 4.48,
+        "pitch_um": 44.8,
+        "offset_um": 2.24
+      }
+    ],
+    "connects": [
+      {
+        "layers": [
+          "Metal1",
+          "Metal4"
+        ],
+        "max_columns": 5,
+        "ongrid": [
+          "Metal2",
+          "Metal3",
+          "Metal4"
+        ]
+      },
+      {
+        "layers": [
+          "Metal4",
+          "Metal5"
+        ]
+      }
+    ]
+  },
+  "constraints": {
+    "clock_port": "clk",
+    "clock_period_ns": 20.0
+  },
+  "seed": 1,
+  "target_stage": "route",
+  "post_route_spef": true,
+  "post_route_sdf": true,
+  "batch": {
+    "job_timeout_s": 7200,
+    "capacity_wait_s": 600
+  }
+}
