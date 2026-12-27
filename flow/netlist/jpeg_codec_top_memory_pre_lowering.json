@@ -39,7 +39,7 @@
          "num_cells_by_type": {
             "$alu": 22,
             "$and": 17,
-            "$dffe": 11,
+            "$dffe": 10,
             "$eq": 16,
             "$logic_not": 4,
             "$logic_or": 2,
@@ -52,7 +52,7 @@
             "$reduce_and": 14,
             "$reduce_bool": 10,
             "$reduce_or": 2,
-            "$sdffe": 8
+            "$sdffe": 9
          }
       },
       "\\jc_out_mux": {
@@ -901,7 +901,7 @@
             "$and": 832,
             "$bmux": 4,
             "$dff": 19,
-            "$dffe": 396,
+            "$dffe": 395,
             "$eq": 211,
             "$logic_and": 130,
             "$logic_not": 64,
@@ -918,7 +918,7 @@
             "$reduce_or": 100,
             "$sdff": 101,
             "$sdffce": 3,
-            "$sdffe": 136,
+            "$sdffe": 137,
             "$shift": 12,
             "$shiftx": 6,
             "$shl": 7,
