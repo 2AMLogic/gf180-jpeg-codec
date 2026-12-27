@@ -195,7 +195,7 @@ startup X (#277: the status pins go unknown at 3.78 us, before any host
 write) was traced to registers of `jc_table_load` outside the synchronous
 reset; the fix resets them, and the smoke bench's
 `test_reset_reaches_known_idle` now fails in seconds at gate level if a
-netlist regresses that way. The current netlist (`6aa390d0…`) includes
+netlist regresses that way. The December 25 netlist (`6aa390d0…`) includes
 the depth-13 DCT. It reached known idle at 26.84 µs and matched all 787
 golden JPEG bytes in colour case 47. [Gate and RTL results](records/20261126T0320Z-reset-gl-6aa390d/README.md).
 On December 25, 2026, all 180 golden cases passed on it at zero delay with the
@@ -311,6 +311,25 @@ to the DCT datapath
 end and fails on the bytes, in about a minute. A scope the case's mode does
 not use leaves that case passing, so a scoped control is valid only for a
 case that exercises the module.
+
+### Generic-gate run (issue #408)
+
+`verification/rtl/run_generic_gl.py` uses Yosys and the issue #408 deck to
+map the top-level design to generic gates, with unmapped flip-flops. It
+synthesizes the `run_stage.py` sources directly under `rtl/` and checks
+that all three SRAM black boxes survive mapping. The netlist is written to
+`verification/rtl/sim_build/generic/`. At simulation time, `run_tb.py`
+binds those instances to `sram_macro_model.v`. The runner needs Yosys,
+cocotb and a simulator. Use the default Icarus for four-state values.
+The Yosys version and the netlist's SHA-256 print to stderr.
+
+```sh
+python3 verification/rtl/run_generic_gl.py --test-module test_top_golden --testcase test_qoi_golden/case=1
+```
+
+The [QOI reset record](records/20261227T2048Z-generic-gl-666b440a/README.md)
+contains the failing baseline, the passing generic gate replay, and checks
+on the regenerated GF180 netlist.
 
 ### Bounds on the host's waits (issue #390)
 

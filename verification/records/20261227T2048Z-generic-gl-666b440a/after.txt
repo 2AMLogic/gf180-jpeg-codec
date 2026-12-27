@@ -1,0 +1,91 @@
+Generic gates, 20 QOI and two JPEG golden cases
+run_generic_gl: Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0); verification/rtl/sim_build/generic/netlist.v sha256 666b440a2e8cebaa33eddda44e0cbccfc7b700adfa7d412996773f71f9514c1d
+0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+54190.00ns INFO     cocotb.jpeg_codec_top              colour flat_gray_128 16x16 q10: 629 bytes, 2144 cycles (simulated)
+97420.00ns INFO     cocotb.jpeg_codec_top              grey flat_gray_128 16x16 q10: 333 bytes, 1047 cycles (simulated)
+217890.00ns INFO     cocotb.jpeg_codec_top              qoi flat_gray_128 64x48: 76 bytes, 9356 cycles (simulated)
+253880.00ns INFO     cocotb.jpeg_codec_top              qoi flat_gray_128 16x16: 31 bytes, 908 cycles (simulated)
+374350.00ns INFO     cocotb.jpeg_codec_top              qoi flat_white 64x48: 73 bytes, 9356 cycles (simulated)
+410340.01ns INFO     cocotb.jpeg_codec_top              qoi flat_white 16x16: 28 bytes, 908 cycles (simulated)
+530800.01ns INFO     cocotb.jpeg_codec_top              qoi flat_black 64x48: 72 bytes, 9355 cycles (simulated)
+566780.01ns INFO     cocotb.jpeg_codec_top              qoi flat_black 16x16: 27 bytes, 907 cycles (simulated)
+699190.01ns INFO     cocotb.jpeg_codec_top              qoi ramp_h 64x48: 6670 bytes, 10550 cycles (simulated)
+735340.01ns INFO     cocotb.jpeg_codec_top              qoi ramp_h 16x16: 326 bytes, 924 cycles (simulated)
+857220.01ns INFO     cocotb.jpeg_codec_top              qoi ramp_v 64x48: 253 bytes, 9497 cycles (simulated)
+893660.01ns INFO     cocotb.jpeg_codec_top              qoi ramp_v 16x16: 99 bytes, 953 cycles (simulated)
+1015090.01ns INFO     cocotb.jpeg_codec_top              qoi checker_1px 64x48: 3094 bytes, 9452 cycles (simulated)
+1051400.01ns INFO     cocotb.jpeg_codec_top              qoi checker_1px 16x16: 278 bytes, 940 cycles (simulated)
+1179440.01ns INFO     cocotb.jpeg_codec_top              qoi checker_8px 64x48: 780 bytes, 10113 cycles (simulated)
+1216040.01ns INFO     cocotb.jpeg_codec_top              qoi checker_8px 16x16: 84 bytes, 969 cycles (simulated)
+1344240.02ns INFO     cocotb.jpeg_codec_top              qoi colour_bars 64x48: 790 bytes, 10129 cycles (simulated)
+1382840.02ns INFO     cocotb.jpeg_codec_top              qoi colour_bars 16x16: 278 bytes, 1169 cycles (simulated)
+1534050.02ns INFO     cocotb.jpeg_codec_top              qoi noise_max_entropy 64x48: 12306 bytes, 12430 cycles (simulated)
+1572620.02ns INFO     cocotb.jpeg_codec_top              qoi noise_max_entropy 16x16: 1046 bytes, 1166 cycles (simulated)
+1723830.02ns INFO     cocotb.jpeg_codec_top              qoi scene_fbm 64x48: 5405 bytes, 12430 cycles (simulated)
+1762320.02ns INFO     cocotb.jpeg_codec_top              qoi scene_fbm 16x16: 530 bytes, 1158 cycles (simulated)
+** test_top_golden.test_colour_golden/case=4   PASS       54190.00          10.33       5246.87  **
+** test_top_golden.test_grey_golden/case=4     PASS       43230.00           8.19       5278.46  **
+** test_top_golden.test_qoi_golden/case=0      PASS      120470.00          19.05       6324.53  **
+** test_top_golden.test_qoi_golden/case=1      PASS       35990.00           6.87       5236.73  **
+** test_top_golden.test_qoi_golden/case=2      PASS      120470.00          18.90       6372.91  **
+** test_top_golden.test_qoi_golden/case=3      PASS       35990.00           5.75       6259.32  **
+** test_top_golden.test_qoi_golden/case=4      PASS      120460.00          17.46       6898.93  **
+** test_top_golden.test_qoi_golden/case=5      PASS       35980.00           5.10       7051.76  **
+** test_top_golden.test_qoi_golden/case=6      PASS      132410.00          19.51       6787.24  **
+** test_top_golden.test_qoi_golden/case=7      PASS       36150.00           4.93       7329.42  **
+** test_top_golden.test_qoi_golden/case=8      PASS      121880.00          14.99       8131.87  **
+** test_top_golden.test_qoi_golden/case=9      PASS       36440.00           4.50       8091.20  **
+** test_top_golden.test_qoi_golden/case=10     PASS      121430.00          15.68       7745.00  **
+** test_top_golden.test_qoi_golden/case=11     PASS       36310.00           5.37       6758.86  **
+** test_top_golden.test_qoi_golden/case=12     PASS      128040.00          17.98       7122.61  **
+** test_top_golden.test_qoi_golden/case=13     PASS       36600.00           4.40       8316.88  **
+** test_top_golden.test_qoi_golden/case=14     PASS      128200.00          16.35       7840.01  **
+** test_top_golden.test_qoi_golden/case=15     PASS       38600.00           5.05       7638.58  **
+** test_top_golden.test_qoi_golden/case=16     PASS      151210.00          18.06       8372.72  **
+** test_top_golden.test_qoi_golden/case=17     PASS       38570.00           4.44       8686.68  **
+** test_top_golden.test_qoi_golden/case=18     PASS      151210.00          17.74       8525.23  **
+** test_top_golden.test_qoi_golden/case=19     PASS       38490.00           4.00       9619.13  **
+** TESTS=22 PASS=22 FAIL=0 SKIP=0                       1762320.02         244.69       7202.20  **
+icarus: 22/22 passed
+
+Generic gates, default top-level smoke bench
+** test_top_smoke.test_colour_decodes             PASS       60830.00          11.01       5523.91  **
+** test_top_smoke.test_colour_padded_size         PASS       85790.00          17.15       5000.98  **
+** test_top_smoke.test_grey_decodes               PASS       33450.00           4.84       6909.08  **
+** test_top_smoke.test_colour_with_stalls         PASS       63820.00          10.76       5930.23  **
+** test_top_smoke.test_qoi_decodes                PASS       32650.00           3.58       9108.31  **
+** test_top_smoke.test_reset_reaches_known_idle   PASS       26850.00           3.12       8610.15  **
+** TESTS=6 PASS=6 FAIL=0 SKIP=0                             303390.01          50.48       6009.79  **
+icarus: 6/6 passed
+
+RTL, full golden suite
+** TESTS=180 PASS=180 FAIL=0 SKIP=0                     18620650.18         305.79      60894.39  **
+icarus: 180/180 passed
+
+GF180 synthesized gates, 20 QOI and two JPEG golden cases
+"OPEN_PDKS_REV": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+"netlist_sha256": "cb65e6fccd20fe70caf63e08b2760bdc1cd3db2f7d24a38dbf0315b173ecabd8",
+** test_top_golden.test_colour_golden/case=4   PASS       54190.00          21.68       2499.29  **
+** test_top_golden.test_grey_golden/case=4     PASS       43230.00          14.57       2966.18  **
+** test_top_golden.test_qoi_golden/case=0      PASS      120470.00          29.52       4080.90  **
+** test_top_golden.test_qoi_golden/case=1      PASS       35990.00           8.53       4221.10  **
+** test_top_golden.test_qoi_golden/case=2      PASS      120470.00          26.89       4480.46  **
+** test_top_golden.test_qoi_golden/case=3      PASS       35990.00           9.94       3622.26  **
+** test_top_golden.test_qoi_golden/case=4      PASS      120460.00          29.68       4059.02  **
+** test_top_golden.test_qoi_golden/case=5      PASS       35980.00           7.92       4541.18  **
+** test_top_golden.test_qoi_golden/case=6      PASS      132410.00          31.25       4236.60  **
+** test_top_golden.test_qoi_golden/case=7      PASS       36150.00           7.53       4798.55  **
+** test_top_golden.test_qoi_golden/case=8      PASS      121880.00          23.16       5261.64  **
+** test_top_golden.test_qoi_golden/case=9      PASS       36440.00           7.16       5090.88  **
+** test_top_golden.test_qoi_golden/case=10     PASS      121430.00          30.23       4016.73  **
+** test_top_golden.test_qoi_golden/case=11     PASS       36310.00           8.67       4186.23  **
+** test_top_golden.test_qoi_golden/case=12     PASS      128040.00          25.74       4974.54  **
+** test_top_golden.test_qoi_golden/case=13     PASS       36600.00           7.60       4818.54  **
+** test_top_golden.test_qoi_golden/case=14     PASS      128200.00          24.34       5266.50  **
+** test_top_golden.test_qoi_golden/case=15     PASS       38600.00           7.38       5229.15  **
+** test_top_golden.test_qoi_golden/case=16     PASS      151210.00          36.99       4088.33  **
+** test_top_golden.test_qoi_golden/case=17     PASS       38570.00           9.25       4171.19  **
+** test_top_golden.test_qoi_golden/case=18     PASS      151210.00          32.77       4614.27  **
+** test_top_golden.test_qoi_golden/case=19     PASS       38490.00           7.80       4932.71  **
+** TESTS=22 PASS=22 FAIL=0 SKIP=0                       1762320.02         408.64       4312.69  **
+icarus: 22/22 passed

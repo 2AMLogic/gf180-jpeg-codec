@@ -181,6 +181,10 @@ module jc_qoi (
       // an unknown input, which a 4-state gate-level run cannot resolve (#93).
       col     <= 16'd0;
       row     <= 16'd0;
+      // The S_IDLE clear also needs a known idx (#408). The generic mapping
+      // factors bit 4's clear into a function of its own value, which can
+      // stay unknown through the clear in a four-state gate-level run.
+      idx     <= 6'd0;
     end else begin
       case (state)
         S_IDLE: if (frame_active & ~pc_valid & (c_len == 3'd0)) begin
