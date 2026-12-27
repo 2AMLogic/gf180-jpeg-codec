@@ -131,15 +131,6 @@ step "9. Flow watchdog and tool pins (stub-driven, PDK-free; issues #31, #156, #
 if ! command -v jq > /dev/null 2>&1; then
   echo "skipped: no jq on PATH (needed to drive flow/sta-preroute.sh)"
 else
-  wd="$(mktemp -d)"
-  wd_cleanup() {
-    if [ -f "$wd/all-pids" ]; then
-      while read -r p; do kill -KILL "$p" 2> /dev/null; done < "$wd/all-pids"
-    fi
-    rm -rf "$wd"
-  }
-  trap wd_cleanup EXIT
-  mkdir -p "$wd/bin" "$wd/pdk/gf180mcuD" "$wd/rec"
   # The disposable copy: every tracked file under flow/ as its working-tree
   # version (so a local wrapper edit is what gets tested), minus
   # flow/records/, which the STA replays below read from this checkout. Each
@@ -147,16 +138,72 @@ else
   # and goes out with the scratch directory. The copy is committed in a
   # throwaway repository of its own because the wrappers ask git for their
   # HEAD fallback, their version banners and the root they strip from paths.
+  #
+  # Prints the scratch directory, or fails without printing one: nothing may
+  # run without it, since `git -C ""` means the caller's own repository. Only
+  # the file listing runs in the caller's Git context; a hook's GIT_INDEX_FILE
+  # or GIT_DIR would otherwise redirect the writes back into the checkout.
+  scratch_flow_copy() (  # run from the root of the source checkout
+    d=$(mktemp -d "${TMPDIR:-/tmp}/lint-flow.XXXXXX") && [ -n "$d" ] || exit 1
+    trap 'rm -rf "$d"' EXIT
+    git ls-files -z -- flow ':!:flow/records' > "$d/files" || exit 1
+    unset $(git rev-parse --local-env-vars)
+    git init -q "$d" || exit 1
+    while IFS= read -r -d '' f; do
+      mkdir -p "$d/$(dirname "$f")" && cp "$f" "$d/$f" || exit 1
+    done < "$d/files"
+    git -C "$d" add -- flow \
+      && git -C "$d" -c user.name=lint -c user.email=lint@localhost \
+        -c commit.gpgsign=false commit -q -m "flow copy" \
+      || exit 1
+    trap - EXIT
+    printf '%s\n' "$d"
+  )
+
+  # A subshell, so the Git environment dropped below is back for later steps.
+  (
+  wd=$(scratch_flow_copy) && [ -n "$wd" ] \
+    || { bad "flow copy: could not set it up; step 9 not run"; exit 1; }
+  wd_cleanup() {
+    if [ -f "$wd/all-pids" ]; then
+      while read -r p; do kill -KILL "$p" 2> /dev/null; done < "$wd/all-pids"
+    fi
+    rm -rf "$wd"
+  }
+  trap wd_cleanup EXIT
+  # Every git call and wrapper run from here on is aimed at the copy.
+  unset $(git rev-parse --local-env-vars)
+  mkdir -p "$wd/bin" "$wd/pdk/gf180mcuD" "$wd/rec"
   fl="$wd/flow"
-  git init -q "$wd" || bad "flow copy: could not start its repository"
-  while IFS= read -r -d '' f; do
-    mkdir -p "$wd/$(dirname "$f")"
-    cp "$f" "$wd/$f" || bad "flow copy: could not copy $f"
-  done < <(git ls-files -z -- flow ':!:flow/records')
-  git -C "$wd" add -- flow \
-    && git -C "$wd" -c user.name=lint -c user.email=lint@localhost \
-      -c commit.gpgsign=false commit -q -m "flow copy" \
-    || bad "flow copy: could not commit it"
+
+  # Setup must leave the caller's HEAD and index alone, both when the scratch
+  # directory cannot be allocated and under a hook's Git environment. Checked
+  # against a stand-in caller with staged and unstaged edits.
+  src="$wd/caller"
+  git init -q "$src" && mkdir -p "$src/flow/records" \
+    && echo committed > "$src/flow/wrapper" \
+    && echo committed > "$src/flow/records/evidence" \
+    && echo committed > "$src/other" \
+    && git -C "$src" add -A \
+    && git -C "$src" -c user.name=lint -c user.email=lint@localhost \
+      -c commit.gpgsign=false commit -q -m caller \
+    && echo staged > "$src/other" && git -C "$src" add other \
+    && echo unstaged > "$src/flow/wrapper" \
+    || bad "flow copy isolation: could not build the stand-in caller"
+  src_state() { git -C "$src" rev-parse HEAD; git -C "$src" ls-files -s; }
+  src_before=$(src_state)
+  (cd "$src" && TMPDIR="$wd/absent" scratch_flow_copy) > /dev/null 2>&1 \
+    && bad "flow copy isolation: succeeded without a scratch directory"
+  [ "$(src_state)" = "$src_before" ] \
+    || bad "flow copy isolation: a failed allocation changed the caller's HEAD or index"
+  copy=$(cd "$src" && TMPDIR="$wd" GIT_DIR="$src/.git" \
+      GIT_INDEX_FILE="$src/.git/index" scratch_flow_copy) \
+    || bad "flow copy isolation: setup failed under a hook's Git environment"
+  [ "$(src_state)" = "$src_before" ] \
+    || bad "flow copy isolation: a hook's Git environment changed the caller's HEAD or index"
+  [ "$(cat "$copy/flow/wrapper" 2> /dev/null)" = unstaged ] \
+    || bad "flow copy isolation: the copy is missing the working-tree wrapper"
+
   printf 'open_pdks %s\n' "$(sed -n 's/^export OPEN_PDKS_REV=//p' flow/pdk.env)" \
     > "$wd/pdk/gf180mcuD/SOURCES"
 
@@ -590,6 +637,8 @@ STUB
     || bad "version override: the notice does not name the pinned klt"
   [ -f "$fl/netlist/stub.ys" ] \
     || bad "version override: the stub's regeneration did not reach netlist/"
+  exit "$fail"
+  ) || fail=1
 fi
 
 step "10. QOI golden encoder matches the vendored qoi.h"
