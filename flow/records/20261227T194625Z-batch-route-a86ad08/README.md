@@ -1,4 +1,4 @@
-# Issue #31 — codec route on the batch fleet: the SRAM Liberty ends `place` in SIGSEGV (klayout-tools#10204); without it the 16-thread route outlives the 7,200 s cap
+# Issue #31 — December 27 batch placement crashes and end-to-end timeouts
 
 Run 2026-12-27 19:46–22:11Z from dispatch worker `loom-crew-3`
 (`LOOM_WORKER_CAPABILITIES=cloud-profile:batch-runner-submit`, the profile the
@@ -14,7 +14,7 @@ Every command ran with `TMPDIR=/tmp` through `flow/route-batch.sh` (klt
 |---|---|
 | Request tree | `git archive HEAD:flow place-and-route.json netlist-pnr macros pdk.env` into a scratch directory: 17 MB, where the checkout's `flow/` is 1.1 GB (klt uploads the request's directory, limit 256 MiB). `flow/.klt/` and `flow/records/` are not uploaded. |
 | Bound netlist | `netlist-pnr/jpeg_codec_top_pnr.v`, SHA-256 `29816b8200a4361eac9e0cd65cf607bbf6a473e0d8b76366e63a744a1c89e64d`; `flow/bind-sram.sh --check` exit 0 before export. |
-| SRAM views | all seven files under `flow/macros/gf180-sram/` re-hashed equal to `reuse.lock.json` (`gds 6f676f00…`, `lef 795ec4d4…`, `tt_025C_3v30.lib 383050a2…`). |
+| SRAM views | all seven files under `flow/macros/gf180-sram/` matched the hashes at the run's `a9c6ebae` macro pin (`gds 6f676f00…`, `lef 795ec4d4…`, `tt_025C_3v30.lib 383050a2…`). |
 | Client | klayout-tools 0.10.13 (PyPI), KLayout 0.30.14 — submission, status and collection. |
 | Runner | fleet `heavy` image: klt 0.10.9, OpenROAD `26Q4-1310-g98c6045c72` (`2AMLogic/2am infra/aws/batch-image-pins-heavy.env`), `m6i.4xlarge` spot, 16 vCPU, `us-east-1`. |
 | Job ceiling | `BATCH_HEAVY_MAX_JOB_SECONDS="7200"`; klt refuses every profile but `heavy` (`batch_image_profile_invalid`). |
@@ -36,13 +36,15 @@ capacity wait and timeouts excluded). `t` is the request's `threads`.
 | 8 | no `macros[].lib` | 16 | route | `klt-par-66c7173be8fe` | 20:10:34Z | 7,211 s | 124 | `timeout`: exceeded 7,200 s |
 
 Jobs 1 and 2 were the reference and the independent rerun PR #353's request
-needed; 3–6 were launched while the cause was still being isolated. Every
-payload is in `submissions/`: the `--submit-only` reply (`*.submit.json`),
-the manifest `--attach` consumed (`par-submit-*.json`), the terminal
-`--job-status` read (`status-*.json`) and the `--attach` error envelope
-(`attach-*.error.json`). The requests are `request-*.json`.
+needed; 3–6 were launched while the cause was still being isolated.
+`submissions/` contains the eight `--submit-only` replies (`*.submit.json`),
+submit manifests (`par-submit-*.json`), and terminal `--job-status` reads
+(`status-*.json`). It also contains seven `--attach` error envelopes
+(`attach-*.error.json`), one for each placement crash and one for job 7's
+timeout. Job 8 is represented by its terminal status. The request variants
+are `request-*.json`.
 
-## Diagnosis: the Liberty, not the thread count
+## Placement crashes with the old Liberty
 
 Jobs 1–6 are one failure. Each error envelope reads
 
@@ -57,13 +59,12 @@ stage stdout or stderr for a crashed stage (`stdout_path`/`stderr_path` are
 `null`), so the frames above `__libc_start_main` — the ones that name the
 function — are not in the envelope. Because the first two runs differed from
 the 2026-12-10 local run (which passed `place`) in thread count, 3–6 varied
-it; 1 and 16 threads crash identically, so threads are not the variable.
+it. Placement crashed across all four tested thread counts.
 
-The variable is `macros[].lib`, which PR #353 added on 2026-12-11 and which
-no run had reached `place` with. The vendored
+PR #353 added `macros[].lib` on 2026-12-11. The then-vendored
 `sram_256x32__tt_025C_3v30.lib` has one output arc, `bus (Q)`, with
 `cell_rise`/`cell_fall` and no `rise_transition`/`fall_transition` — its own
-header says the Q transition times "were not measured". That is the trigger
+header says the Q transition times "were not measured". This matches the trigger
 in [2AMLogic/klayout-tools#10204](https://github.com/2AMLogic/klayout-tools/issues/10204)
 (2026-12-21, OpenROAD `26Q3-1510`, klt 0.10.9): the resizer under
 timing-driven global placement (`global_placement -timing_driven`, fixed by
@@ -72,17 +73,15 @@ klt, issue #745) asks that arc for a drive resistance and
 fix that closed #10204 (PR #10250) is a pre-flight that names the file,
 cell, pin and missing table before OpenROAD starts; it does not make the arc
 usable. The heavy image pins runner klt 0.10.9 and client 0.10.13 predates
-the PR, so neither side refused the request and six fleet jobs were spent
-finding this.
+the PR. Those versions accepted the request and the six jobs crashed in place.
 
 No local A/B was run: the host's OpenROAD wrapper pins `26Q3-1510` in a
-docker image the worker does not have, so it would not be the runner's build.
-The evidence is the six crashes above and the two runs below, which differ
-from job 1 only in `macros[].lib`.
+docker image the worker does not have. Job 4 is the matched 16-thread
+control for jobs 7 and 8. Their route requests differ only in `macros[].lib`.
 
 ## Jobs 7 and 8: the request without `macros[].lib`
 
-`flow/place-and-route.json` on this branch is job 7's request byte for byte
+[`request-nolib-t16.json`](request-nolib-t16.json) is job 7's request byte for byte
 (SHA-256 `d84e4c304ca3e682b7ee0c0ceb3bd218cb68078486adf051b451202853289c26`):
 `macros[].lib` removed from the three instances, `threads: 16`, everything
 else as PR #353 left it. klt documents `lib` as optional ("omitted leaves
@@ -94,7 +93,7 @@ is the same request, submitted separately, for the independent rerun.
 
 RESULT: neither finished. Both ran to the profile's ceiling and were ended
 by the fleet: job 7 `timeout`, exit 124, 7,208 s (20:09:10–22:09:18Z);
-job 8 the same at 7,211 s. `--attach` reports `batch_job_timeout` with
+job 8 the same at 7,211 s. Job 7's `--attach` reports `batch_job_timeout` with
 "collected report.json is not valid JSON ... stderr.log holds no klt error
 envelope", and installs no stage record, so the per-stage wall times are
 not known. The one line it does carry is the last of the runner's stderr:
@@ -104,33 +103,28 @@ Warning: No mapping for purpose 'BLOCKAGE' - layer is ignored
 (line=297513, cell=, file=jpeg_codec_top.def)
 ```
 
-— an OpenROAD `read_def` of a ~300k-line DEF, i.e. a stage *after* detailed
-routing had started reading the routed DEF when the job was ended. That is
-a reading of one warning line, not a stage record: it does not say which
-stage, how long the route took, or whether the SPEF pass had begun.
+The pinned runner reads the routed DEF through KLayout during GDS merge.
+The warning identifies that reader. The end-to-end timeout statuses give
+neither a stage duration nor the active operation when time expired.
+[Runner code at klt 0.10.9](https://github.com/2AMLogic/klayout-tools/blob/v0.10.9/src/klayout_tools/place_and_route_gds_merge.py#L135-L182)
 
-So the 16-thread route of this request needs more than 7,200 s on the
-heavy image, and no klt 0.10.13 profile may run it longer. No routed GDS,
-DEF, Verilog, SPEF or SDF exists from this run, `manifests/` is unchanged,
-and item 2 stays `unmet` / `no_evidence`. This is the partial increment
-#31 asks for when the route outlives the cap; it does not close the issue.
+Both statuses are for netlist `29816b82…` with the macro Liberty omitted.
+Fleet runtime on the current bound netlist (`57dbe8c4…`) with the measured
+SRAM Liberty is unknown. The jobs recovered no routed GDS, DEF, Verilog,
+SPEF or SDF. Item 2 stays `unmet` / `no_evidence` and #31 remains open.
 
 ## Tool gaps
 
 - **A crashed batch stage leaves no log.** The `--attach` envelope carries
-  three stack frames and no `stdout_path`/`stderr_path`; the runner's stage
-  logs are not collected when the job fails. Six jobs were needed to find
-  what one retained `place` log would have shown. Filed as
+  three stack frames and no `stdout_path`/`stderr_path`. A full `place` log
+  could identify the failing function. Filed as
   [2AMLogic/klayout-tools#11572](https://github.com/2AMLogic/klayout-tools/issues/11572)
   together with the ceiling case below.
-- **The 0.10.13 client has no #10204 pre-flight.** It uploads a request the
-  heavy image's 0.10.9 runner will crash on.
+- **The 0.10.13 client has no #10204 pre-flight.** It accepted the earlier
+  Liberty with missing Q transition tables.
 - **No per-stage thread control** (2AMLogic/klayout-tools#6898 is closed for
   the route stage only): `threads` is one global `openroad -threads N`.
-- **A job ended at the profile ceiling installs nothing.** `--attach` on a
-  `timeout` job recovers a `report.json` that is not JSON and no stage
-  record, so "how far did it get" is answered by one warning line.
-- **7,200 s is the ceiling for every profile klt accepts**, and the codec's
-  route at 16 threads needs longer. A longer route needs a fleet-side
-  change (an accepted long profile) or a faster route, not a larger
-  `job_timeout_s`.
+- **Timeout recovery for job 7 returned no usable report or stage record.**
+  The error envelope includes only the last warning from runner stderr.
+- **The heavy profile caps jobs at 7,200 s.** A larger request-level
+  `job_timeout_s` does not raise the fleet ceiling.

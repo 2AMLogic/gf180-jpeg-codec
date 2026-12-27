@@ -597,8 +597,50 @@ qoi_rc=$?
 [ "$qoi_rc" -eq 1 ] || bad "QOI negative control exited $qoi_rc (expected 1)"
 
 echo
-step "11. P&R netlist is a fresh derivation of the synthesized netlist (issue #31)"
+step "11. P&R netlist and SRAM timing inputs (issues #31 and #354)"
 bash flow/bind-sram.sh --check || bad "bind-sram --check exited $?"
+# Check the production request only. Archived experiments may omit Liberty.
+python3 - <<'PY' || bad "P&R SRAM timing inputs"
+import hashlib
+import json
+import re
+from pathlib import Path
+
+request = json.loads(Path("flow/place-and-route.json").read_text())
+lock = json.loads(Path("reuse.lock.json").read_text())
+sram = next(entry for entry in lock["imports"] if entry["from"] == "2AMLogic/gf180-sram")
+paths = set()
+for view in sram["files"]:
+    path = Path(view["local"])
+    contents = path.read_bytes()
+    digest = hashlib.sha256(contents).hexdigest()
+    if digest != view["sha256"] or digest != view["local_sha256"]:
+        raise SystemExit(f"{path} does not match the locked SRAM view")
+    paths.add(path.relative_to("flow"))
+    if path.suffix == ".lib":
+        # Match the published Q bus block by its closing brace's indentation.
+        liberty = re.sub(r"/\*.*?\*/", "", contents.decode(), flags=re.S)
+        q_bus = re.search(r"^([ \t]*)bus\s*\(\s*Q\s*\)\s*\{(.*?)^\1\}", liberty, re.M | re.S)
+        if not q_bus or any(
+            not re.search(rf"^\s*{edge}_transition\s*\(", q_bus[2], re.M)
+            for edge in ("rise", "fall")
+        ):
+            raise SystemExit(f"{path} is missing Q transition tables")
+
+macros = request["macros"]
+instances = {f"u_m{index}/u_macro" for index in range(3)}
+if len(macros) != len(instances) or {macro["instance"] for macro in macros} != instances:
+    raise SystemExit("P&R request must declare all three SRAM instances")
+corner = request["pdk"]["corner"]
+for macro in macros:
+    lib = macro.get("lib", {}).get(corner)
+    if not lib or Path(lib) not in paths or Path(lib).name != f"sram_256x32__{corner}.lib":
+        raise SystemExit(f"{macro['instance']} needs the locked SRAM Liberty for {corner}")
+    for kind in ("lef", "gds"):
+        path = Path(macro[kind])
+        if path not in paths or path.name != f"sram_256x32.{kind}":
+            raise SystemExit(f"{macro['instance']} needs the locked SRAM {kind.upper()}")
+PY
 
 step "12. klt top_golden requests list run_stage.py's TOP_SOURCES (issue #376)"
 # Both klt functional-verification requests hand-list the sources the
