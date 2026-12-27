@@ -143,16 +143,25 @@ else
   # run without it, since `git -C ""` means the caller's own repository. Only
   # the file listing runs in the caller's Git context; a hook's GIT_INDEX_FILE
   # or GIT_DIR would otherwise redirect the writes back into the checkout.
+  # Nor may the developer's own Git setup reach a disposable repository: a
+  # global hook can reject its commit, a global ignore can drop a file.
+  scratch_git_isolate() {
+    unset $(git rev-parse --local-env-vars)
+    export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+  }
+  scratch_git_init() {  # no template and no hooks, whatever Git's version
+    git init -q --template= "$1" && git -C "$1" config core.hooksPath /dev/null
+  }
   scratch_flow_copy() (  # run from the root of the source checkout
     d=$(mktemp -d "${TMPDIR:-/tmp}/lint-flow.XXXXXX") && [ -n "$d" ] || exit 1
     trap 'rm -rf "$d"' EXIT
     git ls-files -z -- flow ':!:flow/records' > "$d/files" || exit 1
-    unset $(git rev-parse --local-env-vars)
-    git init -q "$d" || exit 1
+    scratch_git_isolate
+    scratch_git_init "$d" || exit 1
     while IFS= read -r -d '' f; do
       mkdir -p "$d/$(dirname "$f")" && cp "$f" "$d/$f" || exit 1
     done < "$d/files"
-    git -C "$d" add -- flow \
+    git -C "$d" add -f -- flow \
       && git -C "$d" -c user.name=lint -c user.email=lint@localhost \
         -c commit.gpgsign=false commit -q -m "flow copy" \
       || exit 1
@@ -172,15 +181,20 @@ else
   }
   trap wd_cleanup EXIT
   # Every git call and wrapper run from here on is aimed at the copy.
-  unset $(git rev-parse --local-env-vars)
+  scratch_git_isolate
   mkdir -p "$wd/bin" "$wd/pdk/gf180mcuD" "$wd/rec"
   fl="$wd/flow"
 
   # Setup must leave the caller's HEAD and index alone, both when the scratch
   # directory cannot be allocated and under a hook's Git environment. Checked
-  # against a stand-in caller with staged and unstaged edits.
+  # against a stand-in caller with staged and unstaged edits. The second setup
+  # also faces a global config whose hook rejects every commit message.
+  mkdir -p "$wd/hooks" && printf '#!/bin/sh\nexit 1\n' > "$wd/hooks/commit-msg" \
+    && chmod +x "$wd/hooks/commit-msg" \
+    && git config -f "$wd/hostile.gitconfig" core.hooksPath "$wd/hooks" \
+    || bad "flow copy isolation: could not build the rejecting hook"
   src="$wd/caller"
-  git init -q "$src" && mkdir -p "$src/flow/records" \
+  scratch_git_init "$src" && mkdir -p "$src/flow/records" \
     && echo committed > "$src/flow/wrapper" \
     && echo committed > "$src/flow/records/evidence" \
     && echo committed > "$src/other" \
@@ -197,8 +211,9 @@ else
   [ "$(src_state)" = "$src_before" ] \
     || bad "flow copy isolation: a failed allocation changed the caller's HEAD or index"
   copy=$(cd "$src" && TMPDIR="$wd" GIT_DIR="$src/.git" \
-      GIT_INDEX_FILE="$src/.git/index" scratch_flow_copy) \
-    || bad "flow copy isolation: setup failed under a hook's Git environment"
+      GIT_INDEX_FILE="$src/.git/index" \
+      GIT_CONFIG_GLOBAL="$wd/hostile.gitconfig" scratch_flow_copy) \
+    || bad "flow copy isolation: setup failed under a hook's Git environment or config"
   [ "$(src_state)" = "$src_before" ] \
     || bad "flow copy isolation: a hook's Git environment changed the caller's HEAD or index"
   [ "$(cat "$copy/flow/wrapper" 2> /dev/null)" = unstaged ] \
