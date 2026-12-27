@@ -1,0 +1,4 @@
+before  rtl/jc_qoi.v 0317b035ff61aad5b7b39e7ab0e0c40e2b3c799f5001532467e60074b215fb75  (a86ad08, idx not reset)
+after   rtl/jc_qoi.v 9bff7ce3c059fae3a2dbcc23f6465a6a0fa5505c8572f38890efd2a103d158f9  (idx reset in !rst_n)
+before  generic netlist d7364237e86fbb23585d45c3e9d469df94d54db03b70e33f10af43d57befa73c  (sim_build/generic/netlist.v, not committed)
+after   generic netlist 7ffcef22e3bb9b848eb8b77442f465621bc7d85ce0bbbd0268ef024ffe3d1e50  (sim_build/generic/netlist.v, not committed)

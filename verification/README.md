@@ -312,6 +312,32 @@ end and fails on the bytes, in about a minute. A scope the case's mode does
 not use leaves that case passing, so a scoped control is valid only for a
 case that exercises the module.
 
+### Generic-gate run (issue #408)
+
+`verification/rtl/run_generic_gl.py` runs the same benches on a second,
+PDK-free mapping: Yosys synthesizes the `TOP_SOURCES` of `run_stage.py`
+(`rtl/*.v`, the macro a black box) to generic gates with the deck issue #408
+reproduced with (`abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX`,
+flip-flops unmapped) into `verification/rtl/sim_build/generic/`, then
+`run_tb.py` runs that netlist with `sram_macro_model.v`. Needs Yosys, cocotb
+and a simulator; no PDK and no klt. `--test-module` and `--testcase` are as in
+`run_top_smoke_gl.py`; the Yosys version and the netlist's SHA-256 print to
+stderr. Keep the default `icarus`: four-state is the point. abc factors the
+logic differently from the gf180 mapping, so a register that is never reset
+can read unknown here where the netlist of record happens to be clean; that
+is how #408 was found after the 180-case gate run had passed. The 20 QOI
+cases take about three minutes:
+
+```sh
+python3 verification/rtl/run_generic_gl.py --test-module test_top_golden --testcase test_qoi_golden/case=1
+```
+
+The record is `verification/records/20261227T200049Z-generic-gl-7ffcef22/`
+(before and after the `jc_qoi` `idx` reset). It also notes that
+`flow/netlist/jpeg_codec_top_synth.v` (`6aa390d0…`) and the #102 record on it
+predate that reset: `flow/synthesize.sh --check` reports `drifted` on the
+fixed `rtl/` until the netlist is regenerated.
+
 ### Bounds on the host's waits (issue #390)
 
 The top-level benches wait on the design in three places, and each wait is

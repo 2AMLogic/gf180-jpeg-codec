@@ -181,6 +181,10 @@ module jc_qoi (
       // an unknown input, which a 4-state gate-level run cannot resolve (#93).
       col     <= 16'd0;
       row     <= 16'd0;
+      // Same for idx (#408): it is cleared again in S_IDLE, but that clear is
+      // read through the S_CLEAR carry, and abc maps bit 4's clear as a function
+      // of the other idx bits, which stay unknown in a 4-state gate-level run.
+      idx     <= 6'd0;
     end else begin
       case (state)
         S_IDLE: if (frame_active & ~pc_valid & (c_len == 3'd0)) begin
