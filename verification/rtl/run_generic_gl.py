@@ -9,12 +9,12 @@ verification/common/run_tb.py. Needs Yosys, cocotb and a simulator, and Pillow
 for the JPEG cases of test_top_smoke; no PDK and no klt.
 
 The deck is the one issue #408 reproduced the failure with: proc, flatten,
-memory_map, abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX, flip-flops left
-as $dff. It is a second, different mapping beside the gf180 netlist of record
-(flow/netlist/): abc factors the logic differently, so a register that is
-never reset can read unknown here in a 4-state run where the gf180 netlist
-happens to be clean (#93, #408). A 4-state simulator is the point, so the
-default engine is icarus; verilator is 2-state and cannot show this.
+memory_map, abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX, with flip-flops
+left unmapped. Synthesis must preserve the three SRAM instances for the
+simulator to bind to the model. ABC can factor the logic differently from
+the GF180 mapping (flow/netlist/), exposing unknown values from unreset
+registers (#93, #408). Icarus is the default because it simulates all four
+logic values.
 
     python3 verification/rtl/run_generic_gl.py                       # test_top_smoke
     python3 verification/rtl/run_generic_gl.py --test-module test_top_golden --testcase test_qoi_golden/case=1
@@ -43,6 +43,7 @@ sys.path.insert(0, str(HERE))
 NETLIST = HERE / "sim_build" / "generic" / "netlist.v"
 SCRIPT = NETLIST.with_name("generic.ys")
 MACRO_MODEL = HERE / "sram_macro_model.v"
+MACRO_MODULE = "gf180_sram_256x32"
 TOPLEVEL = "jpeg_codec_top"
 TEST_MODULES = ("test_top_smoke", "test_top_golden", "test_top_golden_edge")
 
@@ -53,10 +54,11 @@ read_verilog -lib {macro}
 read_verilog {rtl}
 hierarchy -check -top {top}
 proc; flatten; memory_map; opt_expr; opt_clean
-techmap -dont_map $dff -dont_map $dffe -dont_map $adff -dont_map $adffe -dont_map $sdff -dont_map $sdffe -dont_map $dlatch
+techmap -dont_map $dff -dont_map $dffe -dont_map $adff -dont_map $adffe -dont_map $sdff -dont_map $sdffe -dont_map $sdffce -dont_map $dlatch
 opt_expr; opt_clean
 abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
 opt_clean
+select -assert-count 3 {top}/t:{macro_module}
 write_verilog -noattr {out}
 """
 
@@ -72,7 +74,8 @@ def synthesize(rtl: list[Path]) -> dict:
     except (OSError, subprocess.CalledProcessError) as exc:
         raise SetupError(f"yosys not available: {exc}") from exc
     NETLIST.parent.mkdir(parents=True, exist_ok=True)
-    deck = DECK.format(macro=MACRO_MODEL.relative_to(ROOT), top=TOPLEVEL, out=NETLIST.relative_to(ROOT),
+    deck = DECK.format(macro=MACRO_MODEL.relative_to(ROOT), macro_module=MACRO_MODULE,
+                       top=TOPLEVEL, out=NETLIST.relative_to(ROOT),
                        rtl=" ".join(str(p.relative_to(ROOT)) for p in rtl))
     SCRIPT.write_text(deck)
     run = subprocess.run(["yosys", "-q", "-s", str(SCRIPT)], cwd=ROOT, capture_output=True, text=True)
@@ -93,7 +96,7 @@ def main() -> int:
     # Imported here so --help works without cocotb installed (as run_tb.py does).
     import run_stage  # noqa: E402
 
-    rtl = [p for p in run_stage.TOP_SOURCES if p.parent.name == "rtl"]
+    rtl = [p for p in run_stage.TOP_SOURCES if p.parent == run_stage.RTL]
     try:
         info = synthesize(rtl)
     except SetupError as exc:
