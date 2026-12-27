@@ -1,0 +1,5 @@
+{
+  "command": "place-and-route",
+  "message": "batch job klt-par-8f6d1e51125e finished 'timeout' (exit 124) without a usable report [output recovery: collected report.json is not valid JSON: Expecting value: line 1 column 1 (char 0); stderr.log holds no klt error envelope] -- full log: s3://<bucket>/jobs/klt-par-8f6d1e51125e/harness.log\nlast of the runner's stderr.log:\nWarning: No mapping for purpose 'BLOCKAGE' - layer is ignored (line=297513, cell=, file=jpeg_codec_top.def) (no local fallback: OpenROAD was not run on this host)",
+  "code": "batch_job_timeout"
+}

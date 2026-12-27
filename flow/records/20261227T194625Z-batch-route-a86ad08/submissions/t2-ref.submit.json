@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "submitted",
+  "job_id": "klt-par-0c305f7577f2",
+  "bucket": "2am-batch-jobs-221082181346",
+  "region": "us-east-1",
+  "jobs_prefix": "jobs",
+  "job_uri": "s3://2am-batch-jobs-221082181346/jobs/klt-par-0c305f7577f2",
+  "launched_at": "2026-12-27T19:47:25Z",
+  "request_sha256": "9577402117a2d57f3baf0e45da7c7f6593b987d1e5a86126be93eae5b8d6517c",
+  "manifest_path": ".klt/place-and-route/par-submit.json",
+  "target_stage": "route"
+}

@@ -95,11 +95,24 @@ Remove this section once klayout-tools#6076 is fixed.
 
 ## Macro timing model (SRAM Liberty)
 
-Each of the three SRAM instances declares
-`macros/gf180-sram/sram_256x32__tt_025C_3v30.lib` relative to the request
-directory. Its `macros[].lib` key matches the export corner, `tt_025C_3v30`.
-Without it OpenSTA treats the macro as an untimed blackbox and the routed
-SDF and slack omit the memory arcs. The other four views the codec's STA
+**`place-and-route.json` does not load the SRAM Liberty** (issue #31,
+2026-12-27). PR #353 declared `macros/gf180-sram/sram_256x32__tt_025C_3v30.lib`
+on each of the three instances, but no run had reached the `place` stage with
+it loaded. On the fleet, six runs of that request at 1, 2, 4 and 16 threads
+all ended in `place` with OpenROAD exit `-11` (SIGSEGV) after 194–228 s. The
+file's `bus (Q)` arc carries `cell_rise`/`cell_fall` and no
+`rise_transition`/`fall_transition` (its header says so), which is the trigger
+recorded upstream as
+[2AMLogic/klayout-tools#10204](https://github.com/2AMLogic/klayout-tools/issues/10204):
+the resizer under timing-driven global placement asks that arc for a drive
+resistance and OpenROAD crashes. The heavy image's runner klt 0.10.9 predates
+the #10250 pre-flight that names the file instead. Nothing in this repo can
+repair a characterisation view, so `macros[].lib` is omitted and the three
+instances are placed and merged exactly as before. Without the Liberty
+OpenSTA treats the macro as an untimed blackbox: the routed SDF and slack
+omit the memory arcs, and the acceptance criterion on #31 that asks for
+SPEF/SDF with the SRAM Liberty loaded stays open until `gf180-sram` publishes
+Q transition tables. The other four views the codec's STA
 corners need (`ss_125C_2v97`, `ss_n40C_2v97`, `ff_n40C_3v63`, `ff_125C_3v63`)
 are vendored alongside it and hashed in `reuse.lock.json`; running the
 five-view STA is #34's job.
@@ -113,8 +126,8 @@ capacitance, `max_capacitance`, `min_period` and power. Treat SRAM slack as
 indicative until a layout-extracted characterization replaces them.
 
 SPEF is the routed interconnect parasitics. SDF and `spef_sta` use the
-Liberty arcs that were loaded, so the SRAM clock-to-Q arcs appear only if
-the pinned tool loads the macro Liberty (see the tool pin under "Cold start").
+Liberty arcs that were loaded; with `macros[].lib` omitted the committed
+route's SDF times the standard cells only and carries no SRAM arc.
 
 ## Cold start
 
@@ -135,11 +148,14 @@ flow/bind-sram.sh --check
 request=flow/place-and-route.json
 ```
 
-The `heavy` job requests two OpenROAD threads and 7,200 seconds. The
+The `heavy` job requests sixteen OpenROAD threads and 7,200 seconds (the
+profile's own ceiling; a larger `job_timeout_s` does not lift it). The
 600-second wait covers launch capacity. The bound netlist and vendored macro
 views resolve inside the request directory, which klt uploads as a tree.
-If `flow/records/` makes that tree exceed klt's 256 MiB input limit, export
-the committed inputs and set `request` before submitting.
+`flow/` in a checkout is over 1 GB, so export the committed inputs and set
+`request` to the copy before submitting. The request must leave
+`macros[].lib` out while the vendored Liberty has no Q transition tables
+(see "Macro timing model" above).
 
 ```sh
 bundle=$(mktemp -d)
@@ -167,16 +183,27 @@ and the OpenROAD version from `engine_version` alongside the fleet job ID
 and wall time. Check `provenance.pdk.name` is `gf180mcuD` and `power.pdn` is
 `true`, then inspect the nominal SDF for clock-to-Q arcs on all three SRAMs.
 
-**Independent batch rerun is pending on #31.** Client 0.10.13 compares
-`environment.remote.job_id` during `--check route-response.json --rerun`.
-Each submission gets a fresh ID, so even replaying the same worker report
-returns exit 3 for drift. Preserve the original reports and use a released
-client that handles per-job metadata for both the reference run and the
-independent rerun before recording a reproduction pass.
+**Measured on the fleet, 2026-12-27**
+([record](records/20261227T194625Z-batch-route-a86ad08/)). The request with
+`macros[].lib` ended six of six jobs in `place` with OpenROAD `-11`
+(klayout-tools#10204; see "Macro timing model"). The request without it, at
+sixteen threads, ran both of its jobs to the 7,200 s ceiling: `timeout`,
+exit 124, 7,208 s and 7,211 s, no usable report, the last runner stderr
+line an OpenROAD `read_def` of the routed DEF. The route needs longer than
+the heavy profile allows, so there is still no routed GDS and item 2 stays
+`unmet`.
 
-The [December 27 submission](records/20261227T181940Z-batch-submit-ed59aaf/)
+**The independent `--check … --rerun` pass is still open on #31.** Client
+0.10.13 compares `environment.remote.job_id` during
+`--check route-response.json --rerun`. Each submission gets a fresh ID, so
+even replaying the same worker report returns exit 3 for drift. Preserve the
+original reports and use a released client that handles per-job metadata for
+both the reference run and the independent rerun before recording a
+reproduction pass.
+
+The [earlier December 27 submission](records/20261227T181940Z-batch-submit-ed59aaf/)
 reached upload and stopped before launch on a Codex container without the
-submit profile. Fleet routing time is still unmeasured.
+submit profile.
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -235,6 +262,11 @@ copy of `place-and-route.stderr`). That was the state before the full-macro
 abstract existed; the next section is the current one.
 
 ## Status: item 2 is NOT met: macro name bound, but no full route and no envelope yet
+
+Latest (2026-12-27): the request was run on the batch fleet eight times. With
+the SRAM Liberty loaded it dies in `place` (klayout-tools#10204); without it,
+at sixteen threads, it outlives the 7,200 s heavy cap. See the
+[record](records/20261227T194625Z-batch-route-a86ad08/) and "Cold start".
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `a9c6ebae` and records

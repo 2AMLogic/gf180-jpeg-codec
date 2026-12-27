@@ -1,0 +1,13 @@
+{
+  "bucket": "2am-batch-jobs-221082181346",
+  "deck_content_hash": "sha256:1157d0aa147dba75a214708197d7a046f970175d723cdec108025f6f06727c12",
+  "hdl_toplevel": "jpeg_codec_top",
+  "job_id": "klt-par-82bac5d35bf8",
+  "jobs_prefix": "jobs",
+  "launched_at": "2026-12-27T20:01:34Z",
+  "region": "us-east-1",
+  "request": "place-and-route.json",
+  "request_sha256": "87bbfd025fb86e7f723fd55e12c1f81e9a32c8552fab07bef51146ebbb9ade29",
+  "schema_version": 1,
+  "target_stage": "place"
+}
