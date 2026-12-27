@@ -23,10 +23,10 @@
     {
       "instance": "u_m0/u_macro",
       "cell": "sram_256x32",
-      "lef": "../layout/macros/gf180-sram/sram_256x32.lef",
-      "gds": "../layout/macros/gf180-sram/sram_256x32.gds",
+      "lef": "macros/gf180-sram/sram_256x32.lef",
+      "gds": "macros/gf180-sram/sram_256x32.gds",
       "lib": {
-        "tt_025C_3v30": "../layout/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
       },
       "x_um": 20.16,
       "y_um": 40.32,
@@ -37,10 +37,10 @@
     {
       "instance": "u_m1/u_macro",
       "cell": "sram_256x32",
-      "lef": "../layout/macros/gf180-sram/sram_256x32.lef",
-      "gds": "../layout/macros/gf180-sram/sram_256x32.gds",
+      "lef": "macros/gf180-sram/sram_256x32.lef",
+      "gds": "macros/gf180-sram/sram_256x32.gds",
       "lib": {
-        "tt_025C_3v30": "../layout/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
       },
       "x_um": 710.08,
       "y_um": 40.32,
@@ -51,10 +51,10 @@
     {
       "instance": "u_m2/u_macro",
       "cell": "sram_256x32",
-      "lef": "../layout/macros/gf180-sram/sram_256x32.lef",
-      "gds": "../layout/macros/gf180-sram/sram_256x32.gds",
+      "lef": "macros/gf180-sram/sram_256x32.lef",
+      "gds": "macros/gf180-sram/sram_256x32.gds",
       "lib": {
-        "tt_025C_3v30": "../layout/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
       },
       "x_um": 1400.0,
       "y_um": 40.32,
@@ -121,6 +121,7 @@
   "post_route_spef": true,
   "post_route_sdf": true,
   "batch": {
+    "job_timeout_s": 7200,
     "capacity_wait_s": 600
   }
 }
