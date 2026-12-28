@@ -20,7 +20,6 @@ request=flow/place-and-route.json
 work=flow/.klt/place-and-route
 out=build/pnr
 pdk=gf180mcuD
-pin=0.10.13
 copy_interval=${ROUTE_COPY_INTERVAL_S:-120}
 
 mkdir -p "$out/klt" || exit 1
@@ -30,6 +29,12 @@ trap 'rm -f -- "$seen"' EXIT
 log() {
   printf '[route-job %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$out/job.log"
 }
+
+pin=$(cat flow/route-klt.version 2>/dev/null || true)
+if [[ ! $pin =~ ^[0-9][0-9A-Za-z.]*$ ]]; then
+  log "refused: missing or invalid klt pin in flow/route-klt.version"
+  exit 2
+fi
 
 # The harness exports PDK_ROOT for `--needs pdk:<variant>`; pdk.env checks that
 # tree's open_pdks revision against the pin and refuses a different one before

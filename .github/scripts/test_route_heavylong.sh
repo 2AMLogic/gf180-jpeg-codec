@@ -96,12 +96,25 @@ run_worker() {
   mkdir -p "$scratch/$name/flow"
   cd "$scratch/$name"
   cp "$root/flow/pdk.env" flow/
+  printf '%s\n' "${PIN-$(cat "$root/flow/route-klt.version")}" > flow/route-klt.version
   ln -s "$root/flow/"{place-and-route.json,netlist-pnr,macros} flow/
   env "$@" bash "$root/flow/route-job.sh" || rc=$?
   [[ $rc == "$expected" ]] || { echo "$name exited $rc, expected $expected" >&2; exit 1; }
 }
 
 run_worker stale 2 VERSION=0.10.0
+[[ ! -e invoked ]]
+PIN='' run_worker empty-pin 2
+PIN='pin="0.10.13"' run_worker malformed-pin 2
+for name in empty-pin malformed-pin; do
+  [[ ! -e "$scratch/$name/invoked" && ! -e "$scratch/$name/flow/.klt" ]]
+  grep -qF 'refused: missing or invalid klt pin in flow/route-klt.version' "$scratch/$name/build/pnr/job.log"
+done
+# The worker compares klt with the staged pin, not a literal.
+PIN=0.99.0 run_worker moved-pin 0 VERSION=0.99.0
+[[ -s build/pnr/klt/jpeg_codec_top_route.sdf ]]
+PIN=0.99.0 run_worker moved-pin-stale 2
+grep -qF 'expected klt 0.99.0 with SRAM Liberty support, got: klt 0.10.13' build/pnr/job.log
 [[ ! -e invoked ]]
 run_worker good 0
 [[ -s build/pnr/klt/jpeg_codec_top_route.sdf && ! -e build/pnr/klt/route.odb ]]
@@ -147,6 +160,26 @@ skipped() {  # $1 = worker name
 check_route good -
 [[ $(arc_counts good) == '{"u_m0.u_macro":32,"u_m1.u_macro":32,"u_m2.u_macro":32}' ]]
 [[ -z $(skipped good) ]]
+mkdir "$scratch/checker"
+cp "$root/flow/check-route.sh" "$scratch/checker/"
+for pin in 'pin="0.10.13"' absent; do
+  if [[ $pin == absent ]]; then rm "$scratch/checker/route-klt.version"
+  else printf '%s\n' "$pin" > "$scratch/checker/route-klt.version"; fi
+  rc=0
+  bash "$scratch/checker/check-route.sh" "$scratch/good/build/pnr" > "$scratch/checker/out" 2> "$scratch/checker/err" || rc=$?
+  [[ $rc == 2 && ! -s "$scratch/checker/out" ]]
+  grep -qF 'missing or invalid klt pin in' "$scratch/checker/err"
+  grep -qF '/route-klt.version' "$scratch/checker/err"
+done
+# The checker compares the response with its checkout's pin, not a literal.
+echo 0.99.0 > "$scratch/checker/route-klt.version"
+ln -s "$root/flow/"{place-and-route.json,netlist-pnr,macros} "$scratch/checker/"
+rc=0
+bash "$scratch/checker/check-route.sh" "$scratch/good/build/pnr" > "$scratch/checker/out" || rc=$?
+[[ $rc == 1 ]]
+jq -e '([.checks[] | select(.status == "fail") | .name] == ["klt_pin"])
+  and ([.checks[] | select(.name == "klt_pin") | .expected] == ["0.99.0"])' \
+  "$scratch/checker/out" > /dev/null
 run_worker no-cell 0 NOCELL=1
 check_route no-cell sdf_sram_arcs
 run_worker no-arcs 0 NOARCS=1
@@ -205,7 +238,9 @@ if "--tarball" in sys.argv:
     source = Path(sys.argv[sys.argv.index("--tarball") + 1])
     with tarfile.open(source) as archive:
         request = archive.extractfile("flow/place-and-route.json").read()
+        version = archive.extractfile("flow/route-klt.version").read()
     (out / "submitted-request.sha").write_text(hashlib.sha256(request).hexdigest())
+    (out / "submitted-version").write_text(version.decode())
     (out / "submitted-archive.sha").write_text(hashlib.sha256(source.read_bytes()).hexdigest())
     print("rs-stub-0000000-abcdef0")
     sys.exit(0)
@@ -223,7 +258,7 @@ if group == "rs-B" or (out.parent / "first").exists():
 EOF
 submit_repo="$scratch/submit-repo"
 mkdir -p "$submit_repo/flow/"{macros,netlist-pnr}
-cp "$root/flow/"{route-heavylong.sh,preflight-route.py,route-job.sh,pdk.env,place-and-route.json} "$submit_repo/flow/"
+cp "$root/flow/"{route-heavylong.sh,preflight-route.py,route-job.sh,route-klt.version,pdk.env,place-and-route.json} "$submit_repo/flow/"
 printf 'module jpeg_codec_top; endmodule\n' > "$submit_repo/flow/netlist-pnr/jpeg_codec_top_pnr.v"
 echo fixture > "$submit_repo/flow/macros/sram.lib"
 git -C "$submit_repo" init -q
@@ -257,13 +292,15 @@ submit_dry() {
      "$@" bash flow/route-heavylong.sh --submit --dry-run \
      > "$scratch/submit.out" 2> "$scratch/submit.err")
 }
-# Validate and upload the committed request even when the checkout is dirty.
+# Validate and upload the committed request and pin even when the checkout is dirty.
 request="$submit_repo/flow/place-and-route.json"
 jq '.netlist = "uncommitted.v"' "$committed_request" > "$request"
+echo 0.99.0 > "$submit_repo/flow/route-klt.version"
 submit_dry
 [[ $(cat "$scratch/uv-args") == "run --quiet --no-project --with klayout-tools==0.10.13 python3 $submit_repo/flow/preflight-route.py flow/place-and-route.json gf180mcuD" ]]
 grep -qF -- "--commit $commit " "$REPO_SCRIPT_OUT/submitted-args"
 grep -qF -- "--pip klayout-tools==0.10.13 " "$REPO_SCRIPT_OUT/submitted-args"
+[[ $(cat "$REPO_SCRIPT_OUT/submitted-version") == 0.10.13 ]]
 expected_sha=$(sha256sum "$committed_request" | cut -d' ' -f1)
 [[ $(cat "$scratch/uv-args.request.sha") == "$expected_sha" ]]
 [[ $(cat "$REPO_SCRIPT_OUT/submitted-request.sha") == "$expected_sha" ]]
@@ -285,6 +322,28 @@ rc=0
 submit_dry || rc=$?
 [[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
 grep -qF 'missing netlist in payload: outside.v' "$scratch/submit.err"
+
+rm -f "$REPO_SCRIPT_OUT/"submitted-{args,version} "$scratch/uv-args"
+printf 'pin="0.10.13"\n' > "$submit_repo/flow/route-klt.version"
+commit_fixture "Malformed klt pin"
+rc=0
+submit_dry || rc=$?
+[[ $rc == 2 && ! -e "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$scratch/uv-args" ]]
+grep -qF 'missing or invalid klt pin in the packaged flow/route-klt.version' "$scratch/submit.err"
+: > "$submit_repo/flow/route-klt.version"
+commit_fixture "Empty klt pin"
+rc=0
+submit_dry || rc=$?
+[[ $rc == 2 && ! -e "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$scratch/uv-args" ]]
+grep -qF 'missing or invalid klt pin in the packaged flow/route-klt.version' "$scratch/submit.err"
+git -C "$submit_repo" rm -q flow/route-klt.version
+commit_fixture "No klt pin"
+rc=0
+submit_dry || rc=$?
+[[ $rc == 128 && ! -e "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$scratch/uv-args" ]]
+grep -qF "fatal: pathspec 'flow/route-klt.version' did not match any files" "$scratch/submit.err"
+cp "$root/flow/route-klt.version" "$submit_repo/flow/"
+commit_fixture "Restore the klt pin"
 
 if [[ -n $real_uv ]]; then
   # These refusals precede PDK resolution. Use the real pin with the fake deck.
