@@ -1,0 +1,9 @@
+{
+	"timing__setup__ws": -10.4141,
+	"timing__hold__ws": 1.56673,
+	"timing__setup__tns": -3469.42,
+	"timing__hold__tns": 0,
+	"flow__warnings__count": 0,
+	"flow__errors__count": 0,
+	"flow__warnings__type_count": 0
+}

@@ -1,0 +1,9 @@
+max_transition
+
+max_capacitance
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+fanout1/Z                               0.72    0.75   -0.02 (VIOLATED)
+

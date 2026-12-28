@@ -1,0 +1,40 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+[WARNING STA-1140] /var/tmp/eda-job-rs-20261227T235310Z-cf285e4-s00/src/flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib line 57, library sram_256x32__tt_025C_3v30 already exists.
+[WARNING STA-1140] /var/tmp/eda-job-rs-20261227T235310Z-cf285e4-s00/src/flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib line 57, library sram_256x32__tt_025C_3v30 already exists.
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via1 :"
+  	EOLENCLOSURE 0.34 0.06 ;"
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via2 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via3 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via4 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0227] LEF file: /opt/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/techlef/gf180mcu_fd_sc_mcu9t5v0__nom.tlef, created 15 layers, 56 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /opt/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lef/gf180mcu_fd_sc_mcu9t5v0.lef at line 2.
+
+[INFO ODB-0227] LEF file: /opt/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lef/gf180mcu_fd_sc_mcu9t5v0.lef, created 229 library cells
+[INFO ODB-0227] LEF file: /var/tmp/eda-job-rs-20261227T235310Z-cf285e4-s00/src/flow/macros/gf180-sram/sram_256x32.lef, created 1 library cells
+[WARNING ODB-0229] Error: library (sram_256x32) already exists
+[WARNING ODB-0229] Error: library (sram_256x32) already exists
+[INFO IFP-0107] Defining die area using utilization: 30.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (2.000, 2.000) snapped to (2.240, 5.040).
+[INFO IFP-0001] Added 684 rows of 6168 site GF018hv5v_green_sc9.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 3458.355 3458.355 ) um
+[INFO IFP-0101] Core BBox: (  2.240  5.040 ) ( 3456.320 3452.400 ) um
+[INFO IFP-0102] Core area:                     11907457.229 um^2
+[INFO IFP-0103] Total instances area:           3579765.654 um^2
+[INFO IFP-0104] Effective utilization:                0.301
+[INFO IFP-0105] Number of instances:                  73175
+[INFO MPL-0035] Macro u_m0/u_macro placed. Bounding box (20.160um, 40.320um), (696.690um, 651.945um). Orientation R0
+[INFO MPL-0035] Macro u_m1/u_macro placed. Bounding box (710.080um, 40.320um), (1386.610um, 651.945um). Orientation R0
+[INFO MPL-0035] Macro u_m2/u_macro placed. Bounding box (1400.000um, 40.320um), (2076.530um, 651.945um). Orientation R0
+[INFO ODB-0303] The initial 684 rows (4218912 sites) were cut with 3 shapes for a total of 1053 rows (3770208 sites).
+[INFO TAP-0004] Inserted 1368 endcaps.
+[INFO TAP-0005] Inserted 35607 tapcells.
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0001] Inserting grid: macro_u_m0/u_macro - u_m0/u_macro
+[INFO PDN-0001] Inserting grid: macro_u_m1/u_macro - u_m1/u_macro
+[INFO PDN-0001] Inserting grid: macro_u_m2/u_macro - u_m2/u_macro
+[INFO PDN-0500] Runtime: 3.04s
