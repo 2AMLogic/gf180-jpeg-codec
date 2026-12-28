@@ -7,7 +7,9 @@
 # The RTL leg uses verilator (skipped with a message when absent).
 # Needs no PDK and no klt: step 9 drives the flow wrappers with a
 # stub KLT (plus jq; skipped with a message when absent) and fabricates the
-# one SOURCES file flow/pdk.env insists on, in a scratch PDK_ROOT.
+# one SOURCES file flow/pdk.env insists on, in a scratch PDK_ROOT, running
+# the wrappers in a scratch copy of flow/ so they write nothing into this
+# checkout.
 #
 # The PDK-free legs of 2AMLogic/gf180-polysynth's .github/scripts/lint.sh
 # (read at 010efac); its block-specific legs are not carried over.
@@ -111,7 +113,7 @@ step "8. run_tb.py contract test (no cocotb or simulator needed)"
 # exit-code contract and executed-test counting without cocotb installed.
 python3 verification/common/test_run_tb.py || bad "run_tb.py contract test"
 
-step "9. Flow watchdog and tool pins (stub-driven, PDK-free; issues #31, #156, #405)"
+step "9. Flow watchdog and tool pins (stub-driven, PDK-free; issues #31, #156, #405, #403)"
 # Every "$KLT" call in the flow wrappers is bounded by flow/klt-watchdog.sh.
 # Driven here with a stub klt that records its pids and hangs (or exits) on
 # command, so no engine, no PDK and no klt install is involved. pdk.env
@@ -122,11 +124,55 @@ step "9. Flow watchdog and tool pins (stub-driven, PDK-free; issues #31, #156, #
 # if the watchdog ever signalled its caller's own process group, the
 # sentinel subshell would die before echoing, and if the watchdog failed to
 # bound a hang the outer timeout fires (60 s, distinguishable by the missing
-# "klt-watchdog: timed out" line the real expiry prints).
+# "klt-watchdog: timed out" line the real expiry prints). The wrappers all
+# run from a disposable copy of flow/ (issue #403), so nothing they write --
+# the netlist synthesize.sh clears, watchdog diagnostics, smoke records, the
+# STA scratch request -- can land in this checkout.
 if ! command -v jq > /dev/null 2>&1; then
   echo "skipped: no jq on PATH (needed to drive flow/sta-preroute.sh)"
 else
-  wd="$(mktemp -d)"
+  # The disposable copy: every tracked file under flow/ as its working-tree
+  # version (so a local wrapper edit is what gets tested), minus
+  # flow/records/, which the STA replays below read from this checkout. Each
+  # wrapper cds to itself, so everything it keeps relative stays in the copy
+  # and goes out with the scratch directory. The copy is committed in a
+  # throwaway repository of its own because the wrappers ask git for their
+  # HEAD fallback, their version banners and the root they strip from paths.
+  #
+  # Prints the scratch directory, or fails without printing one: nothing may
+  # run without it, since `git -C ""` means the caller's own repository. Only
+  # the file listing runs in the caller's Git context; a hook's GIT_INDEX_FILE
+  # or GIT_DIR would otherwise redirect the writes back into the checkout.
+  # Nor may the developer's own Git setup reach a disposable repository: a
+  # global hook can reject its commit, a global ignore can drop a file.
+  scratch_git_isolate() {
+    unset $(git rev-parse --local-env-vars)
+    export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+  }
+  scratch_git_init() {  # no template and no hooks, whatever Git's version
+    git init -q --template= "$1" && git -C "$1" config core.hooksPath /dev/null
+  }
+  scratch_flow_copy() (  # run from the root of the source checkout
+    d=$(mktemp -d "${TMPDIR:-/tmp}/lint-flow.XXXXXX") && [ -n "$d" ] || exit 1
+    trap 'rm -rf "$d"' EXIT
+    git ls-files -z -- flow ':!:flow/records' > "$d/files" || exit 1
+    scratch_git_isolate
+    scratch_git_init "$d" || exit 1
+    while IFS= read -r -d '' f; do
+      mkdir -p "$d/$(dirname "$f")" && cp "$f" "$d/$f" || exit 1
+    done < "$d/files"
+    git -C "$d" add -f -- flow \
+      && git -C "$d" -c user.name=lint -c user.email=lint@localhost \
+        -c commit.gpgsign=false commit -q -m "flow copy" \
+      || exit 1
+    trap - EXIT
+    printf '%s\n' "$d"
+  )
+
+  # A subshell, so the Git environment dropped below is back for later steps.
+  (
+  wd=$(scratch_flow_copy) && [ -n "$wd" ] \
+    || { bad "flow copy: could not set it up; step 9 not run"; exit 1; }
   wd_cleanup() {
     if [ -f "$wd/all-pids" ]; then
       while read -r p; do kill -KILL "$p" 2> /dev/null; done < "$wd/all-pids"
@@ -134,11 +180,45 @@ else
     rm -rf "$wd"
   }
   trap wd_cleanup EXIT
+  # Every git call and wrapper run from here on is aimed at the copy.
+  scratch_git_isolate
   mkdir -p "$wd/bin" "$wd/pdk/gf180mcuD" "$wd/rec"
-  # The stub runs below must leave flow/ exactly as they found it -- checked
-  # as a before/after diff of `git status --porcelain`, so this step also
-  # passes on a worktree with unrelated uncommitted changes.
-  wd_dirty_before=$(git status --porcelain -- flow/)
+  fl="$wd/flow"
+
+  # Setup must leave the caller's HEAD and index alone, both when the scratch
+  # directory cannot be allocated and under a hook's Git environment. Checked
+  # against a stand-in caller with staged and unstaged edits. The second setup
+  # also faces a global config whose hook rejects every commit message.
+  mkdir -p "$wd/hooks" && printf '#!/bin/sh\nexit 1\n' > "$wd/hooks/commit-msg" \
+    && chmod +x "$wd/hooks/commit-msg" \
+    && git config -f "$wd/hostile.gitconfig" core.hooksPath "$wd/hooks" \
+    || bad "flow copy isolation: could not build the rejecting hook"
+  src="$wd/caller"
+  scratch_git_init "$src" && mkdir -p "$src/flow/records" \
+    && echo committed > "$src/flow/wrapper" \
+    && echo committed > "$src/flow/records/evidence" \
+    && echo committed > "$src/other" \
+    && git -C "$src" add -A \
+    && git -C "$src" -c user.name=lint -c user.email=lint@localhost \
+      -c commit.gpgsign=false commit -q -m caller \
+    && echo staged > "$src/other" && git -C "$src" add other \
+    && echo unstaged > "$src/flow/wrapper" \
+    || bad "flow copy isolation: could not build the stand-in caller"
+  src_state() { git -C "$src" rev-parse HEAD; git -C "$src" ls-files -s; }
+  src_before=$(src_state)
+  (cd "$src" && TMPDIR="$wd/absent" scratch_flow_copy) > /dev/null 2>&1 \
+    && bad "flow copy isolation: succeeded without a scratch directory"
+  [ "$(src_state)" = "$src_before" ] \
+    || bad "flow copy isolation: a failed allocation changed the caller's HEAD or index"
+  copy=$(cd "$src" && TMPDIR="$wd" GIT_DIR="$src/.git" \
+      GIT_INDEX_FILE="$src/.git/index" \
+      GIT_CONFIG_GLOBAL="$wd/hostile.gitconfig" scratch_flow_copy) \
+    || bad "flow copy isolation: setup failed under a hook's Git environment or config"
+  [ "$(src_state)" = "$src_before" ] \
+    || bad "flow copy isolation: a hook's Git environment changed the caller's HEAD or index"
+  [ "$(cat "$copy/flow/wrapper" 2> /dev/null)" = unstaged ] \
+    || bad "flow copy isolation: the copy is missing the working-tree wrapper"
+
   printf 'open_pdks %s\n' "$(sed -n 's/^export OPEN_PDKS_REV=//p' flow/pdk.env)" \
     > "$wd/pdk/gf180mcuD/SOURCES"
 
@@ -150,7 +230,7 @@ printf '%s\n' "$@"
 STUB
   chmod +x "$wd/bin/uvx"
   PATH="$wd/bin:$PATH" PDK_ROOT="$wd/pdk" PDK=gf180mcuA \
-    flow/route-batch.sh "route inputs/place-and-route.json" \
+    "$fl/route-batch.sh" "route inputs/place-and-route.json" \
     --submit-only --format json > "$wd/route-args" || bad "batch route invocation"
   diff -u <(printf '%s\n' --from klayout-tools==0.10.13 klt place-and-route \
       "route inputs/place-and-route.json" --submit-only --format json \
@@ -257,32 +337,32 @@ STUB
     fi
   }
 
-  # synthesize.sh does `rm -rf netlist` before its klt call, so the stub
-  # runs below would delete the committed baseline that the byte-identical
-  # contract protects. Snapshot and restore it around them.
-  cp -r flow/netlist "$wd/netlist-backup"
+  # synthesize.sh does `rm -rf netlist` before its klt call, so the cases
+  # that must find netlist/ in place compare it against this snapshot of the
+  # copy. They all run before the regeneration cases at the end of this step.
+  cp -r "$fl/netlist" "$wd/netlist-backup"
 
   # klt version guard (issue #405): synthesize.sh regenerates netlist/ only
   # under the klt that produced the committed report. These cases run while
-  # the committed baseline is still in place, so "intact" is checked against
-  # the snapshot and against git. The stub's version defaults to the pin read
-  # from the report (never hardcoded here either), so every stub run below
-  # that does not override it is the matching-version case.
-  STUB_KLT_VERSION=$(jq -er '.provenance.klt_version' flow/netlist/report.json) \
+  # the baseline is still in place, so "intact" is checked against the
+  # snapshot and against the copy's git. The stub's version defaults to the
+  # pin read from the report (never hardcoded here either), so every stub run
+  # below that does not override it is the matching-version case.
+  STUB_KLT_VERSION=$(jq -er '.provenance.klt_version' "$fl/netlist/report.json") \
     || bad "version guard: flow/netlist/report.json records no provenance.klt_version"
   export STUB_KLT_VERSION
   other_klt=0.10.14.dev890+g7f510ae0cc2a
   wd_intact() {  # wd_intact <label>: netlist/ still equals its snapshot, and git agrees
-    diff -r "$wd/netlist-backup" flow/netlist > "$wd/intact.diff" 2>&1 \
+    diff -r "$wd/netlist-backup" "$fl/netlist" > "$wd/intact.diff" 2>&1 \
       || bad "$1: flow/netlist/ was modified or deleted: $(head -n 3 "$wd/intact.diff")"
-    [ -z "$(git status --porcelain -- flow/netlist)" ] \
-      || bad "$1: git sees flow/netlist/ changed: $(git status --porcelain -- flow/netlist | head -n 3)"
+    [ -z "$(git -C "$wd" status --porcelain -- flow/netlist)" ] \
+      || bad "$1: git sees flow/netlist/ changed: $(git -C "$wd" status --porcelain -- flow/netlist | head -n 3)"
   }
 
   # Mismatched version: refused with rc=2, both versions and the way to the
   # pinned release named, and nothing under netlist/ touched (the stub is in
   # pass mode, so had it been reached it would have rewritten netlist/).
-  STUB_KLT_VERSION=$other_klt wd_run pass "$wd/verbad" bash flow/synthesize.sh
+  STUB_KLT_VERSION=$other_klt wd_run pass "$wd/verbad" bash "$fl/synthesize.sh"
   grep -qx 'caller-survived rc=2' "$wd/verbad.out" \
     || bad "version mismatch: expected refusal rc=2 (tail: $(tail -n 1 "$wd/verbad.out"))"
   grep -qF "klt '$other_klt'" "$wd/verbad.err" \
@@ -298,9 +378,9 @@ STUB
   # The pin is read from the report, not hardcoded in the wrapper: with the
   # report claiming another klt, the really-pinned stub is the one refused.
   jq --arg v "$other_klt" '.provenance.klt_version = $v' \
-    "$wd/netlist-backup/report.json" > flow/netlist/report.json
-  wd_run pass "$wd/verpin" bash flow/synthesize.sh
-  cp "$wd/netlist-backup/report.json" flow/netlist/report.json
+    "$wd/netlist-backup/report.json" > "$fl/netlist/report.json"
+  wd_run pass "$wd/verpin" bash "$fl/synthesize.sh"
+  cp "$wd/netlist-backup/report.json" "$fl/netlist/report.json"
   grep -qx 'caller-survived rc=2' "$wd/verpin.out" \
     || bad "version pin source: expected refusal rc=2 against a re-pinned report (tail: $(tail -n 1 "$wd/verpin.out"))"
   grep -qF "klt '$STUB_KLT_VERSION' is not the klt '$other_klt' that produced" "$wd/verpin.err" \
@@ -308,7 +388,7 @@ STUB
   wd_intact "version pin source"
 
   # A klt that does not answer --version is refused the same way.
-  STUB_KLT_VERSION_FAIL=1 wd_run pass "$wd/verfail" bash flow/synthesize.sh
+  STUB_KLT_VERSION_FAIL=1 wd_run pass "$wd/verfail" bash "$fl/synthesize.sh"
   grep -qx 'caller-survived rc=2' "$wd/verfail.out" \
     || bad "version unreadable: expected refusal rc=2 (tail: $(tail -n 1 "$wd/verfail.out"))"
   grep -q 'did not report a version' "$wd/verfail.err" \
@@ -319,7 +399,7 @@ STUB
 
   # --check under a mismatched klt: klt's own status still propagates (the
   # stub exits 7), the warning names both versions, and nothing is written.
-  STUB_KLT_VERSION=$other_klt wd_run fail "$wd/verchk" bash flow/synthesize.sh --check
+  STUB_KLT_VERSION=$other_klt wd_run fail "$wd/verchk" bash "$fl/synthesize.sh" --check
   grep -qx 'caller-survived rc=7' "$wd/verchk.out" \
     || bad "--check version mismatch: klt's exit status 7 not propagated (tail: $(tail -n 1 "$wd/verchk.out"))"
   grep -q '^synthesize.sh: warning: ' "$wd/verchk.err" \
@@ -332,14 +412,14 @@ STUB
 
   # --check hang: bounded despite no longer exec'ing; 124; diagnostics that
   # name the stub and its child; the caller (this lint) survived the kill.
-  wd_run hang "$wd/chk" bash flow/synthesize.sh --check
+  wd_run hang "$wd/chk" bash "$fl/synthesize.sh" --check
   grep -qx 'caller-survived rc=124' "$wd/chk.out" \
     || bad "--check hang: expected wrapper rc=124 with the caller alive (tail: $(tail -n 2 "$wd/chk.out"))"
   grep -q 'klt-watchdog: timed out after 2s' "$wd/chk.err" \
     || bad "--check hang: no watchdog expiry message on stderr"
   grep -q 'diagnostics in ' "$wd/chk.err" \
     || bad "--check hang: stderr does not name the diagnostic file"
-  diag=$(ls flow/klt-watchdog-check-*.diag.txt 2> /dev/null | head -n 1)
+  diag=$(ls "$fl/"klt-watchdog-check-*.diag.txt 2> /dev/null | head -n 1)
   if [ -z "$diag" ]; then
     bad "--check hang: no diagnostic file in flow/"
   else
@@ -348,10 +428,10 @@ STUB
       || bad "--check hang: diagnostic does not name the stub's child"
   fi
   wd_no_survivors "--check hang"
-  rm -f flow/klt-watchdog-check-*.diag.txt
+  rm -f "$fl/"klt-watchdog-check-*.diag.txt
 
   # --check propagates klt's own exit status unchanged (stub exits 7).
-  wd_run fail "$wd/chkf" bash flow/synthesize.sh --check
+  wd_run fail "$wd/chkf" bash "$fl/synthesize.sh" --check
   grep -qx 'caller-survived rc=7' "$wd/chkf.out" \
     || bad "--check fail: exit status 7 not propagated (tail: $(tail -n 1 "$wd/chkf.out"))"
 
@@ -365,72 +445,16 @@ STUB
     echo "PRE-wrapper-line"
     env PDK_ROOT="$wd/pdk" KLT_TIMEOUT=2 KLT="$wd/bin/stub" \
         STUB_MODE=fail KLT_STUB_PIDFILE="$wd/last-pids" \
-        timeout 60 bash flow/synthesize.sh --check
+        timeout 60 bash "$fl/synthesize.sh" --check
     echo "POST-wrapper-line rc=$?"
   } > "$wd/redir.out" 2>&1
   tr '\n' '|' < "$wd/redir.out" \
     | grep -q 'PRE-wrapper-line|stub deliberate failure|stub deliberate failure|POST-wrapper-line rc=7|' \
     || bad "--check redir: '-' passthrough truncated, collided or reordered the caller's file (cat: $(cat "$wd/redir.out"))"
 
-  # Main path hang: bounded, 124, no descendant left.
-  wd_run hang "$wd/main" bash flow/synthesize.sh
-  grep -qx 'caller-survived rc=124' "$wd/main.out" \
-    || bad "synthesize hang: expected wrapper rc=124 (tail: $(tail -n 1 "$wd/main.out"))"
-  grep -q 'klt-watchdog: timed out after 2s' "$wd/main.err" \
-    || bad "synthesize hang: no watchdog expiry message on stderr"
-  diag=$(ls flow/klt-watchdog-[0-9]*.diag.txt 2> /dev/null | head -n 1)
-  [ -n "$diag" ] || bad "synthesize hang: no diagnostic file in flow/"
-  wd_no_survivors "synthesize hang"
-  rm -f flow/klt-watchdog-[0-9]*.diag.txt
-
-  # Main path, stub fails fast: the watchdog must not mask the real status,
-  # and the main path's "-" stderr must carry the stub's failure line.
-  wd_run fail "$wd/mainf" bash flow/synthesize.sh
-  grep -qx 'caller-survived rc=7' "$wd/mainf.out" \
-    || bad "synthesize fail: stub's exit status 7 was not propagated unchanged (tail: $(tail -n 1 "$wd/mainf.out"))"
-  grep -q 'stub deliberate failure' "$wd/mainf.err" \
-    || bad "synthesize fail: stub stderr did not reach the caller's stderr via '-'"
-
-  # Main path, stub exits 0 fast, well inside the bound: exit 0, no
-  # diagnostics, no watchdog output at all. The stub's version is the pin, so
-  # this is also the matching-version case: the guard lets a pinned klt
-  # through without a word. netlist/ has been gone since the hang case (the
-  # fail case ran the same way), so here the pin is the committed report at
-  # HEAD: the fallback must be as quiet as the working-tree pin.
-  wd_run pass "$wd/mainp" bash flow/synthesize.sh
-  grep -qx 'caller-survived rc=0' "$wd/mainp.out" \
-    || bad "synthesize pass: healthy stub run did not exit 0 (tail: $(tail -n 1 "$wd/mainp.out"))"
-  ls flow/klt-watchdog-*.diag.txt > /dev/null 2>&1 \
-    && bad "synthesize pass: healthy run wrote diagnostic files"
-  grep -q 'klt-watchdog' "$wd/mainp.err" \
-    && bad "synthesize pass: healthy run printed watchdog output"
-  grep -q '^synthesize.sh:' "$wd/mainp.err" \
-    && bad "synthesize pass: the version guard spoke on a matching klt"
-
-  # The override lets the mismatched klt through on purpose and says so:
-  # netlist/ is cleared first, so the stub's pass-mode output can only have
-  # landed there if the regeneration actually ran.
-  rm -rf flow/netlist
-  KLT_ALLOW_VERSION_MISMATCH=1 STUB_KLT_VERSION=$other_klt \
-    wd_run pass "$wd/verover" bash flow/synthesize.sh
-  grep -qx 'caller-survived rc=0' "$wd/verover.out" \
-    || bad "version override: the regeneration did not run (tail: $(tail -n 1 "$wd/verover.out"))"
-  grep -q 'KLT_ALLOW_VERSION_MISMATCH=1' "$wd/verover.err" \
-    || bad "version override: no notice on stderr"
-  grep -qF "klt '$other_klt'" "$wd/verover.err" \
-    || bad "version override: the notice does not name the klt on hand"
-  grep -qF "klt '$STUB_KLT_VERSION'" "$wd/verover.err" \
-    || bad "version override: the notice does not name the pinned klt"
-  [ -f flow/netlist/stub.ys ] \
-    || bad "version override: the stub's regeneration did not reach netlist/"
-  rm -rf flow/netlist
-  cp -r "$wd/netlist-backup" flow/netlist
-
   # smoke/run.sh: only the synthesize stage hangs; the flow must record it
   # (rc=124) and carry on, exiting non-zero at the end.
-  ls -1 flow/smoke/records > "$wd/rec-before" 2> /dev/null
-  smoke_klt=$([ -d flow/smoke/.klt ] && echo y || echo n)
-  wd_run synthesize "$wd/smoke" bash flow/smoke/run.sh
+  wd_run synthesize "$wd/smoke" bash "$fl/smoke/run.sh"
   grep -qx 'caller-survived rc=1' "$wd/smoke.out" \
     || bad "smoke hang: expected wrapper rc=1 (tail: $(tail -n 1 "$wd/smoke.out"))"
   grep -q -- '--- synthesize FAILED (rc=124)' "$wd/smoke.err" \
@@ -439,18 +463,14 @@ STUB
   if [ -z "$smoke_rec" ]; then
     bad "smoke hang: could not locate the run's record directory"
   else
-    [ -f "flow/smoke/$smoke_rec/synthesize.watchdog.diag.txt" ] \
+    [ -f "$fl/smoke/$smoke_rec/synthesize.watchdog.diag.txt" ] \
       || bad "smoke hang: no synthesize.watchdog.diag.txt in the run's record directory"
   fi
   wd_no_survivors "smoke hang"
-  while IFS= read -r d; do
-    grep -qxF "$d" "$wd/rec-before" || rm -rf "flow/smoke/records/$d"
-  done < <(ls -1 flow/smoke/records 2> /dev/null)
-  [ "$smoke_klt" = y ] || rm -rf flow/smoke/.klt
 
   # sta-preroute.sh negative control timed out: rc=124 must fail the run --
   # never masquerade as the expected ORD-2013 non-linkage.
-  wd_run negctl "$wd/negctl" bash flow/sta-preroute.sh --out "$wd/rec"
+  wd_run negctl "$wd/negctl" bash "$fl/sta-preroute.sh" --out "$wd/rec"
   grep -qx 'caller-survived rc=1' "$wd/negctl.out" \
     || bad "sta-preroute timeout: expected wrapper rc=1 (tail: $(tail -n 1 "$wd/negctl.out"))"
   grep -q '(expected: ORD-2013' "$wd/negctl.err" \
@@ -467,7 +487,7 @@ STUB
   export STUB_NEGCTL_ENVELOPE
   records="$(pwd)/flow/records/20261118T170201Z-55a500a"
   STUB_NEGCTL_ENVELOPE="$records/negative-control-jpeg_codec_top.stderr"
-  wd_run negctl-fail "$wd/nc-ord" bash flow/sta-preroute.sh --out "$wd/rec-ord"
+  wd_run negctl-fail "$wd/nc-ord" bash "$fl/sta-preroute.sh" --out "$wd/rec-ord"
   grep -qx 'caller-survived rc=0' "$wd/nc-ord.out" \
     || bad "sta-preroute ORD-2013 replay: expected wrapper rc=0 (tail: $(tail -n 1 "$wd/nc-ord.out"))"
   grep -q '(expected: ORD-2013' "$wd/nc-ord.out" \
@@ -486,7 +506,7 @@ STUB
   check_rejected_envelope() {
     local replay="$1"
     STUB_NEGCTL_ENVELOPE="$2"
-    wd_run negctl-fail "$wd/nc-$replay" bash flow/sta-preroute.sh --out "$wd/rec-$replay"
+    wd_run negctl-fail "$wd/nc-$replay" bash "$fl/sta-preroute.sh" --out "$wd/rec-$replay"
     grep -qx 'caller-survived rc=1' "$wd/nc-$replay.out" \
       || bad "sta-preroute $replay replay: expected wrapper rc=1"
     grep -q '(expected: ORD-2013' "$wd/nc-$replay.out" \
@@ -524,7 +544,7 @@ STUB
   jq '.provenance.pdk = "gf180mcuD"' "$records/jc_dct.json" > "$responses/jc_dct.json"
   jq '.provenance.input = false' "$records/jc_huff.json" > "$responses/jc_huff.json"
   cp "$records/jc_qoi.json" "$responses/"
-  STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/provenance" bash flow/sta-preroute.sh \
+  STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/provenance" bash "$fl/sta-preroute.sh" \
     --out "$rec" --only jc_bitpack --only jc_dct --only jc_huff --only jc_qoi
   grep -qx 'caller-survived rc=0' "$wd/provenance.out" || bad "malformed provenance lost usable timing"
   for pair in 'jc_bitpack provenance' 'jc_dct provenance.pdk' 'jc_huff provenance.input'; do
@@ -548,7 +568,7 @@ STUB
       '.corners[1].constraint_completeness.unclocked_registers = 5'; do
     rm -rf "$wd/rec-timing"
     jq "$mutation" "$records/jc_dct.json" > "$responses/jc_dct.json"
-    STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/timing" bash flow/sta-preroute.sh \
+    STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/timing" bash "$fl/sta-preroute.sh" \
       --out "$wd/rec-timing" --only jc_dct --only jc_qoi
     grep -qx 'caller-survived rc=1' "$wd/timing.out" || bad "$mutation: expected wrapper rc=1"
     grep -Eq '^[|] `jc_dct.json` [|].*invalid timing: corners' "$wd/rec-timing/summary.md" \
@@ -568,7 +588,7 @@ STUB
   grep -E "$wr_rows" "$records/summary.md" > "$wd/expected-wr-rows" || bad "missing recorded jc_dct/jc_qoi rows"
   for blocked in summary.md versions.txt; do
     mkdir -p "$wd/rec-write-$blocked/$blocked"
-    STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/write-$blocked" bash flow/sta-preroute.sh \
+    STUB_STA_RESPONSES="$responses" wd_run sta-replay "$wd/write-$blocked" bash "$fl/sta-preroute.sh" \
       --out "$wd/rec-write-$blocked" --only jc_dct --only jc_qoi
     grep -qx 'caller-survived rc=1' "$wd/write-$blocked.out" || bad "unwritable $blocked reported success"
   done
@@ -579,14 +599,61 @@ STUB
   grep -E "$wr_rows" "$wd/rec-write-versions.txt/summary.md" | diff -u "$wd/expected-wr-rows" - \
     || bad "unwritable versions.txt: timing rows lost"
 
-  # Nothing the stub runs did may survive into the worktree.
-  if ! diff \
-      <(printf '%s\n' "$wd_dirty_before") \
-      <(printf '%s\n' "$(git status --porcelain -- flow/)") > /dev/null; then
-    diff <(printf '%s\n' "$wd_dirty_before") \
-      <(printf '%s\n' "$(git status --porcelain -- flow/)") | sed -n '3,$p'
-    bad "watchdog tests left flow/ dirty (diff above)"
-  fi
+  # Regeneration cases run last: synthesize.sh's main path clears netlist/
+  # before its klt call, and every case above needed the copy's netlist as
+  # committed. Main path hang: bounded, 124, no descendant left.
+  wd_run hang "$wd/main" bash "$fl/synthesize.sh"
+  grep -qx 'caller-survived rc=124' "$wd/main.out" \
+    || bad "synthesize hang: expected wrapper rc=124 (tail: $(tail -n 1 "$wd/main.out"))"
+  grep -q 'klt-watchdog: timed out after 2s' "$wd/main.err" \
+    || bad "synthesize hang: no watchdog expiry message on stderr"
+  diag=$(ls "$fl/"klt-watchdog-[0-9]*.diag.txt 2> /dev/null | head -n 1)
+  [ -n "$diag" ] || bad "synthesize hang: no diagnostic file in flow/"
+  wd_no_survivors "synthesize hang"
+  rm -f "$fl/"klt-watchdog-[0-9]*.diag.txt
+
+  # Main path, stub fails fast: the watchdog must not mask the real status,
+  # and the main path's "-" stderr must carry the stub's failure line.
+  wd_run fail "$wd/mainf" bash "$fl/synthesize.sh"
+  grep -qx 'caller-survived rc=7' "$wd/mainf.out" \
+    || bad "synthesize fail: stub's exit status 7 was not propagated unchanged (tail: $(tail -n 1 "$wd/mainf.out"))"
+  grep -q 'stub deliberate failure' "$wd/mainf.err" \
+    || bad "synthesize fail: stub stderr did not reach the caller's stderr via '-'"
+
+  # Main path, stub exits 0 fast, well inside the bound: exit 0, no
+  # diagnostics, no watchdog output at all. The stub's version is the pin, so
+  # this is also the matching-version case: the guard lets a pinned klt
+  # through without a word. netlist/ has been gone since the hang case (the
+  # fail case ran the same way), so here the pin is the committed report at
+  # HEAD: the fallback must be as quiet as the working-tree pin.
+  wd_run pass "$wd/mainp" bash "$fl/synthesize.sh"
+  grep -qx 'caller-survived rc=0' "$wd/mainp.out" \
+    || bad "synthesize pass: healthy stub run did not exit 0 (tail: $(tail -n 1 "$wd/mainp.out"))"
+  ls "$fl/"klt-watchdog-*.diag.txt > /dev/null 2>&1 \
+    && bad "synthesize pass: healthy run wrote diagnostic files"
+  grep -q 'klt-watchdog' "$wd/mainp.err" \
+    && bad "synthesize pass: healthy run printed watchdog output"
+  grep -q '^synthesize.sh:' "$wd/mainp.err" \
+    && bad "synthesize pass: the version guard spoke on a matching klt"
+
+  # The override lets the mismatched klt through on purpose and says so:
+  # netlist/ is cleared first, so the stub's pass-mode output can only have
+  # landed there if the regeneration actually ran.
+  rm -rf "$fl/netlist"
+  KLT_ALLOW_VERSION_MISMATCH=1 STUB_KLT_VERSION=$other_klt \
+    wd_run pass "$wd/verover" bash "$fl/synthesize.sh"
+  grep -qx 'caller-survived rc=0' "$wd/verover.out" \
+    || bad "version override: the regeneration did not run (tail: $(tail -n 1 "$wd/verover.out"))"
+  grep -q 'KLT_ALLOW_VERSION_MISMATCH=1' "$wd/verover.err" \
+    || bad "version override: no notice on stderr"
+  grep -qF "klt '$other_klt'" "$wd/verover.err" \
+    || bad "version override: the notice does not name the klt on hand"
+  grep -qF "klt '$STUB_KLT_VERSION'" "$wd/verover.err" \
+    || bad "version override: the notice does not name the pinned klt"
+  [ -f "$fl/netlist/stub.ys" ] \
+    || bad "version override: the stub's regeneration did not reach netlist/"
+  exit "$fail"
+  ) || fail=1
 fi
 
 step "10. QOI golden encoder matches the vendored qoi.h"
