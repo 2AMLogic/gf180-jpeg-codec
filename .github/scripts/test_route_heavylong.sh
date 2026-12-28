@@ -15,6 +15,8 @@ case "$1" in
   pdk) exit 0 ;;
   place-and-route)
     touch invoked
+    # A request klt refuses at validation leaves no working directory.
+    if [[ -n ${NOWORK:-} ]]; then printf '{"error":{"message":"refused"}}\n'; exit "${ROUTE_RC:-1}"; fi
     mkdir -p flow/.klt/place-and-route
     net=$(sha256sum flow/netlist-pnr/jpeg_codec_top_pnr.v | cut -d' ' -f1)
     cd flow/.klt/place-and-route
@@ -91,6 +93,9 @@ grep -q 'final copy failed' build/pnr/job.log
 [[ ! -e build/pnr/timeline.log ]]
 run_worker empty 1 EMPTY=jpeg_codec_top_route.sdf
 run_worker failed-route 7 ROUTE_RC=7
+run_worker refused 1 NOWORK=1
+[[ ! -e flow/.klt/place-and-route && ! -e build/pnr/timeline.log ]]
+! grep -q 'copy failed' build/pnr/job.log
 
 check_route() {  # $1 = worker name, $2 = comma-joined failing checks ("-" for none)
   local rc=0 failed
@@ -158,6 +163,13 @@ cat > "$REPO_SCRIPT_SUBMIT" <<'EOF'
 import sys
 from pathlib import Path
 
+if "--tarball" in sys.argv:
+    out = Path(sys.argv[sys.argv.index("--out") + 1])
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "submitted-args").write_text(" ".join(sys.argv[1:]))
+    print("rs-stub-0000000-abcdef0")
+    sys.exit(0)
+
 group = sys.argv[sys.argv.index("--collect") + 1]
 out = Path(sys.argv[sys.argv.index("--out") + 1])
 assert out.parent.name == group and not any(out.iterdir())
@@ -169,6 +181,33 @@ if group == "rs-B" or (out.parent / "first").exists():
 (out.parent / "first").touch()
 (files / "jpeg_codec_top.gds").write_text("fixture")
 EOF
+cat > "$scratch/bin/uv" <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' "$*" > "${UV_ARGS:?}"
+exit "${UV_RC:-0}"
+EOF
+chmod +x "$scratch/bin/uv"
+submit_dry() {  # --submit --dry-run from the repository, as a submit host runs it
+  local rc=0
+  (cd "$root" && env PATH="$scratch/bin:$PATH" PDK_ROOT="$scratch/pdk" \
+     UV_ARGS="$scratch/uv-args" "$@" bash flow/route-heavylong.sh --submit --dry-run \
+     > "$scratch/submit.out" 2> "$scratch/submit.err") || rc=$?
+  return $rc
+}
+# The submitter preflights the request on the pin it will install, before staging.
+rm -rf "$REPO_SCRIPT_OUT"
+submit_dry
+[[ $(cat "$scratch/uv-args") == "run --quiet --no-project --with klayout-tools==0.10.13 python3 $root/flow/preflight-route.py $root/flow/place-and-route.json gf180mcuD" ]] \
+  || { echo "preflight invocation: $(cat "$scratch/uv-args")" >&2; exit 1; }
+grep -q -- "--pip klayout-tools==0.10.13 " "$REPO_SCRIPT_OUT/submitted-args"
+# A refused preflight, or a PDK tree off the pin, stages and submits nothing.
+rm -f "$REPO_SCRIPT_OUT/submitted-args"
+rc=0
+submit_dry UV_RC=1 || rc=$?
+[[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
+rc=0
+submit_dry PDK_ROOT="$scratch/no-pdk" || rc=$?
+[[ $rc == 2 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
 collect() {
   bash "$root/flow/route-heavylong.sh" --collect "$1" 0
 }

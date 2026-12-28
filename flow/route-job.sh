@@ -47,6 +47,7 @@ if ! version=$(klt --version 2>&1) || [[ $version != "klt 0.10.13" ]]; then
 fi
 
 copy_work() {
+  [[ -d $work ]] || return 0  # klt refused the request before creating it.
   (cd "$work" && tar --exclude='*.odb' -cf - .) | (cd "$out/klt" && tar -xf -) || return
   (cd "$work" && find . -type f ! -name '*.odb' -printf '%T@ %s %p\n' | sort -k3) \
     | while read -r mtime size path; do
