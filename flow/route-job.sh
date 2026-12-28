@@ -30,8 +30,7 @@ log() {
   printf '[route-job %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$out/job.log"
 }
 
-pin=$(cat flow/route-klt.version 2>/dev/null || true)
-if [[ ! $pin =~ ^[0-9][0-9A-Za-z.]*$ ]]; then
+if ! pin=$(bash flow/read-route-klt.sh flow/route-klt.version); then
   log "refused: missing or invalid klt pin in flow/route-klt.version"
   exit 2
 fi

@@ -3,8 +3,7 @@
 set -eu
 here="$(dirname "$0")"
 
-pin=$(cat "$here/route-klt.version" 2>/dev/null || true)
-if [[ ! $pin =~ ^[0-9][0-9A-Za-z.]*$ ]]; then
+if ! pin=$(bash "$here/read-route-klt.sh" "$here/route-klt.version"); then
   echo "route-batch.sh: missing or invalid klt pin in $here/route-klt.version" >&2
   exit 2
 fi

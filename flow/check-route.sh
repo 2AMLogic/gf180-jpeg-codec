@@ -35,8 +35,7 @@ if [ $# -gt 1 ] || [ -z "$dir" ] || [ ! -d "$dir" ] || [ ! -f "$dir/place-and-ro
   sed -n '3,5p' "$0" | sed 's/^# //' >&2
   exit 2
 fi
-pin=$(cat "$here/route-klt.version" 2>/dev/null || true)
-if [[ ! $pin =~ ^[0-9][0-9A-Za-z.]*$ ]]; then
+if ! pin=$(bash "$here/read-route-klt.sh" "$here/route-klt.version"); then
   echo "check-route.sh: missing or invalid klt pin in $here/route-klt.version" >&2
   exit 2
 fi

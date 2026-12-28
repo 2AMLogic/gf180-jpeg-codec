@@ -133,13 +133,13 @@ Liberty arcs loaded for the nominal corner, including the SRAM timing arcs.
 Run from the repository root on a host runtime with the pinned PDK, the AWS
 CLI, the `batch-runner-submit` profile and `KLT_BATCH_PROVISION_SCRIPT` set
 to the fleet's `infra/aws/batch-fleet-provision.sh`. `flow/route-batch.sh` uses
-the 0.10.13 client, the release recorded on one line of
-`flow/route-klt.version`, for submission, status and collection. It checks
-`flow/pdk.env` and passes `--pdk gf180mcuD` explicitly so the job selects the
-codec's metal stack on the worker. The heavy image build pins runner klt
-0.10.9 for the OpenROAD flow and post-route STA. Keep the compatibility
-check enabled. It compares major and minor versions, so it permits this
-patch version difference.
+the 0.10.13 client for submission, status and collection. The release in
+`flow/route-klt.version` is one line of numeric components separated by dots.
+The wrapper checks `flow/pdk.env` and passes `--pdk gf180mcuD` explicitly so the
+job selects the codec's metal stack on the worker. The heavy image build
+pins runner klt 0.10.9 for the OpenROAD flow and post-route STA. Keep the
+compatibility check enabled. It compares major and minor versions, so it
+permits this patch version difference.
 [Route tool pin](../spec/decision-records/0015-route-tool-pin.md)
 
 ```sh
@@ -248,12 +248,12 @@ flow/route-heavylong.sh --collect <group>    # wait for the shard and print the 
 ```
 
 The tarball is `git archive HEAD` of `flow/place-and-route.json`,
-`flow/netlist-pnr/`, `flow/macros/`, `flow/pdk.env`, `flow/route-job.sh` and
-`flow/route-klt.version`, so commit before submitting: the group id ends in
-the commit's short SHA and `job.json` records `source_sha256`. Collection
-requires fleet access and the submitter. Each attempt, including a retry,
-creates a fresh directory under `flow/.klt/route-heavylong/<group>/` (or
-`$REPO_SCRIPT_OUT/<group>/`).
+`flow/netlist-pnr/`, `flow/macros/`, `flow/pdk.env`, `flow/route-job.sh`,
+`flow/route-klt.version` and `flow/read-route-klt.sh`. Commit before submitting
+so the group id ends in the commit's short SHA and `job.json` records
+`source_sha256`. Collection requires fleet access and the submitter. Each
+attempt, including a retry, creates a fresh directory under
+`flow/.klt/route-heavylong/<group>/` (or `$REPO_SCRIPT_OUT/<group>/`).
 Use the printed directory for that attempt's `group.json` and `s00/`.
 The collected `s00/files/build/pnr/`
 holds `place-and-route.json` (the response), `place-and-route.stderr`,

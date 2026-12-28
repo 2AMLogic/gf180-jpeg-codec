@@ -13,6 +13,7 @@ sed -n 's/^export OPEN_PDKS_REV=/open_pdks /p' "$root/flow/pdk.env" > "$PDK_ROOT
 cat > "$scratch/bin/klt" <<'EOF'
 #!/usr/bin/env bash
 set -eu
+touch klt-invoked
 case "$1" in
   --version) echo "klt ${VERSION:-0.10.13}" ;;
   pdk) exit 0 ;;
@@ -95,10 +96,12 @@ run_worker() {
   shift 2
   mkdir -p "$scratch/$name/flow"
   cd "$scratch/$name"
-  cp "$root/flow/pdk.env" flow/
-  printf '%s\n' "${PIN-$(cat "$root/flow/route-klt.version")}" > flow/route-klt.version
+  cp "$root/flow/"{pdk.env,read-route-klt.sh,route-job.sh} flow/
+  if [[ ${PIN-} != absent ]]; then
+    printf '%s\n' "${PIN-$(cat "$root/flow/route-klt.version")}" > flow/route-klt.version
+  fi
   ln -s "$root/flow/"{place-and-route.json,netlist-pnr,macros} flow/
-  env "$@" bash "$root/flow/route-job.sh" || rc=$?
+  env "$@" bash flow/route-job.sh || rc=$?
   [[ $rc == "$expected" ]] || { echo "$name exited $rc, expected $expected" >&2; exit 1; }
 }
 
@@ -106,8 +109,11 @@ run_worker stale 2 VERSION=0.10.0
 [[ ! -e invoked ]]
 PIN='' run_worker empty-pin 2
 PIN='pin="0.10.13"' run_worker malformed-pin 2
-for name in empty-pin malformed-pin; do
-  [[ ! -e "$scratch/$name/invoked" && ! -e "$scratch/$name/flow/.klt" ]]
+PIN=0.10..13 run_worker doubled-dot-pin 2
+PIN=$'0.10.13\n' run_worker extra-line-pin 2
+PIN=absent run_worker missing-pin 2
+for name in empty-pin malformed-pin doubled-dot-pin extra-line-pin missing-pin; do
+  [[ ! -e "$scratch/$name/klt-invoked" && ! -e "$scratch/$name/build/pnr/pdk.env.txt" ]]
   grep -qF 'refused: missing or invalid klt pin in flow/route-klt.version' "$scratch/$name/build/pnr/job.log"
 done
 # The worker compares klt with the staged pin, not a literal.
@@ -161,13 +167,22 @@ check_route good -
 [[ $(arc_counts good) == '{"u_m0.u_macro":32,"u_m1.u_macro":32,"u_m2.u_macro":32}' ]]
 [[ -z $(skipped good) ]]
 mkdir "$scratch/checker"
-cp "$root/flow/check-route.sh" "$scratch/checker/"
-for pin in 'pin="0.10.13"' absent; do
+cp "$root/flow/"{check-route.sh,read-route-klt.sh} "$scratch/checker/"
+mkdir "$scratch/checker/bin"
+cat > "$scratch/checker/bin/python3" <<'EOF'
+#!/usr/bin/env bash
+touch "${CHECKER_INVOKED:?}"
+EOF
+chmod +x "$scratch/checker/bin/python3"
+for pin in 'pin="0.10.13"' 0.10..13 absent; do
   if [[ $pin == absent ]]; then rm "$scratch/checker/route-klt.version"
   else printf '%s\n' "$pin" > "$scratch/checker/route-klt.version"; fi
   rc=0
-  bash "$scratch/checker/check-route.sh" "$scratch/good/build/pnr" > "$scratch/checker/out" 2> "$scratch/checker/err" || rc=$?
-  [[ $rc == 2 && ! -s "$scratch/checker/out" ]]
+  PATH="$scratch/checker/bin:$PATH" CHECKER_INVOKED="$scratch/checker/invoked" \
+    bash "$scratch/checker/check-route.sh" "$scratch/good/build/pnr" \
+    > "$scratch/checker/out" 2> "$scratch/checker/err" || rc=$?
+  [[ $rc == 2 && ! -s "$scratch/checker/out" && ! -e "$scratch/checker/invoked" ]] \
+    || { echo "checker reached Python or exited $rc for pin '$pin'" >&2; exit 1; }
   grep -qF 'missing or invalid klt pin in' "$scratch/checker/err"
   grep -qF '/route-klt.version' "$scratch/checker/err"
 done
@@ -239,6 +254,7 @@ if "--tarball" in sys.argv:
     with tarfile.open(source) as archive:
         request = archive.extractfile("flow/place-and-route.json").read()
         version = archive.extractfile("flow/route-klt.version").read()
+        assert archive.getmember("flow/read-route-klt.sh").isfile()
     (out / "submitted-request.sha").write_text(hashlib.sha256(request).hexdigest())
     (out / "submitted-version").write_text(version.decode())
     (out / "submitted-archive.sha").write_text(hashlib.sha256(source.read_bytes()).hexdigest())
@@ -258,7 +274,7 @@ if group == "rs-B" or (out.parent / "first").exists():
 EOF
 submit_repo="$scratch/submit-repo"
 mkdir -p "$submit_repo/flow/"{macros,netlist-pnr}
-cp "$root/flow/"{route-heavylong.sh,preflight-route.py,route-job.sh,route-klt.version,pdk.env,place-and-route.json} "$submit_repo/flow/"
+cp "$root/flow/"{route-heavylong.sh,preflight-route.py,route-job.sh,read-route-klt.sh,route-klt.version,pdk.env,place-and-route.json} "$submit_repo/flow/"
 printf 'module jpeg_codec_top; endmodule\n' > "$submit_repo/flow/netlist-pnr/jpeg_codec_top_pnr.v"
 echo fixture > "$submit_repo/flow/macros/sram.lib"
 git -C "$submit_repo" init -q
@@ -324,25 +340,25 @@ submit_dry || rc=$?
 grep -qF 'missing netlist in payload: outside.v' "$scratch/submit.err"
 
 rm -f "$REPO_SCRIPT_OUT/"submitted-{args,version} "$scratch/uv-args"
-printf 'pin="0.10.13"\n' > "$submit_repo/flow/route-klt.version"
-commit_fixture "Malformed klt pin"
-rc=0
-submit_dry || rc=$?
-[[ $rc == 2 && ! -e "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$scratch/uv-args" ]]
-grep -qF 'missing or invalid klt pin in the packaged flow/route-klt.version' "$scratch/submit.err"
-: > "$submit_repo/flow/route-klt.version"
-commit_fixture "Empty klt pin"
-rc=0
-submit_dry || rc=$?
-[[ $rc == 2 && ! -e "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$scratch/uv-args" ]]
-grep -qF 'missing or invalid klt pin in the packaged flow/route-klt.version' "$scratch/submit.err"
-git -C "$submit_repo" rm -q flow/route-klt.version
-commit_fixture "No klt pin"
-rc=0
-submit_dry || rc=$?
-[[ $rc == 128 && ! -e "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$scratch/uv-args" ]]
-grep -qF "fatal: pathspec 'flow/route-klt.version' did not match any files" "$scratch/submit.err"
-cp "$root/flow/route-klt.version" "$submit_repo/flow/"
+version_file="$submit_repo/flow/route-klt.version"
+for pin in 'pin="0.10.13"' 0.10..13 '' absent; do
+  case "$pin" in
+    absent) rm "$version_file" ;;
+    '') : > "$version_file" ;;
+    *) printf '%s\n' "$pin" > "$version_file" ;;
+  esac
+  commit_fixture "Invalid klt pin: $pin"
+  cp "$root/flow/route-klt.version" "$version_file"
+  rc=0
+  submit_dry || rc=$?
+  [[ $rc == 2 && ! -e "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$scratch/uv-args" ]] \
+    || { echo "submitter reached uv or the fleet, or exited $rc for pin '$pin'" >&2; exit 1; }
+  if [[ $pin == absent ]]; then
+    grep -qF 'missing flow/route-klt.version at commit' "$scratch/submit.err"
+  else
+    grep -qF 'missing or invalid klt pin in the packaged flow/route-klt.version' "$scratch/submit.err"
+  fi
+done
 commit_fixture "Restore the klt pin"
 
 if [[ -n $real_uv ]]; then
@@ -366,8 +382,9 @@ if [[ -n $real_uv ]]; then
   [[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
   grep -qF 'heavylong requires the default outputs.dir' "$scratch/submit.err"
 fi
+rm "$version_file"
 collect() {
-  bash "$root/flow/route-heavylong.sh" --collect "$1" 0
+  bash "$submit_repo/flow/route-heavylong.sh" --collect "$1" 0
 }
 collect rs-A
 for group in rs-B rs-A; do

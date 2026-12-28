@@ -23,7 +23,9 @@ root="$(cd "$here/.." && pwd)"
 submit="${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}"
 out="${REPO_SCRIPT_OUT:-$root/flow/.klt/route-heavylong}"
 request=flow/place-and-route.json
-inputs=("$request" flow/netlist-pnr flow/macros flow/pdk.env flow/route-job.sh flow/route-klt.version)
+pin_file=flow/route-klt.version
+pin_reader=flow/read-route-klt.sh
+inputs=("$request" flow/netlist-pnr flow/macros flow/pdk.env flow/route-job.sh "$pin_file" "$pin_reader")
 profile=heavylong
 pdk=gf180mcuD
 
@@ -38,6 +40,10 @@ case "${1:-}" in
     dry=()
     if [ "${2:-}" = "--dry-run" ]; then dry=(--dry-run); fi
     commit="$(git -C "$root" rev-parse --verify HEAD)"
+    if ! git -C "$root" cat-file -e "$commit:$pin_file" 2>/dev/null; then
+      echo "route-heavylong.sh: missing $pin_file at commit $commit" >&2
+      exit 2
+    fi
     short_commit="$(git -C "$root" rev-parse --short=7 "$commit")"
     stage="$(mktemp -d)"
     trap 'rm -rf -- "$stage"' EXIT
@@ -46,9 +52,8 @@ case "${1:-}" in
     git -C "$root" archive --format=tar.gz -o "$archive" "$commit" "${inputs[@]}"
     mkdir "$payload"
     tar -xzf "$archive" -C "$payload"
-    pin=$(cat "$payload/flow/route-klt.version" 2>/dev/null || true)
-    if [[ ! $pin =~ ^[0-9][0-9A-Za-z.]*$ ]]; then
-      echo "route-heavylong.sh: missing or invalid klt pin in the packaged flow/route-klt.version" >&2
+    if ! pin=$(bash "$payload/$pin_reader" "$payload/$pin_file"); then
+      echo "route-heavylong.sh: missing or invalid klt pin in the packaged $pin_file" >&2
       exit 2
     fi
     # Keep a caller's relative PDK_ROOT relative to the original directory.
