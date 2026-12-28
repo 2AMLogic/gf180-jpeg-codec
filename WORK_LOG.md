@@ -9,6 +9,33 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-28
+
+- **PR #422**: Record the pinned route’s 99.5 s merge and 7 h 17 min from merge completion to timeout (Part of #31)
+- **PR #421**: refactor(flow): move the route klt pin into one version file
+- **PR #420**: chore(loom): resync installed Loom to v0.20.196
+- **PR #419**: Record the pinned route still running at 14:12Z and rehearse the item-2 envelope path (Part of #31)
+- **PR #417**: fix(flow): preflight the pinned route and key the SRAM Liberty for every swept corner (Part of #31)
+- **PR #416**: Record the heavylong codec route: routing finishes, the job hits the 8 h cap after writing the GDS (Part of #31)
+- **PR #415**: refactor(verify): share the golden fixture loader for odd_100x60 (#412)
+- **PR #414**: feat(flow): check a codec route output's claims mechanically (Part of #31)
+- **PR #413**: feat(flow): run the codec route on the fleet's heavylong profile (job submitted, collection pending)
+- **PR #411**: Run lint's watchdog tests in a disposable flow directory (#403)
+- **Issue #418** (closed): Read the route klt pin from one file instead of parsing the worker script
+- **Issue #412** (closed): Share the golden fixture loader for odd_100x60
+- **Issue #403** (closed): Run lint's watchdog tests in a disposable flow directory
+
+### 2026-12-27
+
+- **PR #410**: Record codec batch route attempts and restore SRAM timing
+- **PR #409**: fix(rtl): reset jc_qoi idx so the mapped clear has no unknown input (#408)
+- **PR #407**: fix(flow): package the SRAM views with the batch route
+- **PR #406**: fix(flow): refuse to regenerate flow/netlist/ under an unpinned klt (#405)
+- **PR #404**: docs(flow): record the netlist byte-identity run on a provisioned worker (#165)
+- **PR #402**: chore(loom): resync installed Loom to v0.20.192
+- **Issue #408** (closed): QOI frame never completes on a generic-gate netlist: unknowns from unreset jc_qoi registers
+- **Issue #405** (closed): flow/synthesize.sh does not pin klt: host klt 0.10.14 regenerates a different netlist (−13,998 tie cells)
+
 ### 2026-12-26
 
 - **PR #400**: fix(flow): parse each pre-route STA response once for both reports
@@ -312,8 +339,4 @@ Maintained by the Guide triage role.
 ### 2026-10-30
 
 - **PR #61**: docs: diagnose odd-size 4:2:0 libjpeg mismatch and propose padding record
-
-### 2026-10-28
-
-- **PR #77**: flow: add codec place-and-route request, record missing SRAM macro LEF
 

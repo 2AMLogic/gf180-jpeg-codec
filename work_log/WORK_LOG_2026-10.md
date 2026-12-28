@@ -2,6 +2,9 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-28
+
+- **PR #77**: flow: add codec place-and-route request, record missing SRAM macro LEF
 ### 2026-10-27
 
 - **PR #76**: refactor(verification): merge three SRAM test models into one
