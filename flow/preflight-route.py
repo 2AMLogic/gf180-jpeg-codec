@@ -19,6 +19,10 @@
 # had accepted that request. `flow/route-heavylong.sh --submit` runs this
 # first and refuses to submit when it fails.
 #
+# The checks are the pin's private entry points, imported by name: a pin
+# bump may rename them, which this script reports as exit 2 rather than
+# passing on a check it could not run.
+#
 # Exit 0 = the request passes on the installed klt, whose version is printed;
 # exit 1 = a check refused it (the check's own message, on stderr); exit 2 =
 # misuse, or klt is not importable (run it through `uv run --with`).

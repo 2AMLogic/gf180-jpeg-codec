@@ -41,9 +41,10 @@ and is kept as `place-and-route.stdout` (an empty `.json` fails the lint).
   it prints the refusal above and exits 1; on `bcc08f0` it exits 0.
   `flow/route-heavylong.sh --submit` runs it before staging anything.
 - `flow/route-job.sh` (`2052e8f`, in this job): the periodic copy also
-  writes `build/pnr/timeline.log` and `build/pnr/process.log`; a copy that
-  has nothing to copy is no longer reported as a failure (added after this
-  job; see the resubmission record).
+  writes `build/pnr/timeline.log` and `build/pnr/process.log`. After both
+  of today's jobs (`275e6c4`) a copy with no working directory to copy is
+  no longer reported as `final copy failed`, so a refused request exits
+  with klt's own code.
 
 The resubmission is
 [`20261228T100121Z-heavylong-route-bcc08f0`](../20261228T100121Z-heavylong-route-bcc08f0/).
