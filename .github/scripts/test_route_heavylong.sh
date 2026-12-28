@@ -43,11 +43,13 @@ case "$1" in
       done
       echo ')'
     } > jpeg_codec_top_route.sdf
+    lib="read_liberty flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
     {
       echo "read_liberty /pdk/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib"
-      [[ -n ${NOLIB:-} ]] || echo "read_liberty flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+      [[ -n ${NOLIB:-}${LATELIB:-} ]] || echo "$lib"
       echo "read_spef jpeg_codec_top_route.spef"
-      echo "write_sdf -divider . -include_typ jpeg_codec_top_route.sdf"
+      echo "write_sdf -divider . -include_typ ${SDF_TARGET:-jpeg_codec_top_route.sdf}"
+      [[ -z ${LATELIB:-} ]] || echo "$lib"
     } > pnr_jpeg_codec_top_route_spef.tcl
     if [[ -n ${EMPTY:-} ]]; then : > "$EMPTY"; fi
     printf '{"status":"ok","stage_reached":"route","power":{"pdn":true},"provenance":{"klt_version":"%s","pdk":{"name":"gf180mcuD"},"input":{"content_hash":"sha256:%s"}},"gds_path":{"path":"x/jpeg_codec_top.gds"},"def_path":{"path":"x/jpeg_codec_top.def"},"verilog_path":{"path":"x/jpeg_codec_top.v"},"spef_sta":{"spef_path":"x/jpeg_codec_top_route.spef","sdf_path":"x/jpeg_codec_top_route.sdf"}}\n' "${VERSION:-0.10.13}" "$net"
@@ -106,6 +108,30 @@ check_route no-arcs sdf_sram_arcs
 [[ $(arc_counts no-arcs) == '{"u_m0.u_macro":32,"u_m1.u_macro":0,"u_m2.u_macro":32}' ]]
 run_worker no-lib 0 NOLIB=1
 check_route no-lib sdf_macro_liberty
+run_worker late-lib 0 LATELIB=1
+check_route late-lib sdf_macro_liberty
+run_worker other-sdf 0 SDF_TARGET=smoke_route.sdf
+check_route other-sdf sdf_macro_liberty
+# A response from another klt, under a worker banner that reads the pin.
+run_worker old-response 0
+sed -i 's/"klt_version":"0.10.13"/"klt_version":"0.10.0"/' "$scratch/old-response/build/pnr/place-and-route.json"
+check_route old-response klt_pin
+# A cut tail leaves every SRAM cell intact.
+run_worker cut-sdf 0
+truncate -s -2 "$scratch/cut-sdf/build/pnr/klt/jpeg_codec_top_route.sdf"
+check_route cut-sdf sdf_sram_arcs,worker_sizes
+rm "$scratch/cut-sdf/build/pnr/klt-files.txt"
+check_route cut-sdf sdf_sram_arcs
+[[ $(skipped cut-sdf) == worker_sizes ]]
+# What an interrupted job leaves: an opened, unwritten or partial response.
+for partial in '' '{"status":'; do
+  printf '%s' "$partial" > "$scratch/cut-sdf/build/pnr/place-and-route.json"
+  rc=0
+  bash "$root/flow/check-route.sh" "$scratch/cut-sdf/build/pnr" > "$scratch/cut-sdf/check.json" || rc=$?
+  [[ $rc == 1 ]]
+  jq -e '.checks[] | select(.name == "response") | .status == "fail" and has("error")' \
+    "$scratch/cut-sdf/check.json" >/dev/null
+done
 sed -i 's/^klt: klt 0.10.13/klt: klt 0.10.0/' "$scratch/good/build/pnr/environment.txt"
 check_route good klt_pin
 sed -i 's/^klt: klt 0.10.0/klt: klt 0.10.13/; s/  flow\/macros\/gf180-sram\/sram_256x32.gds$/  flow\/macros\/gf180-sram\/other.gds/' \
@@ -115,7 +141,7 @@ rm "$scratch/good/build/pnr/environment.txt"
 check_route good -
 [[ $(skipped good) == worker_inputs ]]
 rm "$scratch/good/build/pnr/klt/jpeg_codec_top_route.sdf"
-check_route good artifact.sdf
+check_route good artifact.sdf,worker_sizes
 [[ $(skipped good) == sdf_sram_arcs,worker_inputs ]]
 
 export REPO_SCRIPT_SUBMIT="$scratch/submit.py" REPO_SCRIPT_OUT="$scratch/collections"

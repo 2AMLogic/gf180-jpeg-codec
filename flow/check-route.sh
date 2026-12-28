@@ -18,11 +18,13 @@
 # - the five routed artifacts the response names (GDS, DEF, Verilog, SPEF,
 #   SDF) are under `klt/` by file name and not empty;
 # - the SDF was produced with the macro timing loaded: every stage script
-#   that `write_sdf`s also `read_liberty`s each `macros[].lib` the request
-#   declares for its corner;
-# - the SDF carries `IOPATH` arcs from `CLK` to `Q` on every declared macro
+#   that `write_sdf`s the response-named SDF `read_liberty`s, before that
+#   write, each `macros[].lib` the request declares for its corner;
+# - the artifact sizes are those the worker listed in `klt-files.txt`;
+# - the SDF is one complete `DELAYFILE` and carries `IOPATH` arcs from `CLK` to `Q` on every declared macro
 #   instance (klt writes `-divider .`, so `u_m0/u_macro` is `u_m0.u_macro`);
-# - the klt that ran is the pin `route-heavylong.sh` installs;
+# - the response's `klt_version`, and the worker's banner in `environment.txt`
+#   when present, are the pin `route-heavylong.sh` installs;
 # - the response's `provenance.input` is the committed bound netlist and,
 #   with `environment.txt`, the request, netlist and SRAM views the worker
 #   hashed are the committed ones.
@@ -63,7 +65,18 @@ def sha256(path):
     return h.hexdigest()
 
 
-response = json.load(open(os.path.join(out, "place-and-route.json")))
+# The worker opens the response before klt starts, so an interrupted job
+# leaves it empty or partial: report that, and go on to check the rest.
+response, error = {}, {}
+try:
+    with open(os.path.join(out, "place-and-route.json"), errors="replace") as f:
+        loaded = json.load(f)
+    if isinstance(loaded, dict):
+        response = loaded
+    else:
+        error = {"error": "not a JSON object"}
+except ValueError as exc:
+    error = {"error": f"not JSON: {exc}"}
 provenance = response.get("provenance") or {}
 check("response",
       response.get("status") == "ok" and response.get("stage_reached") == "route"
@@ -71,7 +84,7 @@ check("response",
       and (provenance.get("pdk") or {}).get("name") == "gf180mcuD",
       response_status=response.get("status"), stage_reached=response.get("stage_reached"),
       power_pdn=(response.get("power") or {}).get("pdn"),
-      pdk=(provenance.get("pdk") or {}).get("name"))
+      pdk=(provenance.get("pdk") or {}).get("name"), **error)
 
 klt_dir = os.path.join(out, "klt")
 
@@ -95,15 +108,35 @@ for key, path in (("gds", response.get("gds_path")), ("def", response.get("def_p
     check(f"artifact.{key}", size > 0, **artifacts[key])
 facts["artifacts"] = artifacts
 
+listing_path = os.path.join(out, "klt-files.txt")
+if os.path.isfile(listing_path):
+    with open(listing_path, errors="replace") as f:
+        listed = {name: int(size) for size, name in re.findall(r"^(\d+) \./(.+)$", f.read(), re.M)}
+    differ = {a["path"]: {"listed": listed.get(a["path"]), "found": a["bytes"]}
+              for a in artifacts.values() if a["path"] and listed.get(a["path"]) != a["bytes"]}
+    check("worker_sizes", bool(listed) and not differ, differ=differ)
+else:
+    skip("worker_sizes", "klt-files.txt is absent")
+
+sdf_name = artifacts["sdf"]["path"]
 scripts = []
 for name in sorted(os.listdir(klt_dir)) if os.path.isdir(klt_dir) else []:
     if not name.endswith(".tcl"):
         continue
     with open(os.path.join(klt_dir, name), errors="replace") as f:
         text = f.read()
-    if re.search(r"^\s*write_sdf\b", text, re.M):
-        read = {os.path.basename(p.strip('"{}')) for p in re.findall(r"^\s*read_liberty\s+.*?(\S+)\s*$", text, re.M)}
-        scripts.append({"script": name, "macro_libs": sorted(read & libs)})
+    read, loaded_at_write = set(), []
+    for line in text.splitlines():
+        command = re.match(r"\s*(read_liberty|write_sdf)\s+(.*?)\s*(?:;\s*#.*)?$", line)
+        if not command:
+            continue
+        target = os.path.basename(command[2].split()[-1].strip('"{}'))
+        if command[1] == "read_liberty":
+            read.add(target)
+        elif target == sdf_name:
+            loaded_at_write.append(read & libs)
+    if loaded_at_write:
+        scripts.append({"script": name, "macro_libs": sorted(set.intersection(*loaded_at_write))})
 check("sdf_macro_liberty", bool(scripts) and all(s["macro_libs"] == sorted(libs) for s in scripts),
       expected=sorted(libs), scripts=scripts)
 
@@ -148,11 +181,21 @@ if os.path.isfile(sdf) and os.path.getsize(sdf):
     # A CELL is buffered until its INSTANCE is read. One that is not a macro
     # is then dropped; a macro's is kept whole, however long it is.
     depth, block, base, inst = 0, None, 0, None
+    # Complete means `(DELAYFILE` opens the file, its parenthesis closes, and
+    # nothing follows: a file cut anywhere short of that fails.
+    started, closed, malformed = False, False, False
     with open(sdf, errors="replace") as f:
         for line in f:
             if block is None and re.match(r"\s*\(CELL\b", line):
                 block, base, inst = [], depth, None
-            depth += line.count("(") - line.count(")")
+            if line.strip():
+                if closed or (not started and not line.lstrip().startswith("(DELAYFILE")):
+                    malformed = True
+                started = True
+            for paren in re.findall(r"[()]", re.sub(r'\\.|"[^"]*"', "", line)):
+                depth += 1 if paren == "(" else -1
+                closed = closed or depth == 0
+                malformed = malformed or depth < 0
             if block is None:
                 continue
             if inst is not False:
@@ -168,15 +211,19 @@ if os.path.isfile(sdf) and os.path.getsize(sdf):
                 if inst:
                     arcs[inst] = clk_to_q_iopaths(block)
                 block = None
-    check("sdf_sram_arcs", all(arcs.get(i, 0) > 0 for i in instances), clk_to_q_iopaths=arcs)
+    complete = closed and depth == 0 and not malformed
+    check("sdf_sram_arcs", complete and all(arcs.get(i, 0) > 0 for i in instances),
+          complete_delayfile=complete, clk_to_q_iopaths=arcs)
 else:
     skip("sdf_sram_arcs", "no nonempty SDF under klt/")
 
 env_path = os.path.join(out, "environment.txt")
 env = open(env_path, errors="replace").read() if os.path.isfile(env_path) else ""
-version = re.search(r"^klt: klt (\S+)", env, re.M)
-facts["klt"] = version[1] if version else provenance.get("klt_version")
-check("klt_pin", bool(pin) and facts["klt"] == pin, expected=pin or None)
+banner = re.search(r"^klt: klt (\S+)", env, re.M)
+facts["klt"] = provenance.get("klt_version")
+facts["klt_worker"] = banner[1] if banner else None
+check("klt_pin", bool(pin) and facts["klt"] == pin and facts["klt_worker"] in (None, pin),
+      expected=pin or None, response=facts["klt"], worker=facts["klt_worker"])
 
 netlist_hash = sha256(os.path.join(flow, "netlist-pnr", f"{top}_pnr.v"))
 check("netlist_is_committed",
