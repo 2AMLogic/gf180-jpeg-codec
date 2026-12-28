@@ -267,15 +267,14 @@ quote it with the result.
 `rs-20261227T235310Z-cf285e4-s00` on `m6i.8xlarge` (32 vCPU), Spot, image
 `ami-0acb2e711dd62cf72`, request as committed (`fd969b44…`, 16 threads,
 with the SRAM Liberty) on bound netlist `57dbe8c4…`, klt 0.10.0 (the
-image's). It was ended at the 28,800 s cap with `TERM`, in the DEF → GDS
-merge, with no SPEF, SDF or response. **The route itself finished:**
-global route in 4 s, detailed routing in 19 min 03 s on 16 threads to
-0 violations, the 15-corner sweep committed, a routed DEF and Verilog
-written (gzip'd in the record). The job averaged 4.4 % CPU busy on 32
-vCPUs; the time went to the single-core corner sweep and KLayout merge,
-whose logs carry no timestamps. The same request under the 0.10.13 pin
-would be expected to reach the same cap, so no pinned rerun was submitted.
-The merge's silence and runtime are filed as
+image's). It was ended at the 28,800 s cap with `TERM`, with no SPEF, SDF
+or response. **The route itself finished:** global route in 4 s, detailed
+routing in 19 min 03 s on 16 threads to 0 violations, the 15-corner sweep
+committed, and a routed DEF, Verilog and GDS written (gzip'd in the record;
+the GDS reads in KLayout but no audit, DRC or LVS result exists for it).
+The durations of the sweep and the merge, the operation running at `TERM`,
+and how long a run on the 0.10.13 pin would take are not known; no pinned
+rerun has been submitted. The related tool issue is
 [klayout-tools#11673](https://github.com/2AMLogic/klayout-tools/issues/11673).
 The record explains how to assess the output.
 
@@ -341,11 +340,10 @@ The [December 27 fleet record](records/20261227T194625Z-batch-route-a86ad08/)
 covers eight jobs on the earlier netlist and macro pin. The
 [heavylong job](records/20261227T235310Z-heavylong-route-cf285e4/) on the
 current netlist (`57dbe8c4…`) with the measured SRAM Liberty routed to
-0 violations in about 25 minutes on 16 threads, then ran out of its
-28,800 s ceiling in the single-core corner sweep and GDS merge. Its routed
-DEF and Verilog are committed; its GDS is truncated and no SPEF or SDF was
-written. What still stands between the codec and item 2 is the post-route
-merge, not the route.
+0 violations (19 min 03 s of detailed routing on 16 threads), then reached
+its 28,800 s ceiling. Its routed DEF, Verilog and GDS are committed; no SPEF,
+SDF or response was collected. What still stands between the codec and item 2
+is a run that completes the post-route steps on the pinned klt.
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records
