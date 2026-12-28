@@ -10,10 +10,11 @@ which the pin refused in 41 s on the request as it stood on `main`.
 
 **The job timed out (`state: timeout`, "job exceeded 28800s"), wall 28,789 s
 (`run.json`), exit 143 on `TERM` (`partial: true`, no Spot reclaim,
-`retry_count: 0`). The route finished and the DEF→GDS merge finished; the
-job then spent its last 7 h 17 min in one single-threaded step of the `klt`
-process that wrote nothing and said nothing, until the cap ended it.** No
-SPEF, SDF or response was collected. **Item 2 stays `unmet` /
+`retry_count: 0`). The DEF→GDS merge finished at 10:46:00Z. Another
+7 h 17 min elapsed before TERM at 18:03:03Z.** The process samples show
+about one core busy in `klt` during that interval. The log ends at
+`gds_write finished`, so the time spent in each subsequent operation is
+unknown. No SPEF, SDF or response was collected. **Item 2 stays `unmet` /
 `no_evidence`.**
 
 Collected 2026-12-28 18:03Z from dispatch worker `loom-crew-1`
@@ -51,7 +52,7 @@ the routed streams in `timeline.log`; klt's start is from `job.log`.
 | route stage (OpenROAD, 16 threads) | 10:06:38 → 10:41:19 | **34 min 41 s** | 0 DRC errors, routed DEF and Verilog written |
 | 15-corner sweep (OpenROAD) | 10:41:19 → 10:44:20 | **3 min 00 s** | 15 corner exits 0, `route.commit.json` written |
 | DEF→GDS merge | 10:44:21 → 10:46:00 | **99.5 s** | `status: complete`, GDS written |
-| **after the merge** | **10:46:00 → 18:03:03** | **7 h 17 min** | **one thread of the `klt` process, no output** |
+| **after the merge** | **10:46:00 → 18:03:03** | **7 h 17 min** | PID 1707 sampled with one thread and no later stage marker |
 
 So the GDS existed 42 min 25 s after klt started. The OpenROAD route itself:
 global route in 4 s plus one extra congestion iteration (total usage
@@ -92,14 +93,12 @@ pass that issue still names, took 85 s.
 
 ### The 7 h 17 min after `gds_write finished`
 
-`process.log` samples the six busiest processes every two minutes. After
-10:46Z the `klt` process (PID 1707) is the only one doing work, and it does
-exactly one core's worth, continuously: CPU time 00:17:28 at 11:01:40Z,
-01:21:42 at 12:05:54Z, 04:10:18 at 14:54:31Z and **07:16:58 at 18:01:12Z**,
-each sample 2 h 00 min of CPU per 2 h 00 min of wall; `NLWP` is 1
-(single-threaded) from 10:53Z on, where the OpenROAD stages showed 32; RSS
-3.0–3.4 GB. No file appears in `timeline.log` after the GDS (10:45:56Z) and
-`place-and-route.stderr` ends at `gds_write finished in 4.9s (99s total)`.
+In all 217 post-merge samples in `process.log`, the `klt` process (PID
+1707) has one thread (`NLWP` = 1). Between the first sample at 10:47:36Z
+and the last at 18:01:12Z, its cumulative CPU time rose from 00:03:25 to
+07:16:58, about one CPU-second per wall-second. The last file to appear in
+`timeline.log` is the GDS (mtime 10:45:56Z). The last stage marker in
+`place-and-route.stderr` is `gds_write finished in 4.9s (99s total)`.
 The job averaged 4.4 % CPU busy on 32 vCPUs (`status.json`), as on
 December 27.
 
@@ -113,19 +112,15 @@ terminal of each routed signal net
 extraction before it writes its Tcl script. **None of the three emits a
 `started` line**: `post_route_pass` is "a no-op without" the merge's active
 log ([`place_and_route_post_route.py`, L243–L256](https://github.com/2AMLogic/klayout-tools/blob/v0.10.13/src/klayout_tools/place_and_route_post_route.py#L243-L256)),
-so `@post_route_step` names these steps only when they fail. Which of them
-held the CPU for 7 h 17 min is therefore **not recorded**; the first in
-line, and the one whose flat extraction is single-threaded KLayout, is the
-pin audit. Whether it was still making progress is also not recorded.
+so the samples cannot establish how far through this sequence PID 1707
+got, how much time any operation took, or which was active at TERM. The
+pin audit is a candidate because its flat extraction comes first.
 
-This answers the question #11673's curation left open (it is closed: its
-merge timing shipped in this pin, and "the seven hours are not reproduced")
-with a different culprit: the time is after the merge, not in it. The gap is
-filed upstream as
-[klayout-tools#11743](https://github.com/2AMLogic/klayout-tools/issues/11743):
-a narrated heartbeat for the steps after the merge, and a pin audit and
-extraction that finish on a 3.46 mm, 600k-polygon stream. A longer job cap
-is not the answer a second time: the step had 7 h 17 min and did not return.
+The 99.5 s merge and the 7 h 17 min from merge completion to TERM are
+timed separately on this run. The upstream issue tracks progress reporting
+for the operations after the merge and their performance on this 3.46 mm,
+600k-polygon stream.
+[klayout-tools#11743](https://github.com/2AMLogic/klayout-tools/issues/11743)
 
 ### The 15-corner sweep reads the SRAM at `tt_025C_3v30` in every corner
 
@@ -154,14 +149,26 @@ and the route changed too.
 | tt_025C_3v30 | **-0.15** | -0.15 | 0.86 | 1.19 |
 | tt_025C_5v00 | 6.31 | 0 | 0.55 | 6.90 |
 
-The same eight views are negative as on December 27, each by more now that
-the macro's clock-to-Q is in the paths (and the placement and the route
-differ, as "The routed GDS" says); the nominal view turns negative
-(-0.15 ns). **The sweep's macro timing is nominal in every corner**: it is
-the one view the request binds, neither the §10 pairing (2.97 V in the ss
-views, 3.63 V in the ff views) nor the macro's own corner. It remains a
-library-limit check of the standard cells with estimated parasitics; #34
-measures the five STA views with SPEF.
+Nine of the 15 views have negative setup slack. All eight negative views
+from December 27 are more negative on this route. The ninth is nominal
+(`tt_025C_3v30`), which went from +1.19005 ns to −0.150298 ns. This library-limit check
+uses the nominal macro Liberty at every corner and estimated global-route
+parasitics. The §10 pairing uses the SRAM at 2.97 V in the ss views and
+3.63 V in the ff views. #34 measures the five STA views with SPEF.
+
+This check reproduces both counts from the saved per-corner metrics when
+run from the repository root.
+
+```sh
+check_sweep() {
+    jq -se --argjson expected "$2" '
+        map(.timing__setup__ws) | length == 15 and all(type == "number")
+        and (map(select(. < 0)) | length) == $expected
+    ' "$1"/s00/files/build/pnr/klt/*_route_corner_*_metrics.json
+}
+check_sweep flow/records/20261227T235310Z-heavylong-route-cf285e4 8 &&
+check_sweep flow/records/20261228T100121Z-heavylong-route-bcc08f0 9
+```
 
 ### The routed GDS
 
@@ -240,13 +247,14 @@ geometry digest differs from the only other stream there is (above).
 | | `cf285e4`, 2026-12-27 | `bcc08f0`, this job |
 |---|---|---|
 | klt | 0.10.0 (the image's) | **0.10.13** (`--pip`, checked by `route-job.sh`) |
-| Macro Liberty | `tt_025C_3v30` key only; 0.10.0 loads none after route | `tt_025C_3v30` and `default`, so every swept corner and the post-route STA read the SRAM Liberty (#9341, #9346) |
-| Post-route steps | no per-pass timing; SPEF script never written | the merge names each pass on stderr and in `*_post_route_progress.json` (#10927); `min_area_repair` without the per-marker layer cost (`99b576f0`) |
+| Macro Liberty in the sweep | The route stage read `tt_025C_3v30`. The 15 swept corners loaded no SRAM Liberty. | All 15 swept corners read the nominal SRAM Liberty (`default` key) with estimated parasitics. |
+| Post-route SPEF STA | No SPEF STA script or SDF collected. | Configured to read the nominal SRAM Liberty. Runtime verification is open. The collection has no SPEF STA script, invocation or SDF (`check-route.json` lists `sdf_macro_liberty` as `fail` with `scripts: []`). |
+| Post-route steps | no per-pass timing | the merge names each pass on stderr and in `*_post_route_progress.json` (#10927); `min_area_repair` without the per-marker layer cost (`99b576f0`) |
 | Job script | copies the working directory every 120 s | the same, plus `timeline.log` and `process.log` |
 | Request SHA-256 | `fd969b44…` | `ef229ad0fe0b17cf9fe02ef2c200b93cc36375084f32c367ce02fe55c07f693b` |
 | Detailed route | 19 min 03 s | 30 min 51 s |
 | Merge | not timed | 99.5 s |
-| After the merge | about 7 h 32 min, silent | 7 h 17 min, one thread, silent |
+| Merge completion to TERM | Unknown. The GDS was collected, but the sweep and merge were untimed and no merge-completion timestamp was recorded. | 7 h 17 min (10:46:00Z to 18:03:03Z). Individual post-merge operations were untimed. |
 
 Everything else is the committed input: bound netlist `57dbe8c4…`, the seven
 SRAM views at the `6727ff0` pin of `reuse.lock.json`, PDK `open_pdks
