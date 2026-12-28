@@ -10,7 +10,10 @@
 # a background loop copies klt's working directory (minus the `.odb`
 # checkpoints) into `build/pnr/klt/` so the repo-script runner's periodic S3
 # sync preserves stage scripts and OpenROAD logs even if the job is ended at
-# its ceiling or the Spot instance is reclaimed.
+# its ceiling or the Spot instance is reclaimed. The same loop writes
+# `build/pnr/timeline.log` (each file's first sight, with its own mtime) and
+# `build/pnr/process.log` (the busiest processes at each copy): the OpenROAD
+# stages carry no clock, so these are how a record times them.
 set -uo pipefail
 
 request=flow/place-and-route.json
@@ -19,6 +22,8 @@ out=build/pnr
 pdk=gf180mcuD
 
 mkdir -p "$out/klt" || exit 1
+seen=$(mktemp)
+trap 'rm -f -- "$seen"' EXIT
 
 log() {
   printf '[route-job %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$out/job.log"
@@ -42,7 +47,13 @@ if ! version=$(klt --version 2>&1) || [[ $version != "klt 0.10.13" ]]; then
 fi
 
 copy_work() {
-  (cd "$work" && tar --exclude='*.odb' -cf - .) | (cd "$out/klt" && tar -xf -)
+  (cd "$work" && tar --exclude='*.odb' -cf - .) | (cd "$out/klt" && tar -xf -) || return
+  (cd "$work" && find . -type f ! -name '*.odb' -printf '%T@ %s %p\n' | sort -k3) \
+    | while read -r mtime size path; do
+        grep -qxF -- "$path" "$seen" && continue
+        printf '%s\n' "$path" >> "$seen"
+        printf '%s %s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$mtime" "$size" "$path"
+      done >> "$out/timeline.log"
 }
 
 {
@@ -74,6 +85,10 @@ coproc SYNC {
     if [[ -d $work ]]; then
       copy_work || log "periodic copy failed" >&2
     fi
+    {
+      date -u +%Y-%m-%dT%H:%M:%SZ
+      ps -eo pid,etimes,time,pcpu,rss,nlwp,args:100 --sort=-pcpu | head -n 6
+    } >> "$out/process.log"
   done
 }
 syncer=$SYNC_PID

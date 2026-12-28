@@ -79,8 +79,16 @@ run_worker stale 2 VERSION=0.10.0
 [[ ! -e invoked ]]
 run_worker good 0
 [[ -s build/pnr/klt/jpeg_codec_top_route.sdf && ! -e build/pnr/klt/route.odb ]]
+# The timeline names each copied file once, with its mtime; no copy interval
+# passed, so there is no process snapshot.
+[[ $(awk '{print $4}' build/pnr/timeline.log | sort | tr '\n' ' ') \
+  == "./jpeg_codec_top.def ./jpeg_codec_top.gds ./jpeg_codec_top.v ./jpeg_codec_top_route.sdf ./jpeg_codec_top_route.spef ./pnr_jpeg_codec_top_route_spef.tcl " ]]
+[[ $(awk 'NF != 4 || $1 !~ /^20[0-9]{2}-/' build/pnr/timeline.log | wc -l) == 0 ]]
+[[ ! -e build/pnr/process.log ]]
 run_worker failed-copy 1 FAIL_COPY=yes
 [[ -s flow/.klt/place-and-route/jpeg_codec_top.gds && ! -e build/pnr/klt/jpeg_codec_top.gds ]]
+grep -q 'final copy failed' build/pnr/job.log
+[[ ! -e build/pnr/timeline.log ]]
 run_worker empty 1 EMPTY=jpeg_codec_top_route.sdf
 run_worker failed-route 7 ROUTE_RC=7
 
