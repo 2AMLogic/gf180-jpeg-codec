@@ -309,9 +309,13 @@ view (`bcc08f0`, request SHA-256 `ef229ad0…`), so the sweep times the SRAM
 at `tt_025C_3v30` in every corner; the five-view pairing is #34's. Job
 `rs-20261228T100121Z-bcc08f0-s00` ([record](records/20261228T100121Z-heavylong-route-bcc08f0/))
 is that request on the pin, 16 threads, `m6i.8xlarge`, Spot, launched
-10:02:12Z with the 28,800 s cap; nothing has been collected yet. It is the
+10:02:12Z with the 28,800 s cap; it was still `running` / `executing` at
+14:12Z and nothing has been collected. It is the
 first run on which the post-route steps load the SRAM Liberty and the merge
-reports its passes.
+reports its passes. The record also carries the item-2 envelope path
+rehearsed on the December 27 stream (mint with `--attest 2 --input` on
+0.10.13; the 0.9.2 grader reads it `met`), for the collection to apply once
+a rerun supplies the regeneration hash.
 
 ## Option C size estimate (decision 0004, issue #115)
 
