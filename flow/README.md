@@ -262,14 +262,20 @@ checks are exercised without a PDK. A check whose input is absent
 SDF) is listed with status `skip` and does not by itself fail the run;
 quote it with the result.
 
-**Submitted to the fleet, 2026-12-27 23:53Z**
+**Ran on the fleet, 2026-12-27 23:55Z – 2026-12-28 07:55Z**
 ([record](records/20261227T235310Z-heavylong-route-cf285e4/)). Job
 `rs-20261227T235310Z-cf285e4-s00` on `m6i.8xlarge` (32 vCPU), Spot, image
-`ami-0acb2e711dd62cf72` (the December 27 batch jobs' AMI), request as
-committed (`fd969b44…`, 16 threads, with the SRAM Liberty) on bound netlist
-`57dbe8c4…`. It was still executing 2 h 15 min in, when this was committed,
-so the route's wall time is still pending. This submission predates the
-runner pin and final-copy checks. The record explains how to assess its output.
+`ami-0acb2e711dd62cf72`, request as committed (`fd969b44…`, 16 threads,
+with the SRAM Liberty) on bound netlist `57dbe8c4…`, klt 0.10.0 (the
+image's). It was ended at the 28,800 s cap with `TERM`, in the DEF → GDS
+merge, with no SPEF, SDF or response. **The route itself finished:**
+global route in 4 s, detailed routing in 19 min 03 s on 16 threads to
+0 violations, the 15-corner sweep committed, a routed DEF and Verilog
+written (gzip'd in the record). The job averaged 4.4 % CPU busy on 32
+vCPUs; the time went to the single-core corner sweep and KLayout merge,
+whose logs carry no timestamps. The same request under the 0.10.13 pin
+would be expected to reach the same cap, so no pinned rerun was submitted.
+The record explains how to assess the output.
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -330,10 +336,14 @@ abstract existed; the next section is the current one.
 ## Status: item 2 is NOT met: macro name bound, but no full route and no envelope yet
 
 The [December 27 fleet record](records/20261227T194625Z-batch-route-a86ad08/)
-covers eight jobs on the earlier netlist and macro pin. Fleet runtime for
-the current netlist with the measured SRAM Liberty is unknown: the first run
-with a ceiling above 7,200 s, the [heavylong job](records/20261227T235310Z-heavylong-route-cf285e4/),
-was still executing when it was recorded.
+covers eight jobs on the earlier netlist and macro pin. The
+[heavylong job](records/20261227T235310Z-heavylong-route-cf285e4/) on the
+current netlist (`57dbe8c4…`) with the measured SRAM Liberty routed to
+0 violations in about 25 minutes on 16 threads, then ran out of its
+28,800 s ceiling in the single-core corner sweep and GDS merge. Its routed
+DEF and Verilog are committed; its GDS is truncated and no SPEF or SDF was
+written. What still stands between the codec and item 2 is the post-route
+merge, not the route.
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records
