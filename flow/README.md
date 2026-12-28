@@ -243,6 +243,25 @@ code, wall time, instance type and image id. Keep all of it under
 `flow/records/`. Check the timing script for the nominal SRAM Liberty and
 the SDF for clock-to-Q arcs on all three instances before citing timing.
 
+`flow/check-route.sh` makes those checks mechanical. Given a
+collection's `s00/files/build/pnr` (or a record's copy of it), it exits
+0 only when the response reads `status: ok`, `stage_reached: route` and
+`power.pdn: true` on PDK `gf180mcuD`; the five artifacts the response
+names are nonempty under `klt/`, at the sizes `klt-files.txt` lists;
+every stage script that `write_sdf`s that SDF has `read_liberty`'d the
+SRAM Liberty the request declares for its corner first; the SDF is a
+complete `DELAYFILE` and carries a `CLK`-to-`Q` `IOPATH` on each of the
+three SRAM instances (`u_m0.u_macro` in the SDF's `.`-divided
+hierarchy); the response and worker klt versions are the pin; and the
+request, bound netlist and SRAM views the worker hashed are the
+committed ones. Its JSON summary carries the artifact SHA-256s and the
+response's route facts to quote in the record. Lint runs it on the stub
+worker's output (`.github/scripts/test_route_heavylong.sh`), so the
+checks are exercised without a PDK. A check whose input is absent
+(`worker_inputs` without `environment.txt`, `sdf_sram_arcs` without the
+SDF) is listed with status `skip` and does not by itself fail the run;
+quote it with the result.
+
 **Submitted to the fleet, 2026-12-27 23:53Z**
 ([record](records/20261227T235310Z-heavylong-route-cf285e4/)). Job
 `rs-20261227T235310Z-cf285e4-s00` on `m6i.8xlarge` (32 vCPU), Spot, image
