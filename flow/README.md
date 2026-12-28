@@ -200,6 +200,52 @@ The [earlier December 27 submission](records/20261227T181940Z-batch-submit-ed59a
 reached upload and stopped before launch on a Codex container without the
 submit profile.
 
+## Long route: the `heavylong` profile
+
+`klt place-and-route --backend batch` accepts one image profile, `heavy`,
+whose job ceiling is 7,200 s, and the codec route outlives it. The fleet's
+`heavylong` profile runs the same heavy image (same AMI, so the same klt,
+OpenROAD and `gf180mcuD` deck) on a 32-vCPU, 128 GiB instance with a
+28,800 s ceiling, through 2am's `repo-script` job kind
+([`infra/aws/repo-script-batch.md` §OpenROAD](https://github.com/2AMLogic/2am/blob/main/infra/aws/repo-script-batch.md)),
+the path 2am#6548 documents for `klt place-and-route`. `flow/route-job.sh`
+is the job script: it runs the committed request through
+`klt place-and-route --backend local`, which is exactly the command the klt
+batch harness runs on a `heavy` worker, so only the ceiling and the vCPU
+count differ from a batch submission. It sources `flow/pdk.env` against the
+image's deck first, records the tool versions, deck revision and input
+hashes in `environment.txt`, and copies klt's working directory (minus the
+`.odb` checkpoints) into the declared output every two minutes, so a job
+ended at its ceiling or a reclaimed instance still leaves its stage scripts
+and OpenROAD logs in S3 — the logs a ceiling-killed batch job loses
+(klayout-tools#11572).
+
+```sh
+flow/route-heavylong.sh --submit --dry-run   # stage only: checks --needs against the image manifest
+flow/route-heavylong.sh --submit             # upload, launch, print the group id (does not wait)
+flow/route-heavylong.sh --collect <group>    # wait for the shard and download under flow/.klt/route-heavylong/
+```
+
+The tarball is `git archive HEAD` of `flow/place-and-route.json`,
+`flow/netlist-pnr/`, `flow/macros/`, `flow/pdk.env` and `flow/route-job.sh`,
+so commit before submitting: the group id ends in the commit's short SHA and
+`job.json` records `source_sha256`. The collected `s00/files/build/pnr/`
+holds `place-and-route.json` (the response), `place-and-route.stderr`,
+`environment.txt`, `job.log` and `klt/` (stage `.tcl`, `openroad-logs/`,
+routed DEF, GDS, Verilog, SPEF, SDF, metrics); `run.json` carries the exit
+code, wall time, instance type and image id. Keep all of it under
+`flow/records/`.
+
+**Measured on the fleet, 2026-12-27/28**
+([record](records/20261227T235310Z-heavylong-route-cf285e4/)). **Submitted to the fleet, 2026-12-27 23:53Z**
+([record](records/20261227T235310Z-heavylong-route-cf285e4/)). Job
+`rs-20261227T235310Z-cf285e4-s00` on `m6i.8xlarge` (32 vCPU), Spot, image
+`ami-0acb2e711dd62cf72` (the December 27 batch jobs' AMI), request as
+committed (`fd969b44…`, 16 threads, with the SRAM Liberty) on bound netlist
+`57dbe8c4…`. It was still executing 2 h 15 min in, when this was committed,
+so the route's wall time is not yet measured; the record says how to collect
+the job rather than resubmit it.
+
 ## Option C size estimate (decision 0004, issue #115)
 
 Decision record 0004's **option C** is standard-cell RAM in place of the
@@ -260,7 +306,9 @@ abstract existed; the next section is the current one.
 
 The [December 27 fleet record](records/20261227T194625Z-batch-route-a86ad08/)
 covers eight jobs on the earlier netlist and macro pin. Fleet runtime for
-the current netlist with the measured SRAM Liberty is unknown.
+the current netlist with the measured SRAM Liberty is unknown: the first run
+with a ceiling above 7,200 s, the [heavylong job](records/20261227T235310Z-heavylong-route-cf285e4/),
+was still executing when it was recorded.
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records

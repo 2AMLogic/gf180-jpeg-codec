@@ -24,6 +24,16 @@ log() {
   printf '[route-job %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$out/job.log"
 }
 
+# The harness exports PDK_ROOT for `--needs pdk:<variant>`; pdk.env checks that
+# tree's open_pdks revision against the pin and refuses a different one before
+# any route time is spent.
+# shellcheck disable=SC1091
+if ! . flow/pdk.env > "$out/pdk.env.txt" 2>&1; then
+  log "refused: flow/pdk.env rejected the image's $PDK tree"
+  cat "$out/pdk.env.txt" >&2
+  exit 2
+fi
+
 copy_work() {
   [ -d "$work" ] || return 0
   (cd "$work" && tar --exclude='*.odb' -cf - .) | (cd "$out/klt" && tar -xf -)
@@ -34,19 +44,15 @@ copy_work() {
   echo "openroad: $(openroad -version 2>&1 | head -n 1)"
   echo "klayout: $(python3 -m pip show klayout 2>/dev/null | grep -i '^Version:' | head -n 1)"
   echo "yosys: $(yosys -V 2>&1 | head -n 1)"
-  echo "PDK_ROOT=${PDK_ROOT:-}"
+  echo "PDK_ROOT=$PDK_ROOT"
   echo "PDK_VARIANT=${PDK_VARIANT:-}"
+  echo "open_pdks pin=$OPEN_PDKS_REV"
   echo "vcpus=$(nproc)"
   free -g | head -n 2
   echo "== klt pdk find --pdk $pdk"
   klt pdk find --pdk "$pdk" 2>&1
   echo "== SOURCES"
-  for s in "${PDK_ROOT:-/nonexistent}/$pdk/SOURCES" "/opt/pdk/$pdk/SOURCES"; do
-    if [ -f "$s" ]; then
-      echo "-- $s"
-      cat "$s"
-    fi
-  done
+  cat "$PDK_ROOT/$pdk/SOURCES" 2>&1
   echo "== /etc/eda-batch-image.json"
   cat /etc/eda-batch-image.json 2>&1
   echo "== request sha256"
