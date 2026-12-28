@@ -1,0 +1,82 @@
+klt: klt 0.10.13
+openroad: 26Q4-1310-g98c6045c72 
+klayout: Version: 0.30.14
+yosys: Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+PDK_ROOT=/opt/pdk
+PDK_VARIANT=gf180mcuD
+open_pdks pin=f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+vcpus=32
+               total        used        free      shared  buff/cache   available
+Mem:             123           1         122           0           0         122
+== klt pdk find --pdk gf180mcuD
+root: /opt/pdk
+variant: gf180mcuD
+version: open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+resolved_via: PDK_ROOT environment variable
+store_layout: flat
+install: none (no usable .pdk-store.json: placing tool unknown)
+assets:
+  ngspice: /opt/pdk/gf180mcuD/libs.tech/ngspice
+  xschem: /opt/pdk/gf180mcuD/libs.tech/xschem
+  klayout: /opt/pdk/gf180mcuD/libs.tech/klayout
+  magic: /opt/pdk/gf180mcuD/libs.tech/magic
+  netgen: /opt/pdk/gf180mcuD/libs.tech/netgen
+  libs_ref: /opt/pdk/gf180mcuD/libs.ref
+compatibility: match
+== SOURCES
+open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+== /etc/eda-batch-image.json
+{
+  "schema": "eda-batch-image/1",
+  "profile": "heavy",
+  "issue": "2am-3632",
+  "built_at": "2026-12-11T21:03:51Z",
+  "pin_digest": "47c3d107a417beff27327346a3d85ae7d7d046ddde2a7e4672d0ab9e36259b18",
+  "base_ami": "ami-0a084a1652a5603a3",
+  "source_commit": "a51a75451510dc36d5b47db2fed95371984da6ed",
+  "security": {"ca_certificates": "20261130ubuntu0.24.04.1", "libnss3": "2:3.98-1ubuntu0.3", "distrusted_root": "emSign ECC Root CA - G3|AAA Certificate Services", "eda_certifi": "2026.10.19", "awscli_certifi": "2026.10.19", "awscli_botocore": "1.43.62 /opt/aws-cli/lib/python3.12/site-packages/awscli/botocore/__init__.py", "awscli_pyvenv_cfg": "include-system-site-packages=false", "bundles": {"system": {"path": "/etc/ssl/certs/ca-certificates.crt", "certs": 112, "sha256": "eef5c97caf4410d2ea59dd3ea34b80502950bedb765d58bf3a173772b90dca32"}, "system_python": {"path": "/etc/ssl/certs/ca-certificates.crt", "certs": 112, "sha256": "eef5c97caf4410d2ea59dd3ea34b80502950bedb765d58bf3a173772b90dca32"}, "eda_venv": {"path": "/opt/eda/venv/lib/python3.12/site-packages/certifi/cacert.pem", "certs": 120, "sha256": "50f79f98dac192b20dbf73f35c56f0b0c557ab267ff5199d1117cc1180b70785"}, "awscli_botocore": {"path": "/opt/aws-cli/lib/python3.12/site-packages/certifi/cacert.pem", "certs": 120, "sha256": "50f79f98dac192b20dbf73f35c56f0b0c557ab267ff5199d1117cc1180b70785"}}},
+  "tools": {
+    "awscli": "1.46.3",
+    "klt": "0.10.0",
+    "klt_build": "0.10.0",
+    "yosys": "0.68",
+    "openroad": "26Q4-1310-g98c6045c72",
+    "sby": "v0.70",
+    "z3": "4.8.12-3.1build1",
+    "magic": "8.3.683",
+    "netgen": "1.5.133-1.2",
+    "klayout": "0.30.12-1",
+    "magic_bytes": "11144270",
+    "verification_apt_bytes": "1022976",
+    "openems_prereq_bytes": "2688036864",
+    "python3_tk": "3.12.3-0ubuntu1",
+    "python3_tk_bytes": "2506752",
+    "orfs_commit": "7bf5a814e47c54ec6c64692b464d398184d99891",
+    "tool_bytes": "4209819730"
+  },
+  "openems": {
+    "consumer": "2AMLogic/sg13g2-sat-rx@0f2d5aa540721bad773e45d2b2bd7f7a8c4186c7",
+    "openems_project_commit": "ea3c012c688c9110973b2fdbf77b7b8aa09a099b",
+    "apt": "cmake=3.28.3-1build7 git=1:2.43.0-1ubuntu7.5 pkg-config=1.8.1-2build1 python3-dev=3.12.3-0ubuntu2.1 cython3=3.0.8-1ubuntu3 libhdf5-dev=1.10.10+repack-3.1ubuntu4 libvtk9-dev=9.1.0+really9.1.0+dfsg2-7.1build3 libboost-all-dev=1.83.0.1ubuntu2 libcgal-dev=5.6-1build3 libtinyxml-dev=2.6.2-6.1 bison=2:3.8.2+dfsg-1ubuntu0.24.04.1 flex=2.6.4-8.2build1 libreadline-dev=8.2-4build1"
+  },
+  "pdk": {
+    "root_default": "/opt/pdk",
+    "variants": "sky130A gf180mcuD ihp-sg13g2",
+    "bytes": "2847000239",
+    "sky130_open_pdks": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+    "gf180mcu_open_pdks": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+    "ihp_open_pdk": "0.3.0",
+    "ihp_bytes": "772208661"
+  },
+  "heavy_bytes": "9759530831"
+}
+== request sha256
+fd969b4457d0489fadb39934e20bf0eee4dd32de82067784eb9ee57c6604a579  flow/place-and-route.json
+57dbe8c4c8000de8a41874e22752d6e1b837eb3d3378ba32c93d887d53d78f35  flow/netlist-pnr/jpeg_codec_top_pnr.v
+3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260  flow/macros/gf180-sram/sram_256x32.gds
+c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a  flow/macros/gf180-sram/sram_256x32.lef
+7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e  flow/macros/gf180-sram/sram_256x32__ff_125C_3v63.lib
+b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721  flow/macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib
+0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168  flow/macros/gf180-sram/sram_256x32__ss_125C_2v97.lib
+9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc  flow/macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib
+dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165  flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib

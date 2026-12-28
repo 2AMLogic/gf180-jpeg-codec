@@ -1,0 +1,8 @@
+# flow/preflight-route.py on loom-crew-10, 2026-12-28T10:11:44Z, request sha256 ef229ad0fe0b17cf9fe02ef2c200b93cc36375084f32c367ce02fe55c07f693b, PDK_ROOT=/home/ubuntu/.ciel (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7)
+preflight ok: /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-31/flow/place-and-route.json on klt 0.10.13
+threads 16, target_stage route, post_route_spef True, post_route_sdf True
+liberty gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib, tech_lef gf180mcu_fd_sc_mcu9t5v0__nom.tlef, cell_lef gf180mcu_fd_sc_mcu9t5v0.lef
+nominal corner tt_025C_3v30: macro liberty ['sram_256x32__tt_025C_3v30.lib']
+swept corners 15: ff_125C_1v98 ['sram_256x32__tt_025C_3v30.lib'], ff_125C_3v60 ['sram_256x32__tt_025C_3v30.lib'], ff_125C_5v50 ['sram_256x32__tt_025C_3v30.lib'], ff_n40C_1v98 ['sram_256x32__tt_025C_3v30.lib'], ff_n40C_3v60 ['sram_256x32__tt_025C_3v30.lib'], ff_n40C_5v50 ['sram_256x32__tt_025C_3v30.lib'], ss_125C_1v62 ['sram_256x32__tt_025C_3v30.lib'], ss_125C_3v00 ['sram_256x32__tt_025C_3v30.lib'], ss_125C_4v50 ['sram_256x32__tt_025C_3v30.lib'], ss_n40C_1v62 ['sram_256x32__tt_025C_3v30.lib'], ss_n40C_3v00 ['sram_256x32__tt_025C_3v30.lib'], ss_n40C_4v50 ['sram_256x32__tt_025C_3v30.lib'], tt_025C_1v80 ['sram_256x32__tt_025C_3v30.lib'], tt_025C_3v30 ['sram_256x32__tt_025C_3v30.lib'], tt_025C_5v00 ['sram_256x32__tt_025C_3v30.lib']
+macro LEF ['sram_256x32.lef']
+exit=0

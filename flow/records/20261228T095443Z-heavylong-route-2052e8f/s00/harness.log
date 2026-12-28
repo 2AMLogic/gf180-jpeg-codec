@@ -1,0 +1,20 @@
+[harness 2026-12-28T09:56:07Z] watchdog armed: unconditional poweroff in 90m
+[harness 2026-12-28T09:56:07Z] instance=i-0fa5c32d0a7cf4876 type=m6i.8xlarge az=us-east-1f ami=ami-0acb2e711dd62cf72 lifecycle=spot
+[harness 2026-12-28T09:56:07Z] job=rs-20261228T095443Z-2052e8f-s00 bucket=2am-batch-jobs-221082181346 prefix=jobs
+[harness 2026-12-28T09:56:07Z] watchdog armed: unconditional poweroff in 486m
+[harness 2026-12-28T09:56:07Z] profile=heavylong
+[harness 2026-12-28T09:56:07Z] aws CLI already on the image
+[harness 2026-12-28T09:56:07Z] cpu: vcpus=32 physical_cores=16
+[harness 2026-12-28T09:56:14Z] concurrency: 16 (cores_per_job=1, physical_cores=16, vcpus=32)
+[harness 2026-12-28T09:56:14Z] status=running (fetching inputs)
+[harness 2026-12-28T09:56:15Z] inputs: 3 listed object(s) present (aws s3 cp exit 0)
+[harness 2026-12-28T09:56:16Z] status=running (executing)
+[harness 2026-12-28T09:56:16Z] running (timeout 28800s): RS_SRC_SHA256=cb12be130b4f7fa15fbc81d193b25268d1bdc9e2242e2eefc33343236c77f3bf bash "$EDA_INPUT_DIR/repo-script-run.sh"
+[repo-script-run 2026-12-28T09:56:31Z] running flow/route-job.sh (0 args)
+[route-job 2026-12-28T09:56:42Z] start: klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local (request threads per flow/place-and-route.json)
+[route-job 2026-12-28T09:56:47Z] klt exit 1 after 5 s
+./flow/route-job.sh: line 50: cd: flow/.klt/place-and-route: No such file or directory
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+[route-job 2026-12-28T09:56:47Z] final copy failed
+[repo-script-run 2026-12-28T09:56:47Z] script exited 1
