@@ -26,7 +26,8 @@
       "lef": "macros/gf180-sram/sram_256x32.lef",
       "gds": "macros/gf180-sram/sram_256x32.gds",
       "lib": {
-        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib",
+        "default": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
       },
       "x_um": 20.16,
       "y_um": 40.32,
@@ -40,7 +41,8 @@
       "lef": "macros/gf180-sram/sram_256x32.lef",
       "gds": "macros/gf180-sram/sram_256x32.gds",
       "lib": {
-        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib",
+        "default": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
       },
       "x_um": 710.08,
       "y_um": 40.32,
@@ -54,7 +56,8 @@
       "lef": "macros/gf180-sram/sram_256x32.lef",
       "gds": "macros/gf180-sram/sram_256x32.gds",
       "lib": {
-        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+        "tt_025C_3v30": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib",
+        "default": "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
       },
       "x_um": 1400.0,
       "y_um": 40.32,
