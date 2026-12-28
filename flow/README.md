@@ -200,6 +200,58 @@ The [earlier December 27 submission](records/20261227T181940Z-batch-submit-ed59a
 reached upload and stopped before launch on a Codex container without the
 submit profile.
 
+## Long route: the `heavylong` profile
+
+`klt place-and-route --backend batch` accepts one image profile, `heavy`,
+whose job ceiling is 7,200 s. Two December 27 attempts reached that limit.
+The fleet's `heavylong` profile runs the heavy image on a 32-vCPU, 128 GiB
+instance with a 28,800 s ceiling, through 2am's `repo-script` job kind
+([`infra/aws/repo-script-batch.md` §OpenROAD](https://github.com/2AMLogic/2am/blob/main/infra/aws/repo-script-batch.md)),
+the path 2am#6548 documents for `klt place-and-route`.
+
+For new jobs the submitter requests `--pip klayout-tools==0.10.13` in the
+runner's job environment. `flow/route-job.sh` checks `klt --version` and
+sources `flow/pdk.env` against the worker's deck before running
+`klt place-and-route --backend local`. This pin loads the nominal SRAM
+Liberty in post-route STA before SDF export
+([klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341)).
+The job records versions, deck revision and input hashes in `environment.txt`.
+It snapshots the working directory every two minutes, excluding `.odb`
+checkpoints, so the harness can preserve stage scripts and logs on interruption.
+The job joins the snapshot writer before the final copy. Success requires
+that copy, a successful route response with `power.pdn: true` and all five
+nonempty routed files in the declared output.
+
+```sh
+flow/route-heavylong.sh --submit --dry-run   # stage only: checks --needs against the image manifest
+flow/route-heavylong.sh --submit             # upload, launch, print the group id (does not wait)
+flow/route-heavylong.sh --collect <group>    # wait for the shard and print the fresh download directory
+```
+
+The tarball is `git archive HEAD` of `flow/place-and-route.json`,
+`flow/netlist-pnr/`, `flow/macros/`, `flow/pdk.env` and `flow/route-job.sh`,
+so commit before submitting: the group id ends in the commit's short SHA and
+`job.json` records `source_sha256`. Collection requires fleet access and
+the submitter. Each attempt, including a retry, creates a fresh directory
+under `flow/.klt/route-heavylong/<group>/` (or `$REPO_SCRIPT_OUT/<group>/`).
+Use the printed directory for that attempt's `group.json` and `s00/`.
+The collected `s00/files/build/pnr/`
+holds `place-and-route.json` (the response), `place-and-route.stderr`,
+`environment.txt`, `job.log` and `klt/` (stage `.tcl`, `openroad-logs/`,
+routed DEF, GDS, Verilog, SPEF, SDF, metrics); `run.json` carries the exit
+code, wall time, instance type and image id. Keep all of it under
+`flow/records/`. Check the timing script for the nominal SRAM Liberty and
+the SDF for clock-to-Q arcs on all three instances before citing timing.
+
+**Submitted to the fleet, 2026-12-27 23:53Z**
+([record](records/20261227T235310Z-heavylong-route-cf285e4/)). Job
+`rs-20261227T235310Z-cf285e4-s00` on `m6i.8xlarge` (32 vCPU), Spot, image
+`ami-0acb2e711dd62cf72` (the December 27 batch jobs' AMI), request as
+committed (`fd969b44…`, 16 threads, with the SRAM Liberty) on bound netlist
+`57dbe8c4…`. It was still executing 2 h 15 min in, when this was committed,
+so the route's wall time is still pending. This submission predates the
+runner pin and final-copy checks. The record explains how to assess its output.
+
 ## Option C size estimate (decision 0004, issue #115)
 
 Decision record 0004's **option C** is standard-cell RAM in place of the
@@ -260,7 +312,9 @@ abstract existed; the next section is the current one.
 
 The [December 27 fleet record](records/20261227T194625Z-batch-route-a86ad08/)
 covers eight jobs on the earlier netlist and macro pin. Fleet runtime for
-the current netlist with the measured SRAM Liberty is unknown.
+the current netlist with the measured SRAM Liberty is unknown: the first run
+with a ceiling above 7,200 s, the [heavylong job](records/20261227T235310Z-heavylong-route-cf285e4/),
+was still executing when it was recorded.
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records

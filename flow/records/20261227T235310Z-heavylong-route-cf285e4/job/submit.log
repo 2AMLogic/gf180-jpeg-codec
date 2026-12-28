@@ -1,0 +1,22 @@
+[repo-script-submit] needs ok: profile=heavylong image=ami-0acb2e711dd62cf72 namespace=eda-batch-runner-heavy
+[repo-script-submit] group rs-20261227T235310Z-cf285e4: uploading 1 shard(s) to s3://2am-batch-jobs-221082181346/jobs/
+[repo-script-submit] launching on the heavylong image
+  waiting for the shared vCPU budget (2am#7252): 384 of 640 running + 256 vCPU in flight (2am#9936), only 0 type(s) fit the 0 left (floor 2); re-check in 15s, 588 s left of --wait-for-capacity 600
+  passed 1 other launch(es) waiting on the budget, holding 32 vCPU — not counted against this one (2am#10172)
+WARNING: stale image for profile=heavylong: resolved AMI ami-0acb2e711dd62cf72 (created 2026-12-11T21:06:43.000Z) has PinDigest=47c3d107a417beff27327346a3d85ae7d7d046ddde2a7e4672d0ab9e36259b18, expected fa32589ec0d4c3cf8dfec61b0756309c19e3c9658f9806e479443abc1dba06dd from this checkout's infra/aws (batch-image-pins-heavy.env) — pass --require-current-image to refuse instead
+launch job=rs-20261227T235310Z-cf285e4-s00 instances=1 capacity=spot image=ami-0acb2e711dd62cf72 template=eda-batch-runner@v19 boundary=shared
+  pool: 4 instance type(s) x 5 AZ(s) = 20 combinations
+  already running: 19 (cap 50), 320 vCPU (budget 640, enforce)
+  in flight: 9 other reservation(s), 288 vCPU — counted against the budget until EC2 shows their instances (2am#9936)
+  waiting: 4 other launch(es) holding 128 vCPU, still deciding or between checks — not counted against this one (2am#10172)
+  heavylong slice: 32 of 128 vCPU (that profile's instances plus any untagged; the 320 above is every profile, against the shared 640)
+  trace: run_id=1a23b655-3c0d-4f1c-8c61-98e9515b2363 attempt=1 trace=3b242c8313d41ec30534398c4017a47f
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20261227T235310Z-cf285e4-s00/start-2026-12-27T23:54:28Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+  attempt 1: 1 instance(s) — i-056d021a27727578b
+launched 1 instance(s) for job rs-20261227T235310Z-cf285e4-s00
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20261227T235310Z-cf285e4-s00/start-2026-12-27T23:54:28Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+group rs-20261227T235310Z-cf285e4
+  rs-20261227T235310Z-cf285e4-s00
+[repo-script-submit] submitted; collect with: /home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --collect rs-20261227T235310Z-cf285e4 --out <dir>
