@@ -7,8 +7,10 @@
 # `place-and-route.json`, the worker's `environment.txt` when a fleet job
 # produced it, and `klt/` holding the artifacts -- either a fresh
 # collection's `s00/files/build/pnr` or a record's copy of one. The check is
-# read-only. It prints a JSON summary and exits 0 when every check passes,
-# 1 when one fails (the summary names it) and 2 on misuse.
+# read-only. It prints a JSON summary and exits 0 when no check fails, 1 when
+# one does (the summary names it) and 2 on misuse. A check whose input is
+# absent is listed with status `skip` and its reason: read the summary for
+# those before quoting a `pass`.
 #
 # What it verifies, read from the committed request rather than hardcoded:
 # - the response: `status: ok`, `stage_reached: route`, `power.pdn: true`,
@@ -47,6 +49,10 @@ checks, facts = [], {}
 
 def check(name, ok, **detail):
     checks.append({"name": name, "status": "pass" if ok else "fail", **detail})
+
+
+def skip(name, reason):
+    checks.append({"name": name, "status": "skip", "reason": reason})
 
 
 def sha256(path):
@@ -115,12 +121,8 @@ def lists(node):
             yield from lists(item)
 
 
-def instance_cell(block):
-    """The CELL's nested lists when it is one of the macro instances, else None."""
-    head = "".join(block[:40])
-    m = re.search(r"\(\s*INSTANCE\s+([^\s()]+)", head)
-    if not m or m[1].strip('"').replace("\\", "") not in instances:
-        return None
+def clk_to_q_iopaths(block):
+    """Count the CLK-to-Q IOPATH arcs in the lines of one whole CELL."""
     root, stack = [], []
     for token in re.findall(r'\(|\)|"[^"]*"|[^\s()"]+', "".join(block).replace("\\", "")):
         if token == "(":
@@ -132,36 +134,43 @@ def instance_cell(block):
             (stack[-1] if stack else root).append(node)
         elif stack:
             stack[-1].append(token.strip('"'))
-    return m[1].strip('"').replace("\\", ""), root
+    count = 0
+    for node in lists(root):
+        if node and node[0] == "IOPATH":
+            ports = atoms(node)[1:]
+            if "CLK" in ports and any(p.startswith("Q") for p in ports[ports.index("CLK") + 1:]):
+                count += 1
+    return count
 
 
 sdf = os.path.join(klt_dir, artifacts["sdf"]["path"] or "")
 if os.path.isfile(sdf) and os.path.getsize(sdf):
-    depth, block, base = 0, None, 0
+    # A CELL is buffered until its INSTANCE is read. One that is not a macro
+    # is then dropped; a macro's is kept whole, however long it is.
+    depth, block, base, inst = 0, None, 0, None
     with open(sdf, errors="replace") as f:
         for line in f:
             if block is None and re.match(r"\s*\(CELL\b", line):
-                block, base = [], depth
-            if block is not None:
-                if len(block) < 40:
-                    block.append(line)
-                depth += line.count("(") - line.count(")")
-                if depth == base:
-                    found = instance_cell(block)
-                    block = None
-                    if not found:
-                        continue
-                    inst, cell = found
-                    count = 0
-                    for node in lists(cell):
-                        if node and node[0] == "IOPATH":
-                            ports = [a for a in atoms(node)[1:] if not re.fullmatch(r"\d*:\d*:\d*", a)]
-                            if "CLK" in ports and any(p.startswith("Q") for p in ports[ports.index("CLK") + 1:]):
-                                count += 1
-                    arcs[inst] = count
-            else:
-                depth += line.count("(") - line.count(")")
+                block, base, inst = [], depth, None
+            depth += line.count("(") - line.count(")")
+            if block is None:
+                continue
+            if inst is not False:
+                block.append(line)
+            if inst is None:
+                m = re.search(r"\(\s*INSTANCE(?=[\s)])\s*([^\s()]*)", line)
+                if m:
+                    name = m[1].strip('"').replace("\\", "")
+                    inst = name if name in instances else False
+                    if inst is False:
+                        block = []
+            if depth == base:
+                if inst:
+                    arcs[inst] = clk_to_q_iopaths(block)
+                block = None
     check("sdf_sram_arcs", all(arcs.get(i, 0) > 0 for i in instances), clk_to_q_iopaths=arcs)
+else:
+    skip("sdf_sram_arcs", "no nonempty SDF under klt/")
 
 env_path = os.path.join(out, "environment.txt")
 env = open(env_path, errors="replace").read() if os.path.isfile(env_path) else ""
@@ -184,6 +193,8 @@ if env:
     facts["input_sha256"] = committed
     check("worker_inputs", all(recorded.get(rel) == digest for rel, digest in committed.items()),
           recorded={rel: recorded.get(rel) for rel in committed})
+else:
+    skip("worker_inputs", "environment.txt is absent or empty")
 
 facts.update({
     "top": top,
@@ -194,7 +205,8 @@ facts.update({
     "route_drc_violation_count": response.get("route_drc_violation_count"),
     "detailed_route": (response.get("congestion") or {}).get("detailed_route"),
 })
-print(json.dumps({"dir": out, "status": "pass" if all(c["status"] == "pass" for c in checks) else "fail",
+failed = any(c["status"] == "fail" for c in checks)
+print(json.dumps({"dir": out, "status": "fail" if failed else "pass",
                   "checks": checks, "facts": facts}, indent=1, sort_keys=True))
-sys.exit(0 if all(c["status"] == "pass" for c in checks) else 1)
+sys.exit(1 if failed else 0)
 PY

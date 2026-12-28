@@ -21,12 +21,25 @@ case "$1" in
     for file in jpeg_codec_top.{gds,def,v} jpeg_codec_top_route.{spef,sdf} route.odb; do
       echo fixture > "$file"
     done
+    # Shaped like OpenSTA's output: a top-level interconnect cell, then per
+    # macro a CELL with 32 bit-blasted Q arcs and a long TIMINGCHECK section.
     {
-      echo '(DELAYFILE (DIVIDER .)'
+      printf '(DELAYFILE\n (DIVIDER .)\n (CELL\n  (CELLTYPE "jpeg_codec_top")\n  (INSTANCE)\n'
+      printf '  (DELAY\n   (ABSOLUTE\n    (INTERCONNECT a u_m1.u_macro.CLK (1:2:3))\n   )\n  )\n )\n'
       for inst in u_m0 u_m1 u_m2; do
-        [[ -n ${NOARCS:-} && $inst == u_m1 ]] && continue
-        printf '  (CELL (CELLTYPE "sram_256x32") (INSTANCE %s.u_macro)\n' "$inst"
-        printf '    (DELAY (ABSOLUTE (IOPATH CLK Q[0] (1:2:3) (1:2:3))))\n  )\n'
+        [[ -n ${NOCELL:-} && $inst == u_m1 ]] && continue
+        printf ' (CELL\n  (CELLTYPE "sram_256x32")\n  (INSTANCE %s.u_macro)\n' "$inst"
+        printf '  (DELAY\n   (ABSOLUTE\n'
+        if [[ -z ${NOARCS:-} || $inst != u_m1 ]]; then
+          for bit in {0..31}; do
+            printf '    (IOPATH CLK Q\\[%s\\] (1.0:2.0:3.0) (1.0:2.0:3.0))\n' "$bit"
+          done
+        fi
+        printf '   )\n  )\n  (TIMINGCHECK\n'
+        for bit in {0..31}; do
+          printf '    (SETUPHOLD (posedge D\\[%s\\]) (posedge CLK) (1.0:2.0:3.0) (1.0:2.0:3.0))\n' "$bit"
+        done
+        printf '  )\n )\n'
       done
       echo ')'
     } > jpeg_codec_top_route.sdf
@@ -73,13 +86,24 @@ check_route() {  # $1 = worker name, $2 = comma-joined failing checks ("-" for n
   local rc=0 failed
   bash "$root/flow/check-route.sh" "$scratch/$1/build/pnr" > "$scratch/$1/check.json" || rc=$?
   [[ $rc == $([[ $2 == - ]] && echo 0 || echo 1) ]] || { echo "$1: check-route exited $rc" >&2; exit 1; }
-  failed=$(jq -r '[.checks[] | select(.status != "pass") | .name] | sort | join(",")' "$scratch/$1/check.json")
+  failed=$(jq -r '[.checks[] | select(.status == "fail") | .name] | sort | join(",")' "$scratch/$1/check.json")
   [[ $failed == $([[ $2 == - ]] && echo "" || echo "$2") ]] \
     || { echo "$1: check-route failed '$failed', expected '$2'" >&2; exit 1; }
 }
+arc_counts() {  # $1 = worker name
+  jq -c '.checks[] | select(.name == "sdf_sram_arcs") | .clk_to_q_iopaths' "$scratch/$1/check.json"
+}
+skipped() {  # $1 = worker name
+  jq -r '[.checks[] | select(.status == "skip") | .name] | sort | join(",")' "$scratch/$1/check.json"
+}
 check_route good -
+[[ $(arc_counts good) == '{"u_m0.u_macro":32,"u_m1.u_macro":32,"u_m2.u_macro":32}' ]]
+[[ -z $(skipped good) ]]
+run_worker no-cell 0 NOCELL=1
+check_route no-cell sdf_sram_arcs
 run_worker no-arcs 0 NOARCS=1
 check_route no-arcs sdf_sram_arcs
+[[ $(arc_counts no-arcs) == '{"u_m0.u_macro":32,"u_m1.u_macro":0,"u_m2.u_macro":32}' ]]
 run_worker no-lib 0 NOLIB=1
 check_route no-lib sdf_macro_liberty
 sed -i 's/^klt: klt 0.10.13/klt: klt 0.10.0/' "$scratch/good/build/pnr/environment.txt"
@@ -87,6 +111,12 @@ check_route good klt_pin
 sed -i 's/^klt: klt 0.10.0/klt: klt 0.10.13/; s/  flow\/macros\/gf180-sram\/sram_256x32.gds$/  flow\/macros\/gf180-sram\/other.gds/' \
   "$scratch/good/build/pnr/environment.txt"
 check_route good worker_inputs
+rm "$scratch/good/build/pnr/environment.txt"
+check_route good -
+[[ $(skipped good) == worker_inputs ]]
+rm "$scratch/good/build/pnr/klt/jpeg_codec_top_route.sdf"
+check_route good artifact.sdf
+[[ $(skipped good) == sdf_sram_arcs,worker_inputs ]]
 
 export REPO_SCRIPT_SUBMIT="$scratch/submit.py" REPO_SCRIPT_OUT="$scratch/collections"
 export PDK_ROOT="$scratch/no-pdk"
