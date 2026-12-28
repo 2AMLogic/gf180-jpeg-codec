@@ -33,19 +33,17 @@ import cocotb
 from cocotb.triggers import RisingEdge
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for sub in (".", "../golden", "../images"):
+for sub in (".", "../golden"):
     p = os.path.normpath(os.path.join(HERE, sub))
     if p not in sys.path:
         sys.path.insert(0, p)
 
-import gen_images  # noqa: E402
 import jpeg_golden  # noqa: E402
 import qoi_golden  # noqa: E402
 # Import names, never the module: its 180 tests must not be collected here.
-from test_top_golden import _sums, first_diff, load_image, load_quant  # noqa: E402
+from test_top_golden import ODD, first_diff, load_image, load_quant  # noqa: E402
 from test_top_smoke import Host, colour_stream, grey_stream, pad_ceil  # noqa: E402
 
-ODD = ("odd_100x60", 100, 60)
 NOISE = ("noise_max_entropy", 64, 48)
 QUALITIES = (10, 50, 95)
 STALL_QUALITY = 95                      # the longest JPEG output of the three
@@ -53,28 +51,7 @@ STALL_QUALITY = 95                      # the longest JPEG output of the three
 STALLS = {"none": (0.0, 0.0), "in": (0.3, 0.0), "out": (0.0, 0.5), "both": (0.3, 0.5)}
 MODES = {"colour": 0, "grey": 1, "qoi": 2}
 
-_ODD = None
 _ROWS = []
-
-
-def load_odd():
-    """(rgb, grey) of odd_100x60, built as gen_images does and hash-checked."""
-    global _ODD
-    if _ODD is None:
-        _, w, h = ODD
-        rgb = gen_images.crop(gen_images.scene_fbm(640, 480), 640, w, h)
-        grey = gen_images.luma(rgb)
-        for fname, blob in (("odd_100x60.ppm", gen_images.ppm(w, h, rgb)),
-                            ("odd_100x60_grey.pgm", gen_images.pgm(w, h, grey))):
-            got = hashlib.sha256(blob).hexdigest()
-            assert got == _sums()[fname], "%s does not match SHA256SUMS" % fname
-        _ODD = (rgb, grey)
-    return _ODD
-
-
-def load(image):
-    name, w, h = image
-    return load_odd() if name == ODD[0] else load_image(name, w, h)
 
 
 def zero_padded_stream(buf, w, h, mcu, channels):
@@ -119,8 +96,8 @@ async def count_stalls(dut, total, counts):
 async def run_case(dut, mode, image, quality=None, stall="none", seed=383,
                    zero_pad=False):
     """Run one frame; return (got, golden, port counts, cycles)."""
-    name, w, h = image
-    rgb, grey = load(image)
+    rgb, grey = load_image(*image)
+    _, w, h = image
     host = Host(dut, *STALLS[stall], seed=seed)
     await host.reset()
     if mode == "qoi":
