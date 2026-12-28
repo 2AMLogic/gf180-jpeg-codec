@@ -43,6 +43,7 @@ from test_top_smoke import (  # noqa: E402
 SIZES = ((64, 48), (16, 16))
 QUALITIES = (10, 50, 75, 95)
 SUMS = os.path.join(HERE, "..", "images", "SHA256SUMS")
+ODD = ("odd_100x60", 100, 60)
 
 _SUMS = None
 _IMAGES = {}
@@ -60,14 +61,23 @@ def _sums():
 
 
 def load_image(name, w, h):
-    """(rgb, grey) bytes of a reference image, hash-checked against SHA256SUMS."""
+    """(rgb, grey) bytes of a reference image, hash-checked against SHA256SUMS.
+
+    ODD is the one fixture gen_images names without its size: it is written as
+    the top-left crop of the 640x480 scene_fbm, but scene_fbm defines each
+    pixel by its coordinates, so rendering the smaller scene gives the same
+    bytes; the committed crop hashes stay the reference.
+    """
     key = (name, w, h)
     if key not in _IMAGES:
-        fn = dict(gen_images.IMAGES)[name]
+        if name == ODD[0]:
+            fn, stem = gen_images.scene_fbm, name
+        else:
+            fn, stem = dict(gen_images.IMAGES)[name], "%s_%dx%d" % (name, w, h)
         rgb = fn(w, h)
         grey = gen_images.luma(rgb)
-        for fname, blob in (("%s_%dx%d.ppm" % (name, w, h), gen_images.ppm(w, h, rgb)),
-                            ("%s_%dx%d_grey.pgm" % (name, w, h), gen_images.pgm(w, h, grey))):
+        for fname, blob in ((stem + ".ppm", gen_images.ppm(w, h, rgb)),
+                            (stem + "_grey.pgm", gen_images.pgm(w, h, grey))):
             got = hashlib.sha256(blob).hexdigest()
             assert got == _sums()[fname], "%s does not match SHA256SUMS" % fname
         _IMAGES[key] = (rgb, grey)

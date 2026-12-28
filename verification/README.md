@@ -263,9 +263,14 @@ golden models on what the 180-case suite leaves out (33 cases):
   signals and must be non-zero exactly where a port was stalled.
 - A negative control: a zero-padded colour or grey stream must mismatch.
 
+Both images load through `test_top_golden.load_image`, which renders
+`odd_100x60` at its own size (`scene_fbm` defines each pixel by its
+coordinates, so this is the committed 640 x 480 crop) and checks both files
+against `SHA256SUMS`.
+
 ```sh
 python3 verification/rtl/run_stage.py top_golden --test-module test_top_golden_edge
-# GOLDEN_EDGE_JSON=<path> also writes the per-case bytes, cycles and stall counts
+# GOLDEN_EDGE_JSON=<absolute path> also writes the per-case bytes, cycles and stall counts
 ```
 
 `run_top_smoke_gl.py --test-module test_top_golden_edge` selects it for the
