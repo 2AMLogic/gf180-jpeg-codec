@@ -599,6 +599,7 @@ qoi_rc=$?
 echo
 step "11. P&R netlist and SRAM timing inputs (issues #31 and #354)"
 bash flow/bind-sram.sh --check || bad "bind-sram --check exited $?"
+bash .github/scripts/test_route_heavylong.sh || bad "heavylong route worker and collection"
 # Check the production request only. Archived experiments may omit Liberty.
 python3 - <<'PY' || bad "P&R SRAM timing inputs"
 import hashlib
