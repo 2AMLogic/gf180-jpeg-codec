@@ -296,28 +296,43 @@ or response. **The route itself finished:** global route in 4 s, detailed
 routing in 19 min 03 s on 16 threads to 0 violations, the 15-corner sweep
 committed, and a routed DEF, Verilog and GDS written (gzip'd in the record;
 the GDS reads in KLayout but no audit, DRC or LVS result exists for it).
-The durations of the sweep and the merge, the operation running at `TERM`,
-and how long a run on the 0.10.13 pin would take are not known. The related
-tool issue is
+The December 27 record has no timestamp for merge completion, so the time
+from merge completion to TERM is unknown. The pinned run below timed both
+the sweep and the merge. Its per-pass merge timing came from
 [klayout-tools#11673](https://github.com/2AMLogic/klayout-tools/issues/11673).
-The record explains how to assess the output.
 
 **On the pin, 2026-12-28.** The first job with klt 0.10.13 installed
-([record](records/20261228T095443Z-heavylong-route-2052e8f/)) was refused in
-41 s: the request's `macros[].lib` named `tt_025C_3v30` alone, and the pin
-reads a macro Liberty at every corner of the 15-corner sweep
-(klayout-tools#9346). Each macro now also keys `default` to that nominal
-view (`bcc08f0`, request SHA-256 `ef229ad0…`), so the sweep times the SRAM
-at `tt_025C_3v30` in every corner; the five-view pairing is #34's. Job
-`rs-20261228T100121Z-bcc08f0-s00` ([record](records/20261228T100121Z-heavylong-route-bcc08f0/))
-is that request on the pin, 16 threads, `m6i.8xlarge`, Spot, launched
-10:02:12Z with the 28,800 s cap; it was still `running` / `executing` at
-14:12Z and nothing has been collected. It is the
-first run on which the post-route steps load the SRAM Liberty and the merge
-reports its passes. The record also carries the item-2 envelope path
-rehearsed on the December 27 stream (mint with `--attest 2 --input` on
-0.10.13; the 0.9.2 grader reads it `met`), for the collection to apply once
-a rerun supplies the regeneration hash.
+stopped after 41 s because the request's `macros[].lib` named only
+`tt_025C_3v30`. The pin requires a macro Liberty for every swept corner
+(klayout-tools#9346). [First pinned run](records/20261228T095443Z-heavylong-route-2052e8f/)
+
+Job `rs-20261228T100121Z-bcc08f0-s00` launched at 10:02:12Z with 16 threads
+on a Spot `m6i.8xlarge`. Its request (`bcc08f0`, SHA-256 `ef229ad0…`) keyed
+`default` to the nominal SRAM Liberty. All 15 corner invocations read that
+view with estimated parasitics. Setup slack was negative in nine views,
+up from eight on December 27. The nominal view fell to −0.150298 ns.
+The request also configures post-route SPEF STA to read the nominal Liberty.
+Runtime verification is still open because the collection contains no SPEF
+STA script, invocation or SDF. [Pinned run record](records/20261228T100121Z-heavylong-route-bcc08f0/)
+
+The OpenROAD route took 34 min 41 s (30 min 51 s of detailed routing to
+0 violations), the 15-corner sweep took 3 min and the DEF→GDS merge took
+99.5 s. The GDS existed 42 min 25 s after klt started. **7 h 17 min elapsed
+between merge completion at 10:46:00Z and TERM at 18:03:03Z.** During that
+interval the process samples show one `klt` thread accumulating about one
+CPU-second per wall-second. The pinned code calls the pin-connectivity audit,
+well-overlap check and SPEF extraction in that order. The last stage
+marker is `gds_write finished`, so the samples cannot divide the interval
+among those operations or identify the one active at TERM. The pin audit is
+a candidate because it runs first and extracts the flat top-cell netlist.
+[Post-merge instrumentation issue](https://github.com/2AMLogic/klayout-tools/issues/11743)
+
+The record also carries the item-2 envelope path rehearsed on the December 27
+stream (mint with `--attest 2 --input` on 0.10.13; the 0.9.2 grader reads it
+`met`), for a collection to apply once a run completes and a rerun supplies
+the regeneration hash. The pinned stream's geometry digest differs from the
+December 27 stream's; the two ran different requests, so that is not a
+reproducibility result either way.
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -387,9 +402,12 @@ SDF or response was collected. On December 28 the pin refused that request
 in 41 s ([record](records/20261228T095443Z-heavylong-route-2052e8f/)); with
 the SRAM Liberty keyed for every swept corner, job
 [`rs-20261228T100121Z-bcc08f0-s00`](records/20261228T100121Z-heavylong-route-bcc08f0/)
-is running the full route on klt 0.10.13 and awaits collection. What still
-stands between the codec and item 2 is that run completing the post-route
-steps within the cap.
+completed the DEF→GDS merge and reached its 28,800 s ceiling 7 h 17 min
+later. The samples show about one core busy in `klt` during that interval.
+The operation active at TERM is unknown. The record includes routed DEF,
+Verilog and GDS. Item 2 still needs a completed response with `power.pdn: true`,
+the SPEF and SDF, the item-2 envelope and the `--check … --rerun` pass.
+[Post-merge tracking issue](https://github.com/2AMLogic/klayout-tools/issues/11743)
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records

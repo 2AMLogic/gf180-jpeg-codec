@@ -1,0 +1,155 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+[WARNING STA-1140] /var/tmp/eda-job-rs-20261228T100121Z-bcc08f0-s00/src/flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib line 57, library sram_256x32__tt_025C_3v30 already exists.
+[WARNING STA-1140] /var/tmp/eda-job-rs-20261228T100121Z-bcc08f0-s00/src/flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib line 57, library sram_256x32__tt_025C_3v30 already exists.
+[WARNING CTS-0128] -obstruction_aware is obsolete.
+[INFO CTS-0050] Root buffer is gf180mcu_fd_sc_mcu9t5v0__buf_4.
+[INFO CTS-0051] Sink buffer is gf180mcu_fd_sc_mcu9t5v0__buf_4.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    gf180mcu_fd_sc_mcu9t5v0__buf_4
+[INFO CTS-0049] Characterization buffer is gf180mcu_fd_sc_mcu9t5v0__buf_4.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0011]  Clock net "clk" for macros has 3 sinks.
+[INFO CTS-0011]  Clock net "clk_regs" for registers has 11898 sinks.
+[INFO CTS-0008] TritonCTS found 2 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 1 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 3.
+[INFO CTS-0029]  Macro  sinks will be clustered in groups of up to 4 and with maximum cluster diameter of 1353.1 um.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 50400  dbu (25 um).
+[INFO CTS-0023]  Original sink region: [(694350, 96940), (3454030, 96940)].
+[INFO CTS-0024]  Normalized sink region: [(13.7768, 1.92341), (68.5323, 1.92341)].
+[INFO CTS-0025]     Width:  54.7556.
+[INFO CTS-0026]     Height: 0.0000.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 2
+    Sub-region size: 27.3778 X 0.0000
+[INFO CTS-0034]     Segment length (rounded): 13.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (8181.724 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 3.
+[INFO CTS-0201] 1 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk_regs.
+[INFO CTS-0028]  Total number of sinks: 11898.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 50400  dbu (25 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 18 and max clustering diameter of 468.
+[INFO CTS-0019]  Total number of sinks after clustering: 860.
+[INFO CTS-0024]  Normalized sink region: [(2.48185, 0.4), (118.271, 99.8164)].
+[INFO CTS-0025]     Width:  115.7894.
+[INFO CTS-0026]     Height: 99.4164.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 430
+    Sub-region size: 57.8947 X 99.4164
+[INFO CTS-0034]     Segment length (rounded): 28.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 215
+    Sub-region size: 57.8947 X 49.7082
+[INFO CTS-0034]     Segment length (rounded): 24.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 108
+    Sub-region size: 28.9474 X 49.7082
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 54
+    Sub-region size: 28.9474 X 24.8541
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 27
+    Sub-region size: 14.4737 X 24.8541
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 6
+    Direction: Vertical
+    Sinks per sub-region: 14
+    Sub-region size: 14.4737 X 12.4270
+[INFO CTS-0034]     Segment length (rounded): 6.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (8181.724 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 860.
+[INFO CTS-0018]     Created 3 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 3 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:1, 2:1..
+[INFO CTS-0017]     Max level of the clock tree: 1.
+[INFO CTS-0018]     Created 967 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 6.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 6.
+[INFO CTS-0015]     Created 967 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 3:1, 4:2, 5:2, 6:3, 7:6, 8:7, 9:9, 10:20, 11:36, 12:65, 13:168, 14:277, 15:205, 16:91, 17:20, 18:4, 19:5, 20:1, 22:2..
+[INFO CTS-0017]     Max level of the clock tree: 6.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 3
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 1311.78 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 0
+[INFO CTS-0098] Clock net "clk_regs"
+[INFO CTS-0099]  Sinks 12663
+[INFO CTS-0100]  Leaf buffers 860
+[INFO CTS-0101]  Average sink wire length 2166.63 um
+[INFO CTS-0102]  Path depth 5 - 6
+[INFO CTS-0207]  Dummy loads inserted 765
+[INFO CTS-0033] Balancing latency for clock clk
+[INFO CTS-0036]  inserted 13 delay buffers
+[INFO CTS-0037] Total number of delay buffers: 13
+[INFO CTS-0500] Runtime: 1.13s
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 1.16s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.09s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.09s
+[INFO DPL-0006] Core area: 11907457.23 um^2
+[INFO DPL-0007] Movable instances area: 2393366.98 um^2
+[INFO DPL-0008] Fixed instances area within core: 1454230.33 um^2
+[INFO DPL-0009] Utilization: 32.3%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 110591 cells
+[INFO DPL-0393]   height 122 row(s): 3 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |       6529 |       933 |      5593
+        1 |        304 |        55 |       249
+        2 |          4 |         2 |         2
+        3 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 3.
+[INFO DPL-0500] Runtime: 1.24s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves               28421
+total displacement      14139.3 u
+average displacement        0.1 u
+max displacement           22.5 u
+original HPWL         2933448.1 u
+legalized HPWL        2935953.9 u
+delta HPWL                    0 %
+
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+===KLT_SETUP_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_SETUP_VIOLATIONS_END===
+===KLT_HOLD_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_HOLD_VIOLATIONS_END===

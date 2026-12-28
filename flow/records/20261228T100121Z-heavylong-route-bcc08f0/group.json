@@ -1,0 +1,28 @@
+{
+ "group": "rs-20261228T100121Z-bcc08f0",
+ "shards": [
+  {
+   "job": "rs-20261228T100121Z-bcc08f0-s00",
+   "state": "timeout",
+   "ok": false,
+   "partial": true,
+   "retry_count": 0,
+   "failure_reason": null,
+   "found_outputs": [
+    "build/pnr"
+   ],
+   "output_provenance": {
+    "build/pnr": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "47d08d2466c770727b5586f3c730b1d07049cc9a05c4b0752c7a32586e433cee"
+    }
+   },
+   "exit_code": 143,
+   "wall_seconds": 28789,
+   "instance_type": "m6i.8xlarge",
+   "image_id": "ami-0acb2e711dd62cf72",
+   "missing_outputs": []
+  }
+ ]
+}
