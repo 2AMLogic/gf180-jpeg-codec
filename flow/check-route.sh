@@ -35,7 +35,7 @@ if [ $# -gt 1 ] || [ -z "$dir" ] || [ ! -d "$dir" ] || [ ! -f "$dir/place-and-ro
   sed -n '3,5p' "$0" | sed 's/^# //' >&2
   exit 2
 fi
-pin=$(sed -n 's/.*--pip klayout-tools==\([0-9][0-9A-Za-z.]*\).*/\1/p' "$here/route-heavylong.sh")
+pin=$(sed -n 's/^pin=\([0-9][0-9A-Za-z.]*\)$/\1/p' "$here/route-job.sh")
 python3 - "$dir" "$here" "$pin" <<'PY'
 import hashlib, json, os, re, sys
 

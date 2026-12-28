@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "error": {
+    "command": "place-and-route",
+    "message": "request.macros entry for macro 'sram_256x32' declares a liberty for tt_025C_3v30 but nothing for corner 'ff_125C_1v98' (and no 'default' entry) -- add that corner's macro liberty, or key one entry 'default' to use it at every corner"
+  }
+}

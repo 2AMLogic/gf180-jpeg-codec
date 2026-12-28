@@ -1,0 +1,1 @@
+{"script": "flow/route-job.sh", "args": [], "outputs": ["build/pnr"], "requirements": "", "pip": ["klayout-tools==0.10.13"], "commit": "bcc08f0", "repo": "2AMLogic/gf180-jpeg-codec", "shard": "s00", "yosys_version": ""}

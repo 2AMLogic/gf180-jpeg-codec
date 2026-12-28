@@ -97,7 +97,11 @@ Remove this section once klayout-tools#6076 is fixed.
 
 Each of the three SRAM instances binds the nominal export corner
 `tt_025C_3v30` through `macros[].lib` to
-`macros/gf180-sram/sram_256x32__tt_025C_3v30.lib`, relative to the request.
+`macros/gf180-sram/sram_256x32__tt_025C_3v30.lib`, relative to the request,
+and since `bcc08f0` also keys `default` to that file: klt 0.10.13 reads the
+macro Liberty in every corner of the route stage's sweep and refuses a map
+with no entry for a swept corner (klayout-tools#9346), so the sweep times
+the SRAM at `tt_025C_3v30` at all 15 corners.
 The earlier view lacked Q output transition tables. Six fleet jobs with
 that view exited `-11` in `place`, consistent with the resizer failure in
 [2AMLogic/klayout-tools#10204](https://github.com/2AMLogic/klayout-tools/issues/10204).
@@ -209,18 +213,32 @@ instance with a 28,800 s ceiling, through 2am's `repo-script` job kind
 ([`infra/aws/repo-script-batch.md` §OpenROAD](https://github.com/2AMLogic/2am/blob/main/infra/aws/repo-script-batch.md)),
 the path 2am#6548 documents for `klt place-and-route`.
 
-For new jobs the submitter requests `--pip klayout-tools==0.10.13` in the
-runner's job environment. `flow/route-job.sh` checks `klt --version` and
-sources `flow/pdk.env` against the worker's deck before running
-`klt place-and-route --backend local`. This pin loads the nominal SRAM
+The submitter archives one committed revision, extracts that archive for
+validation, and sends the same archive after preflight passes. It reads the
+klt pin (`0.10.13`) from the packaged `flow/route-job.sh` and uses the packaged
+`flow/pdk.env` with the local PDK. `flow/preflight-route.py` runs the pin's local
+place-and-route entry point up to the first OpenROAD invocation. The worker
+expects one route using the default `.klt/place-and-route` output directory.
+The first pinned job
+([record](records/20261228T095443Z-heavylong-route-2052e8f/)) was refused in
+41 s on the request as it stood: since #9340/#9346 klt reads `macros[].lib`
+in every corner of the route stage's sweep and refuses a `lib` map with no
+entry for a swept corner and no `default` key. `flow/route-job.sh` checks
+`klt --version` and sources `flow/pdk.env` against the worker's deck before
+running `klt place-and-route --backend local`. This pin loads the nominal SRAM
 Liberty in post-route STA before SDF export
-([klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341)).
+([klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341)),
+and prints each DEF-to-GDS merge pass with its time on stderr and in
+`<top>_post_route_progress.json`
+([klayout-tools#10927](https://github.com/2AMLogic/klayout-tools/pull/10927)).
 The job records versions, deck revision and input hashes in `environment.txt`.
 It snapshots the working directory every two minutes, excluding `.odb`
 checkpoints, so the harness can preserve stage scripts and logs on interruption.
-The job joins the snapshot writer before the final copy. Success requires
-that copy, a successful route response with `power.pdn: true` and all five
-nonempty routed files in the declared output.
+`timeline.log` records each file's first sight and mtime before the copy.
+`process.log` records executable names and numeric counters for up to six
+processes sorted by CPU usage. The job joins the snapshot writer before the
+final copy. Success requires that copy, a successful route response with
+`power.pdn: true` and all five nonempty routed files in the declared output.
 
 ```sh
 flow/route-heavylong.sh --submit --dry-run   # stage only: checks --needs against the image manifest
@@ -237,11 +255,15 @@ under `flow/.klt/route-heavylong/<group>/` (or `$REPO_SCRIPT_OUT/<group>/`).
 Use the printed directory for that attempt's `group.json` and `s00/`.
 The collected `s00/files/build/pnr/`
 holds `place-and-route.json` (the response), `place-and-route.stderr`,
-`environment.txt`, `job.log` and `klt/` (stage `.tcl`, `openroad-logs/`,
-routed DEF, GDS, Verilog, SPEF, SDF, metrics); `run.json` carries the exit
-code, wall time, instance type and image id. Keep all of it under
-`flow/records/`. Check the timing script for the nominal SRAM Liberty and
-the SDF for clock-to-Q arcs on all three instances before citing timing.
+`environment.txt`, `job.log`, `timeline.log`, `process.log` and `klt/`
+(stage `.tcl`, `openroad-logs/`, routed DEF, GDS, Verilog, SPEF, SDF,
+metrics); `run.json` carries the exit code, wall time, instance type and
+image id. The harness uploads outputs only when the job ends. Keep the
+collected evidence under `flow/records/`. For jobs whose recorded worker used
+`ps ... args`, exclude the raw `process.log` from published records and retain
+only executable names and numeric counters if process data is needed. Check
+for the nominal SRAM Liberty in the timing script and clock-to-Q arcs for all
+three instances in the SDF before citing timing.
 
 `flow/check-route.sh` makes those checks mechanical. Given a
 collection's `s00/files/build/pnr` (or a record's copy of it), it exits
@@ -273,10 +295,23 @@ routing in 19 min 03 s on 16 threads to 0 violations, the 15-corner sweep
 committed, and a routed DEF, Verilog and GDS written (gzip'd in the record;
 the GDS reads in KLayout but no audit, DRC or LVS result exists for it).
 The durations of the sweep and the merge, the operation running at `TERM`,
-and how long a run on the 0.10.13 pin would take are not known; no pinned
-rerun has been submitted. The related tool issue is
+and how long a run on the 0.10.13 pin would take are not known. The related
+tool issue is
 [klayout-tools#11673](https://github.com/2AMLogic/klayout-tools/issues/11673).
 The record explains how to assess the output.
+
+**On the pin, 2026-12-28.** The first job with klt 0.10.13 installed
+([record](records/20261228T095443Z-heavylong-route-2052e8f/)) was refused in
+41 s: the request's `macros[].lib` named `tt_025C_3v30` alone, and the pin
+reads a macro Liberty at every corner of the 15-corner sweep
+(klayout-tools#9346). Each macro now also keys `default` to that nominal
+view (`bcc08f0`, request SHA-256 `ef229ad0…`), so the sweep times the SRAM
+at `tt_025C_3v30` in every corner; the five-view pairing is #34's. Job
+`rs-20261228T100121Z-bcc08f0-s00` ([record](records/20261228T100121Z-heavylong-route-bcc08f0/))
+is that request on the pin, 16 threads, `m6i.8xlarge`, Spot, launched
+10:02:12Z with the 28,800 s cap; nothing has been collected yet. It is the
+first run on which the post-route steps load the SRAM Liberty and the merge
+reports its passes.
 
 ## Option C size estimate (decision 0004, issue #115)
 
@@ -342,8 +377,13 @@ covers eight jobs on the earlier netlist and macro pin. The
 current netlist (`57dbe8c4…`) with the measured SRAM Liberty routed to
 0 violations (19 min 03 s of detailed routing on 16 threads), then reached
 its 28,800 s ceiling. Its routed DEF, Verilog and GDS are committed; no SPEF,
-SDF or response was collected. What still stands between the codec and item 2
-is a run that completes the post-route steps on the pinned klt.
+SDF or response was collected. On December 28 the pin refused that request
+in 41 s ([record](records/20261228T095443Z-heavylong-route-2052e8f/)); with
+the SRAM Liberty keyed for every swept corner, job
+[`rs-20261228T100121Z-bcc08f0-s00`](records/20261228T100121Z-heavylong-route-bcc08f0/)
+is running the full route on klt 0.10.13 and awaits collection. What still
+stands between the codec and item 2 is that run completing the post-route
+steps within the cap.
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records
