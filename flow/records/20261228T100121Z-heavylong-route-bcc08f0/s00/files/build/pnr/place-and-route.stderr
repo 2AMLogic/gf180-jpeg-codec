@@ -1,0 +1,24 @@
+klt place-and-route post-route: def_read started (0s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+Warning: No mapping for purpose 'BLOCKAGE' - layer is ignored (line=295993, cell=, file=jpeg_codec_top.def)
+klt place-and-route post-route: def_read finished in 8.1s (8s total)
+klt place-and-route post-route: library_merge started (8s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: library_merge finished in 1.1s (9s total)
+klt place-and-route post-route: single_pin_nets started (9s total)
+klt place-and-route post-route: single_pin_nets still running (21s in stage, 30s total)
+klt place-and-route post-route: single_pin_nets still running (51s in stage, 60s total)
+klt place-and-route post-route: single_pin_nets still running (81s in stage, 90s total)
+klt place-and-route post-route: single_pin_nets finished in 85.1s (94s total)
+klt place-and-route post-route: merge_checks started (94s total)
+klt place-and-route post-route: merge_checks finished in 0.2s (95s total)
+klt place-and-route post-route: min_area_repair started (95s total)
+klt place-and-route post-route: min_area_repair finished in 0.0s (95s total)
+klt place-and-route post-route: power_stack_repair started (95s total)
+klt place-and-route post-route: power_stack_repair finished in 0.0s (95s total)
+klt place-and-route post-route: m4_grid_repair started (95s total)
+klt place-and-route post-route: m4_grid_repair finished in 0.0s (95s total)
+klt place-and-route post-route: via_pad_trim started (95s total)
+klt place-and-route post-route: via_pad_trim finished in 0.0s (95s total)
+klt place-and-route post-route: dbu_refine started (95s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: dbu_refine finished in 0.0s (95s total)
+klt place-and-route post-route: gds_write started (95s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: gds_write finished in 4.9s (99s total)

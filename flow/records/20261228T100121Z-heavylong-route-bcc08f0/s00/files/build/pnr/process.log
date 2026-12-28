@@ -1,0 +1,1666 @@
+2026-12-28T10:05:31Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1815      95 00:02:09  135 837900  32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_place_metrics.json pnr_jpeg_codec_top_place.tcl
+   1707     120 00:00:07  5.9 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1     184 00:00:00  0.4 13540    1 /sbin/init
+    911     160 00:00:00  0.2 23484   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913     160 00:00:00  0.2 44084   29 /usr/lib/snapd/snapd
+2026-12-28T10:07:32Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256      54 00:09:42 1077 2178068 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707     240 00:00:07  3.0 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1     304 00:00:00  0.2 13540    1 /sbin/init
+    911     280 00:00:00  0.1 22760   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    214     304 00:00:00  0.1     0    1 [pr/ttyS0]
+2026-12-28T10:09:32Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256     174 00:33:46 1162 2991884 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707     360 00:00:07  2.0 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1     425 00:00:00  0.1 13540    1 /sbin/init
+    911     401 00:00:00  0.1 21948   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913     401 00:00:00  0.0 44524   29 /usr/lib/snapd/snapd
+2026-12-28T10:11:32Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256     294 01:02:21 1270 3044664 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   2946       0 00:00:00  100  4400    1 ps -eo pid,etimes,time,pcpu,rss,nlwp,args:100 --sort=-pcpu
+   1707     480 00:00:07  1.6 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1     545 00:00:00  0.1 13540    1 /sbin/init
+    911     521 00:00:00  0.0 21980   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T10:13:32Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256     414 01:28:31 1280 3156812 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707     601 00:00:08  1.3 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1     665 00:00:00  0.1 13540    1 /sbin/init
+    911     641 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913     641 00:00:00  0.0 43324   29 /usr/lib/snapd/snapd
+2026-12-28T10:15:33Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256     534 01:55:20 1293 3110024 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707     721 00:00:08  1.1 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1     785 00:00:00  0.1 13540    1 /sbin/init
+    911     761 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913     761 00:00:00  0.0 43360   29 /usr/lib/snapd/snapd
+2026-12-28T10:17:33Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256     655 02:21:18 1294 3078612 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707     841 00:00:08  1.0 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1     906 00:00:00  0.0 13540    1 /sbin/init
+    911     881 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913     881 00:00:00  0.0 43360   29 /usr/lib/snapd/snapd
+2026-12-28T10:19:33Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256     775 02:41:13 1247 3037532 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707     961 00:00:08  0.9 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1026 00:00:00  0.0 13540    1 /sbin/init
+    911    1002 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1002 00:00:00  0.0 43360   29 /usr/lib/snapd/snapd
+2026-12-28T10:21:33Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256     895 02:43:36 1096 3013524 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707    1081 00:00:08  0.8 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1146 00:00:00  0.0 13540    1 /sbin/init
+    911    1122 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1122 00:00:00  0.0 43360   29 /usr/lib/snapd/snapd
+2026-12-28T10:23:33Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1015 02:55:26 1036 3212480 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707    1202 00:00:08  0.7 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1266 00:00:00  0.0 13540    1 /sbin/init
+    911    1242 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1242 00:00:00  0.0 43420   29 /usr/lib/snapd/snapd
+2026-12-28T10:25:34Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1135 03:02:33  964 3067308 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707    1322 00:00:09  0.6 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1386 00:00:00  0.0 13540    1 /sbin/init
+    911    1362 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1362 00:00:00  0.0 43420   29 /usr/lib/snapd/snapd
+2026-12-28T10:27:34Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1256 03:05:09  884 3018056 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707    1442 00:00:09  0.6 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1507 00:00:00  0.0 13540    1 /sbin/init
+    911    1482 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1482 00:00:00  0.0 43420   29 /usr/lib/snapd/snapd
+2026-12-28T10:29:34Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1376 03:07:25  816 3050848 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707    1562 00:00:09  0.5 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1627 00:00:00  0.0 13540    1 /sbin/init
+    911    1603 00:00:00  0.0 21864   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1603 00:00:00  0.0 43448   29 /usr/lib/snapd/snapd
+2026-12-28T10:31:34Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1496 03:09:25  759 3055920 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707    1682 00:00:09  0.5 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1747 00:00:00  0.0 13540    1 /sbin/init
+    911    1723 00:00:00  0.0 22128   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1723 00:00:00  0.0 43448   29 /usr/lib/snapd/snapd
+2026-12-28T10:33:34Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1616 03:11:25  710 3055920 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707    1803 00:00:09  0.5 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1867 00:00:00  0.0 13540    1 /sbin/init
+    911    1843 00:00:00  0.0 22200   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1843 00:00:00  0.0 43448   29 /usr/lib/snapd/snapd
+2026-12-28T10:35:35Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1736 03:13:25  668 3055920 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   1707    1923 00:00:09  0.4 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    1987 00:00:00  0.0 13540    1 /sbin/init
+    911    1963 00:00:00  0.0 21964   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    1963 00:00:00  0.0 43448   29 /usr/lib/snapd/snapd
+2026-12-28T10:37:35Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1857 03:15:25  631 3055920 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   5970      95 00:00:01  1.4 49384    4 /usr/libexec/fwupd/fwupd
+   1707    2043 00:00:09  0.4 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    2108 00:00:00  0.0 13540    1 /sbin/init
+    911    2083 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T10:39:35Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2256    1977 03:32:30  644 3324756 32 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_metrics.json pnr_jpeg_codec_top_route.tcl
+   5970     215 00:00:01  0.6 49384    4 /usr/libexec/fwupd/fwupd
+   1707    2163 00:00:09  0.4 142448   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+      1    2228 00:00:00  0.0 13540    1 /sbin/init
+    911    2204 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T10:41:35Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   6591      15 00:00:03 19.3 577800  17 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_corners_metrics.json pnr_jpeg_codec_top_route_corners.tcl
+   1707    2283 00:00:09  0.4 142456   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970     335 00:00:01  0.4 49384    4 /usr/libexec/fwupd/fwupd
+      1    2348 00:00:00  0.0 13540    1 /sbin/init
+    911    2324 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T10:43:36Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   7574       2 00:00:02  100 767440  17 openroad -no_init -exit -threads 16 -metrics jpeg_codec_top_route_corner_ss_n40C_1v62_metrics.json pnr_jpeg_codec_top_route_corner_ss_n40C_1v62.tcl
+   1707    2404 00:00:09  0.4 142772   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970     456 00:00:01  0.3 49384    4 /usr/libexec/fwupd/fwupd
+      1    2468 00:00:00  0.0 13560    1 /sbin/init
+   6529     184 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T10:45:36Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    2524 00:01:25  3.3 804684   2 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970     576 00:00:01  0.2 49384    4 /usr/libexec/fwupd/fwupd
+      1    2589 00:00:01  0.0 13560    1 /sbin/init
+   6529     305 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+    911    2565 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T10:47:36Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    2645 00:03:25  7.7 1719776  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970     697 00:00:01  0.2 49384    4 /usr/libexec/fwupd/fwupd
+      1    2709 00:00:01  0.0 13560    1 /sbin/init
+    911    2685 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    2685 00:00:00  0.0 43480   29 /usr/lib/snapd/snapd
+2026-12-28T10:49:37Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    2765 00:05:25 11.7 1695808  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970     817 00:00:01  0.1 49384    4 /usr/libexec/fwupd/fwupd
+      1    2830 00:00:01  0.0 13560    1 /sbin/init
+    911    2806 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    2805 00:00:00  0.0 43480   29 /usr/lib/snapd/snapd
+2026-12-28T10:51:37Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    2886 00:07:26 15.4 2603380  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970     937 00:00:01  0.1 49384    4 /usr/libexec/fwupd/fwupd
+      1    2950 00:00:01  0.0 13560    1 /sbin/init
+    911    2926 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+   6529     666 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T10:53:38Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3006 00:09:26 18.8 2884440  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    1058 00:00:01  0.1 49384    4 /usr/libexec/fwupd/fwupd
+      1    3071 00:00:01  0.0 13560    1 /sbin/init
+    911    3046 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    3046 00:00:00  0.0 43480   29 /usr/lib/snapd/snapd
+2026-12-28T10:55:38Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3126 00:11:27 21.9 2623004  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    1178 00:00:01  0.1 49384    4 /usr/libexec/fwupd/fwupd
+      1    3191 00:00:01  0.0 13560    1 /sbin/init
+    911    3167 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    3167 00:00:00  0.0 43480   29 /usr/lib/snapd/snapd
+2026-12-28T10:57:39Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3247 00:13:27 24.8 2623004  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    1299 00:00:01  0.1 49384    4 /usr/libexec/fwupd/fwupd
+      1    3311 00:00:01  0.0 13560    1 /sbin/init
+    911    3287 00:00:00  0.0 22028   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    3287 00:00:00  0.0 43480   29 /usr/lib/snapd/snapd
+2026-12-28T10:59:39Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3367 00:15:28 27.5 2811328  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    1419 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    3432 00:00:01  0.0 13560    1 /sbin/init
+    911    3408 00:00:00  0.0 22236   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    3408 00:00:00  0.0 43480   29 /usr/lib/snapd/snapd
+2026-12-28T11:01:40Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3488 00:17:28 30.0 3047648  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    1540 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    3552 00:00:01  0.0 13560    1 /sbin/init
+    911    3528 00:00:00  0.0 22276   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+    913    3528 00:00:00  0.0 43480   29 /usr/lib/snapd/snapd
+2026-12-28T11:03:40Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3608 00:19:28 32.3 3162708  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    1660 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    3673 00:00:01  0.0 13560    1 /sbin/init
+   6529    1389 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+    911    3649 00:00:00  0.0 21964   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:05:40Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3729 00:21:29 34.5 3176752  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    1781 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    3793 00:00:01  0.0 13560    1 /sbin/init
+   6529    1509 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+    911    3769 00:00:00  0.0 21964   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:07:41Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3849 00:23:29 36.6 3189572  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    1901 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    3914 00:00:01  0.0 13560    1 /sbin/init
+    911    3889 00:00:00  0.0 21964   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+   6529    1630 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:09:41Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    3969 00:25:30 38.5 3201520  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2021 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4034 00:00:01  0.0 13560    1 /sbin/init
+   6529    1750 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+    911    4010 00:00:00  0.0 21964   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:11:42Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    4090 00:27:30 40.3 3212960  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2142 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4154 00:00:01  0.0 13560    1 /sbin/init
+   5368    2423 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+    911    4130 00:00:00  0.0 21964   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:13:42Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    4210 00:29:31 42.0 3224648  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2262 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4275 00:00:01  0.0 13560    1 /sbin/init
+   5368    2544 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    1991 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:15:43Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    4331 00:31:31 43.6 3237528  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2383 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4395 00:00:01  0.0 13560    1 /sbin/init
+   5368    2664 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+    911    4371 00:00:00  0.0 21996   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:17:43Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    4451 00:33:31 45.1 3251188  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2503 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4516 00:00:01  0.0 13560    1 /sbin/init
+   5368    2785 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+    911    4492 00:00:00  0.0 21996   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:19:43Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    4572 00:35:32 46.6 3265072  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2624 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4636 00:00:01  0.0 13560    1 /sbin/init
+   5368    2905 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+    911    4612 00:00:00  0.0 21996   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:21:44Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    4692 00:37:32 48.0 3283604  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2744 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4757 00:00:01  0.0 13560    1 /sbin/init
+   5368    3026 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+   6529    2473 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:23:44Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    4813 00:39:33 49.3 3304716  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2865 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4877 00:00:01  0.0 13560    1 /sbin/init
+   5368    3146 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+    911    4853 00:00:00  0.0 21996   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:25:45Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    4933 00:41:33 50.5 3304780  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    2985 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    4998 00:00:01  0.0 13560    1 /sbin/init
+   5368    3267 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+    911    4973 00:00:00  0.0 21996   18 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+2026-12-28T11:27:45Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    5053 00:43:34 51.7 3359400  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    3105 00:00:01  0.0 49384    4 /usr/libexec/fwupd/fwupd
+      1    5118 00:00:01  0.0 13560    1 /sbin/init
+   5368    3387 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+   6529    2834 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:29:46Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    5174 00:45:34 52.8 3359440  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    3226 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    5238 00:00:01  0.0 13560    1 /sbin/init
+   5368    3507 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    2954 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:31:46Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    5294 00:47:34 53.9 3304952  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    3346 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    5359 00:00:01  0.0 13560    1 /sbin/init
+   5368    3628 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    3075 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:33:47Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    5415 00:49:35 54.9 3305012  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    3467 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    5479 00:00:01  0.0 13560    1 /sbin/init
+   5368    3748 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    3195 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:35:47Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    5535 00:51:35 55.9 3337656  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    3587 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  16580      88 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1    5600 00:00:01  0.0 13560    1 /sbin/init
+   5368    3869 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+2026-12-28T11:37:47Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    5656 00:53:36 56.8 3359672  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    3708 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    5720 00:00:01  0.0 13560    1 /sbin/init
+  16580     209 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5368    3989 00:00:00  0.0     0    1 [kworker/u128:2-events_unbound]
+2026-12-28T11:39:48Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    5776 00:55:36 57.7 3305200  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    3828 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    5841 00:00:01  0.0 13560    1 /sbin/init
+   5368    4110 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  16580     329 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T11:41:48Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    5897 00:57:37 58.6 3305264  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    3949 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    5961 00:00:01  0.0 13560    1 /sbin/init
+   5368    4230 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    3677 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:43:49Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6017 00:59:37 59.4 3305332  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    4069 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    6082 00:00:01  0.0 13560    1 /sbin/init
+   5368    4351 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  16580     570 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T11:45:49Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6137 01:01:38 60.2 3305392  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    4189 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    6202 00:00:01  0.0 13560    1 /sbin/init
+   5368    4471 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  16580     690 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T11:47:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6258 01:03:38 61.0 3360000  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    4310 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    6322 00:00:01  0.0 13560    1 /sbin/init
+   5368    4591 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  16580     811 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T11:49:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6378 01:05:38 61.7 3305504  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    4430 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    6443 00:00:01  0.0 13560    1 /sbin/init
+   5368    4712 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  16580     931 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T11:51:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6499 01:07:39 62.4 3360108  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    4551 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    6563 00:00:01  0.0 13560    1 /sbin/init
+   5368    4832 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+  16580    1052 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+2026-12-28T11:53:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6619 01:09:39 63.1 3305612  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    4671 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    6684 00:00:01  0.0 13560    1 /sbin/init
+   5368    4953 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    4400 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:55:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6740 01:11:40 63.7 3360216  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    4792 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    6804 00:00:01  0.0 13560    1 /sbin/init
+   5368    5073 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    4520 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:57:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6860 01:13:40 64.4 3335884  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    4912 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    6925 00:00:01  0.0 13560    1 /sbin/init
+   5368    5194 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    4641 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T11:59:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    6981 01:15:41 65.0 3305768  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5032 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    7045 00:00:01  0.0 13560    1 /sbin/init
+   5368    5314 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+   6529    4761 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T12:01:53Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    7101 01:17:41 65.6 3360372  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5153 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    7166 00:00:01  0.0 13560    1 /sbin/init
+   5368    5434 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    4882 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T12:03:53Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    7221 01:19:41 66.2 3305884  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5273 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    7286 00:00:01  0.0 13560    1 /sbin/init
+   5368    5555 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  20264     451 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T12:05:54Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    7342 01:21:42 66.7 3358720  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5394 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    7406 00:00:01  0.0 13560    1 /sbin/init
+   5368    5675 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    5122 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T12:07:54Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    7462 01:23:42 67.3 3306000  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5514 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    7527 00:00:01  0.0 13560    1 /sbin/init
+   5368    5796 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    5243 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T12:09:55Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    7583 01:25:43 67.8 3360612  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5635 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    7647 00:00:01  0.0 13560    1 /sbin/init
+   5368    5916 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    5363 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T12:11:55Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    7703 01:27:43 68.3 3306124  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5755 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    7768 00:00:01  0.0 13560    1 /sbin/init
+   5368    6037 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    5484 00:00:00  0.0     0    1 [kworker/u128:3-flush-259:0]
+2026-12-28T12:13:55Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    7824 01:29:44 68.8 3306184  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5876 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    7888 00:00:01  0.0 13560    1 /sbin/init
+   5368    6157 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   6529    5604 00:00:00  0.0     0    1 [kworker/u128:3-flush-259:0]
+2026-12-28T12:15:56Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    7944 01:31:44 69.2 3306244  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    5996 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1    8009 00:00:01  0.0 13560    1 /sbin/init
+   5368    6278 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  19272    1525 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:17:56Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    8064 01:33:44 69.7 3306300  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    6116 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    6398 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    8129 00:00:01  0.0 13560    1 /sbin/init
+  19272    1645 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:19:57Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    8185 01:35:45 70.1 3360908  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    6237 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    6518 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    8249 00:00:01  0.0 13560    1 /sbin/init
+  19272    1766 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:21:57Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    8305 01:37:45 70.6 3360972  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    6357 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    6639 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    8370 00:00:01  0.0 13560    1 /sbin/init
+  19272    1886 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:23:58Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    8426 01:39:46 71.0 3361032  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    6478 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    6759 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    8490 00:00:01  0.0 13560    1 /sbin/init
+  19272    2006 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+2026-12-28T12:25:58Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    8546 01:41:46 71.4 3361096  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  24947      97 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   5970    6598 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    6880 00:00:01  0.0     0    1 [kworker/u128:2-flush-259:0]
+      1    8611 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T12:27:58Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    8667 01:43:47 71.8 3306596  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    6719 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    7000 00:00:01  0.0     0    1 [kworker/u128:2-flush-259:0]
+      1    8731 00:00:01  0.0 13560    1 /sbin/init
+  19272    2247 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:29:59Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    8787 01:45:47 72.2 3336152  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    6839 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  24947     338 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   5368    7121 00:00:01  0.0     0    1 [kworker/u128:2-flush-259:0]
+      1    8852 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T12:31:59Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    8908 01:47:47 72.6 3306700  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    6960 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    7241 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    8972 00:00:01  0.0 13560    1 /sbin/init
+  19272    2488 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:34:00Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9028 01:49:48 72.9 3340104  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    7080 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    7362 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    9093 00:00:01  0.0 13560    1 /sbin/init
+  19272    2609 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:36:00Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9148 01:51:48 73.3 3306832  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    7200 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    7482 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    9213 00:00:01  0.0 13560    1 /sbin/init
+  19272    2729 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:38:01Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9269 01:53:49 73.6 3352308  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    7321 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    7602 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    9333 00:00:01  0.0 13560    1 /sbin/init
+  19272    2849 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:40:01Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9389 01:55:49 74.0 3338956  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    7441 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    7723 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    9454 00:00:01  0.0 13560    1 /sbin/init
+  19272    2970 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:42:02Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9510 01:57:49 74.3 3307016  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    7562 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    7843 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    9574 00:00:01  0.0 13560    1 /sbin/init
+  19272    3090 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:44:02Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9630 01:59:50 74.6 3361624  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    7682 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    7964 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1    9695 00:00:01  0.0 13560    1 /sbin/init
+  19272    3211 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:46:02Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9751 02:01:50 74.9 3307140  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    7803 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    8084 00:00:01  0.0     0    1 [kworker/u128:2-events_unbound]
+      1    9815 00:00:01  0.0 13560    1 /sbin/init
+  19272    3331 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T12:48:03Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9871 02:03:51 75.2 3354308  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    7923 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    8205 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  19272    3452 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1    9936 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T12:50:03Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707    9992 02:05:51 75.5 3307260  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    8043 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    8325 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  19272    3572 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   10056 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T12:52:04Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   10112 02:07:52 75.8 3361872  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    8164 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+   5368    8445 00:00:01  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  28985     207 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  19272    3693 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+2026-12-28T12:54:04Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   10232 02:09:52 76.1 3307360  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    8284 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  28985     328 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  19272    3813 00:00:00  0.0     0    1 [kworker/u128:1-events_unbound]
+      1   10297 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T12:56:05Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   10353 02:11:52 76.4 3307424  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    8405 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  28985     448 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  19272    3933 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   10417 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T12:58:05Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   10473 02:13:53 76.7 3307476  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    8525 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    4054 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   10538 00:00:01  0.0 13560    1 /sbin/init
+  28985     569 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T13:00:06Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   10594 02:15:53 76.9 3307536  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    8646 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    4174 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+      1   10658 00:00:01  0.0 13560    1 /sbin/init
+  28985     689 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T13:02:06Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   10714 02:17:54 77.2 3307604  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    8766 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    4295 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   10779 00:00:01  0.0 13560    1 /sbin/init
+  29990     450 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+2026-12-28T13:04:06Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   10835 02:19:54 77.4 3362200  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    8886 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    4415 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  29990     571 00:00:00  0.0     0    1 [kworker/u128:2-events_unbound]
+      1   10899 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:06:07Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   10955 02:21:55 77.7 3362260  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    9007 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    4536 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   11020 00:00:01  0.0 13560    1 /sbin/init
+  29990     691 00:00:00  0.0     0    1 [kworker/u128:2-writeback]
+2026-12-28T13:08:07Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   11075 02:23:55 77.9 3307776  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    9127 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    4656 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   11140 00:00:01  0.0 13560    1 /sbin/init
+  27304    1772 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:10:08Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   11196 02:25:55 78.2 3307820  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    9248 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    4776 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   11260 00:00:01  0.0 13560    1 /sbin/init
+  29990     932 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+2026-12-28T13:12:08Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   11316 02:27:56 78.4 3362436  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    9368 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    4897 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+      1   11381 00:00:01  0.0 13560    1 /sbin/init
+  27304    2013 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:14:09Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   11437 02:29:56 78.6 3307952  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    9489 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    5017 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   11501 00:00:01  0.0 13560    1 /sbin/init
+  27304    2134 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:16:09Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   11557 02:31:57 78.8 3362552  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    9609 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    5138 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   11622 00:00:01  0.0 13560    1 /sbin/init
+  32660     338 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T13:18:09Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   11678 02:33:57 79.1 3308052  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970    9730 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  19272    5258 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   11742 00:00:01  0.0 13560    1 /sbin/init
+  29990    1414 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+2026-12-28T13:20:10Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   11798 02:35:58 79.3 3362672  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  19272    5379 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+   5970    9850 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   11863 00:00:01  0.0 13560    1 /sbin/init
+  27304    2495 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:22:10Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   11919 02:37:58 79.5 3308156  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  19272    5499 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+   5970    9970 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   11983 00:00:01  0.0 13560    1 /sbin/init
+  27304    2616 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:24:11Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   12039 02:39:58 79.7 3360420  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  19272    5620 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+   5970   10091 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   12103 00:00:01  0.0 13560    1 /sbin/init
+  27304    2736 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:26:11Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   12159 02:41:59 79.9 3362836  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  19272    5740 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+   5970   10211 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   12224 00:00:01  0.0 13560    1 /sbin/init
+  27304    2856 00:00:00  0.0     0    1 [kworker/u128:3-events_unbound]
+2026-12-28T13:28:12Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   12280 02:43:59 80.1 3308328  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970   10332 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   12344 00:00:01  0.0 13560    1 /sbin/init
+  27304    2977 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  29990    2016 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+2026-12-28T13:30:12Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   12400 02:46:00 80.3 3352776  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+   5970   10452 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   12465 00:00:01  0.0 13560    1 /sbin/init
+  29990    2136 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  27304    3097 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:32:12Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   12521 02:48:00 80.5 3362992  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011     101 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   5970   10573 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   12585 00:00:01  0.0 13560    1 /sbin/init
+  27304    3218 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:34:13Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   12641 02:50:00 80.6 3308476  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011     222 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   5970   10693 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   12706 00:00:01  0.0 13560    1 /sbin/init
+  27304    3338 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T13:36:13Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   12762 02:52:01 80.8 3308540  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011     342 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   5970   10813 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   12826 00:00:01  0.0 13560    1 /sbin/init
+  32660    1542 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T13:38:14Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   12882 02:54:01 81.0 3342448  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011     462 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   5970   10934 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  32660    1663 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   12946 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:40:14Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13002 02:56:02 81.2 3363208  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011     583 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+   5970   11054 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  32660    1783 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   13067 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:42:15Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13123 02:58:02 81.4 3363244  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011     703 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   5970   11175 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  32660    1903 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   13187 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:44:15Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13243 03:00:03 81.5 3363308  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011     824 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   5970   11295 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  32660    2024 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   13308 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:46:16Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13364 03:02:03 81.7 3308808  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011     944 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   5970   11416 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  32660    2144 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   13428 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:48:16Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13484 03:04:03 81.9 3308868  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    1065 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    2265 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   11536 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   13549 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:50:16Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13605 03:06:04 82.0 3344296  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    1185 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    2385 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   11657 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   13669 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:52:17Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13725 03:08:04 82.2 3362856  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    1306 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    2506 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   11777 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   13790 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:54:17Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13845 03:10:05 82.3 3357124  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    1426 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    2626 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   11897 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   13910 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:56:18Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   13966 03:12:05 82.5 3338448  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    1546 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    2747 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   12018 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   14030 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T13:58:18Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   14086 03:14:06 82.6 3309132  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    1667 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    2867 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   12138 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  29990    3822 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+2026-12-28T14:00:19Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   14207 03:16:06 82.8 3309192  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    1787 00:00:00  0.0     0    1 [kworker/u128:1-events_unbound]
+  32660    2987 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  29990    3943 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+   5970   12259 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:02:19Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   14327 03:18:06 82.9 3309260  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004     108 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  36011    1908 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    3108 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   12379 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:04:19Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   14448 03:20:07 83.1 3363856  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    2028 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    3228 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   12500 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+  29990    4184 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+2026-12-28T14:06:20Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   14568 03:22:07 83.2 3357952  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    2149 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    3349 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   12620 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   14633 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:08:20Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   14689 03:24:08 83.3 3342960  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    2269 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    3469 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   12741 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   14753 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:10:21Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   14809 03:26:08 83.5 3309472  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  36011    2390 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  32660    3590 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004     590 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   5970   12861 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:12:21Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   14929 03:28:09 83.6 3309536  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  32660    3710 00:00:00  0.0     0    1 [kworker/u128:0-ipv6_addrconf]
+  41004     710 00:00:00  0.0     0    1 [kworker/u128:3-flush-259:0]
+  36011    2510 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   5970   12981 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:14:22Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   15050 03:30:09 83.7 3309592  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  32660    3831 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  36011    2630 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  41004     831 00:00:00  0.0     0    1 [kworker/u128:3-events_unbound]
+   5970   13102 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:16:22Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   15170 03:32:09 83.9 3364188  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  32660    3951 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004     951 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  42061     568 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   5970   13222 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:18:23Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   15291 03:34:10 84.0 3309696  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  32660    4071 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    1072 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  42061     689 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   5970   13343 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:20:23Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   15411 03:36:10 84.1 3364288  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004    1192 00:00:00  0.0     0    1 [kworker/u128:3-flush-259:0]
+  32660    4192 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  42061     809 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   5970   13463 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:22:23Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   15532 03:38:11 84.2 3309796  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004    1312 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  42061     929 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  32660    4312 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   13584 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:24:24Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   15652 03:40:11 84.4 3364404  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    1050 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    1433 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  32660    4433 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+   5970   13704 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:26:24Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   15773 03:42:12 84.5 3309900  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    1170 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    1553 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   5970   13824 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+      1   15837 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:28:25Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   15893 03:44:12 84.6 3364524  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  45420      86 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  42061    1291 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    1674 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   5970   13945 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:30:25Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16013 03:46:12 84.7 3364572  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  45420     206 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  42061    1411 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    1794 00:00:00  0.0     0    1 [kworker/u128:3-flush-259:0]
+   5970   14065 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:32:26Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16134 03:48:13 84.8 3364616  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004    1915 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  45420     326 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  42061    1532 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   5970   14186 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:34:26Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16254 03:50:13 84.9 3310136  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  45420     447 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    2035 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  42061    1652 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+   5970   14306 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T14:36:27Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16375 03:52:14 85.0 3343336  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  45420     567 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    2156 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  42061    1773 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1   16439 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:38:27Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16495 03:54:14 85.2 3364792  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004    2276 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  45420     688 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  42061    1893 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1   16560 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:40:27Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16616 03:56:15 85.3 3310308  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004    2396 00:00:00  0.0     0    1 [kworker/u128:3-writeback]
+  45420     808 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  42061    2013 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1   16680 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:42:28Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16736 03:58:15 85.4 3364956  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004    2517 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  42061    2134 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  45420     929 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   16801 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:44:28Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16857 04:00:15 85.5 3364976  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004    2637 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  42061    2254 00:00:00  0.0     0    1 [kworker/u128:2-events_unbound]
+  45420    1049 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   16921 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:46:29Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   16977 04:02:16 85.6 3365032  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  41004    2758 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  42061    2375 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  47563     364 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   17042 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:48:29Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   17097 04:04:16 85.7 3365080  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    2495 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    2878 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  48443     206 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+      1   17162 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:50:30Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   17218 04:06:17 85.8 3310588  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    2616 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  48443     327 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  41004    2999 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   17282 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:52:30Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   17338 04:08:17 85.9 3310644  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    2736 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    3119 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  47563     725 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  48443     447 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+2026-12-28T14:54:31Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   17459 04:10:18 86.0 3358332  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  48443     567 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  42061    2857 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    3240 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  47563     845 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T14:56:31Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   17579 04:12:18 86.1 3365308  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    2977 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  48443     688 00:00:00  0.0     0    1 [kworker/u128:4-events_unbound]
+  41004    3360 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   17644 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T14:58:31Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   17700 04:14:19 86.2 3310816  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  48443     808 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  42061    3097 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    3480 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   17764 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:00:32Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   17820 04:16:19 86.3 3365432  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    3218 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  48443     929 00:00:00  0.0     0    1 [kworker/u128:4-writeback]
+  41004    3601 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   17885 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:02:32Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   17941 04:18:19 86.3 3310924  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    3338 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  48443    1049 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  41004    3721 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   18005 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:04:33Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   18061 04:20:20 86.4 3310976  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  48443    1170 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  42061    3459 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    3842 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   18125 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:06:33Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   18181 04:22:20 86.5 3311044  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  48443    1290 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  42061    3579 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    3962 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   18246 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:08:34Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   18302 04:24:21 86.6 3353952  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  48443    1410 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  42061    3700 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    4083 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   18366 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:10:34Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   18422 04:26:21 86.7 3311136  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  48443    1531 00:00:00  0.0     0    1 [kworker/u128:4-events_unbound]
+  42061    3820 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    4203 00:00:00  0.0     0    1 [kworker/u128:3-flush-259:0]
+      1   18487 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:12:35Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   18543 04:28:22 86.8 3352612  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  48443    1651 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  42061    3941 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    4324 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   18607 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:14:35Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   18663 04:30:22 86.9 3311248  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  48443    1772 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  42061    4061 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    4444 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   18728 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:16:35Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   18784 04:32:22 87.0 3311320  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    4181 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  48443    1892 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  41004    4564 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   18848 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:18:36Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   18904 04:34:23 87.0 3311356  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    4302 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  48443    2013 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  41004    4685 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   18969 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:20:36Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19024 04:36:23 87.1 3365964  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    4422 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    4805 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   19089 00:00:01  0.0 13560    1 /sbin/init
+   5970   17076 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T15:22:37Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19145 04:38:24 87.2 3362240  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  42061    4543 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263     125 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    4926 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   19209 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:24:37Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19265 04:40:24 87.3 3311516  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  54263     246 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  42061    4663 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    5046 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   19330 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:26:38Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19386 04:42:25 87.4 3311584  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  54263     366 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  42061    4784 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    5167 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   19450 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:28:38Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19506 04:44:25 87.4 3366228  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  54263     487 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    5287 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   19571 00:00:01  0.0 13560    1 /sbin/init
+   5970   17558 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T15:30:38Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19627 04:46:25 87.5 3357792  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  54263     607 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  41004    5407 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   19691 00:00:01  0.0 13560    1 /sbin/init
+   5970   17679 00:00:01  0.0 49440    4 /usr/libexec/fwupd/fwupd
+2026-12-28T15:32:39Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19747 04:48:26 87.6 3366348  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  55937     128 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263     727 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    5528 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   19812 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:34:39Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19868 04:50:26 87.7 3311784  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  54263     848 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    5648 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  55937     248 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+      1   19932 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:36:40Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   19988 04:52:27 87.7 3311852  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  54263     968 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  55937     369 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  41004    5769 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   20053 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:38:40Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   20108 04:54:27 87.8 3366448  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  55937     489 00:00:00  0.0     0    1 [kworker/u128:2-events_unbound]
+  54263    1089 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    5889 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   20173 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:40:41Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   20229 04:56:28 87.9 3311964  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  55937     610 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    1209 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  41004    6010 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   20293 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:42:41Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   20349 04:58:28 88.0 3366568  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  55937     730 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    1330 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  41004    6130 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+      1   20414 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:44:42Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   20470 05:00:28 88.0 3312064  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  55937     851 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    1450 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   20534 00:00:01  0.0 13560    1 /sbin/init
+   1618   20487 00:00:01  0.0  2968    1 bash <job-dir>
+2026-12-28T15:46:42Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   20590 05:02:29 88.1 3349332  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  55937     971 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    1571 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   20655 00:00:01  0.0 13560    1 /sbin/init
+   1618   20607 00:00:01  0.0  2968    1 bash <job-dir>
+2026-12-28T15:48:42Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   20711 05:04:29 88.2 3312184  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  55937    1091 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  58466     206 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  54263    1691 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   20775 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:50:43Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   20831 05:06:30 88.2 3312256  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466     327 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  55937    1212 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    1811 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   20896 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:52:43Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   20952 05:08:30 88.3 3366860  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466     447 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  55937    1332 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    1932 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   21016 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:54:44Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   21072 05:10:31 88.4 3312368  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466     567 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  55937    1453 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    2052 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   21137 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:56:44Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   21192 05:12:31 88.4 3312432  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466     688 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  55937    1573 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    2173 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+      1   21257 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T15:58:45Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   21313 05:14:31 88.5 3362356  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466     808 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  54263    2293 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  59798     330 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+      1   21377 00:00:01  0.0 13560    1 /sbin/init
+2026-12-28T16:00:45Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   21433 05:16:32 88.6 3354256  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466     929 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  59798     451 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  54263    2414 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   21498 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:02:46Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   21554 05:18:32 88.6 3367256  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    1049 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  59798     571 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  54263    2534 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   21618 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:04:46Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   21674 05:20:33 88.7 3367164  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    1170 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  59798     691 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  54263    2654 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   21739 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:06:46Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   21795 05:22:33 88.7 3312732  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    1290 00:00:00  0.0     0    1 [kworker/u128:3-events_unbound]
+  59798     812 00:00:00  0.0     0    1 [kworker/u128:4-events_power_efficient]
+  54263    2775 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808     449 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T16:08:47Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   21915 05:24:34 88.8 3312780  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    1411 00:00:00  0.0     0    1 [kworker/u128:3-ipv6_addrconf]
+  60808     570 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  54263    2895 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   21980 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:10:47Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22036 05:26:34 88.9 3312840  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    1531 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  54263    3016 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808     690 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   22100 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:12:48Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22156 05:28:34 88.9 3312892  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    1651 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  60808     811 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  54263    3136 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   22221 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:14:48Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22276 05:30:35 89.0 3344344  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    1772 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  62511     327 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  54263    3257 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808     931 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T16:16:49Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22397 05:32:35 89.0 3350284  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    1892 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  62511     447 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    1052 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   22461 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:18:49Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22517 05:34:36 89.1 3351268  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    2013 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  60808    1172 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  62511     567 00:00:00  0.0     0    1 [kworker/u128:2-events_unbound]
+      1   22582 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:20:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22638 05:36:36 89.2 3364720  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    2133 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  62511     688 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    1293 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   22702 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:22:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22758 05:38:37 89.2 3363020  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    2254 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  62511     808 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  64195     209 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    1413 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T16:24:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22879 05:40:37 89.3 3362720  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  64195     330 00:00:00  0.0     0    1 [kworker/u128:0-events_unbound]
+  58466    2374 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  62511     929 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    1533 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T16:26:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   22999 05:42:37 89.3 3367980  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  64195     450 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  58466    2495 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  62511    1049 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    1654 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T16:28:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   23120 05:44:38 89.4 3367932  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  64195     571 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  58466    2615 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  62511    1170 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    1774 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+2026-12-28T16:30:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   23240 05:46:38 89.4 3367980  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  64195     691 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  58466    2735 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  60808    1895 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   23305 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:32:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   23360 05:48:39 89.5 3313488  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    2856 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195     811 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2015 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+      1   23425 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:34:53Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   23481 05:50:39 89.6 3368108  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    2976 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195     932 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2136 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   23545 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:36:53Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   23601 05:52:40 89.6 3313596  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    3097 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195    1052 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2256 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+      1   23666 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:38:54Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   23722 05:54:40 89.7 3343336  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    3217 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195    1173 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2377 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   23786 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:40:54Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   23842 05:56:40 89.7 3368312  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    3338 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195    1293 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2497 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+      1   23907 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:42:54Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   23963 05:58:41 89.8 3313768  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    3458 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195    1414 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2617 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   24027 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:44:55Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   24083 06:00:41 89.8 3313840  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    3579 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195    1534 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2738 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   24148 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:46:55Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   24204 06:02:42 89.9 3365380  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    3699 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195    1655 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2858 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   24268 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:48:56Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   24324 06:04:42 89.9 3313948  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    3819 00:00:00  0.0     0    1 [kworker/u128:3-events_unbound]
+  64195    1775 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    2979 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+      1   24389 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:50:56Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   24444 06:06:43 90.0 3368552  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  58466    3940 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  64195    1895 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  60808    3099 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  69219      90 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+2026-12-28T16:52:57Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   24565 06:08:43 90.0 3363604  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219     211 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  58466    4060 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+  60808    3220 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  64195    2016 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+2026-12-28T16:54:57Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   24685 06:10:43 90.1 3360684  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219     331 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    3340 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  64195    2136 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   24750 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:56:58Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   24806 06:12:44 90.1 3357864  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219     452 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    3461 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  64195    2257 00:00:00  0.0     0    1 [kworker/u128:0-events_unbound]
+      1   24870 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T16:58:58Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   24926 06:14:44 90.2 3314220  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219     572 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    3581 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  64195    2377 00:00:00  0.0     0    1 [kworker/u128:0-events_unbound]
+      1   24991 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:00:58Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   25047 06:16:45 90.2 3314292  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219     692 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    3701 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+  64195    2498 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   25111 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:02:59Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   25167 06:18:45 90.2 3314340  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219     813 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    3822 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  64195    2618 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   25232 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:04:59Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   25288 06:20:46 90.3 3368956  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219     933 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    3942 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  64195    2739 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   25352 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:07:00Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   25408 06:22:46 90.3 3358352  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    1054 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    4063 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  64195    2859 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+      1   25473 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:09:00Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   25528 06:24:46 90.4 3314524  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    1174 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    4183 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   1618   25545 00:00:02  0.0  2976    1 bash <job-dir>
+      1   25593 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:11:01Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   25649 06:26:47 90.4 3365736  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    1295 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    4304 00:00:00  0.0     0    1 [kworker/u128:1-events_unbound]
+   1618   25666 00:00:02  0.0  2976    1 bash <job-dir>
+      1   25713 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:13:01Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   25769 06:28:47 90.5 3314656  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    1415 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    4424 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   1618   25786 00:00:02  0.0  2976    1 bash <job-dir>
+      1   25834 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:15:02Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   25890 06:30:48 90.5 3314704  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    1536 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    4545 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  70560    1052 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   25907 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:17:02Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26010 06:32:48 90.6 3314772  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    1656 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    4665 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   1618   26027 00:00:02  0.0  2976    1 bash <job-dir>
+      1   26075 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:19:02Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26131 06:34:49 90.6 3369380  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    1776 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    4785 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+   1618   26148 00:00:02  0.0  2976    1 bash <job-dir>
+      1   26195 00:00:02  0.0 13560    1 /sbin/init
+2026-12-28T17:21:03Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26251 06:36:49 90.6 3314880  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    1897 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    4906 00:00:00  0.0     0    1 [kworker/u128:1-events_power_efficient]
+  70560    1413 00:00:00  0.0     0    1 [kworker/u128:3-flush-259:0]
+   1618   26268 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:23:03Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26372 06:38:49 90.7 3345864  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    2017 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    5026 00:00:00  0.0     0    1 [kworker/u128:1-events_unbound]
+  70560    1533 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   26388 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:25:04Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26492 06:40:50 90.7 3315000  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  60808    5147 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+  69219    2138 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    1654 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   26509 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:27:04Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26612 06:42:50 90.8 3369600  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  60808    5267 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+  69219    2258 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+  70560    1774 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   26629 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:29:05Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26733 06:44:51 90.8 3369672  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    2379 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    5388 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+  74923     331 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  70560    1895 00:00:00  0.0     0    1 [kworker/u128:3-ext4-rsv-conversion]
+2026-12-28T17:31:05Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26853 06:46:51 90.9 3315164  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    2499 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  60808    5508 00:00:00  0.0     0    1 [kworker/u128:1-flush-259:0]
+  74923     451 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  70560    2015 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T17:33:06Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   26974 06:48:52 90.9 3315220  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    2620 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  74923     572 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  70560    2136 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   26991 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:35:06Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   27094 06:50:52 90.9 3369848  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923     692 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  69219    2740 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    2256 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   27111 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:37:07Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   27215 06:52:53 91.0 3315336  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923     812 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  69219    2860 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    2377 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   27232 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:39:07Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   27335 06:54:53 91.0 3370208  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923     933 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  69219    2981 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    2497 00:00:00  0.0     0    1 [kworker/u128:3-events_unbound]
+   1618   27352 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:41:07Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   27456 06:56:53 91.1 3315464  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923    1053 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  69219    3101 00:00:00  0.0     0    1 [kworker/u128:2-flush-259:0]
+  70560    2618 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   27473 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:43:08Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   27576 06:58:54 91.1 3315508  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923    1174 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  69219    3222 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    2738 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   27593 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:45:08Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   27697 07:00:54 91.1 3315568  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923    1294 00:00:00  0.0     0    1 [kworker/u128:0-events_unbound]
+  69219    3342 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    2858 00:00:00  0.0     0    1 [kworker/u128:3-flush-259:0]
+   1618   27713 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:47:09Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   27817 07:02:55 91.2 3370236  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923    1415 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  69219    3463 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    2979 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   27834 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:49:09Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   27937 07:04:55 91.2 3370292  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923    1535 00:00:00  0.0     0    1 [kworker/u128:0-events_unbound]
+  69219    3583 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    3099 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   27954 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:51:10Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   28058 07:06:56 91.2 3315744  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923    1656 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  69219    3704 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    3220 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   28075 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:53:10Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   28178 07:08:56 91.3 3315820  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923    1776 00:00:00  0.0     0    1 [kworker/u128:0-events_power_efficient]
+  69219    3824 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    3340 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   28195 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:55:11Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   28299 07:10:56 91.3 3315852  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  74923    1897 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  69219    3945 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    3461 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   28316 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T17:57:11Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+  80446       0 00:00:00  100  3808    1 sha256sum -- ./environment.txt ./job.log ./klt/... (listing elided)
+   1707   28419 07:12:57 91.4 3315912  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    4065 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  74923    2017 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  70560    3581 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+2026-12-28T17:59:11Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   28540 07:14:57 91.4 3352656  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    4185 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  74923    2137 00:00:00  0.0     0    1 [kworker/u128:0-flush-259:0]
+  70560    3702 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   28557 00:00:02  0.0  2976    1 bash <job-dir>
+2026-12-28T18:01:12Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1707   28660 07:16:58 91.4 3316024  1 klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json
+  69219    4306 00:00:00  0.0     0    1 [kworker/u128:2-events_power_efficient]
+  70560    3822 00:00:00  0.0     0    1 [kworker/u128:3-events_power_efficient]
+   1618   28677 00:00:02  0.0  2976    1 bash <job-dir>
+      1   28725 00:00:02  0.0 13560    1 /sbin/init
