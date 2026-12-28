@@ -10,9 +10,10 @@
 # codec route outlives (flow/records/20261227T194625Z-batch-route-a86ad08/).
 # The job runs flow/route-job.sh with a pinned klt on the heavy image.
 # The source tarball is cut from HEAD: the request, the bound netlist, the
-# vendored SRAM views, the PDK pin and the job script. Before upload, `--submit`
-# preflights an extraction of that tarball on the worker's klt pin and the
-# local PDK. Commit before submitting so the job id names the commit.
+# vendored SRAM views, the PDK pin, the klt pin and the job script. Before
+# upload, `--submit` preflights an extraction of that tarball on the worker's
+# klt pin and the local PDK. Commit before submitting so the job id names
+# the commit.
 # Collections land under
 # flow/.klt/route-heavylong/GROUP/collection-XXXXXX/ (gitignored).
 set -euo pipefail
@@ -22,7 +23,9 @@ root="$(cd "$here/.." && pwd)"
 submit="${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}"
 out="${REPO_SCRIPT_OUT:-$root/flow/.klt/route-heavylong}"
 request=flow/place-and-route.json
-inputs=("$request" flow/netlist-pnr flow/macros flow/pdk.env flow/route-job.sh)
+pin_file=flow/route-klt.version
+pin_reader=flow/read-route-klt.sh
+inputs=("$request" flow/netlist-pnr flow/macros flow/pdk.env flow/route-job.sh "$pin_file" "$pin_reader")
 profile=heavylong
 pdk=gf180mcuD
 
@@ -37,6 +40,10 @@ case "${1:-}" in
     dry=()
     if [ "${2:-}" = "--dry-run" ]; then dry=(--dry-run); fi
     commit="$(git -C "$root" rev-parse --verify HEAD)"
+    if ! git -C "$root" cat-file -e "$commit:$pin_file" 2>/dev/null; then
+      echo "route-heavylong.sh: missing $pin_file at commit $commit" >&2
+      exit 2
+    fi
     short_commit="$(git -C "$root" rev-parse --short=7 "$commit")"
     stage="$(mktemp -d)"
     trap 'rm -rf -- "$stage"' EXIT
@@ -45,9 +52,8 @@ case "${1:-}" in
     git -C "$root" archive --format=tar.gz -o "$archive" "$commit" "${inputs[@]}"
     mkdir "$payload"
     tar -xzf "$archive" -C "$payload"
-    pin=$(sed -n 's/^pin=\([0-9][0-9A-Za-z.]*\)$/\1/p' "$payload/flow/route-job.sh")
-    if [[ ! $pin =~ ^[0-9][0-9A-Za-z.]*$ ]]; then
-      echo "route-heavylong.sh: missing or invalid klt pin in the packaged worker" >&2
+    if ! pin=$(bash "$payload/$pin_reader" "$payload/$pin_file"); then
+      echo "route-heavylong.sh: missing or invalid klt pin in the packaged $pin_file" >&2
       exit 2
     fi
     # Keep a caller's relative PDK_ROOT relative to the original directory.

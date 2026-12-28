@@ -133,12 +133,13 @@ Liberty arcs loaded for the nominal corner, including the SRAM timing arcs.
 Run from the repository root on a host runtime with the pinned PDK, the AWS
 CLI, the `batch-runner-submit` profile and `KLT_BATCH_PROVISION_SCRIPT` set
 to the fleet's `infra/aws/batch-fleet-provision.sh`. `flow/route-batch.sh` uses
-the 0.10.13 client for submission, status and collection. It checks
-`flow/pdk.env` and passes `--pdk gf180mcuD` explicitly so the job selects the
-codec's metal stack on the worker. The heavy image build pins runner klt
-0.10.9 for the OpenROAD flow and post-route STA. Keep the compatibility
-check enabled. It compares major and minor versions, so it permits this
-patch version difference.
+the 0.10.13 client for submission, status and collection. The release in
+`flow/route-klt.version` is one line of numeric components separated by dots.
+The wrapper checks `flow/pdk.env` and passes `--pdk gf180mcuD` explicitly so the
+job selects the codec's metal stack on the worker. The heavy image build
+pins runner klt 0.10.9 for the OpenROAD flow and post-route STA. Keep the
+compatibility check enabled. It compares major and minor versions, so it
+permits this patch version difference.
 [Route tool pin](../spec/decision-records/0015-route-tool-pin.md)
 
 ```sh
@@ -215,18 +216,18 @@ the path 2am#6548 documents for `klt place-and-route`.
 
 The submitter archives one committed revision, extracts that archive for
 validation, and sends the same archive after preflight passes. It reads the
-klt pin (`0.10.13`) from the packaged `flow/route-job.sh` and uses the packaged
-`flow/pdk.env` with the local PDK. `flow/preflight-route.py` runs the pin's local
-place-and-route entry point up to the first OpenROAD invocation. The worker
-expects one route using the default `.klt/place-and-route` output directory.
-The first pinned job
+klt pin (`0.10.13`) from the packaged `flow/route-klt.version` and uses the
+packaged `flow/pdk.env` with the local PDK. `flow/preflight-route.py` runs the
+pin's local place-and-route entry point up to the first OpenROAD invocation.
+The worker expects one route using the default `.klt/place-and-route` output
+directory. The first pinned job
 ([record](records/20261228T095443Z-heavylong-route-2052e8f/)) was refused in
 41 s on the request as it stood: since #9340/#9346 klt reads `macros[].lib`
 in every corner of the route stage's sweep and refuses a `lib` map with no
 entry for a swept corner and no `default` key. `flow/route-job.sh` checks
-`klt --version` and sources `flow/pdk.env` against the worker's deck before
-running `klt place-and-route --backend local`. This pin loads the nominal SRAM
-Liberty in post-route STA before SDF export
+`klt --version` against the packaged pin and sources `flow/pdk.env` against
+the worker's deck before running `klt place-and-route --backend local`. This
+pin loads the nominal SRAM Liberty in post-route STA before SDF export
 ([klayout-tools#9341](https://github.com/2AMLogic/klayout-tools/pull/9341)),
 and prints each DEF-to-GDS merge pass with its time on stderr and in
 `<top>_post_route_progress.json`
@@ -247,11 +248,12 @@ flow/route-heavylong.sh --collect <group>    # wait for the shard and print the 
 ```
 
 The tarball is `git archive HEAD` of `flow/place-and-route.json`,
-`flow/netlist-pnr/`, `flow/macros/`, `flow/pdk.env` and `flow/route-job.sh`,
-so commit before submitting: the group id ends in the commit's short SHA and
-`job.json` records `source_sha256`. Collection requires fleet access and
-the submitter. Each attempt, including a retry, creates a fresh directory
-under `flow/.klt/route-heavylong/<group>/` (or `$REPO_SCRIPT_OUT/<group>/`).
+`flow/netlist-pnr/`, `flow/macros/`, `flow/pdk.env`, `flow/route-job.sh`,
+`flow/route-klt.version` and `flow/read-route-klt.sh`. Commit before submitting
+so the group id ends in the commit's short SHA and `job.json` records
+`source_sha256`. Collection requires fleet access and the submitter. Each
+attempt, including a retry, creates a fresh directory under
+`flow/.klt/route-heavylong/<group>/` (or `$REPO_SCRIPT_OUT/<group>/`).
 Use the printed directory for that attempt's `group.json` and `s00/`.
 The collected `s00/files/build/pnr/`
 holds `place-and-route.json` (the response), `place-and-route.stderr`,

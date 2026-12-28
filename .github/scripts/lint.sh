@@ -237,6 +237,26 @@ STUB
       --backend batch --pdk gf180mcuD) "$wd/route-args" \
     || bad "batch route must pass the pinned client and explicit GF180 variant"
 
+  for pin in 'pin="0.10.13"' 0.10..13 '' absent; do
+    if [ "$pin" = absent ]; then rm -f "$fl/route-klt.version"
+    else printf '%s\n' "$pin" > "$fl/route-klt.version"; fi
+    rm -f "$wd/route-args"
+    rc=0
+    PATH="$wd/bin:$PATH" PDK_ROOT="$wd/pdk" "$fl/route-batch.sh" route inputs/place-and-route.json \
+      --submit-only --format json > "$wd/route-args" 2> "$wd/route-err" || rc=$?
+    { [ "$rc" = 2 ] && [ ! -s "$wd/route-args" ] \
+        && grep -qF "missing or invalid klt pin in $fl/route-klt.version" "$wd/route-err"; } \
+      || bad "batch route must refuse pin '$pin' before the client runs"
+  done
+  printf '0.99.0\n' > "$fl/route-klt.version"
+  rm -f "$wd/route-args"
+  PATH="$wd/bin:$PATH" PDK_ROOT="$wd/pdk" "$fl/route-batch.sh" route inputs/place-and-route.json \
+    --submit-only --format json > "$wd/route-args" 2> "$wd/route-err" \
+    || bad "batch route invocation"
+  grep -A1 -x -- '--from' "$wd/route-args" | grep -qx 'klayout-tools==0.99.0' \
+    || bad "batch route must run the client flow/route-klt.version names"
+  cp flow/route-klt.version "$fl/route-klt.version"
+
   cat > "$wd/bin/stub" <<'STUB'
 #!/usr/bin/env bash
 # Test double for klt (lint step 9, issue #156). Mode via STUB_MODE:
