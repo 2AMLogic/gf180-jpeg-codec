@@ -275,6 +275,8 @@ written (gzip'd in the record). The job averaged 4.4 % CPU busy on 32
 vCPUs; the time went to the single-core corner sweep and KLayout merge,
 whose logs carry no timestamps. The same request under the 0.10.13 pin
 would be expected to reach the same cap, so no pinned rerun was submitted.
+The merge's silence and runtime are filed as
+[klayout-tools#11673](https://github.com/2AMLogic/klayout-tools/issues/11673).
 The record explains how to assess the output.
 
 ## Option C size estimate (decision 0004, issue #115)

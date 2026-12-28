@@ -106,7 +106,10 @@ at the end.
 **No pinned rerun was submitted after this collection.** The 0.10.13 pin is
 wanted for the post-route STA and SDF; nothing on record says it makes the
 sweep or the merge faster, so the same request would be expected to reach the
-same cap. The route is not what needs the time.
+same cap. The route is not what needs the time. The gap is filed as
+[2AMLogic/klayout-tools#11673](https://github.com/2AMLogic/klayout-tools/issues/11673):
+a merge that prints no per-pass progress on 0.10.0 and did not finish in
+about seven hours on one core.
 
 ### Files
 
