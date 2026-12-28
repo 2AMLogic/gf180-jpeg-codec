@@ -16,12 +16,28 @@ case "$1" in
   place-and-route)
     touch invoked
     mkdir -p flow/.klt/place-and-route
+    net=$(sha256sum flow/netlist-pnr/jpeg_codec_top_pnr.v | cut -d' ' -f1)
     cd flow/.klt/place-and-route
     for file in jpeg_codec_top.{gds,def,v} jpeg_codec_top_route.{spef,sdf} route.odb; do
       echo fixture > "$file"
     done
+    {
+      echo '(DELAYFILE (DIVIDER .)'
+      for inst in u_m0 u_m1 u_m2; do
+        [[ -n ${NOARCS:-} && $inst == u_m1 ]] && continue
+        printf '  (CELL (CELLTYPE "sram_256x32") (INSTANCE %s.u_macro)\n' "$inst"
+        printf '    (DELAY (ABSOLUTE (IOPATH CLK Q[0] (1:2:3) (1:2:3))))\n  )\n'
+      done
+      echo ')'
+    } > jpeg_codec_top_route.sdf
+    {
+      echo "read_liberty /pdk/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib"
+      [[ -n ${NOLIB:-} ]] || echo "read_liberty flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib"
+      echo "read_spef jpeg_codec_top_route.spef"
+      echo "write_sdf -divider . -include_typ jpeg_codec_top_route.sdf"
+    } > pnr_jpeg_codec_top_route_spef.tcl
     if [[ -n ${EMPTY:-} ]]; then : > "$EMPTY"; fi
-    echo '{"status":"ok","stage_reached":"route","power":{"pdn":true}}'
+    printf '{"status":"ok","stage_reached":"route","power":{"pdn":true},"provenance":{"klt_version":"%s","pdk":{"name":"gf180mcuD"},"input":{"content_hash":"sha256:%s"}},"gds_path":{"path":"x/jpeg_codec_top.gds"},"def_path":{"path":"x/jpeg_codec_top.def"},"verilog_path":{"path":"x/jpeg_codec_top.v"},"spef_sta":{"spef_path":"x/jpeg_codec_top_route.spef","sdf_path":"x/jpeg_codec_top_route.sdf"}}\n' "${VERSION:-0.10.13}" "$net"
     exit "${ROUTE_RC:-0}"
     ;;
 esac
@@ -52,6 +68,25 @@ run_worker failed-copy 1 FAIL_COPY=yes
 [[ -s flow/.klt/place-and-route/jpeg_codec_top.gds && ! -e build/pnr/klt/jpeg_codec_top.gds ]]
 run_worker empty 1 EMPTY=jpeg_codec_top_route.sdf
 run_worker failed-route 7 ROUTE_RC=7
+
+check_route() {  # $1 = worker name, $2 = comma-joined failing checks ("-" for none)
+  local rc=0 failed
+  bash "$root/flow/check-route.sh" "$scratch/$1/build/pnr" > "$scratch/$1/check.json" || rc=$?
+  [[ $rc == $([[ $2 == - ]] && echo 0 || echo 1) ]] || { echo "$1: check-route exited $rc" >&2; exit 1; }
+  failed=$(jq -r '[.checks[] | select(.status != "pass") | .name] | sort | join(",")' "$scratch/$1/check.json")
+  [[ $failed == $([[ $2 == - ]] && echo "" || echo "$2") ]] \
+    || { echo "$1: check-route failed '$failed', expected '$2'" >&2; exit 1; }
+}
+check_route good -
+run_worker no-arcs 0 NOARCS=1
+check_route no-arcs sdf_sram_arcs
+run_worker no-lib 0 NOLIB=1
+check_route no-lib sdf_macro_liberty
+sed -i 's/^klt: klt 0.10.13/klt: klt 0.10.0/' "$scratch/good/build/pnr/environment.txt"
+check_route good klt_pin
+sed -i 's/^klt: klt 0.10.0/klt: klt 0.10.13/; s/  flow\/macros\/gf180-sram\/sram_256x32.gds$/  flow\/macros\/gf180-sram\/other.gds/' \
+  "$scratch/good/build/pnr/environment.txt"
+check_route good worker_inputs
 
 export REPO_SCRIPT_SUBMIT="$scratch/submit.py" REPO_SCRIPT_OUT="$scratch/collections"
 export PDK_ROOT="$scratch/no-pdk"
