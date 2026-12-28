@@ -9,12 +9,11 @@
 # klt's own batch backend accepts only the `heavy` profile (7,200 s), which the
 # codec route outlives (flow/records/20261227T194625Z-batch-route-a86ad08/).
 # The job runs flow/route-job.sh with a pinned klt on the heavy image.
-# Before staging, `--submit` runs flow/preflight-route.py on the same pin
-# against the local PDK: every check klt makes before its first stage, so a
-# request the pin refuses costs no fleet slot.
 # The source tarball is cut from HEAD: the request, the bound netlist, the
-# vendored SRAM views, the PDK pin and the job script. Commit before
-# submitting so the job id names the commit. Collections land under
+# vendored SRAM views, the PDK pin and the job script. Before upload, `--submit`
+# preflights an extraction of that tarball on the worker's klt pin and the
+# local PDK. Commit before submitting so the job id names the commit.
+# Collections land under
 # flow/.klt/route-heavylong/GROUP/collection-XXXXXX/ (gitignored).
 set -euo pipefail
 
@@ -26,7 +25,6 @@ request=flow/place-and-route.json
 inputs=("$request" flow/netlist-pnr flow/macros flow/pdk.env flow/route-job.sh)
 profile=heavylong
 pdk=gf180mcuD
-pin=0.10.13
 
 [ -f "$submit" ] || { echo "route-heavylong.sh: no $submit (set REPO_SCRIPT_SUBMIT)" >&2; exit 2; }
 
@@ -38,18 +36,36 @@ case "${1:-}" in
     fi
     dry=()
     if [ "${2:-}" = "--dry-run" ]; then dry=(--dry-run); fi
-    # shellcheck disable=SC1091
-    . "$here/pdk.env" || exit 2
-    uv run --quiet --no-project --with "klayout-tools==$pin" \
-      python3 "$here/preflight-route.py" "$root/$request" "$pdk" || exit 1
-    commit="$(git -C "$root" rev-parse --short=7 HEAD)"
+    commit="$(git -C "$root" rev-parse --verify HEAD)"
+    short_commit="$(git -C "$root" rev-parse --short=7 "$commit")"
     stage="$(mktemp -d)"
     trap 'rm -rf -- "$stage"' EXIT
-    git -C "$root" archive --format=tar.gz -o "$stage/source.tar.gz" HEAD "${inputs[@]}"
-    echo "source.tar.gz sha256 $(sha256sum "$stage/source.tar.gz" | cut -d' ' -f1) from $commit: ${inputs[*]}" >&2
-    python3 "$submit" --tarball "$stage/source.tar.gz" \
+    archive="$stage/source.tar.gz"
+    payload="$stage/payload"
+    git -C "$root" archive --format=tar.gz -o "$archive" "$commit" "${inputs[@]}"
+    mkdir "$payload"
+    tar -xzf "$archive" -C "$payload"
+    pin=$(sed -n 's/^pin=\([0-9][0-9A-Za-z.]*\)$/\1/p' "$payload/flow/route-job.sh")
+    if [[ ! $pin =~ ^[0-9][0-9A-Za-z.]*$ ]]; then
+      echo "route-heavylong.sh: missing or invalid klt pin in the packaged worker" >&2
+      exit 2
+    fi
+    # Keep a caller's relative PDK_ROOT relative to the original directory.
+    if [[ -n ${PDK_ROOT:-} ]]; then
+      PDK_ROOT="$(realpath -m -- "$PDK_ROOT")"
+      export PDK_ROOT
+    fi
+    (
+      cd "$payload" || exit 2
+      # shellcheck disable=SC1091
+      . flow/pdk.env || exit 2
+      KLT_LOCK_DIR="$stage/locks" uv run --quiet --no-project --with "klayout-tools==$pin" \
+        python3 "$here/preflight-route.py" "$request" "$pdk"
+    )
+    echo "source.tar.gz sha256 $(sha256sum "$archive" | cut -d' ' -f1) from $commit: ${inputs[*]}" >&2
+    python3 "$submit" --tarball "$archive" \
       --script flow/route-job.sh --output build/pnr \
-      --repo "${REPO_SCRIPT_REPO:-2AMLogic/gf180-jpeg-codec}" --issue 31 --commit "$commit" \
+      --repo "${REPO_SCRIPT_REPO:-2AMLogic/gf180-jpeg-codec}" --issue 31 --commit "$short_commit" \
       --image-profile "$profile" --needs "pdk:$pdk" --pip "klayout-tools==$pin" \
       --out "$out" --wait-for-capacity 600 --no-wait "${dry[@]}"
     ;;

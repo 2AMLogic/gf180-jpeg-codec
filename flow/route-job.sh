@@ -12,14 +12,16 @@
 # sync preserves stage scripts and OpenROAD logs even if the job is ended at
 # its ceiling or the Spot instance is reclaimed. The same loop writes
 # `build/pnr/timeline.log` (each file's first sight, with its own mtime) and
-# `build/pnr/process.log` (the busiest processes at each copy): the OpenROAD
-# stages carry no clock, so these are how a record times them.
+# `build/pnr/process.log` (executable names and counters at each copy): the
+# OpenROAD stages carry no clock, so these logs help time them.
 set -uo pipefail
 
 request=flow/place-and-route.json
 work=flow/.klt/place-and-route
 out=build/pnr
 pdk=gf180mcuD
+pin=0.10.13
+copy_interval=${ROUTE_COPY_INTERVAL_S:-120}
 
 mkdir -p "$out/klt" || exit 1
 seen=$(mktemp)
@@ -41,19 +43,25 @@ fi
 
 # The image's klt 0.10.0 omits macro Liberty in post-route STA. Check the
 # executable selected by the runner even when the job is staged by hand.
-if ! version=$(klt --version 2>&1) || [[ $version != "klt 0.10.13" ]]; then
-  log "refused: expected klt 0.10.13 with SRAM Liberty support, got: $version"
+if ! version=$(klt --version 2>&1) || [[ $version != "klt $pin" ]]; then
+  log "refused: expected klt $pin with SRAM Liberty support, got: $version"
   exit 2
 fi
 
 copy_work() {
   [[ -d $work ]] || return 0  # klt refused the request before creating it.
-  (cd "$work" && tar --exclude='*.odb' -cf - .) | (cd "$out/klt" && tar -xf -) || return
+  (cd "$work" && tar --exclude='*.odb' -cf - .) | (cd "$out/klt" && tar -xf -)
+}
+
+record_timeline() {
+  [[ -d $work ]] || return 0
+  local observed
+  observed=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   (cd "$work" && find . -type f ! -name '*.odb' -printf '%T@ %s %p\n' | sort -k3) \
     | while read -r mtime size path; do
         grep -qxF -- "$path" "$seen" && continue
         printf '%s\n' "$path" >> "$seen"
-        printf '%s %s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$mtime" "$size" "$path"
+        printf '%s %s %s %s\n' "$observed" "$mtime" "$size" "$path"
       done >> "$out/timeline.log"
 }
 
@@ -81,14 +89,13 @@ copy_work() {
 # both sides of the pipeline before it sees EOF, so the final copy is exclusive.
 coproc SYNC {
   while :; do
-    read -r -t 120 && break
+    read -r -t "$copy_interval" && break
     [[ $? -gt 128 ]] || break  # Only a timeout starts a snapshot.
-    if [[ -d $work ]]; then
-      copy_work || log "periodic copy failed" >&2
-    fi
+    record_timeline || log "timeline recording failed" >&2
+    copy_work || log "periodic copy failed" >&2
     {
       date -u +%Y-%m-%dT%H:%M:%SZ
-      ps -eo pid,etimes,time,pcpu,rss,nlwp,args:100 --sort=-pcpu | head -n 6
+      ps -eo pid,etimes,time,pcpu,rss,nlwp,comm --sort=-pcpu | head -n 7
     } >> "$out/process.log"
   done
 }
@@ -104,6 +111,7 @@ elapsed=$(( $(date +%s) - start ))
 exec {sync_fd}>&-
 wait "$syncer" || exit 1
 log "klt exit $rc after ${elapsed} s"
+record_timeline || log "timeline recording failed" >&2
 if ! copy_work; then
   log "final copy failed"
   exit 1

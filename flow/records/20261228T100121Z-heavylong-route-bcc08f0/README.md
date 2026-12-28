@@ -50,7 +50,9 @@ flow/check-route.sh <collection>/s00/files/build/pnr                 # exits 0 o
 ```
 
 Keep the collection under this directory (`s00/`, `group.json`, the routed
-streams gzip'd) and replace this section with the result. If the job is ended
+streams gzip'd) and replace this section with the result. The packaged worker
+records process command lines, so exclude the raw `process.log` from the
+committed collection. If the job is ended
 at the ceiling again, quote the last `post-route:` line of
 `place-and-route.stderr`, the `current_pass` of
 `jpeg_codec_top_post_route_progress.json`, and the stage times from
@@ -60,12 +62,10 @@ asks for, and a partial increment (`Part of #31`).
 ## Preflight
 
 Before resubmitting, the pin's pre-stage checks were run on this request from
-`loom-crew-10` against the pinned PDK, in the ad-hoc form that
-`flow/preflight-route.py` now commits; the same script's output on the same
-request, pin and PDK revision is [`job/preflight.txt`](job/preflight.txt)
-(exit 0; on the request as it stood on `main` it prints the refusal the
-previous job met and exits 1). `flow/route-heavylong.sh --submit` runs it
-before staging, so a request the pin refuses costs no fleet slot.
+`loom-crew-10` against the pinned PDK. The preflight captured in
+[`job/preflight.txt`](job/preflight.txt) exited 0 on this request and reproduced
+the previous job's refusal on the request as it stood on `main`. Future
+submissions validate an extraction of the archive before sending it.
 
 ## Files
 

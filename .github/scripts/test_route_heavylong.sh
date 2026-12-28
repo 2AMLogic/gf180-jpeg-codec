@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Exercise the worker and collector with local fixtures, without fleet access.
+# --real-preflight also exercises klt's pinned top-level validator through uv.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
+real_uv=
+if [[ ${1:-} == --real-preflight ]]; then real_uv=$(command -v uv); fi
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 export PATH="$scratch/bin:$PATH" PDK_ROOT="$scratch/pdk"
@@ -54,6 +57,17 @@ case "$1" in
       [[ -z ${LATELIB:-} ]] || echo "$lib"
     } > pnr_jpeg_codec_top_route_spef.tcl
     if [[ -n ${EMPTY:-} ]]; then : > "$EMPTY"; fi
+    if [[ ${FAIL_PERIODIC_COPY:-} == yes ]]; then
+      echo fixture > stage-marker
+      # Let the periodic copy see this file, then remove it before the final one.
+      attempted=../../../build/pnr/periodic-attempted
+      for _ in {1..100}; do
+        [[ -f $attempted ]] && break
+        sleep 0.05
+      done
+      [[ -f $attempted ]] || exit 8
+      rm stage-marker
+    fi
     printf '{"status":"ok","stage_reached":"route","power":{"pdn":true},"provenance":{"klt_version":"%s","pdk":{"name":"gf180mcuD"},"input":{"content_hash":"sha256:%s"}},"gds_path":{"path":"x/jpeg_codec_top.gds"},"def_path":{"path":"x/jpeg_codec_top.def"},"verilog_path":{"path":"x/jpeg_codec_top.v"},"spef_sta":{"spef_path":"x/jpeg_codec_top_route.spef","sdf_path":"x/jpeg_codec_top_route.sdf"}}\n' "${VERSION:-0.10.13}" "$net"
     exit "${ROUTE_RC:-0}"
     ;;
@@ -62,7 +76,17 @@ EOF
 cat > "$scratch/bin/tar" <<'EOF'
 #!/usr/bin/env bash
 if [[ ${FAIL_COPY:-} == yes && $1 == -xf ]]; then exit 1; fi
+if [[ ${FAIL_PERIODIC_COPY:-} == yes && $1 == '--exclude=*.odb' && -f stage-marker ]]; then
+  /bin/tar "$@" || exit
+  touch "$OLDPWD/build/pnr/periodic-attempted"
+  exit 1  # GNU tar can write the archive and still report "file changed as we read it".
+fi
 exec /bin/tar "$@"
+EOF
+cat > "$scratch/bin/ps" <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' "$*" > "${PS_ARGS:?}"
+exec /bin/ps "$@"
 EOF
 chmod +x "$scratch/bin/"*
 
@@ -90,12 +114,21 @@ run_worker good 0
 run_worker failed-copy 1 FAIL_COPY=yes
 [[ -s flow/.klt/place-and-route/jpeg_codec_top.gds && ! -e build/pnr/klt/jpeg_codec_top.gds ]]
 grep -q 'final copy failed' build/pnr/job.log
-[[ ! -e build/pnr/timeline.log ]]
+grep -q ' ./jpeg_codec_top.gds$' build/pnr/timeline.log
+run_worker periodic-copy 0 FAIL_PERIODIC_COPY=yes ROUTE_COPY_INTERVAL_S=0.2 PS_ARGS="$scratch/ps-args"
+grep -q 'periodic copy failed' build/pnr/job.log
+[[ -s build/pnr/klt/stage-marker && ! -e flow/.klt/place-and-route/stage-marker ]]
+[[ $(grep -c ' ./stage-marker$' build/pnr/timeline.log) == 1 ]]
+[[ -s build/pnr/process.log ]]
+[[ $(cat "$scratch/ps-args") == '-eo pid,etimes,time,pcpu,rss,nlwp,comm --sort=-pcpu' ]]
 run_worker empty 1 EMPTY=jpeg_codec_top_route.sdf
 run_worker failed-route 7 ROUTE_RC=7
-run_worker refused 1 NOWORK=1
+run_worker refused 7 NOWORK=1 ROUTE_RC=7
 [[ ! -e flow/.klt/place-and-route && ! -e build/pnr/timeline.log ]]
-! grep -q 'copy failed' build/pnr/job.log
+if grep -q 'copy failed' build/pnr/job.log; then
+  echo "a refused request with no working directory logged a copy failure" >&2
+  exit 1
+fi
 
 check_route() {  # $1 = worker name, $2 = comma-joined failing checks ("-" for none)
   local rc=0 failed
@@ -160,13 +193,20 @@ check_route good artifact.sdf,worker_sizes
 export REPO_SCRIPT_SUBMIT="$scratch/submit.py" REPO_SCRIPT_OUT="$scratch/collections"
 export PDK_ROOT="$scratch/no-pdk"
 cat > "$REPO_SCRIPT_SUBMIT" <<'EOF'
+import hashlib
 import sys
+import tarfile
 from pathlib import Path
 
 if "--tarball" in sys.argv:
     out = Path(sys.argv[sys.argv.index("--out") + 1])
     out.mkdir(parents=True, exist_ok=True)
     (out / "submitted-args").write_text(" ".join(sys.argv[1:]))
+    source = Path(sys.argv[sys.argv.index("--tarball") + 1])
+    with tarfile.open(source) as archive:
+        request = archive.extractfile("flow/place-and-route.json").read()
+    (out / "submitted-request.sha").write_text(hashlib.sha256(request).hexdigest())
+    (out / "submitted-archive.sha").write_text(hashlib.sha256(source.read_bytes()).hexdigest())
     print("rs-stub-0000000-abcdef0")
     sys.exit(0)
 
@@ -181,33 +221,92 @@ if group == "rs-B" or (out.parent / "first").exists():
 (out.parent / "first").touch()
 (files / "jpeg_codec_top.gds").write_text("fixture")
 EOF
+submit_repo="$scratch/submit-repo"
+mkdir -p "$submit_repo/flow/"{macros,netlist-pnr}
+cp "$root/flow/"{route-heavylong.sh,preflight-route.py,route-job.sh,pdk.env,place-and-route.json} "$submit_repo/flow/"
+printf 'module jpeg_codec_top; endmodule\n' > "$submit_repo/flow/netlist-pnr/jpeg_codec_top_pnr.v"
+echo fixture > "$submit_repo/flow/macros/sram.lib"
+git -C "$submit_repo" init -q
+commit_fixture() {
+  git -C "$submit_repo" add flow
+  git -C "$submit_repo" -c user.name=Fixture -c user.email=fixture@example.invalid \
+    -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "$1"
+}
+commit_fixture "Packaged request"
+committed_request="$scratch/request.json"
+cp "$submit_repo/flow/place-and-route.json" "$committed_request"
+commit=$(git -C "$submit_repo" rev-parse --short=7 HEAD)
+
 cat > "$scratch/bin/uv" <<'EOF'
 #!/usr/bin/env bash
+set -eu
 printf '%s\n' "$*" > "${UV_ARGS:?}"
-exit "${UV_RC:-0}"
+if [[ ${UV_RC:-0} != 0 ]]; then exit "$UV_RC"; fi
+if [[ -n ${UV_REAL:-} ]]; then exec "$UV_REAL" "$@"; fi
+request=${@: -2:1}
+sha256sum "$request" | cut -d' ' -f1 > "$UV_ARGS.request.sha"
+netlist=$(jq -er .netlist "$request")
+if [[ ! -f $(dirname "$request")/$netlist ]]; then
+  echo "missing netlist in payload: $netlist" >&2
+  exit 1
+fi
 EOF
 chmod +x "$scratch/bin/uv"
-submit_dry() {  # --submit --dry-run from the repository, as a submit host runs it
-  local rc=0
-  (cd "$root" && env PATH="$scratch/bin:$PATH" PDK_ROOT="$scratch/pdk" \
-     UV_ARGS="$scratch/uv-args" "$@" bash flow/route-heavylong.sh --submit --dry-run \
-     > "$scratch/submit.out" 2> "$scratch/submit.err") || rc=$?
-  return $rc
+submit_dry() {
+  (cd "$submit_repo" && env PDK_ROOT="$scratch/pdk" UV_ARGS="$scratch/uv-args" \
+     "$@" bash flow/route-heavylong.sh --submit --dry-run \
+     > "$scratch/submit.out" 2> "$scratch/submit.err")
 }
-# The submitter preflights the request on the pin it will install, before staging.
-rm -rf "$REPO_SCRIPT_OUT"
+# Validate and upload the committed request even when the checkout is dirty.
+request="$submit_repo/flow/place-and-route.json"
+jq '.netlist = "uncommitted.v"' "$committed_request" > "$request"
 submit_dry
-[[ $(cat "$scratch/uv-args") == "run --quiet --no-project --with klayout-tools==0.10.13 python3 $root/flow/preflight-route.py $root/flow/place-and-route.json gf180mcuD" ]] \
-  || { echo "preflight invocation: $(cat "$scratch/uv-args")" >&2; exit 1; }
-grep -q -- "--pip klayout-tools==0.10.13 " "$REPO_SCRIPT_OUT/submitted-args"
-# A refused preflight, or a PDK tree off the pin, stages and submits nothing.
-rm -f "$REPO_SCRIPT_OUT/submitted-args"
+[[ $(cat "$scratch/uv-args") == "run --quiet --no-project --with klayout-tools==0.10.13 python3 $submit_repo/flow/preflight-route.py flow/place-and-route.json gf180mcuD" ]]
+grep -qF -- "--commit $commit " "$REPO_SCRIPT_OUT/submitted-args"
+grep -qF -- "--pip klayout-tools==0.10.13 " "$REPO_SCRIPT_OUT/submitted-args"
+expected_sha=$(sha256sum "$committed_request" | cut -d' ' -f1)
+[[ $(cat "$scratch/uv-args.request.sha") == "$expected_sha" ]]
+[[ $(cat "$REPO_SCRIPT_OUT/submitted-request.sha") == "$expected_sha" ]]
+archive_sha=$(cat "$REPO_SCRIPT_OUT/submitted-archive.sha")
+grep -qF "source.tar.gz sha256 $archive_sha " "$scratch/submit.err"
+
+# A refused preflight, an off-pin PDK, or an unpackaged input never submits.
+rm "$REPO_SCRIPT_OUT/"submitted-{args,request.sha,archive.sha}
 rc=0
 submit_dry UV_RC=1 || rc=$?
 [[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
 rc=0
 submit_dry PDK_ROOT="$scratch/no-pdk" || rc=$?
 [[ $rc == 2 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
+jq '.netlist = "outside.v"' "$committed_request" > "$request"
+cp "$submit_repo/flow/netlist-pnr/jpeg_codec_top_pnr.v" "$submit_repo/flow/outside.v"
+commit_fixture "Request uses an unpackaged netlist"
+rc=0
+submit_dry || rc=$?
+[[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
+grep -qF 'missing netlist in payload: outside.v' "$scratch/submit.err"
+
+if [[ -n $real_uv ]]; then
+  # These refusals precede PDK resolution. Use the real pin with the fake deck.
+  rc=0
+  submit_dry UV_REAL="$real_uv" || rc=$?
+  [[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
+  grep -qF 'netlist not found: outside.v' "$scratch/submit.err"
+
+  jq '.pdk.rebuild_corners = ["tt_025C_3v30"]' "$committed_request" > "$request"
+  commit_fixture "Conflicting corner selectors"
+  rc=0
+  submit_dry UV_REAL="$real_uv" || rc=$?
+  [[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
+  grep -qF 'request.pdk.rebuild_corners and request.pdk.corner are mutually exclusive' "$scratch/submit.err"
+
+  jq '.outputs.dir = "netlist-pnr"' "$committed_request" > "$request"
+  commit_fixture "Output points to a populated input directory"
+  rc=0
+  submit_dry UV_REAL="$real_uv" || rc=$?
+  [[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
+  grep -qF 'heavylong requires the default outputs.dir' "$scratch/submit.err"
+fi
 collect() {
   bash "$root/flow/route-heavylong.sh" --collect "$1" 0
 }

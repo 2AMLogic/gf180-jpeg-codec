@@ -213,11 +213,13 @@ instance with a 28,800 s ceiling, through 2am's `repo-script` job kind
 ([`infra/aws/repo-script-batch.md` §OpenROAD](https://github.com/2AMLogic/2am/blob/main/infra/aws/repo-script-batch.md)),
 the path 2am#6548 documents for `klt place-and-route`.
 
-For new jobs the submitter requests `--pip klayout-tools==$pin` (`pin=0.10.13`
-in `flow/route-heavylong.sh`) in the runner's job environment, and first runs
-`flow/preflight-route.py` on that pin against the local PDK: every check
-`klt place-and-route` makes before its first stage, through the pin's own
-code, so a request the pin refuses costs no fleet slot. The first pinned job
+The submitter archives one committed revision, extracts that archive for
+validation, and sends the same archive after preflight passes. It reads the
+klt pin (`0.10.13`) from the packaged `flow/route-job.sh` and uses the packaged
+`flow/pdk.env` with the local PDK. `flow/preflight-route.py` runs the pin's local
+place-and-route entry point up to the first OpenROAD invocation. The worker
+expects one route using the default `.klt/place-and-route` output directory.
+The first pinned job
 ([record](records/20261228T095443Z-heavylong-route-2052e8f/)) was refused in
 41 s on the request as it stood: since #9340/#9346 klt reads `macros[].lib`
 in every corner of the route stage's sweep and refuses a `lib` map with no
@@ -231,11 +233,11 @@ and prints each DEF-to-GDS merge pass with its time on stderr and in
 ([klayout-tools#10927](https://github.com/2AMLogic/klayout-tools/pull/10927)).
 The job records versions, deck revision and input hashes in `environment.txt`.
 It snapshots the working directory every two minutes, excluding `.odb`
-checkpoints, so the harness can preserve stage scripts and logs on interruption;
-the same loop appends to `timeline.log` (each file's first sight, with its own
-mtime) and `process.log` (the six busiest processes per snapshot), which time
-the stages whose logs carry no clock. The job joins the snapshot writer before
-the final copy. Success requires that copy, a successful route response with
+checkpoints, so the harness can preserve stage scripts and logs on interruption.
+`timeline.log` records each file's first sight and mtime before the copy.
+`process.log` records executable names and numeric counters for up to six
+processes sorted by CPU usage. The job joins the snapshot writer before the
+final copy. Success requires that copy, a successful route response with
 `power.pdn: true` and all five nonempty routed files in the declared output.
 
 ```sh
@@ -256,9 +258,12 @@ holds `place-and-route.json` (the response), `place-and-route.stderr`,
 `environment.txt`, `job.log`, `timeline.log`, `process.log` and `klt/`
 (stage `.tcl`, `openroad-logs/`, routed DEF, GDS, Verilog, SPEF, SDF,
 metrics); `run.json` carries the exit code, wall time, instance type and
-image id. The harness uploads outputs only when the job ends. Keep all of
-it under `flow/records/`. Check the timing script for the nominal SRAM Liberty
-and the SDF for clock-to-Q arcs on all three instances before citing timing.
+image id. The harness uploads outputs only when the job ends. Keep the
+collected evidence under `flow/records/`. For jobs whose recorded worker used
+`ps ... args`, exclude the raw `process.log` from published records and retain
+only executable names and numeric counters if process data is needed. Check
+for the nominal SRAM Liberty in the timing script and clock-to-Q arcs for all
+three instances in the SDF before citing timing.
 
 `flow/check-route.sh` makes those checks mechanical. Given a
 collection's `s00/files/build/pnr` (or a record's copy of it), it exits
