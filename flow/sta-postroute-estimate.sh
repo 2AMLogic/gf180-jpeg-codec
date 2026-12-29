@@ -23,7 +23,7 @@
 #      -global_routing` -- the saved corner sweep's own sequence -- then the
 #      20 ns clock with propagated clocks;
 #   4. three OpenROAD sessions per view: `main` (wire-aware, sweep constraints),
-#      `cellonly` (every layer's RC set to 0, for matched data-path comparisons) and `io` (the main
+#      `cellonly` (metal RC and via resistance set to 0, for matched data-path comparisons) and `io` (the main
 #      session plus 2 ns input and output delays on the non-clock ports, the
 #      convention of flow/sta-preroute.sh, which times the IO paths the sweep
 #      leaves unconstrained).
@@ -286,7 +286,7 @@ foreach klt_i {0 1 2} {
   }
   foreach klt_mm {max:setup min:hold} {
     lassign [split \$klt_mm :] klt_pd klt_lbl
-    set klt_q [find_timing_paths -from [get_pins u_m\$klt_i/u_macro/CLK] -path_delay \$klt_pd -group_path_count 100000 -endpoint_path_count 1]
+    set klt_q [find_timing_paths -from [get_pins u_m\$klt_i/u_macro/CLK] -path_delay \$klt_pd -sort_by_slack -group_path_count 100000 -endpoint_path_count 1]
     set klt_sl "none"
     if {[llength \$klt_q]} { set klt_sl [format %.4f [expr {1e9 * [[lindex \$klt_q 0] slack]}]] }
     puts "KLT_OUT m\$klt_i CLK \$klt_lbl endpoints=[llength \$klt_q] worst_slack=\$klt_sl"
@@ -387,6 +387,7 @@ for v in "${selected[@]}"; do
     echo 'estimate_parasitics -global_routing'
     common_reports "$out/main"
     sram_reports
+    echo "source {$ROOT/flow/sta-postroute-annotation.tcl}"
     echo "source {$ROOT/flow/sta-postroute-groups.tcl}"
   } > "$WORK/tcl/$std.main.tcl"
   run_session "$out" main
@@ -394,6 +395,7 @@ for v in "${selected[@]}"; do
   {
     common_head "$std" "$sram"
     echo 'foreach layer {Metal1 Metal2 Metal3 Metal4 Metal5} { set_layer_rc -layer $layer -capacitance 0 -resistance 0 }'
+    echo 'foreach via {Via1 Via2 Via3 Via4} { set_layer_rc -via $via -resistance 0 }'
     echo 'estimate_parasitics -global_routing'
     common_reports "$out/cellonly"
     python3 -I sta-postroute-estimate.py cell-queries "$out/main"
@@ -411,10 +413,11 @@ for v in "${selected[@]}"; do
     echo 'puts "KLT_IO_INPUTS [join [lsort [lmap port $klt_inputs {get_full_name $port}]] { }]"'
     echo 'puts "KLT_IO_OUTPUTS [join [lsort [lmap port $klt_outputs {get_full_name $port}]] { }]"'
     common_reports "$out/io"
+    echo "source {$ROOT/flow/sta-postroute-groups.tcl}"
   } > "$WORK/tcl/$std.io.tcl"
   run_session "$out" io
 
-  for f in "$out"/*/viol_*_full.rpt "$out"/*/unconstrained_summary.txt "$out"/main/launch_*.rpt; do
+  for f in "$out"/*/viol_*_full.rpt "$out"/*/unconstrained_summary.txt "$out"/main/launch_*.rpt "$out"/io/launch_*.rpt "$out"/main/parasitic_annotation.rpt; do
     gzip -9 -n "$f"
   done
 done

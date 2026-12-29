@@ -24,7 +24,9 @@ MODULES = {
 DECISION_0007_MODULES = ['jc_bitpack', 'jc_header_gen', 'jc_huff', 'jc_qoi', 'jc_table_load']
 HIGH_FANOUT = 8
 SUMMARY_ROW = re.compile(r'^\s*(\S+)\s+(?:\([^)]*\)\s+)?(\S+)\s+(?:\([^)]*\)\s+)?(-?[\d.]+)\s*$')
-VIOL_ROW = re.compile(r'^\S+\s+\([^)]*\)\s+(-?[\d.]+)')
+# Timing and pulse-width rows name a cell or edge in parentheses; slew and
+# capacitance rows go straight from the pin to the numeric limit.
+VIOL_ROW = re.compile(r'^\s*\S+\s+(?:\([^)]*\)\s+)?(?:-?[\d.]+\s+){2,}-?[\d.]+\s+\(VIOLATED\)')
 PATH_ROW = re.compile(
     r'^\s*(?:(\d+|-)\s+)?(?:(-?[\d.]+)\s+)?(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(\^|v)\s+(\S+)\s+\((\S+)\)\s*$')
 CLK_DELAY = re.compile(r'^\s+(-?[\d.]+)\s+(-?[\d.]+)\s+clock network delay \(propagated\)')
@@ -84,7 +86,9 @@ def read_viol_rows(path):
 
 def count_viol(path):
     with open_text(path) as stream:
-        return sum(1 for line in stream if VIOL_ROW.match(line))
+        rows = [line for line in stream if 'VIOLATED' in line]
+    require(all(VIOL_ROW.match(line) for line in rows), f'{path}: unrecognized violation row')
+    return len(rows)
 
 
 def full_reports(path):
@@ -92,7 +96,7 @@ def full_reports(path):
     block = []
     with open_text(path) as stream:
         for line in stream:
-            if line.startswith(('Startpoint:', 'Launch set:', 'No paths found')):
+            if line.startswith(('Startpoint:', 'Launch ', 'No paths found')):
                 if block:
                     yield ''.join(block)
                 block = []
@@ -220,13 +224,15 @@ def parse_check_setup(path):
     out = {}
     key = None
     for line in Path(path).read_text().splitlines():
-        m = re.match(r'^Warning: There are (\d+) (.*)\.$', line.strip())
+        m = re.match(r'^Warning: There (?:is|are) (\d+) (.*)\.$', line.strip())
         if m:
-            key = m.group(2)
+            # One offender prints in the singular; key both forms alike.
+            key = re.sub(r'\b(port|endpoint|pin|clock)\b', r'\1s', m.group(2))
             out[key] = {'count': int(m.group(1)), 'items': []}
         elif key and line.startswith('  '):
             out[key]['items'].append(line.strip())
         elif line.strip():
+            require(not line.startswith('Warning'), f'{path}: unrecognized warning: {line}')
             key = None
     return out
 
@@ -337,13 +343,52 @@ def parse_paths(report):
     return paths
 
 
-def independent_groups(base, kind):
-    report = base / f'launch_{kind}.rpt'
+def launch_blocks(report):
+    """Yield (launch set, paths) after checking each query block is complete."""
     with open_text(report) as stream:
-        launch_sets = [line.split()[2] for line in stream if line.startswith('Launch set: ')]
-    require({'u_m0', 'u_m1', 'u_m2', 'TOP_REGISTERS'}.issubset(launch_sets),
-            f'{report}: missing launch queries')
-    require(len(launch_sets) == len(set(launch_sets)), f'{report}: duplicate launch queries')
+        lines = stream.read().split('\n')
+    manifest, key, block, seen = None, None, [], []
+    for line in lines:
+        if line.startswith('Launch manifest: '):
+            manifest = [name.strip('{}') for name in line.split()[2:]]
+        elif line.startswith('Launch set: '):
+            require(key is None, f'{report}: unterminated launch query {key}')
+            key, block = line.split()[2].strip('{}'), []
+        elif line.startswith('Launch end: '):
+            end = line.split()
+            require(key is not None and end[2].strip('{}') == key, f'{report}: unmatched launch end')
+            expected = int(end[-1].split('=')[1])
+            starts = sum(row.startswith('Startpoint:') for row in block)
+            require(starts == expected,
+                    f'{report}: launch query {key} holds {starts} paths, expected {expected}')
+            require(expected or any(row.startswith('No paths found') for row in block),
+                    f'{report}: launch query {key} has no result')
+            seen.append(key)
+            yield key, block
+            key = None
+        elif key is not None:
+            block.append(line)
+    require(key is None, f'{report}: unterminated launch query {key}')
+    require(manifest is not None and seen == manifest, f'{report}: launch queries differ from manifest')
+    require(len(seen) == len(set(seen)), f'{report}: duplicate launch queries')
+
+
+def independent_groups(base, kind, probes, ports):
+    """Group the per-launch searches; `probes` are the separate SRAM CLK queries."""
+    report = base / f'launch_{kind}.rpt'
+    worst = {}
+    for key, block in launch_blocks(report):
+        slacks = [float(line.split()[0]) for line in block if 'slack (' in line]
+        worst[key] = min(slacks) if slacks else None
+    required = {'u_m0', 'u_m1', 'u_m2', 'TOP_REGISTERS'} | {f'PORT:{port}' for port in ports}
+    require(required.issubset(worst), f'{report}: missing launch queries')
+    for i in range(3):
+        probe = float(probes[f'm{i}|{kind}']['worst_slack_ns'])
+        found = worst[f'u_m{i}']
+        # A probe that prints as zero at four decimals may fall either side.
+        agrees = (found is None and probe >= 0) or (found is not None and
+                                                    abs(found - probe) <= 2 * REPORT_HALF_ULP_NS)
+        require(agrees, f'{report}: u_m{i} launch result {found} differs from SRAM probe {probe}')
     return group_paths(parse_paths(report))
 
 
@@ -352,8 +397,11 @@ def comparison_name(group, kind):
 
 
 def cell_queries(base):
+    log = parse_log(base.parent / 'main.log')
+    ports = parse_check_setup(base / 'check_setup.txt')
+    ports = ports.get('input ports missing set_input_delay', {}).get('items', [])
     for kind, delay in (('setup', 'max'), ('hold', 'min')):
-        for name, group in sorted(independent_groups(base, kind).items()):
+        for name, group in sorted(independent_groups(base, kind, log['out'], ports).items()):
             path = group['worst']
             start = path['clock_pin'] or path['startpoint']
             edge = 'rise' if path['details']['data_rows'][-1]['edge'] == '^' else 'fall'
@@ -379,6 +427,19 @@ def compare_paths(main, cell):
     return {'cellonly_slack_ns': cell['slack'], 'cellonly_data_path_ns': cell_path,
             'wire_delay_ns': delta, 'wire_fraction': delta / main_path,
             'wire_to_cell_ratio': delta / cell_path if cell_path > 0 else None}
+
+
+def require_winners(timing, groups, label):
+    """The launch searches must recover every design-wide winner and no worse slack."""
+    scoped = {(p['group'], p['endpoint'], p['slack_ns'])
+              for group in groups.values() for p in group['paths'].values()}
+    for path in timing['paths']:
+        require((path['group'], path['endpoint'], path['slack_ns']) in scoped,
+                f'{label}: launch queries missed global winner at {path["endpoint"]}')
+    for group in groups.values():
+        require(group['worst_slack_ns'] > timing['worst_slack_ns'] or
+                close_to_report(group['worst_slack_ns'], timing['worst_slack_ns']),
+                f'{label}: launch query found slack below global minimum')
 
 
 def analyse_view(rec, view):
@@ -409,17 +470,20 @@ def analyse_view(rec, view):
                 len(ports) == unconstrained['count'] and set(ports) == set(unconstrained['items']),
                 f'{view}/io: incomplete {direction} delay coverage')
     main = v['main']
+    ports = main['check_setup']['input ports missing set_input_delay']['items']
     for kind in ('setup', 'hold'):
-        groups = independent_groups(rec / view / 'main', kind)
-        scoped = {(p['group'], p['endpoint'], p['slack_ns'])
-                  for group in groups.values() for p in group['paths'].values()}
-        for path in main[kind]['paths']:
-            require((path['group'], path['endpoint'], path['slack_ns']) in scoped,
-                    f'{view}/{kind}: launch queries missed global winner at {path["endpoint"]}')
+        groups = independent_groups(rec / view / 'io', kind, io['out'], ports)
+        require_winners(v['io'][kind], groups, f'{view}/io/{kind}')
+        for group in groups.values():
+            for member in group['paths'].values():
+                member.pop('report')
+                member.pop('details')
+            group.pop('report', None)
+        v['io'][kind]['groups'] = groups
+    for kind in ('setup', 'hold'):
+        groups = independent_groups(rec / view / 'main', kind, main['log']['out'], ports)
+        require_winners(main[kind], groups, f'{view}/{kind}')
         for name, group in groups.items():
-            require(close_to_report(group['worst_slack_ns'], main[kind]['worst_slack_ns']) or
-                    group['worst_slack_ns'] > main[kind]['worst_slack_ns'],
-                    f'{view}/{kind}: launch query found slack below global minimum')
             path = group['worst']
             details = path['details']
             group['report'] = path['report']
@@ -693,7 +757,7 @@ def render_summary(data, views, archive):
     w('## Worst path of every failing group, per view (main session)\n')
     w('Clock columns give propagated launch and capture insertion and capture-minus-launch '
       'skew. Data delay excludes launch insertion. The wire effect compares data delay with '
-      'layer RC enabled and zeroed, including changes in cell delay from wire load and slew. '
+      'interconnect RC (metals and vias) enabled and zeroed, including changes in cell delay from wire load and slew. '
       'Only identical pin sequences and transitions qualify. `n/a` means the comparison is '
       'unavailable. The full reports include data-pin transitions, nets, fanout, capacitance '
       'and slew. Driver delay at fanout ≥ %d includes the cell arc into each driver.\n' % HIGH_FANOUT)
@@ -790,9 +854,10 @@ def render_summary(data, views, archive):
             f(v['hold']['worst_slack_ns'] - rs['hold_ws']) if rs.get('hold_ws') is not None else 'n/a'))
 
     w('## `cellonly` and `io` sessions\n')
-    w('`cellonly` sets every layer\'s RC to 0 before the estimate (pin capacitance only); `io`')
+    w('`cellonly` zeroes metal RC and via resistance before the estimate (pin capacitance only); `io`')
     w('is the main session plus 2 ns input and output delays on the non-clock ports. '
-      'The summary requires the logged delay port lists to match the ports missing delay '
+      'I/O groups come from independent launch searches in the `io` session, so they count every '
+      'violating capture pin per launch. The summary requires the logged delay port lists to match the ports missing delay '
       'in the main session, and the I/O session to report zero ports missing delay.\n')
     w('| view | session | setup WS (ns) | setup TNS (ns) | setup endpoints | hold WS (ns) | hold TNS (ns) | hold endpoints |')
     w('|---|---|---:|---:|---:|---:|---:|---:|')

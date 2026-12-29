@@ -27,7 +27,9 @@ foreach port [all_inputs -no_clocks] {
 }
 foreach {kind delay} {setup max hold min} {
     set report [file join $klt_out launch_$kind.rpt]
-    close [open $report w]
+    set stream [open $report w]
+    puts $stream "Launch manifest: [lsort [dict keys $launch_sets]]"
+    close $stream
     foreach key [lsort [dict keys $launch_sets]] {
         set pins [dict get $launch_sets $key]
         set stream [open $report a]
@@ -36,5 +38,11 @@ foreach {kind delay} {setup max hold min} {
         report_checks -from $pins -path_delay $delay -slack_max 0 \
             -endpoint_path_count 1 -group_path_count 1000000 -format full \
             -fields {capacitance slew fanout input_pins net} -no_line_splits -digits 4 >> $report
+        # A separate query states how many paths the block above must hold.
+        set found [find_timing_paths -from $pins -path_delay $delay -slack_max 0 \
+            -endpoint_path_count 1 -group_path_count 1000000]
+        set stream [open $report a]
+        puts $stream "Launch end: $key paths=[llength $found]"
+        close $stream
     }
 }
