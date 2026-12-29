@@ -9,9 +9,16 @@ Fanout       Cap      Slew     Delay      Time   Description
                               4.5973    4.5973   clock network delay (propagated)
                     0.3277    0.0000    4.5973 ^ u_m1/u_macro/CLK (sram_256x32)
      1    0.0279    0.4757    4.1699    8.7671 v u_m1/u_macro/Q[9] (sram_256x32)
-     6    0.2376    0.3237    0.5997    9.3668 v place997/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
-     1    0.0078    0.4711    0.5146    9.8815 ^ u_quant/_4695_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
-     1    0.0061    0.2257    0.2778   10.1593 v u_quant/_4697_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai33_1)
+                                                 m1_q[9] (net)
+                    0.4757    0.0002    8.7674 v place997/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+     6    0.2376    0.3237    0.5995    9.3668 v place997/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 net997 (net)
+                    0.4113    0.0949    9.4617 v u_quant/_4695_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     1    0.0078    0.4711    0.4198    9.8815 ^ u_quant/_4695_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                                 u_quant/_2264_ (net)
+                    0.4711    0.0001    9.8816 ^ u_quant/_4697_/B1 (gf180mcu_fd_sc_mcu9t5v0__oai33_1)
+     1    0.0061    0.2257    0.2777   10.1593 v u_quant/_4697_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai33_1)
+                                                 u_quant/_0490_ (net)
                     0.2257    0.0001   10.1594 v u_quant/_5799_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
                                        10.1594   data arrival time
 
@@ -26,5 +33,3 @@ Fanout       Cap      Slew     Delay      Time   Description
                                       -10.1594   data arrival time
 -------------------------------------------------------------------------------------
                                         5.1373   slack (MET)
-
-

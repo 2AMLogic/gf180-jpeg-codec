@@ -1,3 +1,4 @@
+Startpoint: u_dct/_1322_ (rising edge-triggered flip-flop clocked by clk)
 Endpoint: u_zz/_09106_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: max
@@ -8,16 +9,37 @@ Fanout       Cap      Slew     Delay      Time   Description
                               6.7287    6.7287   clock network delay (propagated)
                     0.8508    0.0000    6.7287 ^ u_dct/_1322_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
     19    0.2230    6.2567    5.1558   11.8845 ^ u_dct/_1322_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
-    24    0.2338    5.9981    5.2750   17.1595 v u_dct/_0743_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
-     1    0.0289    2.4817    2.3806   19.5401 ^ u_dct/_0751_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
-    24    0.2332    0.9047    1.0342   20.5744 ^ u_dct/place913/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
-     1    0.0086    2.0270    0.6929   21.2673 v u_dct/_0792_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
-     1    0.0304    2.3311    2.0919   23.3592 ^ u_dct/_0793_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
-    38    0.2945    1.0819    1.1049   24.4641 ^ u_zz/place684/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
-    28    0.1871    0.7423    0.9484   25.4125 ^ u_zz/place683/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
-    32    0.2229    0.8558    0.8934   26.3059 ^ u_zz/place682/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
-    33    0.1973    0.7694    0.8644   27.1703 ^ u_zz/place681/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
-     1    0.0060    0.4950    0.8767   28.0470 ^ u_zz/_07629_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+                                                 s4_data[19] (net)
+                    6.2567    0.0071   11.8916 ^ u_dct/_0743_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+    24    0.2338    5.9981    5.2679   17.1595 v u_dct/_0743_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                                 u_dct/_0328_ (net)
+                    5.9981    0.0106   17.1701 v u_dct/_0751_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     1    0.0289    2.4817    2.3700   19.5401 ^ u_dct/_0751_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                                 u_dct/_0336_ (net)
+                    2.4817    0.0007   19.5408 ^ u_dct/place913/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    24    0.2332    0.9047    1.0336   20.5744 ^ u_dct/place913/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_dct/net913 (net)
+                    0.9050    0.0088   20.5831 ^ u_dct/_0792_/B1 (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
+     1    0.0086    2.0270    0.6842   21.2673 v u_dct/_0792_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
+                                                 u_dct/_0372_ (net)
+                    2.0270    0.0002   21.2675 v u_dct/_0793_/B2 (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
+     1    0.0304    2.3311    2.0917   23.3592 ^ u_dct/_0793_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
+                                                 s4_data[8] (net)
+                    2.3311    0.0008   23.3601 ^ u_zz/place684/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    38    0.2945    1.0819    1.1041   24.4641 ^ u_zz/place684/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_zz/net684 (net)
+                    1.1009    0.0786   24.5427 ^ u_zz/place683/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    28    0.1871    0.7423    0.8698   25.4125 ^ u_zz/place683/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_zz/net683 (net)
+                    0.7425    0.0075   25.4200 ^ u_zz/place682/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    32    0.2229    0.8558    0.8859   26.3059 ^ u_zz/place682/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_zz/net682 (net)
+                    0.8566    0.0128   26.3187 ^ u_zz/place681/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    33    0.1973    0.7694    0.8517   27.1703 ^ u_zz/place681/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_zz/net681 (net)
+                    0.7715    0.0218   27.1922 ^ u_zz/_07629_/I0 (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+     1    0.0060    0.4950    0.8549   28.0470 ^ u_zz/_07629_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+                                                 u_zz/_01036_ (net)
                     0.4950    0.0001   28.0471 ^ u_zz/_09106_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
                                        28.0471   data arrival time
 
@@ -32,5 +54,3 @@ Fanout       Cap      Slew     Delay      Time   Description
                                       -28.0471   data arrival time
 -------------------------------------------------------------------------------------
                                        -2.1063   slack (VIOLATED)
-
-

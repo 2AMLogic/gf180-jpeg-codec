@@ -1,0 +1,77 @@
+Startpoint: u_arb2/_413_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_quant/_5831_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              4.1481    4.1481   clock network delay (propagated)
+                    0.6262    0.0000    4.1481 ^ u_arb2/_413_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+     1    0.0037    0.2229    1.6932    5.8413 v u_arb2/_413_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                                 m2_rv[1] (net)
+                    0.2229    0.0000    5.8413 v u_huff/_1334_/I1 (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+     2    0.0120    0.4864    1.2955    7.1369 v u_huff/_1334_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+                                                 u_huff/_0811_ (net)
+                    0.4864    0.0001    7.1370 v u_huff/_1335_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.0121    0.6358    0.5691    7.7061 ^ u_huff/_1335_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                                 u_huff/_0812_ (net)
+                    0.6358    0.0001    7.7063 ^ u_huff/_1336_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.0132    0.6527    0.4124    8.1187 v u_huff/_1336_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                                 u_huff/_0813_ (net)
+                    0.6527    0.0000    8.1187 v u_huff/_1337_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     4    0.0234    1.8176    1.2874    9.4062 ^ u_huff/_1337_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+                                                 u_huff/_0814_ (net)
+                    1.8176    0.0002    9.4064 ^ u_huff/_1338_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+     6    0.0411    1.3162    1.4392   10.8456 ^ u_huff/_1338_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+                                                 u_huff/_0815_ (net)
+                    1.3162    0.0004   10.8460 ^ u_huff/_1353_/A1 (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     3    0.0157    0.9597    0.5788   11.4248 v u_huff/_1353_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+                                                 s6_ready (net)
+                    0.9597    0.0001   11.4249 v u_quant/_2620_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     2    0.0102    0.5249    0.5318   11.9567 ^ u_quant/_2620_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                                 u_quant/_0680_ (net)
+                    0.5249    0.0001   11.9567 ^ u_quant/_2621_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+    17    0.1060    3.1535    2.3652   14.3220 ^ u_quant/_2621_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+                                                 u_quant/_0681_ (net)
+                    3.1535    0.0000   14.3220 ^ u_quant/_2622_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+     7    0.0639    1.8988    1.8618   16.1837 ^ u_quant/_2622_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+                                                 u_quant/_0682_ (net)
+                    1.8988    0.0018   16.1855 ^ u_quant/_2625_/A2 (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
+     7    0.0311    1.1277    0.9273   17.1129 v u_quant/_2625_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
+                                                 s5_ready (net)
+                    1.1277    0.0004   17.1133 v u_quant/_2626_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+     1    0.0276    0.5318    1.2735   18.3868 v u_quant/_2626_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+                                                 u_quant/_0685_ (net)
+                    0.5318    0.0002   18.3871 v u_quant/place558/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    30    0.2299    0.4850    0.8459   19.2330 v u_quant/place558/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_quant/net558 (net)
+                    0.4850    0.0011   19.2341 v u_quant/_4498_/A2 (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+     7    0.0424    0.7038    1.1865   20.4206 v u_quant/_4498_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+                                                 u_quant/_2098_ (net)
+                    0.7038    0.0004   20.4210 v u_quant/_4501_/A3 (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     2    0.0099    2.0646    1.5630   21.9839 ^ u_quant/_4501_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+                                                 u_quant/_2101_ (net)
+                    2.0646    0.0001   21.9841 ^ u_quant/_4502_/A2 (gf180mcu_fd_sc_mcu9t5v0__or2_1)
+    11    0.0746    2.1815    1.9311   23.9152 ^ u_quant/_4502_/Z (gf180mcu_fd_sc_mcu9t5v0__or2_1)
+                                                 u_quant/_2102_ (net)
+                    2.1815    0.0007   23.9159 ^ u_quant/_4513_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     1    0.0056    0.6148    0.4676   24.3835 v u_quant/_4513_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                                 u_quant/_2111_ (net)
+                    0.6148    0.0001   24.3836 v u_quant/_4514_/B (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
+     1    0.0037    1.2133    1.0997   25.4833 ^ u_quant/_4514_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
+                                                 u_quant/_0461_ (net)
+                    1.2133    0.0001   25.4834 ^ u_quant/_5831_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                       25.4834   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              4.3661   24.3661   clock network delay (propagated)
+                              0.0000   24.3661   clock reconvergence pessimism
+                                       24.3661 ^ u_quant/_5831_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                             -0.7016   23.6645   library setup time
+                                       23.6645   data required time
+-------------------------------------------------------------------------------------
+                                       23.6645   data required time
+                                      -25.4834   data arrival time
+-------------------------------------------------------------------------------------
+                                       -1.8189   slack (VIOLATED)

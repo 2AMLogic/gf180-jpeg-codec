@@ -6,4 +6,3 @@ Endpoint                                 Delay     Delay     Slack
 u_m1/u_macro/D[2] (sram_256x32)        23.8148   24.2429   -0.4281 (VIOLATED)
 u_m1/u_macro/D[1] (sram_256x32)        23.8148   23.8802   -0.0654 (VIOLATED)
 u_m2/u_macro/D[2] (sram_256x32)        23.7598   23.8120   -0.0522 (VIOLATED)
-

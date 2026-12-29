@@ -1,29 +1,32 @@
-Startpoint: u_qoi/_2562_ (rising edge-triggered flip-flop clocked by clk)
-Endpoint: u_m0/u_macro (rising edge-triggered flip-flop clocked by clk)
+Startpoint: cfg_wdata[5] (input port clocked by clk)
+Endpoint: u_cfg/_652_ (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
 
 Fanout       Cap      Slew     Delay      Time   Description
 -------------------------------------------------------------------------------------
                               0.0000    0.0000   clock clk (rise edge)
-                              2.0372    2.0372   clock network delay (propagated)
-                    0.2532    0.0000    2.0372 ^ u_qoi/_2562_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
-     7    0.0567    0.3121    0.6944    2.7316 v u_qoi/_2562_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
-     1    0.0129    0.1903    0.1816    2.9132 ^ u_arb0/_187_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
-     1    0.0656    0.4194    0.3287    3.2419 v u_arb0/_188_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai22_1)
-                    0.4201    0.0098    3.2517 v u_m0/u_macro/A[1] (sram_256x32)
-                                        3.2517   data arrival time
+                              0.0000    0.0000   clock network delay (propagated)
+                              2.0000    2.0000 v input external delay
+     6    0.1665    0.0000    0.0000    2.0000 v cfg_wdata[5] (in)
+                                                 cfg_wdata[5] (net)
+                    0.0621    0.0254    2.0254 v u_cfg/_486_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     2    0.0161    0.1831    0.1310    2.1564 ^ u_cfg/_486_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                                 u_cfg/_193_ (net)
+                    0.1831    0.0003    2.1568 ^ u_cfg/_488_/A1 (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
+     1    0.0051    0.1182    0.1048    2.2616 v u_cfg/_488_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
+                                                 u_cfg/_008_ (net)
+                    0.1182    0.0001    2.2617 v u_cfg/_652_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                        2.2617   data arrival time
 
                               0.0000    0.0000   clock clk (rise edge)
-                              2.0802    2.0802   clock network delay (propagated)
-                              0.0000    2.0802   clock reconvergence pessimism
-                                        2.0802 ^ u_m0/u_macro/CLK (sram_256x32)
-                              0.7500    2.8302   library hold time
-                                        2.8302   data required time
+                              2.1981    2.1981   clock network delay (propagated)
+                              0.0000    2.1981   clock reconvergence pessimism
+                                        2.1981 ^ u_cfg/_652_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                              0.1154    2.3135   library hold time
+                                        2.3135   data required time
 -------------------------------------------------------------------------------------
-                                        2.8302   data required time
-                                       -3.2517   data arrival time
+                                        2.3135   data required time
+                                       -2.2617   data arrival time
 -------------------------------------------------------------------------------------
-                                        0.4215   slack (MET)
-
-
+                                       -0.0519   slack (VIOLATED)

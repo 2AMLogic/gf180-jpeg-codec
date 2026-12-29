@@ -9,8 +9,13 @@ Fanout       Cap      Slew     Delay      Time   Description
                               2.0461    2.0461   clock network delay (propagated)
                     0.1058    0.0000    2.0461 ^ u_m2/u_macro/CLK (sram_256x32)
      2    0.0717    0.8735    2.7414    4.7875 ^ u_m2/u_macro/Q[27] (sram_256x32)
-     1    0.0079    0.1305    0.2931    5.0807 ^ u_hdr/_1218_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
-     1    0.0056    0.1102    0.2314    5.3121 ^ u_hdr/_1219_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+                                                 m2_q[27] (net)
+                    0.8739    0.0096    4.7971 ^ u_hdr/_1218_/I0 (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+     1    0.0079    0.1305    0.2835    5.0807 ^ u_hdr/_1218_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+                                                 u_hdr/_0656_ (net)
+                    0.1305    0.0002    5.0809 ^ u_hdr/_1219_/I1 (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+     1    0.0056    0.1102    0.2312    5.3121 ^ u_hdr/_1219_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+                                                 u_hdr/_0053_ (net)
                     0.1102    0.0001    5.3122 ^ u_hdr/_1381_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
                                         5.3122   data arrival time
 
@@ -25,5 +30,3 @@ Fanout       Cap      Slew     Delay      Time   Description
                                        -5.3122   data arrival time
 -------------------------------------------------------------------------------------
                                         3.1327   slack (MET)
-
-

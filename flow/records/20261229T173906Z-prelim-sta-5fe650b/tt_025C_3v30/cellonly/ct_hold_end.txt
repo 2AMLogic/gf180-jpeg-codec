@@ -12,4 +12,3 @@ u_m0/u_macro/A[1] (sram_256x32)         3.7277    3.5802   -0.1474 (VIOLATED)
 u_m1/u_macro/CEN (sram_256x32)          3.7277    3.6445   -0.0832 (VIOLATED)
 u_m0/u_macro/CEN (sram_256x32)          3.7277    3.6536   -0.0740 (VIOLATED)
 u_m1/u_macro/A[0] (sram_256x32)         3.7277    3.7059   -0.0217 (VIOLATED)
-

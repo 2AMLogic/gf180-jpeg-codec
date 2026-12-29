@@ -1,10 +1,10 @@
-OpenROAD 26Q3-1510-g6cb3f2b704 
+OpenROAD 26Q3-1510-g6cb3f2b704
 Features included (+) or not (-): +GPU +GUI +Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 2 thread(s).
 [INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via1 :"
-  	EOLENCLOSURE 0.34 0.06 ;"
+        EOLENCLOSURE 0.34 0.06 ;"
 [INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via2 :" EOLENCLOSURE 0.34 0.06 ; "
 [INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via3 :" EOLENCLOSURE 0.34 0.06 ; "
 [INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via4 :" EOLENCLOSURE 0.34 0.06 ; "
@@ -13,8 +13,8 @@ Components of this program may be licensed under more restrictive licenses which
 The NOWIREEXTENSIONATPIN statement will be ignored. See file ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lef/gf180mcu_fd_sc_mcu9t5v0.lef at line 2.
 
 [INFO ODB-0227] LEF file: ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lef/gf180mcu_fd_sc_mcu9t5v0.lef, created 229 library cells
-[INFO ODB-0227] LEF file: ~/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-432/flow/macros/gf180-sram/sram_256x32.lef, created 1 library cells
-[INFO ODB-0127] Reading DEF file: ~/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-432/flow/.klt/sta-postroute-estimate/jpeg_codec_top_unrouted.def
+[INFO ODB-0227] LEF file: ./flow/macros/gf180-sram/sram_256x32.lef, created 1 library cells
+[INFO ODB-0127] Reading DEF file: <scratch>/jpeg_codec_top_unrouted.def
 [INFO ODB-0128] Design: jpeg_codec_top
 [INFO ODB-0094] 		Created 100000 Insts
 [INFO ODB-0094] 		Created 200000 Insts
@@ -22,7 +22,7 @@ The NOWIREEXTENSIONATPIN statement will be ignored. See file ~/.ciel/gf180mcuD/l
 [INFO ODB-0131]     Created 294529 components and 1316370 component-terminals.
 [INFO ODB-0132]     Created 2 special nets and 1102684 connections.
 [INFO ODB-0133]     Created 72829 nets and 212921 connections.
-[INFO ODB-0134] Finished DEF file: ~/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-432/flow/.klt/sta-postroute-estimate/jpeg_codec_top_unrouted.def
+[INFO ODB-0134] Finished DEF file: <scratch>/jpeg_codec_top_unrouted.def
 KLT_BLOCKAGES_DROPPED_BEFORE_GR 3
 [INFO GRT-0020] Min routing layer: Metal2
 [INFO GRT-0021] Max routing layer: Metal5
@@ -71,9 +71,9 @@ Total          7837194        413030            5.27%             0 /  0 /  0
 
 [INFO GRT-0018] Total wirelength: 4823112 um
 [INFO GRT-0014] Routed nets: 58227
-[INFO GRT-0303] Global routing runtime = 00:00:07
-invalid command name "remove_from_collection"
-can't read "klt_inputs": no such variable
+[INFO GRT-0303] Global routing runtime = 00:00:04
+KLT_IO_INPUTS cfg_addr[0] cfg_addr[1] cfg_addr[2] cfg_addr[3] cfg_addr[4] cfg_addr[5] cfg_addr[6] cfg_addr[7] cfg_addr[8] cfg_addr[9] cfg_valid cfg_wdata[0] cfg_wdata[1] cfg_wdata[2] cfg_wdata[3] cfg_wdata[4] cfg_wdata[5] cfg_wdata[6] cfg_wdata[7] out_ready pix_data[0] pix_data[1] pix_data[2] pix_data[3] pix_data[4] pix_data[5] pix_data[6] pix_data[7] pix_valid rst_n
+KLT_IO_OUTPUTS cfg_ready err_cause[0] err_cause[1] err_cause[2] err_cause[3] out_data[0] out_data[1] out_data[2] out_data[3] out_data[4] out_data[5] out_data[6] out_data[7] out_last out_valid pix_ready status_busy status_error status_idle
 ===KLT_SRAM_COVERAGE_BEGIN===
 KLT_INTO m0 A* setup_endpoints=8 worst_setup_slack=6.2972 hold_endpoints=8 worst_hold_slack=1.8362
 KLT_INTO m0 D* setup_endpoints=32 worst_setup_slack=6.2466 hold_endpoints=32 worst_hold_slack=2.0461
@@ -234,3 +234,4 @@ KLT_WEN_DRIVER m2/WEN[31]=u_m2/_33_:u_m2/_67_(gf180mcu_fd_sc_mcu9t5v0__tiel)
 ===KLT_UNDRIVEN_BEGIN===
 KLT_UNDRIVEN u_tl/_4206_/D net=u_tl/net982 terms=46 drivers=u_tl/place982(gf180mcu_fd_sc_mcu9t5v0__buf_8)
 ===KLT_UNDRIVEN_END===
+KLT_SESSION_COMPLETE

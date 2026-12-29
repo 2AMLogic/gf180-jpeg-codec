@@ -21,4 +21,3 @@ u_m1/u_macro/A[5] (sram_256x32)         3.3246    3.2105   -0.1141 (VIOLATED)
 u_m1/u_macro/A[1] (sram_256x32)         3.3246    3.2160   -0.1087 (VIOLATED)
 u_m2/u_macro/A[5] (sram_256x32)         3.3246    3.2282   -0.0964 (VIOLATED)
 u_m0/u_macro/A[7] (sram_256x32)         3.3246    3.2638   -0.0609 (VIOLATED)
-

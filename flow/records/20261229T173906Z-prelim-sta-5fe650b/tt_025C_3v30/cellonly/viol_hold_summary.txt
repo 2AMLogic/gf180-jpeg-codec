@@ -9,4 +9,3 @@ u_qoi/_2562_/Q (sram_256x32)         u_m0/u_macro/A[1] (sram_256x32)        -0.1
 u_arb1/_552_/Q (sram_256x32)         u_m1/u_macro/CEN (sram_256x32)         -0.0832
 u_arb0/_308_/Q (sram_256x32)         u_m0/u_macro/CEN (sram_256x32)         -0.0740
 _230_/Q (sram_256x32)                u_m1/u_macro/A[0] (sram_256x32)        -0.0217
-
