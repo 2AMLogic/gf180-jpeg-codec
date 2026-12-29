@@ -1,0 +1,36 @@
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+u_m0/u_macro/A[4] (sram_256x32)         2.5606    2.1015   -0.4591 (VIOLATED)
+u_m0/u_macro/A[3] (sram_256x32)         2.5606    2.1022   -0.4584 (VIOLATED)
+u_m0/u_macro/A[2] (sram_256x32)         2.5606    2.1028   -0.4578 (VIOLATED)
+u_m2/u_macro/CEN (sram_256x32)          2.5606    2.1062   -0.4544 (VIOLATED)
+u_m0/u_macro/A[5] (sram_256x32)         2.5606    2.1140   -0.4466 (VIOLATED)
+u_m0/u_macro/A[1] (sram_256x32)         2.5606    2.1603   -0.4002 (VIOLATED)
+u_m1/u_macro/CEN (sram_256x32)          2.5606    2.1956   -0.3650 (VIOLATED)
+u_m0/u_macro/CEN (sram_256x32)          2.5606    2.2001   -0.3605 (VIOLATED)
+u_m1/u_macro/A[0] (sram_256x32)         2.5606    2.2197   -0.3409 (VIOLATED)
+u_m1/u_macro/A[2] (sram_256x32)         2.5606    2.2350   -0.3256 (VIOLATED)
+u_m1/u_macro/A[6] (sram_256x32)         2.5606    2.2371   -0.3234 (VIOLATED)
+u_m1/u_macro/A[4] (sram_256x32)         2.5606    2.2496   -0.3110 (VIOLATED)
+u_m0/u_macro/A[0] (sram_256x32)         2.5606    2.2521   -0.3085 (VIOLATED)
+u_m2/u_macro/A[5] (sram_256x32)         2.5606    2.2810   -0.2795 (VIOLATED)
+u_m1/u_macro/A[3] (sram_256x32)         2.5606    2.2866   -0.2740 (VIOLATED)
+u_m1/u_macro/A[5] (sram_256x32)         2.5606    2.2875   -0.2731 (VIOLATED)
+u_m1/u_macro/A[1] (sram_256x32)         2.5606    2.2912   -0.2694 (VIOLATED)
+u_m0/u_macro/A[7] (sram_256x32)         2.5606    2.3232   -0.2374 (VIOLATED)
+u_m2/u_macro/A[0] (sram_256x32)         2.5606    2.4280   -0.1326 (VIOLATED)
+u_m2/u_macro/A[1] (sram_256x32)         2.5606    2.4388   -0.1218 (VIOLATED)
+u_m0/u_macro/A[6] (sram_256x32)         2.5606    2.5065   -0.0541 (VIOLATED)
+u_m0/u_macro/D[13] (sram_256x32)        2.2106    2.1903   -0.0203 (VIOLATED)
+u_m0/u_macro/D[15] (sram_256x32)        2.2106    2.1903   -0.0203 (VIOLATED)
+u_m0/u_macro/D[14] (sram_256x32)        2.2106    2.1910   -0.0196 (VIOLATED)
+u_m2/u_macro/A[2] (sram_256x32)         2.5606    2.5461   -0.0144 (VIOLATED)
+u_m2/u_macro/A[4] (sram_256x32)         2.5606    2.5497   -0.0109 (VIOLATED)
+u_m0/u_macro/D[17] (sram_256x32)        2.2106    2.2078   -0.0028 (VIOLATED)
+u_m0/u_macro/D[19] (sram_256x32)        2.2106    2.2078   -0.0028 (VIOLATED)
+u_m0/u_macro/D[20] (sram_256x32)        2.2106    2.2078   -0.0028 (VIOLATED)
+u_m0/u_macro/D[7] (sram_256x32)         2.2106    2.2078   -0.0028 (VIOLATED)
+

@@ -1,0 +1,21 @@
+max_delay/setup group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+u_zz/_10665_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.7292   24.3607   -1.6315 (VIOLATED)
+u_zz/_10666_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.7092   24.1894   -1.4802 (VIOLATED)
+u_zz/_10668_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.9877   24.4535   -1.4659 (VIOLATED)
+u_zz/_10669_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.8851   24.0686   -1.1835 (VIOLATED)
+u_zz/_10670_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.8807   24.0570   -1.1763 (VIOLATED)
+u_zz/_10667_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.8777   23.8594   -0.9816 (VIOLATED)
+u_quant/_5834_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.8008   23.6924   -0.8916 (VIOLATED)
+u_quant/_5835_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.8008   23.6924   -0.8916 (VIOLATED)
+u_quant/_5754_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.7985   23.6198   -0.8213 (VIOLATED)
+u_quant/_5832_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.7965   23.3248   -0.5283 (VIOLATED)
+u_quant/_5833_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.7965   23.3248   -0.5283 (VIOLATED)
+u_quant/_5830_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.8509   23.1064   -0.2555 (VIOLATED)
+u_quant/_5831_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.8581   23.1064   -0.2483 (VIOLATED)
+u_quant/_5836_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.9197   23.0682   -0.1485 (VIOLATED)
+u_quant/_5755_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   22.9112   23.0562   -0.1450 (VIOLATED)
+

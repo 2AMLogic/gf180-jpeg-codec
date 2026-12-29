@@ -1,0 +1,24 @@
+min_delay/hold group clk
+
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+u_m2/u_macro/CEN (sram_256x32)          3.3241    2.9437   -0.3804 (VIOLATED)
+u_m0/u_macro/A[4] (sram_256x32)         3.3241    2.9478   -0.3763 (VIOLATED)
+u_m0/u_macro/A[3] (sram_256x32)         3.3241    2.9489   -0.3753 (VIOLATED)
+u_m0/u_macro/A[2] (sram_256x32)         3.3241    2.9493   -0.3749 (VIOLATED)
+u_m0/u_macro/A[5] (sram_256x32)         3.3241    2.9655   -0.3586 (VIOLATED)
+u_m0/u_macro/A[1] (sram_256x32)         3.3241    3.0284   -0.2958 (VIOLATED)
+u_m1/u_macro/CEN (sram_256x32)          3.3241    3.0663   -0.2578 (VIOLATED)
+u_m0/u_macro/CEN (sram_256x32)          3.3241    3.0945   -0.2296 (VIOLATED)
+u_m1/u_macro/A[0] (sram_256x32)         3.3241    3.1225   -0.2016 (VIOLATED)
+u_m1/u_macro/A[2] (sram_256x32)         3.3241    3.1622   -0.1620 (VIOLATED)
+u_m1/u_macro/A[6] (sram_256x32)         3.3241    3.1652   -0.1590 (VIOLATED)
+u_m1/u_macro/A[4] (sram_256x32)         3.3241    3.1821   -0.1420 (VIOLATED)
+u_m0/u_macro/A[0] (sram_256x32)         3.3241    3.1902   -0.1340 (VIOLATED)
+u_m1/u_macro/A[3] (sram_256x32)         3.3241    3.2132   -0.1109 (VIOLATED)
+u_m1/u_macro/A[5] (sram_256x32)         3.3241    3.2143   -0.1099 (VIOLATED)
+u_m1/u_macro/A[1] (sram_256x32)         3.3241    3.2194   -0.1048 (VIOLATED)
+u_m2/u_macro/A[5] (sram_256x32)         3.3241    3.2321   -0.0920 (VIOLATED)
+u_m0/u_macro/A[7] (sram_256x32)         3.3241    3.2703   -0.0538 (VIOLATED)
+
