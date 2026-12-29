@@ -279,6 +279,44 @@ async def test_qoi_decodes(dut):
 
 
 @cocotb.test()
+async def test_qoi_continuous_input(dut):
+    """A ready/valid source can offer the next image while this one drains."""
+    w, h = 4, 3
+    frames = [img_colour(w, h, seed) for seed in (16, 17)]
+    stream = b"".join(frames) + b"\xa5"  # keep valid high past the second frame too
+    host = Host(dut)
+    await host.reset()
+    await host.configure(2, w, h)
+    sent = 0
+
+    async def drive_pixels():
+        nonlocal sent
+        dut.pix_valid.value = 1
+        while sent < len(stream):
+            dut.pix_data.value = stream[sent]
+            await RisingEdge(dut.clk)
+            if dut.pix_ready.value == 1:
+                sent += 1
+        dut.pix_valid.value = 0
+
+    cocotb.start_soon(drive_pixels())
+    for frame, rgb in enumerate(frames, start=1):
+        host.out.clear()
+        await host.cfg_write(cfg_host.REG_CMD, 1)
+        for _ in range(frame_cap(len(rgb))):
+            await RisingEdge(dut.clk)
+            if host.last_beat():
+                break
+        else:
+            raise AssertionError(f"timeout waiting for out_last on QOI frame {frame}")
+        await host.wait_idle()
+        assert sent == frame * 3 * w * h, f"accepted {sent} pixel bytes through frame {frame}"
+        assert dut.status_busy.value == 0
+        assert dut.status_error.value == 0
+        assert bytes(host.out) == qoi_golden.qoi_encode(bytes(rgb), w, h)
+
+
+@cocotb.test()
 async def test_reset_reaches_known_idle(dut):
     """Reset-only: the Annex K default load completes and status stays known.
 
