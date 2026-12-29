@@ -9,6 +9,16 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-29
+
+- **Issue #165**: Verify full synthesis reproduces the committed netlist on a provisioned worker (closed)
+- **PR #426**: chore(loom): resync installed Loom to v0.20.200
+
+### 2026-12-28
+
+- **PR #425**: chore(loom): resync installed Loom to v0.20.199
+- **PR #423**: docs: Guide document maintenance update
+
 ### 2026-12-28
 
 - **PR #422**: Record the pinned route’s 99.5 s merge and 7 h 17 min from merge completion to timeout (Part of #31)
