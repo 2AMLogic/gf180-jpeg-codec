@@ -192,7 +192,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_config_header.py",
         "passed": true,
-        "content_hash": "sha256:323f98a469b8a5ac0719da576a6bf80d4f6633f6b43774821bb52870bce34d90"
+        "content_hash": "sha256:e68313e511a3abc12eace3edfda5ba2d7a8cb8c4e11b4bf03632c023397bf422"
       },
       {
         "check": "present",
@@ -262,7 +262,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_smoke.py",
         "passed": true,
-        "content_hash": "sha256:adaa47be44c6b59e9a5195311725f3c45995f5baa165fef105b68e4ff0f03e60"
+        "content_hash": "sha256:3ed939987ae5d8141818ada2123c3ddef582d44f0c3f5dee9b1de09497903fe3"
       },
       {
         "check": "command",

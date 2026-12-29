@@ -95,11 +95,16 @@ def valid_symbols(table):
 
 
 def random_dht(rng, table, nsym=None):
-    """A valid DHT payload: random Kraft-valid lengths, shuffled symbols."""
+    """A valid DHT payload: random Kraft-valid lengths, shuffled symbols.
+
+    An AC payload always carries EOB (0x00), which the loader requires
+    (decision record 0016)."""
     syms = valid_symbols(table)
     if nsym is None:
         nsym = rng.randint(1, len(syms))
     vals = rng.sample(syms, nsym)
+    if not table.startswith("dc") and 0x00 not in vals:
+        vals[rng.randrange(nsym)] = 0x00
     while True:
         bits, free, rem = [], 2, nsym
         for length in range(1, 17):
@@ -368,7 +373,7 @@ async def test_canonical_codes_and_replay(dut):
     tables = dict(ANNEX_K)
 
     # a chain with one code per length: the 16-bit code is 0xFFFE
-    chain_ac = bytes([1] * 16) + bytes([0x01, 0x02, 0x03, 0x11, 0x12, 0x21, 0x22,
+    chain_ac = bytes([1] * 16) + bytes([0x00, 0x02, 0x03, 0x11, 0x12, 0x21, 0x22,
                                         0x31, 0x41, 0x51, 0x61, 0x71, 0x81, 0x91,
                                         0xA1, 0xF0])
     assert annexc(chain_ac)[0xF0] == (0xFFFE, 16)
@@ -464,12 +469,20 @@ def bad_tables():
         ("ac size 0 run 1", "ac1", bytes([0, 0, 0, 0, 0, 0, 0, 3] + [0] * 8)
          + bytes([0x00, 0x10, 0x01])),
         ("ac 0xFF", "ac0", bytes([0, 0, 0, 0, 0, 0, 0, 3] + [0] * 8)
-         + bytes([0xFF, 0x01, 0x02])),
+         + bytes([0xFF, 0x01, 0x00])),
         ("ac 0xE0", "ac1", bytes([0, 0, 0, 0, 0, 0, 0, 3] + [0] * 8)
-         + bytes([0x01, 0xE0, 0x02])),
+         + bytes([0x00, 0xE0, 0x02])),
         ("ac size 11 last", "ac0", bytes([0, 0, 0, 0, 0, 0, 0, 3] + [0] * 8)
          + bytes(ac_ok[:2] + [0xFB])),
         ("ac 163 symbols", "ac0", bytes([0] * 15 + [163]) + b""),
+        ("ac0 no EOB", "ac0", bytes([0, 2] + [0] * 14) + bytes([0x01, 0x02])),
+        ("ac1 no EOB", "ac1", bytes([0, 2] + [0] * 14) + bytes([0x01, 0x02])),
+        # a 0x00 past the BITS-counted symbols is not part of the table
+        ("ac0 EOB past count", "ac0",
+         bytes([0, 2] + [0] * 14) + bytes([0x01, 0xF0, 0x00])),
+        ("ac1 EOB past count", "ac1",
+         bytes([0, 2] + [0] * 14) + bytes([0x01, 0xF0, 0x00])),
+        ("ac0 no symbols", "ac0", bytes(16)),
         ("dc kraft 3x1-bit", "dc0", bytes([3] + [0] * 15) + bytes([0, 1, 2])),
         ("ac kraft 3x1-bit", "ac1", bytes([3] + [0] * 15) + bytes(ac_ok)),
         ("ac kraft 2x1 + 1x2", "ac0", bytes([2, 1] + [0] * 14) + bytes(ac_ok)),
@@ -485,6 +498,10 @@ async def test_bad_huffman_rejected(dut):
     await reset(dut)
     before = await snapshot(dut)
     for label, name, payload in bad_tables():
+        # AC cases for other rules must count an EOB, or the missing-EOB rule
+        # would reject them on its own and hide a hole in the rule under test
+        if name.startswith("ac") and len(payload) > 16 and "EOB" not in label:
+            assert 0x00 in payload[16:16 + sum(payload[:16])], label
         await write_table(dut, name, payload)
         await commit(dut)
         assert cause(dut) == E_BAD_HUFF, f"{label}: cause {cause(dut)}"
@@ -511,11 +528,11 @@ async def test_bad_huffman_rejected(dut):
 @cocotb.test()
 async def test_valid_boundaries_accepted(dut):
     """Edge tables that must NOT be rejected: size-10 symbols, run-15 symbols,
-    ZRL/EOB only, DC symbols 0 and 11, exactly 12 DC and 162 AC symbols."""
+    ZRL/EOB only, EOB last in HUFFVAL, DC symbols 0 and 11, exactly 12 DC and 162 AC symbols."""
     await reset(dut)
     rng = random.Random(17)
     cases = {
-        "ac0": bytes([0, 2] + [0] * 14) + bytes([0xFA, 0xF1]),
+        "ac0": bytes([0, 3] + [0] * 14) + bytes([0xFA, 0xF1, 0x00]),
         "ac1": bytes([0, 0, 0, 2] + [0] * 12) + bytes([0x00, 0xF0]),
         "dc0": bytes([2] + [0] * 15) + bytes([0, 11]),
         "dc1": bytes([0] * 15 + [12]) + bytes(range(12)),
