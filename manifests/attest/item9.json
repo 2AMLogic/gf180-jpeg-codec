@@ -262,7 +262,7 @@
         "role": "testbench",
         "path": "verification/rtl/test_top_smoke.py",
         "passed": true,
-        "content_hash": "sha256:386004513d50f7607c3686e8dcb7caab789a0cb36df7f1c6652a4892e65ee0d4"
+        "content_hash": "sha256:adaa47be44c6b59e9a5195311725f3c45995f5baa165fef105b68e4ff0f03e60"
       },
       {
         "check": "command",
