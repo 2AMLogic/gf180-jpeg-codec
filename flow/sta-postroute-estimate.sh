@@ -357,7 +357,8 @@ EOF
 }
 
 run_session() {
-  local out="$1" name="$2" tcl="$WORK_ABS/tcl/$std.$2.tcl"
+  local out="$1" name="$2" tcl="$WORK_ABS/tcl/connectivity.tcl"
+  [ "$name" = connectivity ] || tcl="$WORK_ABS/tcl/$std.$name.tcl"
   local driver="$WORK/tcl/driver.tcl"
   cat > "$driver" <<EOF
 if {[catch {source {$tcl}} result options]} {
@@ -421,6 +422,18 @@ for v in "${selected[@]}"; do
     gzip -9 -n "$f"
   done
 done
+
+# Classify the unannotated drivers from the database (no Liberty or route needed).
+{
+  echo "set klt_lefs [list {$TECH_LEF} {$SC_LEF} {$ROOT/flow/$SRAM_LEF}]"
+  echo "set klt_def {$WORK_ABS/jpeg_codec_top_unrouted.def}"
+  printf 'set klt_dirs [list'
+  for v in "${selected[@]}"; do printf ' {%s}' "$REC_ABS/${v%%:*}/main"; done
+  echo ']'
+  echo "source {$ROOT/flow/sta-postroute-connectivity.tcl}"
+} > "$WORK/tcl/connectivity.tcl"
+std=all
+run_session "$REC_ABS" connectivity
 
 python3 -I sta-postroute-estimate.py summarize --archive "$RECORD_ROOT" "$REC_ABS" "${selected[@]%%:*}"
 

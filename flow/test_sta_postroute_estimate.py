@@ -64,6 +64,54 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'full path report differs'):
             STA.analyse_kind(self.base, 'setup', self.metrics)
 
+    def launch_report(self, body, end=1):
+        keys = ['TOP_REGISTERS', 'u_m0', 'u_m1', 'u_m2']
+        text = 'Launch manifest: ' + ' '.join(keys) + '\n'
+        for key in keys:
+            paths = body if key == 'u_m1' else 'No paths found.\n'
+            count = end if key == 'u_m1' else 0
+            text += f'Launch set: {key} (1 pins)\n{paths}Launch end: {key} paths={count}\n'
+        (self.base / 'launch_setup.rpt').write_text(text)
+        probes = {f'm{i}|setup': {'worst_slack_ns': '1.0000'} for i in range(3)}
+        probes['m1|setup']['worst_slack_ns'] = '-0.5000'
+        return probes
+
+    def test_complete_launch_evidence_is_accepted(self):
+        probes = self.launch_report(path_report(source='u_m1/u_macro'))
+        groups = STA.independent_groups(self.base, 'setup', probes, [])
+        self.assertEqual(len(groups), 1)
+
+    def test_heading_without_its_paths_is_an_error(self):
+        probes = self.launch_report('')
+        with self.assertRaisesRegex(ValueError, 'holds 0 paths, expected 1'):
+            STA.independent_groups(self.base, 'setup', probes, [])
+
+    def test_launch_result_must_match_the_sram_probe(self):
+        probes = self.launch_report('No paths found.\n', end=0)
+        with self.assertRaisesRegex(ValueError, 'differs from SRAM probe'):
+            STA.independent_groups(self.base, 'setup', probes, [])
+
+    def test_missing_port_query_is_an_error(self):
+        probes = self.launch_report(path_report(source='u_m1/u_macro'))
+        with self.assertRaisesRegex(ValueError, 'missing launch queries'):
+            STA.independent_groups(self.base, 'setup', probes, ['rst_n'])
+
+    def test_singular_missing_delay_warning_is_counted(self):
+        report = self.base / 'check_setup.txt'
+        report.write_text('Warning: There is 1 input port missing set_input_delay.\n  rst_n\n')
+        self.assertEqual(STA.parse_check_setup(report),
+                         {'input ports missing set_input_delay': {'count': 1, 'items': ['rst_n']}})
+
+    def test_slew_and_capacitance_rows_are_counted(self):
+        report = self.base / 'ct_max_slew.txt'
+        report.write_text('Pin      Limit    Slew   Slack\n'
+                          'u_a/Z   0.5000  0.6000  -0.1000 (VIOLATED)\n'
+                          'u_b/CLK (high)  6.0000  5.0000  -1.0000 (VIOLATED)\n')
+        self.assertEqual(STA.count_viol(report), 2)
+        report.write_text('u_a/Z unexpected (VIOLATED)\n')
+        with self.assertRaisesRegex(ValueError, 'unrecognized violation row'):
+            STA.count_viol(report)
+
     def test_launch_groups_keep_paths_to_the_same_capture(self):
         scoped = STA.group_paths([
             STA.path_record('u_tl/_3968_/Q', 'u_tl/_3966_/D', -9.0),

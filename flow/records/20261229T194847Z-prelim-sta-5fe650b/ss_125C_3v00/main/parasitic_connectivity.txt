@@ -1,0 +1,4 @@
+alone_on_net 14013
+no_net 765
+loaded 0
+unresolved 0

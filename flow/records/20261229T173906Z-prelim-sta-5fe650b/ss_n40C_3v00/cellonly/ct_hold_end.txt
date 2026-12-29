@@ -1,8 +1,0 @@
-min_delay/hold group clk
-
-                                      Required    Actual
-Endpoint                                 Delay     Delay     Slack
-------------------------------------------------------------------
-u_m0/u_macro/A[3] (sram_256x32)         4.7429    4.7384   -0.0044 (VIOLATED)
-u_m0/u_macro/A[2] (sram_256x32)         4.7429    4.7407   -0.0021 (VIOLATED)
-u_m0/u_macro/A[4] (sram_256x32)         4.7429    4.7408   -0.0020 (VIOLATED)

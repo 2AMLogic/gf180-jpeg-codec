@@ -1,0 +1,64 @@
+Startpoint: u_ds/_4334_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_m0/u_macro (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              6.1461    6.1461   clock network delay (propagated)
+                    0.7366    0.0000    6.1461 ^ u_ds/_4334_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+     6    0.0842    2.4361    2.9011    9.0472 ^ u_ds/_4334_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                                 u_ds/head (net)
+                    2.4361    0.0017    9.0489 ^ u_ds/place1103/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    35    0.3489    1.2904    1.2536   10.3026 ^ u_ds/place1103/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_ds/net1103 (net)
+                    1.2912    0.0168   10.3194 ^ u_ds/place1102/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    42    0.3657    1.3432    1.2278   11.5472 ^ u_ds/place1102/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_ds/net1102 (net)
+                    1.3432    0.0048   11.5519 ^ u_ds/_2071_/A1 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     2    0.0162    0.6206    0.5523   12.1042 v u_ds/_2071_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                                 u_ds/_1085_ (net)
+                    0.6206    0.0002   12.1044 v u_ds/_2072_/B (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     2    0.0354    2.4965    1.7856   13.8901 ^ u_ds/_2072_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+                                                 u_ds/_1086_ (net)
+                    2.4965    0.0004   13.8905 ^ u_ds/_2073_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+    13    0.1588    3.9171    3.0999   16.9904 v u_ds/_2073_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                                 s2_data[38] (net)
+                    3.9171    0.0012   16.9916 v u_ds/_2184_/B (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     3    0.0446    3.1125    2.7684   19.7600 ^ u_ds/_2184_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+                                                 s2_data[37] (net)
+                    3.1125    0.0033   19.7633 ^ u_mb/_280_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     1    0.0073    0.7585    0.5159   20.2792 v u_mb/_280_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                                 u_mb/_110_ (net)
+                    0.7585    0.0001   20.2793 v u_mb/_281_/A2 (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     1    0.0121    0.6549    0.6638   20.9431 ^ u_mb/_281_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+                                                 u_mb/_111_ (net)
+                    0.6549    0.0003   20.9434 ^ u_mb/_282_/A2 (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     1    0.0052    1.1175    0.9344   21.8777 ^ u_mb/_282_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+                                                 u_mb/_112_ (net)
+                    1.1175    0.0001   21.8778 ^ u_mb/_286_/I0 (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+     1    0.0137    0.5691    1.0405   22.9182 ^ u_mb/_286_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+                                                 mb_addr[6] (net)
+                    0.5691    0.0005   22.9187 ^ u_arb0/_171_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     1    0.0085    0.3566    0.3454   23.2642 v u_arb0/_171_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                                 u_arb0/_009_ (net)
+                    0.3566    0.0002   23.2643 v u_arb0/_173_/A1 (gf180mcu_fd_sc_mcu9t5v0__oai22_1)
+     1    0.0655    4.4631    2.4884   25.7528 ^ u_arb0/_173_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai22_1)
+                                                 m0_a[6] (net)
+                    4.4631    0.0097   25.7625 ^ u_m0/u_macro/A[6] (sram_256x32)
+                                       25.7625   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              6.4542   26.4542   clock network delay (propagated)
+                              0.0000   26.4542   clock reconvergence pessimism
+                                       26.4542 ^ u_m0/u_macro/CLK (sram_256x32)
+                              0.0000   26.4542   library setup time
+                                       26.4542   data required time
+-------------------------------------------------------------------------------------
+                                       26.4542   data required time
+                                      -25.7625   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.6917   slack (MET)
+
+

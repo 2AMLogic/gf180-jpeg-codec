@@ -220,6 +220,20 @@ def parse_log(path):
     return out
 
 
+def parse_annotation(base):
+    """Unannotated and partially annotated driver counts, with connectivity."""
+    with open_text(base / 'parasitic_annotation.rpt') as stream:
+        found = dict((partial or '', int(count)) for count, partial in
+                     re.findall(r'^Found (\d+) (partially )?unannotated drivers',
+                                stream.read(), re.M))
+    require(set(found) == {'', 'partially '}, f'{base}: incomplete parasitic annotation report')
+    with open_text(base / 'parasitic_connectivity.txt') as stream:
+        kinds = {key: int(value) for key, value in (line.split() for line in stream)}
+    require(sum(kinds.values()) == found[''],
+            f'{base}: connectivity counts differ from the unannotated drivers')
+    return dict(kinds, unannotated=found[''], partial=found['partially '])
+
+
 def parse_check_setup(path):
     out = {}
     key = None
@@ -501,6 +515,7 @@ def analyse_view(rec, view):
                 member.pop('report')
                 member.pop('details')
         main[kind]['groups'] = groups
+    main['annotation'] = parse_annotation(rec / view / 'main')
     main['sram_reports'] = {}
     log = main['log']
     for i in range(3):
@@ -599,6 +614,19 @@ def render_summary(data, views, archive):
     w('')
     w('Archived route-stage wirelength %s µm. Its via metric (%s) counts a different quantity '
       'from this build’s `Final number of vias`.\n' % (rs.get('gr_wirelength'), rs.get('gr_vias')))
+
+    w('## Parasitic annotation (main session)\n')
+    w('From `report_parasitic_annotation -report_unannotated` after the estimate. The last four '
+      'columns classify each unannotated driver by its database connectivity; `loaded` drivers '
+      'share a net with another terminal.\n')
+    w('| view | unannotated drivers | partially annotated | alone on net | no net | loaded | unresolved |')
+    w('|---|---:|---:|---:|---:|---:|---:|')
+    for view in views:
+        a = data['views'][view]['main']['annotation']
+        w('| `%s` | %d | %d | %d | %d | %d | %d |' % (
+            view, a['unannotated'], a['partial'], a['alone_on_net'], a['no_net'],
+            a['loaded'], a['unresolved']))
+    w('')
 
     w('## SRAM coverage (main session)\n')
     w('Endpoints are timing paths found by `find_timing_paths`, one per endpoint; slacks in ns.')

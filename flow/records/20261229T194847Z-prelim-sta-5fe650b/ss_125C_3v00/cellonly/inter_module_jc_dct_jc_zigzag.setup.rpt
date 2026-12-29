@@ -1,0 +1,58 @@
+Startpoint: u_dct/_1322_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_zz/_09106_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              4.5369    4.5369   clock network delay (propagated)
+                    0.6748    0.0000    4.5369 ^ u_dct/_1322_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+    19    0.1187    3.4965    3.4442    7.9811 ^ u_dct/_1322_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                                 s4_data[19] (net)
+                    3.4965    0.0000    7.9811 ^ u_dct/_0743_/I (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+    24    0.1546    4.0082    3.3348   11.3159 v u_dct/_0743_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+                                                 u_dct/_0328_ (net)
+                    4.0082    0.0000   11.3159 v u_dct/_0751_/A2 (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     1    0.0276    2.1814    1.9751   13.2910 ^ u_dct/_0751_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                                                 u_dct/_0336_ (net)
+                    2.1814    0.0000   13.2910 ^ u_dct/place913/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    24    0.1566    0.6726    0.8797   14.1707 ^ u_dct/place913/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_dct/net913 (net)
+                    0.6726    0.0000   14.1707 ^ u_dct/_0792_/B1 (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
+     1    0.0066    1.4034    0.5933   14.7639 v u_dct/_0792_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi221_1)
+                                                 u_dct/_0372_ (net)
+                    1.4034    0.0000   14.7639 v u_dct/_0793_/B2 (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
+     1    0.0276    2.2157    1.8683   16.6322 ^ u_dct/_0793_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
+                                                 s4_data[8] (net)
+                    2.2157    0.0000   16.6322 ^ u_zz/place684/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    38    0.1681    0.7129    0.9038   17.5360 ^ u_zz/place684/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_zz/net684 (net)
+                    0.7129    0.0000   17.5360 ^ u_zz/place683/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    28    0.1307    0.5703    0.7082   18.2442 ^ u_zz/place683/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_zz/net683 (net)
+                    0.5703    0.0000   18.2442 ^ u_zz/place682/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    32    0.1451    0.6198    0.7160   18.9602 ^ u_zz/place682/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_zz/net682 (net)
+                    0.6198    0.0000   18.9602 ^ u_zz/place681/I (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+    33    0.1262    0.5534    0.6849   19.6451 ^ u_zz/place681/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+                                                 u_zz/net681 (net)
+                    0.5534    0.0000   19.6451 ^ u_zz/_07629_/I0 (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+     1    0.0037    0.3880    0.7815   20.4266 ^ u_zz/_07629_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+                                                 u_zz/_01036_ (net)
+                    0.3880    0.0000   20.4266 ^ u_zz/_09106_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                       20.4266   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              4.3655   24.3655   clock network delay (propagated)
+                              0.0000   24.3655   clock reconvergence pessimism
+                                       24.3655 ^ u_zz/_09106_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                             -0.5555   23.8099   library setup time
+                                       23.8099   data required time
+-------------------------------------------------------------------------------------
+                                       23.8099   data required time
+                                      -20.4266   data arrival time
+-------------------------------------------------------------------------------------
+                                        3.3833   slack (MET)
+
+
