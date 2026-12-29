@@ -278,6 +278,132 @@ async def test_qoi_decodes(dut):
     assert got == qoi_golden.qoi_encode(bytes(rgb), w, h), "bytes differ from the golden QOI encoder"
 
 
+# ------------------------------------- AC tables without EOB (issue #429) --
+
+E_BAD_HUFF, E_TABLE = 3, 6
+# Two length-2 codes, "00" and "01". Without EOB an 8 x 8 flat block has no
+# way to end; with it, EOB is "00".
+AC_NO_EOB = bytes([0, 2] + [0] * 14 + [0x01, 0x02])
+AC_SPARSE_EOB = bytes([0, 2] + [0] * 14 + [0x00, 0x02])
+AC_ANNEX_K = tuple(
+    bytes(getattr(jpeg_golden, "ANNEX_K_AC_%s_BITS" % n))
+    + bytes(getattr(jpeg_golden, "ANNEX_K_AC_%s_VALS" % n))
+    for n in ("LUMA", "CHROMA"))
+# Entropy scan of the flat 8 x 8 grey block, worked by hand from spec section
+# 6 (Annex K DC luma, q = 16): 168 -> DC 20 = "110" "10100"; 144 -> DC 8 =
+# "101" "1000"; then EOB ("00" sparse, "1010" Annex K), padded with ones.
+FLAT_SCAN = {
+    ("sparse", 168): b"\xd4\x3f", ("sparse", 144): b"\xb0\x7f",
+    ("annexk", 168): b"\xd4\xaf", ("annexk", 144): b"\xb1\x5f",
+}
+
+
+def flat_grey_file(table, value):
+    """The whole expected 8 x 8 grey file for AC0 table `table`."""
+    q_luma, q_chroma = jpeg_golden.quality_tables(50)
+    ref = jpeg_golden.encode(bytes([value]) * 64, 8, 8, "grey", q_luma, q_chroma)
+    sos = b"\xff\xda\x00\x08\x01\x01\x00\x00\x3f\x00"
+    head = ref[:ref.index(sos)]
+    if table == "sparse":
+        def dht(payload):
+            return b"\xff\xc4" + (len(payload) + 3).to_bytes(2, "big") + b"\x10" + payload
+        assert head.count(dht(AC_ANNEX_K[0])) == 1
+        head = head.replace(dht(AC_ANNEX_K[0]), dht(AC_SPARSE_EOB))
+    return head + sos + FLAT_SCAN[table, value] + b"\xff\xd9"
+
+
+async def load_tables(host, **payloads):
+    """Write the named tables, commit, and return the error cause."""
+    for name, payload in payloads.items():
+        await cfg_host.write_table(host.dut, name, payload)
+    await cfg_host.commit(host.dut)
+    return int(host.dut.err_cause.value)
+
+
+async def clear_error(host):
+    await host.cfg_write(cfg_host.REG_CMD, 4)
+    await RisingEdge(host.dut.clk)
+    assert host.dut.status_error.value == 0
+
+
+async def expect_refused(host, mode, w=8, h=8):
+    """A start needing an invalid table: TABLE_INVALID, nothing emitted."""
+    d = host.dut
+    host.out = []
+    await host.configure(mode, w, h)
+    await host.cfg_write(cfg_host.REG_CMD, 1)
+    for _ in range(2000):
+        await RisingEdge(d.clk)
+        assert d.status_idle.value == 1 and d.pix_ready.value == 0
+    assert int(d.err_cause.value) == E_TABLE and not host.out
+    await clear_error(host)
+
+
+async def count_last(dut, beats):
+    while True:
+        await RisingEdge(dut.clk)
+        if dut.out_valid.value == 1 and dut.out_ready.value == 1 and dut.out_last.value == 1:
+            beats.append(1)
+
+
+async def flat_frames(host, table):
+    """Consecutive 168 / 144 grey frames: exact bytes, one `out_last`, idle."""
+    beats = []
+    monitor = cocotb.start_soon(count_last(host.dut, beats))
+    for n, value in enumerate((168, 144, 168), 1):
+        got = await host.run_frame(1, 8, 8, bytes([value]) * 64)
+        for _ in range(50):
+            await RisingEdge(host.dut.clk)
+        assert bytes(host.out) == got, "bytes after out_last"
+        assert got == flat_grey_file(table, value), got.hex()
+        assert len(beats) == n and host.dut.status_idle.value == 1
+        assert decode_jpeg(got).size == (8, 8)
+    monitor.cancel()
+
+
+@cocotb.test()
+async def test_ac0_without_eob_is_refused(dut):
+    """Issue #429: commit rejects an AC0 table lacking EOB; a start is then
+    refused rather than left hanging; repair works without a reset."""
+    host = Host(dut, out_gap=0.5, seed=429)
+    await host.reset()
+    await flat_frames(host, "annexk")                # Annex K had EOB
+    assert await load_tables(host, ac0=AC_NO_EOB) == E_BAD_HUFF
+    assert dut.status_error.value == 1 and dut.status_idle.value == 1
+    await clear_error(host)
+    # the raw region still holds Annex K bytes past the two counted symbols,
+    # including a 0x00; they are not part of the table
+    await expect_refused(host, 1)
+    await expect_refused(host, 0, 16, 16)
+    # QOI needs no JPEG table
+    await host.run_frame(2, 4, 4, img_colour(4, 4, 1))
+    assert await load_tables(host, ac0=AC_SPARSE_EOB) == 0
+    await flat_frames(host, "sparse")
+    # reload a table that had EOB with one that does not
+    assert await load_tables(host, ac0=AC_NO_EOB) == E_BAD_HUFF
+    await clear_error(host)
+    await expect_refused(host, 1)
+    assert await load_tables(host, ac0=AC_ANNEX_K[0]) == 0
+    await flat_frames(host, "annexk")
+
+
+@cocotb.test()
+async def test_ac1_without_eob_refuses_colour_only(dut):
+    """AC1 is needed by colour, not by grey; repair restores colour."""
+    host = Host(dut, out_gap=0.3, seed=430)
+    await host.reset()
+    assert await load_tables(host, ac1=AC_NO_EOB) == E_BAD_HUFF
+    await clear_error(host)
+    await expect_refused(host, 0, 16, 16)
+    await flat_frames(host, "annexk")                # grey needs AC0 only
+    assert await load_tables(host, ac1=AC_ANNEX_K[1]) == 0
+    w, h = 16, 16
+    rgb = img_colour(w, h, 430)
+    got = await host.run_frame(0, w, h, colour_stream(rgb, w, h))
+    q_luma, q_chroma = jpeg_golden.quality_tables(50)
+    assert got == jpeg_golden.encode(rgb, w, h, "colour", q_luma, q_chroma)
+
+
 @cocotb.test()
 async def test_reset_reaches_known_idle(dut):
     """Reset-only: the Annex K default load completes and status stays known.

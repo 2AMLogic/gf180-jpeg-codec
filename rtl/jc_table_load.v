@@ -17,7 +17,9 @@
 //          index. Violations -> BAD_HUFFMAN (3): more symbols than the table
 //          holds (12 DC, 162 AC); a DC symbol above 11; an AC symbol that is
 //          not run 0..15 x size 1..10, 0x00 or 0xF0; a code that does not
-//          fit its length (Kraft overflow, i.e. a code length above 16).
+//          fit its length (Kraft overflow, i.e. a code length above 16); an
+//          AC table with no 0x00 (EOB) among its BITS-counted symbols
+//          (decision record 0016: without it a frame cannot terminate).
 //          Duplicate symbols are not checked (spec section 6 lists no rule).
 // A failed table stays invalid and its raw bytes and lookups are left as the
 // failed attempt wrote them (record 0005 Consequences: no restore).
@@ -101,6 +103,7 @@ module jc_table_load (
   reg [7:0]   bdata;         // host byte being written
   reg [31:0]  wword;         // modified word for the RMW write
   reg [3:0]   fcause;
+  reg         eob_seen;      // 0x00 among the symbols walked so far
 
   assign tbl_valid = valid;
   assign nsym      = nsym_q;
@@ -207,6 +210,7 @@ module jc_table_load (
       bdata     <= 8'd0;
       wword     <= 32'd0;
       fcause    <= 4'd0;
+      eob_seen  <= 1'b0;
     end else begin
       case (st)
         S_RST0: begin
@@ -292,6 +296,7 @@ module jc_table_load (
             len  <= 5'd1;
             code <= 17'd0;
             k    <= 8'd0;
+            eob_seen <= 1'b0;
             st   <= S_LEN;
           end else begin
             ctr <= ctr + 8'd1;
@@ -300,7 +305,10 @@ module jc_table_load (
         end
 
         S_LEN: begin
-          if (len == 5'd17) begin
+          if (len == 5'd17 && t_is_ac && !eob_seen) begin
+            fcause <= 4'd3;
+            st     <= S_FAIL;
+          end else if (len == 5'd17) begin
             nsym_q[8*(tcur-3'd2) +: 8] <= k;
             valid[tcur] <= 1'b1;
             tcur        <= tnext;
@@ -324,6 +332,7 @@ module jc_table_load (
           st  <= S_SYM_CHK;
         end
         S_SYM_CHK: begin
+          if (sym == 8'h00) eob_seen <= 1'b1;
           if (sym_ok) begin
             widx <= sym_idx;
             st   <= S_SYM_WR;

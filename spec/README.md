@@ -23,6 +23,7 @@ Ratified specification and decision records. See the repo README for scope.
 | [decision-records/0013-post-0009-frame-bound.md](decision-records/0013-post-0009-frame-bound.md) | The frame bound after `jc_huff` pipelining: the merged 0005 §7 slowest-stage rows (60.8% at depth 8 to 88.4% at depth 12 at worst-case content) replace the pre-0009 90.2%-at-every-depth figure; 0007/0010/0011/0012's citations scoped by pointer | Decided, 2026-11-17 (issue #196) |
 | [decision-records/0014-jc-dct1d-datapath-restructure.md](decision-records/0014-jc-dct1d-datapath-restructure.md) | Ratifies the 13-cycle `jc_dct1d` carry-save datapath and 220-cycle block budget. The +6.7 ns slow/hot target carries forward to #34. | Decided, 2026-11-25 ([operator ruling](https://github.com/2AMLogic/gf180-jpeg-codec/pull/218#issuecomment-7177044156)) |
 | [decision-records/0015-route-tool-pin.md](decision-records/0015-route-tool-pin.md) | Released klt client pin for submitting and collecting the batch route | proposed |
+| [decision-records/0016-ac-table-requires-eob.md](decision-records/0016-ac-table-requires-eob.md) | A loaded AC Huffman table must contain EOB, or commit raises `BAD_HUFFMAN` | proposed |
 
 Recorded statuses are transcribed from each record's status line as
 committed; changing a record's status is its own decision record, not an edit
