@@ -8,7 +8,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-28T21:47:51Z (snapshot; compare against live labels)_
+_Generated: 2026-12-29T07:50:30Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -69,12 +69,12 @@ Issues carrying `loom:curated`.
 - **#31**: T1 item 2 (layout): place-and-route the encoder with the three SRAM macros to a committed routed GDS *(curated)* *(held)*
 - **#33**: T1 item 4 (LVS clean): gate-level LVS of the routed encoder with power_connectivity *(curated)* *(held)*
 - **#34**: T1 item 5 (corner verification): five-view klt sta plus the bit-exact klt functional-verification suite *(curated)* *(held)*
-- **#165**: Verify full synthesis reproduces the committed netlist on a provisioned worker *(curated)* *(held)*
 - **#354**: Vendor the gf180-sram Liberty and declare macros[].lib: the post-route SPEF/SDF currently time nothing through the three memories *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
 - **#377**: Stop committing the 8.5 MB derived P&R netlist; generate it with bind-sram.sh before place-and-route *(hermit)* *(held)*
+- **#424**: Use the staged PDK pin throughout heavylong route submission and execution *(hermit)*
 
 ## Epics
 
@@ -92,7 +92,7 @@ _None._
 | Held, no other bucket | 5 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 6 |
-| Architect / Hermit proposals | 1 |
+| Curated | 5 |
+| Architect / Hermit proposals | 2 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
