@@ -11,13 +11,12 @@ Maintained by the Guide triage role.
 
 ### 2026-12-29
 
-- **Issue #165**: Verify full synthesis reproduces the committed netlist on a provisioned worker (closed)
+- **Issue #165** (closed): Verify full synthesis reproduces the committed netlist on a provisioned worker
 - **PR #426**: chore(loom): resync installed Loom to v0.20.200
 
 ### 2026-12-28
 
 - **PR #425**: chore(loom): resync installed Loom to v0.20.199
-- **PR #423**: docs: Guide document maintenance update
 
 ### 2026-12-28
 
