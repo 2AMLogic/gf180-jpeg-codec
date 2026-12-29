@@ -1,0 +1,36 @@
+Startpoint: u_m1/u_macro (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_tl/_3966_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              2.9298    2.9298   clock network delay (propagated)
+                    0.2311    0.0000    2.9298 ^ u_m1/u_macro/CLK (sram_256x32)
+     7    0.2203    3.3978    4.7106    7.6404 ^ u_m1/u_macro/Q[4] (sram_256x32)
+     4    0.0654    0.9833    0.8394    8.4798 ^ u_tl/_2284_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+     1    0.0073    0.3609    0.2078    8.6876 v u_tl/_2290_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     1    0.0084    0.2816    0.2273    8.9149 ^ u_tl/_2296_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     3    0.0734    1.6651    0.9922    9.9071 v u_tl/_2330_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand4_1)
+     4    0.0448    0.9741    0.9682   10.8753 ^ u_tl/_2331_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.0125    0.3865    0.2209   11.0963 v u_tl/_3287_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     5    0.0448    2.6488    1.5882   12.6845 ^ u_tl/_3294_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     1    0.0074    0.7132    0.1320   12.8165 v u_tl/_3807_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     1    0.0054    0.6968    0.5701   13.3866 ^ u_tl/_3808_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
+                    0.6968    0.0001   13.3867 ^ u_tl/_3966_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                       13.3867   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              2.9023   22.9023   clock network delay (propagated)
+                              0.0000   22.9023   clock reconvergence pessimism
+                                       22.9023 ^ u_tl/_3966_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                             -0.2739   22.6285   library setup time
+                                       22.6285   data required time
+-------------------------------------------------------------------------------------
+                                       22.6285   data required time
+                                      -13.3867   data arrival time
+-------------------------------------------------------------------------------------
+                                        9.2418   slack (MET)
+
+

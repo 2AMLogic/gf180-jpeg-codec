@@ -1,0 +1,33 @@
+klt:      (not used; archived record records/20261228T100121Z-heavylong-route-bcc08f0)
+openroad: 26Q3-1510-g6cb3f2b704 
+image:    openroad/orfs@sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f762ccb733218b8a5e55824b
+pdk:      gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7 (ciel 2.6.1)
+git:      5fe650bcf8b6942bda29066da16fc5020e0fb239
+clock:    20.0 ns on clk, propagated; no I/O delays in the main and cellonly sessions
+
+# inputs (sha256)
+5116814a59d3958a2e047f46d912b0d4490f89d2b5afbd492aa2eba187fddd03  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/jpeg_codec_top.def.gz
+5a14fc7f8b0ab2dd375843a41f1572cf486bfe0e9dbbe48ccfe7ae2cc8808c6d  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/jpeg_codec_top.v.gz
+dd19d8ba667882432bc520f04bef6db24cf2b969c344ab9f774d7b6ac98a0eb2  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/pnr_jpeg_codec_top_route.tcl
+03c1e9fd9879efc1da6cd2d956a3fb1430af84728f0ee1dc32f4032634ec2b48  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/pnr_jpeg_codec_top_route_corner_tt_025C_3v30.tcl
+3cd1e9eee8c7b7717253deb174b96a885a64d7023951e4d3697611b1b87edc94  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/jpeg_codec_top_route_metrics.json
+24fbf1eb959aab8a7cb4692eafda9b3e3721f0a77aebd7cc4afd2e94e0f5e59c  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/jpeg_codec_top_route_corner_ss_125C_3v00_metrics.json
+e671e0deef32b75fc44f780c85066a0f33564b00ce732781bce06c0b36244f44  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/jpeg_codec_top_route_corner_ss_n40C_3v00_metrics.json
+aa8767c5acd5cfd43fe05057f098efd49652c028a499fd5b39f0d4b269d5c8a9  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/jpeg_codec_top_route_corner_tt_025C_3v30_metrics.json
+fc7baa9d07cd666ccc9f4f648015663125ce854d42b1c672992eb8911fd56a0b  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/jpeg_codec_top_route_corner_ff_n40C_3v60_metrics.json
+1f88444eaba9daee8fdf7b0195dbee134f1fec08f8a9259601eb5eb7a00d027a  records/20261228T100121Z-heavylong-route-bcc08f0/s00/files/build/pnr/klt/jpeg_codec_top_route_corner_ff_125C_3v60_metrics.json
+80bf186e7fcc2c4b1bae9b8ee0e67100acf4f643e71a58daadc3f354f0836508  ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/techlef/gf180mcu_fd_sc_mcu9t5v0__nom.tlef
+38afbef95529165e1d8999d5b5613c4aec9869df8c1ce6b5555e74586ba4c826  ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lef/gf180mcu_fd_sc_mcu9t5v0.lef
+c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a  macros/gf180-sram/sram_256x32.lef
+d83917f827021eadb159f6011905bf20de632533b2953abba89266a88c2b24af  ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib
+0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168  macros/gf180-sram/sram_256x32__ss_125C_2v97.lib
+03238cd7c39382b10bd1ff526c37c9ac3c73cc92c01cd2c249cb86978bda9de3  ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__ss_n40C_3v00.lib
+9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc  macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib
+1157d0aa147dba75a214708197d7a046f970175d723cdec108025f6f06727c12  ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib
+dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165  macros/gf180-sram/sram_256x32__tt_025C_3v30.lib
+0b48b93d6800da325a2613ff6c0b998b230a1bbd28031f6da592e9ff30066602  ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__ff_n40C_3v60.lib
+b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721  macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib
+b64f32b397097f2046e66ce7f9a4aaffc9a80c4c0bfd3c77385727268e81a016  ~/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/gf180mcu_fd_sc_mcu9t5v0__ff_125C_3v60.lib
+7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e  macros/gf180-sram/sram_256x32__ff_125C_3v63.lib
+
+# openroad as reported by its own -version, per session, in <view>/<session>.log

@@ -1,0 +1,31 @@
+Startpoint: u_tl/_4198_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_m1/u_macro (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              4.5108    4.5108   clock network delay (propagated)
+                    0.5407    0.0000    4.5108 ^ u_tl/_4198_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+     2    0.0566    1.1577    1.7476    6.2584 ^ u_tl/_4198_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+     1    0.0065    0.2818    0.3002    6.5586 v u_tl/_2148_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi22_1)
+     2    0.0349    0.7330    0.5602    7.1188 ^ u_tl/_2149_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     1    0.0073    0.3403    0.3354    7.4542 v u_arb1/_390_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+     1    0.0032    0.3402    0.3723    7.8266 ^ u_arb1/_393_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand4_1)
+                    0.3402    0.0001    7.8266 ^ u_m1/u_macro/D[24] (sram_256x32)
+                                        7.8266   data arrival time
+
+                              0.0000    0.0000   clock clk (rise edge)
+                              4.5973    4.5973   clock network delay (propagated)
+                              0.0000    4.5973   clock reconvergence pessimism
+                                        4.5973 ^ u_m1/u_macro/CLK (sram_256x32)
+                              0.6000    5.1973   library hold time
+                                        5.1973   data required time
+-------------------------------------------------------------------------------------
+                                        5.1973   data required time
+                                       -7.8266   data arrival time
+-------------------------------------------------------------------------------------
+                                        2.6294   slack (MET)
+
+

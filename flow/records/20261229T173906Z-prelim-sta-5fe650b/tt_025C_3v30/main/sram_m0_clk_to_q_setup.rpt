@@ -1,0 +1,37 @@
+Startpoint: u_m0/u_macro (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_qoi/_2665_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              3.4152    3.4152   clock network delay (propagated)
+                    0.2604    0.0000    3.4152 ^ u_m0/u_macro/CLK (sram_256x32)
+     3    0.0987    1.3784    4.0753    7.4906 v u_m0/u_macro/Q[25] (sram_256x32)
+     2    0.0308    1.1290    0.9837    8.4743 ^ u_qoi/_1565_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     1    0.0079    0.4158    0.2837    8.7580 v u_qoi/_2138_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+     1    0.0062    0.7822    0.6721    9.4301 ^ u_qoi/_2139_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     1    0.0085    0.6009    0.3153    9.7454 v u_qoi/_2140_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand4_1)
+     1    0.0211    1.5787    1.1855   10.9309 ^ u_qoi/_2141_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     6    0.0477    0.8397    0.6832   11.6141 v u_qoi/_2142_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     3    0.0256    0.9456    0.6253   12.2393 ^ u_qoi/_2143_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.0165    0.4273    0.3585   12.5979 v u_qoi/_2214_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+    10    0.0934    1.7113    1.1255   13.7234 ^ u_qoi/_2215_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     1    0.0064    0.4544    0.1998   13.9232 v u_qoi/_2386_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai31_1)
+                    0.4544    0.0001   13.9233 v u_qoi/_2665_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                       13.9233   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              3.2131   23.2131   clock network delay (propagated)
+                              0.0000   23.2131   clock reconvergence pessimism
+                                       23.2131 ^ u_qoi/_2665_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                             -0.2259   22.9873   library setup time
+                                       22.9873   data required time
+-------------------------------------------------------------------------------------
+                                       22.9873   data required time
+                                      -13.9233   data arrival time
+-------------------------------------------------------------------------------------
+                                        9.0640   slack (MET)
+
+

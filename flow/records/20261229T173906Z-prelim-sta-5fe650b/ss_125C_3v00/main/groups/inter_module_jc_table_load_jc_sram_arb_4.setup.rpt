@@ -1,0 +1,36 @@
+Endpoint: u_arb1/_555_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              6.6750    6.6750   clock network delay (propagated)
+                    0.8453    0.0000    6.6750 ^ u_tl/_3968_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+    24    0.1731    4.8811    4.3567   11.0317 ^ u_tl/_3968_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+     5    0.0334    1.8417    1.3258   12.3575 v u_tl/_2031_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+    18    0.1872    2.6060    3.0907   15.4482 v u_tl/_2248_/Z (gf180mcu_fd_sc_mcu9t5v0__or2_1)
+     1    0.0288    2.2402    1.9836   17.4317 ^ u_tl/_2259_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+    39    0.4009    1.4489    1.3191   18.7509 ^ u_tl/place738/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+     1    0.0289    0.8410    0.7748   19.5256 v u_tl/_2655_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+    44    0.4334    0.7644    1.0767   20.6024 v u_arb1/place626/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+     2    0.0573    3.5218    2.3582   22.9606 ^ u_arb1/_289_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+    28    0.2399    0.9287    1.0653   24.0259 ^ u_arb1/place622/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+     2    0.0146    0.7225    0.4863   24.5122 v u_arb1/_291_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     1    0.0286    3.9814    2.8709   27.3831 ^ u_arb1/_548_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+                    3.9814    0.0018   27.3849 ^ u_arb1/_555_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                       27.3849   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              6.5061   26.5061   clock network delay (propagated)
+                              0.0000   26.5061   clock reconvergence pessimism
+                                       26.5061 ^ u_arb1/_555_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                             -0.8405   25.6655   library setup time
+                                       25.6655   data required time
+-------------------------------------------------------------------------------------
+                                       25.6655   data required time
+                                      -27.3849   data arrival time
+-------------------------------------------------------------------------------------
+                                       -1.7194   slack (VIOLATED)
+
+

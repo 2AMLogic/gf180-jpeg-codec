@@ -1,0 +1,38 @@
+Endpoint: u_mb/_623_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              6.6456    6.6456   clock network delay (propagated)
+                    0.8423    0.0000    6.6456 ^ u_cfg/_655_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+    12    0.1561    4.4112    4.0760   10.7216 ^ u_cfg/_655_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+     3    0.0252    1.4539    1.1562   11.8778 v u_mb/_269_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     5    0.0340    2.4072    1.7695   13.6473 ^ u_mb/_271_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     5    0.0388    2.1014    1.6359   15.2832 v u_mb/_302_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand4_1)
+     1    0.0073    0.7607    0.9259   16.2092 ^ u_mb/_303_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.0139    0.5854    0.9143   17.1234 ^ _202_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+     2    0.0361    0.9550    0.7389   17.8624 v u_arb0/_164_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     4    0.0225    0.7955    0.7646   18.6269 ^ u_arb0/_166_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     5    0.0396    1.0525    0.8898   19.5168 v u_mb/_268_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     7    0.0480    6.2626    4.1356   23.6523 ^ u_mb/_318_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     2    0.0194    1.8310    1.0573   24.7097 v u_mb/_436_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand4_1)
+     1    0.0081    0.5811    1.6407   26.3503 v u_mb/_437_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+     1    0.0063    0.7573    0.6061   26.9565 ^ u_mb/_438_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+                    0.7573    0.0001   26.9566 ^ u_mb/_623_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                       26.9566   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              6.0223   26.0223   clock network delay (propagated)
+                              0.0000   26.0223   clock reconvergence pessimism
+                                       26.0223 ^ u_mb/_623_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                             -0.5957   25.4266   library setup time
+                                       25.4266   data required time
+-------------------------------------------------------------------------------------
+                                       25.4266   data required time
+                                      -26.9566   data arrival time
+-------------------------------------------------------------------------------------
+                                       -1.5300   slack (VIOLATED)
+
+

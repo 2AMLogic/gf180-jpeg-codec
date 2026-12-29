@@ -1,0 +1,30 @@
+Startpoint: u_m1/u_macro (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_quant/_5799_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              3.4148    3.4148   clock network delay (propagated)
+                    0.2604    0.0000    3.4148 ^ u_m1/u_macro/CLK (sram_256x32)
+     1    0.0281    0.4327    3.6409    7.0557 v u_m1/u_macro/Q[9] (sram_256x32)
+     6    0.2381    0.2451    0.4481    7.5038 v place997/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+     1    0.0079    0.3864    0.4162    7.9199 ^ u_quant/_4695_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     1    0.0063    0.2011    0.2008    8.1207 v u_quant/_4697_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai33_1)
+                    0.2011    0.0001    8.1208 v u_quant/_5799_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                        8.1208   data arrival time
+
+                              0.0000    0.0000   clock clk (rise edge)
+                              3.4869    3.4869   clock network delay (propagated)
+                              0.0000    3.4869   clock reconvergence pessimism
+                                        3.4869 ^ u_quant/_5799_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                              0.1918    3.6787   library hold time
+                                        3.6787   data required time
+-------------------------------------------------------------------------------------
+                                        3.6787   data required time
+                                       -8.1208   data arrival time
+-------------------------------------------------------------------------------------
+                                        4.4421   slack (MET)
+
+

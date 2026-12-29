@@ -1,0 +1,37 @@
+Startpoint: u_m1/u_macro (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_tl/_3977_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              2.0797    2.0797   clock network delay (propagated)
+                    0.1591    0.0000    2.0797 ^ u_m1/u_macro/CLK (sram_256x32)
+     7    0.2453    2.5557    3.4639    5.5436 v u_m1/u_macro/Q[1] (sram_256x32)
+     4    0.0305    0.2917    1.1126    6.6562 v u_tl/_2286_/Z (gf180mcu_fd_sc_mcu9t5v0__mux2_1)
+     1    0.0073    0.4699    0.3344    6.9906 ^ u_tl/_2290_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     1    0.0084    0.1768    0.1182    7.1088 v u_tl/_2296_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     3    0.0733    1.1698    0.6932    7.8020 ^ u_tl/_2330_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand4_1)
+     4    0.0447    0.5112    0.3495    8.1515 v u_tl/_2331_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.0124    0.2513    0.2578    8.4092 ^ u_tl/_3287_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     9    0.0691    0.6833    0.5327    8.9419 ^ u_tl/_3316_/Z (gf180mcu_fd_sc_mcu9t5v0__or2_1)
+     1    0.0104    0.5270    0.2716    9.2135 v u_tl/_3637_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor4_1)
+     1    0.0072    0.2553    0.2407    9.4543 ^ u_tl/_3638_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     1    0.0068    0.2637    0.1726    9.6269 v u_tl/_3640_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi211_1)
+                    0.2637    0.0002    9.6270 v u_tl/_3977_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                                        9.6270   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              2.1961   22.1961   clock network delay (propagated)
+                              0.0000   22.1961   clock reconvergence pessimism
+                                       22.1961 ^ u_tl/_3977_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+                             -0.1285   22.0676   library setup time
+                                       22.0676   data required time
+-------------------------------------------------------------------------------------
+                                       22.0676   data required time
+                                       -9.6270   data arrival time
+-------------------------------------------------------------------------------------
+                                       12.4406   slack (MET)
+
+

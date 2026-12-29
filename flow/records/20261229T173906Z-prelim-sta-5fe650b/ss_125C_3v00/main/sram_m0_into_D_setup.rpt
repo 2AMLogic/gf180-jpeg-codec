@@ -1,0 +1,36 @@
+Startpoint: u_qoi/_2551_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_m0/u_macro (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              6.8191    6.8191   clock network delay (propagated)
+                    0.8758    0.0000    6.8191 ^ u_qoi/_2551_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+    10    0.0716    2.0867    2.7275    9.5466 ^ u_qoi/_2551_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+     2    0.0142    0.8221    0.6760   10.2227 v u_qoi/_1253_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     4    0.0497    2.9949    2.0714   12.2941 ^ u_qoi/_1254_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+    25    0.2285    0.8842    1.0305   13.3246 ^ u_qoi/place895/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+     1    0.0295    0.8496    0.7133   14.0379 v u_qoi/_1255_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+    17    0.1611    0.3864    0.8678   14.9057 v place793/Z (gf180mcu_fd_sc_mcu9t5v0__buf_8)
+     1    0.0054    0.8564    0.6814   15.5872 ^ u_qoi/_1315_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai211_1)
+     2    0.0375    1.1711    1.3241   16.9113 ^ _200_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+    16    0.1710    5.6906    3.6534   20.5647 v u_arb0/_168_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+     1    0.1132    7.1118    6.0585   26.6232 ^ u_arb0/_290_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai22_1)
+                    7.1119    0.0281   26.6513 ^ u_m0/u_macro/D[0] (sram_256x32)
+                                       26.6513   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              6.4542   26.4542   clock network delay (propagated)
+                              0.0000   26.4542   clock reconvergence pessimism
+                                       26.4542 ^ u_m0/u_macro/CLK (sram_256x32)
+                              0.6000   27.0542   library setup time
+                                       27.0542   data required time
+-------------------------------------------------------------------------------------
+                                       27.0542   data required time
+                                      -26.6513   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.4028   slack (MET)
+
+

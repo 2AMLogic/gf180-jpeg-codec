@@ -1,0 +1,33 @@
+Warning: There are 30 input ports missing set_input_delay.
+  cfg_addr[0]
+  cfg_addr[1]
+  cfg_addr[2]
+  cfg_addr[3]
+  cfg_addr[4]
+  cfg_addr[5]
+  cfg_addr[6]
+  cfg_addr[7]
+  cfg_addr[8]
+  cfg_addr[9]
+  cfg_valid
+  cfg_wdata[0]
+  cfg_wdata[1]
+  cfg_wdata[2]
+  cfg_wdata[3]
+  cfg_wdata[4]
+  cfg_wdata[5]
+  cfg_wdata[6]
+  cfg_wdata[7]
+  out_ready
+  pix_data[0]
+  pix_data[1]
+  pix_data[2]
+  pix_data[3]
+  pix_data[4]
+  pix_data[5]
+  pix_data[6]
+  pix_data[7]
+  pix_valid
+  rst_n
+Warning: There is 1 unconstrained endpoint.
+  u_tl/_4206_/D

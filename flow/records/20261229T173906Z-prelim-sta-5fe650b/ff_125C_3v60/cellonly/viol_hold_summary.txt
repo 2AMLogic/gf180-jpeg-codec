@@ -1,0 +1,21 @@
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+u_arb2/_411_/Q (sram_256x32)         u_m2/u_macro/CEN (sram_256x32)         -0.3855
+u_qoi/_2565_/Q (sram_256x32)         u_m0/u_macro/A[4] (sram_256x32)        -0.3816
+u_qoi/_2564_/Q (sram_256x32)         u_m0/u_macro/A[3] (sram_256x32)        -0.3806
+u_qoi/_2563_/Q (sram_256x32)         u_m0/u_macro/A[2] (sram_256x32)        -0.3801
+u_qoi/_2566_/Q (sram_256x32)         u_m0/u_macro/A[5] (sram_256x32)        -0.3639
+u_qoi/_2562_/Q (sram_256x32)         u_m0/u_macro/A[1] (sram_256x32)        -0.3016
+u_arb1/_552_/Q (sram_256x32)         u_m1/u_macro/CEN (sram_256x32)         -0.2630
+u_arb0/_308_/Q (sram_256x32)         u_m0/u_macro/CEN (sram_256x32)         -0.2361
+_230_/Q (sram_256x32)                u_m1/u_macro/A[0] (sram_256x32)        -0.2059
+_232_/Q (sram_256x32)                u_m1/u_macro/A[2] (sram_256x32)        -0.1658
+_236_/Q (sram_256x32)                u_m1/u_macro/A[6] (sram_256x32)        -0.1631
+_234_/Q (sram_256x32)                u_m1/u_macro/A[4] (sram_256x32)        -0.1460
+u_mb/_549_/Q (sram_256x32)           u_m0/u_macro/A[0] (sram_256x32)        -0.1389
+_233_/Q (sram_256x32)                u_m1/u_macro/A[3] (sram_256x32)        -0.1148
+_235_/Q (sram_256x32)                u_m1/u_macro/A[5] (sram_256x32)        -0.1141
+_231_/Q (sram_256x32)                u_m1/u_macro/A[1] (sram_256x32)        -0.1087
+u_huff/_2528_/Q (sram_256x32)        u_m2/u_macro/A[5] (sram_256x32)        -0.0964
+u_mb/_546_/Q (sram_256x32)           u_m0/u_macro/A[7] (sram_256x32)        -0.0609
+

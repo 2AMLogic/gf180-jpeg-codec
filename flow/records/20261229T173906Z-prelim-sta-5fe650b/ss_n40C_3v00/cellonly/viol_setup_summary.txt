@@ -1,0 +1,18 @@
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_zz/_10665_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -1.5740
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_zz/_10666_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -1.4176
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_zz/_10668_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -1.4019
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_zz/_10670_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -1.1134
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_zz/_10669_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -1.1092
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_zz/_10667_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.9129
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5834_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.8354
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5835_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.8349
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5754_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.7628
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5832_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.4690
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5833_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.4690
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5830_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.1995
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5831_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.1941
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5836_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.0917
+u_quant/_5839_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1) u_quant/_5755_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)   -0.0859
+
