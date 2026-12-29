@@ -113,6 +113,9 @@ step "8. run_tb.py contract test (no cocotb or simulator needed)"
 # exit-code contract and executed-test counting without cocotb installed.
 python3 verification/common/test_run_tb.py || bad "run_tb.py contract test"
 
+echo "Checking post-route STA evidence validation"
+python3 flow/test_sta_postroute_estimate.py || bad "post-route STA evidence checks"
+
 step "9. Flow watchdog and tool pins (stub-driven, PDK-free; issues #31, #156, #405, #403)"
 # Every "$KLT" call in the flow wrappers is bounded by flow/klt-watchdog.sh.
 # Driven here with a stub klt that records its pids and hangs (or exits) on

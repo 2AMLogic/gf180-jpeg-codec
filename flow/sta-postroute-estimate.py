@@ -1,28 +1,13 @@
 #!/usr/bin/env python3
-"""Summarise the OpenROAD sessions of flow/sta-postroute-estimate.sh.
-
-Usage: sta-postroute-estimate.py <record dir> <view> [<view> ...]
-
-Reads <record>/<view>/{main,cellonly,io}/ and writes <record>/summary.md,
-<record>/summary.json, <record>/<view>/main/paths_{setup,hold}.json and the
-per-group worst-path reports under <record>/<view>/main/groups/. It also
-removes the cell-only per-endpoint reports that no group's worst path cites.
-
-Counting rule, stated once: a failing endpoint is a distinct capture pin whose
-worst path misses the check (`-endpoint_path_count 1`), counted separately for
-setup and for hold; TNS is the sum of those worst slacks, so the endpoint list
-must reconcile with OpenROAD's own TNS metric, and the residual is reported.
-"""
-import glob
+"""Validate and summarize the preliminary OpenROAD STA sessions."""
+import argparse
 import gzip
 import json
-import os
+import math
 import re
 import sys
+from pathlib import Path
 
-RECORD_ROOT = 'flow/records/20261228T100121Z-heavylong-route-bcc08f0'
-KLT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'records',
-                       '20261228T100121Z-heavylong-route-bcc08f0', 's00', 'files', 'build', 'pnr', 'klt')
 SRAM_PAIR = {'ss_125C_3v00': 'ss_125C_2v97', 'ss_n40C_3v00': 'ss_n40C_2v97',
              'tt_025C_3v30': 'tt_025C_3v30', 'ff_n40C_3v60': 'ff_n40C_3v63',
              'ff_125C_3v60': 'ff_125C_3v63'}
@@ -77,113 +62,73 @@ def path_type(launch, capture):
 
 
 def open_text(path):
-    """Open path, or its gzip'd form once the record is packed."""
-    if os.path.exists(path):
-        return open(path)
-    if os.path.exists(path + '.gz'):
-        return gzip.open(path + '.gz', 'rt')
-    return None
+    """Open a required plain-text or gzip-compressed report."""
+    path = Path(path)
+    if path.is_file():
+        return path.open()
+    return gzip.open(str(path) + '.gz', 'rt')
 
 
 def read_summary(path):
-    rows = []
-    fh = open_text(path)
-    if fh:
-        for line in fh:
-            m = SUMMARY_ROW.match(line)
-            if m:
-                rows.append((m.group(1), m.group(2), float(m.group(3))))
-    return rows
+    with open_text(path) as stream:
+        return [(m[1], m[2], float(m[3])) for line in stream
+                if (m := SUMMARY_ROW.match(line))]
 
 
 def read_viol_rows(path):
-    """One line per violating endpoint from a report_check_types -format end file."""
-    rows = []
-    fh = open_text(path)
-    if fh:
-        for line in fh:
-            m = re.match(r'^(\S+)\s+\((\S+)\)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)', line)
-            if m:
-                rows.append((m.group(1), m.group(2), float(m.group(5))))
-    return rows
+    """Read capture pin and slack from report_check_types -format end."""
+    row = re.compile(r'^(\S+)\s+\(\S+\)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)')
+    with open_text(path) as stream:
+        return [(m[1], float(m[4])) for line in stream if (m := row.match(line))]
 
 
 def count_viol(path):
-    fh = open_text(path)
-    if not fh:
-        return None
-    return sum(1 for line in fh if VIOL_ROW.match(line))
+    with open_text(path) as stream:
+        return sum(1 for line in stream if VIOL_ROW.match(line))
 
 
-def split_full_reports(path):
-    """viol_*_full.rpt -> {endpoint pin: (startpoint pin, slack, report text)}.
-
-    The full-format header names the endpoint's instance, not its pin, so the
-    endpoint pin is the last data row before "data arrival time" and the
-    startpoint pin is the first row after the launch clock pin."""
-    blocks = {}
-    fh = open_text(path)
-    if not fh:
-        return blocks
-
-    def flush(ep, sp, slack, buf):
-        if ep is not None:
-            blocks[ep] = (sp, slack, ''.join(buf))
-
-    buf, ep, sp, slack, arrived, started = [], None, None, None, False, False
-    for line in fh:
-        if line.startswith('Startpoint:'):
-            flush(ep, sp, slack, buf)
-            buf, ep, sp, slack, arrived = [], None, None, None, False
-            started = True
-            continue
-        if not started:
-            continue
-        buf.append(line)
-        if line.strip().endswith('data arrival time'):
-            arrived = True
-        m = PATH_ROW.match(line)
-        if m and not arrived and 'clock network delay' not in line:
-            pin = m.group(7)
-            if pin.rsplit('/', 1)[-1] != 'CLK':
-                ep = pin
-                if sp is None:
-                    sp = pin
-        elif 'slack (' in line and slack is None:
-            slack = float(line.split()[0])
-    flush(ep, sp, slack, buf)
-    return blocks
+def full_reports(path):
+    """Yield path blocks from a full report, including their headers."""
+    block = []
+    with open_text(path) as stream:
+        for line in stream:
+            if line.startswith(('Startpoint:', 'Launch set:', 'No paths found')):
+                if block:
+                    yield ''.join(block)
+                block = []
+            if block or line.startswith('Startpoint:'):
+                block.append(line)
+    if block:
+        yield ''.join(block)
 
 
 def parse_full_report(text):
     """Full-format path -> the numbers the record quotes (ns, pF)."""
-    d = {'rows': [], 'launch_clk': None, 'capture_clk': None, 'check_time': None,
-         'data_arrival': None, 'required': None, 'slack': None, 'hold_check': False,
-         'startpoint': None, 'endpoint': None}
+    d = {'launch_clk': None, 'capture_clk': None, 'check_time': None,
+         'data_arrival': None, 'required': None, 'slack': None,
+         'startpoint': None, 'endpoint': None, 'data_rows': []}
     seen_clk = 0
     for line in text.split('\n'):
         if line.startswith('Startpoint:'):
             d['startpoint'] = line.split(None, 1)[1].strip()
         if line.startswith('Endpoint:'):
             d['endpoint'] = line.split(None, 1)[1].split(' (')[0].strip()
-        m = PATH_ROW.match(line)
-        if m and 'clock network delay' not in line and 'reconvergence' not in line:
-            try:
-                fan, cap = m.group(1), m.group(2)
-                d['rows'].append({'fanout': int(fan) if fan and fan != '-' else None,
-                                  'cap_pf': float(cap) if cap else None,
-                                  'slew_ns': float(m.group(3)), 'delay_ns': float(m.group(4)),
-                                  'time_ns': float(m.group(5)), 'edge': m.group(6),
-                                  'pin': m.group(7), 'cell': m.group(8)})
-            except ValueError:
-                pass
+        if d['data_arrival'] is None:
+            m = PATH_ROW.match(line)
+            if m:
+                fanout, cap, slew, delay, time, edge, pin, cell = m.groups()
+                d['data_rows'].append({'fanout': int(fanout) if fanout not in (None, '-') else None,
+                                       'cap_pf': float(cap) if cap else None, 'slew_ns': float(slew),
+                                       'delay_ns': float(delay), 'time_ns': float(time),
+                                       'edge': edge, 'pin': pin, 'cell': cell, 'net': None})
+            elif line.rstrip().endswith(' (net)') and d['data_rows']:
+                d['data_rows'][-1]['net'] = line.strip().removesuffix(' (net)')
         m = CLK_DELAY.match(line)
         if m:
             seen_clk += 1
             d['launch_clk' if seen_clk == 1 else 'capture_clk'] = float(m.group(1))
         if 'library setup time' in line or 'library hold time' in line:
             d['check_time'] = float(line.split()[0])
-            d['hold_check'] = 'hold time' in line
         if line.strip().endswith('data arrival time') and d['data_arrival'] is None:
             d['data_arrival'] = float(line.split()[0])
         if line.strip().endswith('data required time') and d['required'] is None:
@@ -194,20 +139,21 @@ def parse_full_report(text):
 
 
 def breakdown(d):
-    data_rows = [r for r in d['rows']
-                 if r['pin'].rsplit('/', 1)[-1] != 'CLK' and r['delay_ns'] > 0.001]
-    hi = [r for r in data_rows if (r['fanout'] or 0) >= HIGH_FANOUT]
+    data_rows = [r for r in d['data_rows'] if r['fanout'] is not None]
+    hi = [r for r in data_rows if r['fanout'] >= HIGH_FANOUT]
     top = sorted(data_rows, key=lambda r: -r['delay_ns'])[:4]
     skew = None
     if d['launch_clk'] is not None and d['capture_clk'] is not None:
         skew = d['capture_clk'] - d['launch_clk']
     return {
         'data_arrival_ns': d['data_arrival'], 'required_ns': d['required'],
+        'data_path_ns': (d['data_arrival'] - d['launch_clk']
+                         if d['data_arrival'] is not None and d['launch_clk'] is not None else None),
         'launch_clk_delay_ns': d['launch_clk'], 'capture_clk_delay_ns': d['capture_clk'],
         'clock_skew_ns': skew, 'check_time_ns': d['check_time'],
         'cell_stages': len(data_rows),
         'max_fanout': max((r['fanout'] or 0) for r in data_rows) if data_rows else 0,
-        'sum_cell_delay_ns': sum(r['delay_ns'] for r in data_rows),
+        'driver_arc_delay_sum_ns': sum(r['delay_ns'] for r in data_rows),
         'high_fanout_delay_sum_ns': sum(r['delay_ns'] for r in hi),
         'high_fanout_nets': hi, 'largest_delay_rows': top,
     }
@@ -223,21 +169,15 @@ def safe(name):
 
 
 def load_metrics(path):
-    if os.path.exists(path):
-        try:
-            d = json.load(open(path))
-            return {k: v for k, v in d.items() if not k.startswith('global_route__fastroute')}
-        except ValueError:
-            pass
-    return {}
+    with open(path) as stream:
+        return {k: v for k, v in json.load(stream).items() if not k.startswith('global_route__fastroute')}
 
 
 def parse_log(path):
-    out = {'into': {}, 'out': {}, 's2s': {}, 'sram_nets': [], 'wen': None, 'dropped': None,
-           'gr_wirelength': None, 'gr_vias': None, 'warnings': [], 'version': None, 'wen': [], 'undriven': None}
-    if not os.path.exists(path):
-        return out
-    for line in open(path):
+    out = {'into': {}, 'out': {}, 's2s': {}, 'sram_nets': [], 'wen': [], 'dropped': None,
+           'gr_wirelength': None, 'gr_vias': None, 'warnings': [], 'version': None, 'undriven': None,
+           'io_inputs': [], 'io_outputs': [], 'complete': False}
+    for line in Path(path).read_text().splitlines():
         if out['version'] is None and line.startswith('OpenROAD'):
             out['version'] = line.strip()
         if line.startswith('KLT_BLOCKAGES_DROPPED_BEFORE_GR'):
@@ -265,18 +205,21 @@ def parse_log(path):
             out['gr_wirelength'] = int(line.split(':')[1].split()[0])
         elif 'Final number of vias' in line:
             out['gr_vias'] = int(line.split(':')[1])
-        elif line.startswith('[WARNING') or line.startswith('[ERROR'):
+        elif line.startswith('KLT_IO_INPUTS '):
+            out['io_inputs'] = [name.strip('{}') for name in line.split()[1:]]
+        elif line.startswith('KLT_IO_OUTPUTS '):
+            out['io_outputs'] = [name.strip('{}') for name in line.split()[1:]]
+        elif line == 'KLT_SESSION_COMPLETE':
+            out['complete'] = True
+        elif line.startswith(('[WARNING', '[ERROR')):
             out['warnings'].append(line.strip())
     return out
 
 
 def parse_check_setup(path):
     out = {}
-    fh = open_text(path)
-    if not fh:
-        return out
     key = None
-    for line in fh:
+    for line in Path(path).read_text().splitlines():
         m = re.match(r'^Warning: There are (\d+) (.*)\.$', line.strip())
         if m:
             key = m.group(2)
@@ -289,10 +232,8 @@ def parse_check_setup(path):
 
 
 def head(path, n):
-    fh = open_text(path)
-    if not fh:
-        return []
-    return [line.rstrip() for _, line in zip(range(n), fh)]
+    with open_text(path) as stream:
+        return [line.rstrip() for _, line in zip(range(n), stream)]
 
 
 def f(x, nd=4):
@@ -303,144 +244,258 @@ def f(x, nd=4):
     return ('%.' + str(nd) + 'f') % x
 
 
+REPORT_HALF_ULP_NS = 0.00005
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def path_record(start, end, slack):
+    kind, launch, capture = group_of(start, end)
+    return {'startpoint': start, 'endpoint': end, 'slack_ns': slack,
+            'path_type': kind, 'launch': launch, 'capture': capture,
+            'group': f'{kind} :: {launch} -> {capture}'}
+
+
+def group_paths(paths):
+    groups = {}
+    for path in paths:
+        group = groups.setdefault(path['group'], {'paths': {}, 'worst': path})
+        ep = path['endpoint']
+        previous = group['paths'].get(ep)
+        if previous is None or path['slack_ns'] < previous['slack_ns']:
+            group['paths'][ep] = path
+        if path['slack_ns'] < group['worst']['slack_ns']:
+            group['worst'] = path
+    for group in groups.values():
+        group['endpoints'] = len(group['paths'])
+        group['worst_slack_ns'] = group['worst']['slack_ns']
+        group['tns_ns'] = math.fsum(path['slack_ns'] for path in group['paths'].values())
+    return groups
+
+
+def metric(metrics, key):
+    result = metrics[key]
+    require(isinstance(result, (float, int)) and math.isfinite(result), f'invalid metric {key}')
+    return result
+
+
+def close_to_report(printed, actual, rows=1):
+    # Reports print four decimals. JSON metrics print at least six significant
+    # digits, so the metric's rounding budget scales with magnitude.
+    metric_error = 0 if actual == 0 else 0.5 * 10 ** (math.floor(math.log10(abs(actual))) - 5)
+    return abs(printed - actual) <= rows * REPORT_HALF_ULP_NS + metric_error + 1e-9
+
+
 def analyse_kind(base, kind, metrics):
-    ct = read_viol_rows(os.path.join(base, 'ct_%s_end.txt' % kind))
-    summ = read_summary(os.path.join(base, 'viol_%s_summary.txt' % kind))
-    paths, groups = [], {}
-    for sp, ep, sl in summ:
-        pt, launch, capture = group_of(sp, ep)
-        name = '%s :: %s -> %s' % (pt, launch, capture)
-        paths.append({'startpoint': sp, 'endpoint': ep, 'slack_ns': sl, 'path_type': pt,
-                      'launch': launch, 'capture': capture, 'group': name})
-        g = groups.setdefault(name, {'path_type': pt, 'launch': launch, 'capture': capture,
-                                     'endpoints': 0, 'worst_slack_ns': None, 'worst': None, 'tns_ns': 0.0})
-        g['endpoints'] += 1
-        g['tns_ns'] += sl
-        if g['worst_slack_ns'] is None or sl < g['worst_slack_ns']:
-            g['worst_slack_ns'], g['worst'] = sl, {'startpoint': sp, 'endpoint': ep, 'slack_ns': sl}
-    tns, ws = metrics.get('timing__%s__tns' % kind), metrics.get('timing__%s__ws' % kind)
-    ct_sum = sum(r[2] for r in ct)
+    label = f'{base}/{kind}'
+    ct = read_viol_rows(base / f'ct_{kind}_end.txt')
+    summary = read_summary(base / f'viol_{kind}_summary.txt')
+    ct_slacks = dict(ct)
+    summary_slacks = {ep: slack for _, ep, slack in summary}
+    require(len(ct_slacks) == len(ct) and len(summary_slacks) == len(summary),
+            f'{label}: duplicate endpoint')
+    require(ct_slacks == summary_slacks, f'{label}: endpoint or slack lists disagree')
+    require(all(slack <= 0 for slack in ct_slacks.values()), f'{label}: positive violating slack')
+    tns = metric(metrics, f'timing__{kind}__tns')
+    ws = metric(metrics, f'timing__{kind}__ws')
+    ct_sum = math.fsum(ct_slacks.values())
+    if not ct:
+        require(tns == 0 and ws >= 0, f'{label}: empty endpoint reports with failing metrics')
+    require(close_to_report(ct_sum, tns, len(ct)), f'{label}: endpoint TNS {ct_sum} differs from {tns}')
+    if ct:
+        require(close_to_report(min(ct_slacks.values()), ws), f'{label}: worst endpoint differs from {ws}')
+    worst = parse_full_report((base / f'worst_{kind}_full.rpt').read_text())
+    require(worst['slack'] is not None and close_to_report(worst['slack'], ws),
+            f'{label}: worst-path report differs from {ws}')
+    paths = [path_record(*row) for row in summary]
+    detailed = parse_paths(base / f'viol_{kind}_full.rpt')
+    require(len(detailed) == len(paths) and
+            {(p['endpoint'], p['slack_ns']) for p in detailed} == set(ct_slacks.items()),
+            f'{label}: full path report differs from endpoint list')
     return {'worst_slack_ns': ws, 'tns_ns': tns, 'failing_endpoints': len(ct),
-            'paths': paths, 'groups': groups, 'tns_sum_of_endpoints_ns': ct_sum,
-            'tns_residual_ns': (ct_sum - tns) if tns is not None else None,
-            'lists_agree': sorted(r[0] for r in ct) == sorted(p['endpoint'] for p in paths),
-            'slack_lists_agree': sorted((r[0], round(r[2], 4)) for r in ct)
-            == sorted((p['endpoint'], round(p['slack_ns'], 4)) for p in paths),
-            'min_ct_slack_ns': min((r[2] for r in ct), default=None)}
+            'paths': paths, 'groups': group_paths(paths),
+            'tns_residual_ns': ct_sum - tns, 'lists_agree': True, 'worst_report_matches': True}
+
+
+def parse_paths(report):
+    paths = []
+    for raw in full_reports(report):
+        details = parse_full_report(raw)
+        rows = details['data_rows']
+        require(rows and details['slack'] is not None, f'{report}: malformed path block')
+        start = rows[0]['pin']
+        clock_pin = None
+        if start.endswith('/CLK'):
+            clock_pin = start
+            start = rows[1]['pin']
+        path = path_record(start, rows[-1]['pin'], details['slack'])
+        path.update(report=raw, clock_pin=clock_pin, details=details)
+        paths.append(path)
+    return paths
+
+
+def independent_groups(base, kind):
+    report = base / f'launch_{kind}.rpt'
+    with open_text(report) as stream:
+        launch_sets = [line.split()[2] for line in stream if line.startswith('Launch set: ')]
+    require({'u_m0', 'u_m1', 'u_m2', 'TOP_REGISTERS'}.issubset(launch_sets),
+            f'{report}: missing launch queries')
+    require(len(launch_sets) == len(set(launch_sets)), f'{report}: duplicate launch queries')
+    return group_paths(parse_paths(report))
+
+
+def comparison_name(group, kind):
+    return f'{safe(group)}.{kind}.rpt'
+
+
+def cell_queries(base):
+    for kind, delay in (('setup', 'max'), ('hold', 'min')):
+        for name, group in sorted(independent_groups(base, kind).items()):
+            path = group['worst']
+            start = path['clock_pin'] or path['startpoint']
+            edge = 'rise' if path['details']['data_rows'][-1]['edge'] == '^' else 'fall'
+            print(f'report_checks -from {{{start}}} -to {{{path["endpoint"]}}} '
+                  f'-path_delay {delay}_{edge} -format full -endpoint_path_count 1 -group_path_count 1 '
+                  '-fields {capacitance slew fanout input_pins net} -no_line_splits -digits 4 '
+                  f'> [file join $klt_out {comparison_name(name, kind)}]')
+
+
+def signature(path):
+    return [(row['pin'], row['edge']) for row in path['data_rows']]
+
+
+def compare_paths(main, cell):
+    """Measure the change in data-path delay for an identical pin sequence."""
+    if not cell['data_rows'] or signature(main) != signature(cell):
+        return {}
+    main_path = breakdown(main)['data_path_ns']
+    cell_path = breakdown(cell)['data_path_ns']
+    if main_path is None or cell_path is None or main_path <= 0:
+        return {}
+    delta = main_path - cell_path
+    return {'cellonly_slack_ns': cell['slack'], 'cellonly_data_path_ns': cell_path,
+            'wire_delay_ns': delta, 'wire_fraction': delta / main_path,
+            'wire_to_cell_ratio': delta / cell_path if cell_path > 0 else None}
 
 
 def analyse_view(rec, view):
     v = {'view': view}
     for sess in ('main', 'cellonly', 'io'):
-        base = os.path.join(rec, view, sess)
-        s = {'dir': base, 'metrics': load_metrics(os.path.join(rec, view, sess + '.metrics.json')),
-             'log': parse_log(os.path.join(rec, view, sess + '.log'))}
+        base = rec / view / sess
+        log = parse_log(rec / view / f'{sess}.log')
+        s = {'metrics': load_metrics(rec / view / f'{sess}.metrics.json'), 'log': log}
+        require(log['complete'] and log['version'] and not any(line.startswith('[ERROR') for line in log['warnings']),
+                f'{base}: OpenROAD session did not complete cleanly')
+        require(metric(s['metrics'], 'flow__errors__count') == 0, f'{base}: OpenROAD errors')
         for kind in ('setup', 'hold'):
             s[kind] = analyse_kind(base, kind, s['metrics'])
-        s['check_setup'] = parse_check_setup(os.path.join(base, 'check_setup.txt'))
-        s['unconstrained_paths'] = len(read_summary(os.path.join(base, 'unconstrained_summary.txt')))
-        s['unconstrained_sample'] = head(os.path.join(base, 'unconstrained_summary.txt'), 40)
-        s['min_pulse_width_violators'] = count_viol(os.path.join(base, 'ct_min_pulse_width.txt'))
-        s['max_slew_violators'] = count_viol(os.path.join(base, 'ct_max_slew.txt'))
-        s['max_capacitance_violators'] = count_viol(os.path.join(base, 'ct_max_capacitance.txt'))
-        s['min_pulse_width_sample'] = head(os.path.join(base, 'ct_min_pulse_width.txt'), 12)
-        s['max_slew_sample'] = head(os.path.join(base, 'ct_max_slew.txt'), 6)
+        s['check_setup'] = parse_check_setup(base / 'check_setup.txt')
+        s['unconstrained_paths'] = len(read_summary(base / 'unconstrained_summary.txt'))
+        s['unconstrained_sample'] = head(base / 'unconstrained_summary.txt', 40)
+        for check in ('min_pulse_width', 'max_slew', 'max_capacitance'):
+            s[f'{check}_violators'] = count_viol(base / f'ct_{check}.txt')
+            if check != 'max_capacitance':
+                s[f'{check}_sample'] = head(base / f'ct_{check}.txt', 12 if check == 'min_pulse_width' else 6)
         v[sess] = s
+    io = v['io']['log']
+    for direction in ('input', 'output'):
+        missing = f'{direction} ports missing set_{direction}_delay'
+        unconstrained = v['main']['check_setup'][missing]
+        ports = io[f'io_{direction}s']
+        require(missing not in v['io']['check_setup'] and
+                len(ports) == unconstrained['count'] and set(ports) == set(unconstrained['items']),
+                f'{view}/io: incomplete {direction} delay coverage')
     main = v['main']
-    gdir = os.path.join(rec, view, 'main', 'groups')
-    os.makedirs(gdir, exist_ok=True)
-    for stale in glob.glob(os.path.join(gdir, '*.rpt')):
-        os.remove(stale)
-    cited = set()
     for kind in ('setup', 'hold'):
-        blocks = split_full_reports(os.path.join(rec, view, 'main', 'viol_%s_full.rpt' % kind))
-        for gname, g in main[kind]['groups'].items():
-            ep = g['worst']['endpoint']
-            if ep not in blocks:
-                continue
-            start, slack, text = blocks[ep]
-            g['report'] = text
-            g['breakdown'] = breakdown(parse_full_report(text))
-            g['report_file'] = 'groups/%s.%s.rpt' % (safe(gname), kind)
-            with open(os.path.join(gdir, '%s.%s.rpt' % (safe(gname), kind)), 'w') as fh:
-                fh.write(text)
-            tag = ep.replace('/', '_').replace('[', '_').replace(']', '_')
-            co = os.path.join(rec, view, 'cellonly', 'ep_%s.%s.rpt' % (tag, kind))
-            if os.path.exists(co):
-                cd = parse_full_report(open(co).read())
-                g['cellonly_data_arrival_ns'] = cd['data_arrival']
-                g['cellonly_report_file'] = '../cellonly/ep_%s.%s.rpt' % (tag, kind)
-                cited.add('ep_%s.%s.rpt' % (tag, kind))
-                if cd['data_arrival'] is not None and g['breakdown']['data_arrival_ns'] is not None:
-                    g['wire_delay_ns'] = g['breakdown']['data_arrival_ns'] - cd['data_arrival']
-                    if g['breakdown']['data_arrival_ns']:
-                        g['wire_fraction'] = g['wire_delay_ns'] / g['breakdown']['data_arrival_ns']
-        worst_file = os.path.join(rec, view, 'main', 'worst_%s_full.rpt' % kind)
-        main[kind]['worst_report_matches'] = None
-        if os.path.exists(worst_file):
-            wd = parse_full_report(open(worst_file).read())
-            main[kind]['worst_report_slack_ns'] = wd['slack']
-            main[kind]['worst_report_startpoint'] = wd['startpoint']
-            main[kind]['worst_report_endpoint'] = wd['endpoint']
-            main[kind]['worst_report_matches'] = (
-                wd['slack'] is not None and main[kind]['worst_slack_ns'] is not None
-                and abs(wd['slack'] - main[kind]['worst_slack_ns']) < 1e-3)
-        with open(os.path.join(rec, view, 'main', 'paths_%s.json' % kind), 'w') as fh:
-            json.dump(main[kind]['paths'], fh, sort_keys=True, separators=(',', ':'))
-    # Only prune when the group reports were actually found; a parse that
-    # cannot read them must not delete the evidence it failed to cite.
-    if main['setup']['groups'] or main['hold']['groups']:
-        for stale in glob.glob(os.path.join(rec, view, 'cellonly', 'ep_*.rpt')):
-            if os.path.basename(stale) not in cited:
-                os.remove(stale)
+        groups = independent_groups(rec / view / 'main', kind)
+        scoped = {(p['group'], p['endpoint'], p['slack_ns'])
+                  for group in groups.values() for p in group['paths'].values()}
+        for path in main[kind]['paths']:
+            require((path['group'], path['endpoint'], path['slack_ns']) in scoped,
+                    f'{view}/{kind}: launch queries missed global winner at {path["endpoint"]}')
+        for name, group in groups.items():
+            require(close_to_report(group['worst_slack_ns'], main[kind]['worst_slack_ns']) or
+                    group['worst_slack_ns'] > main[kind]['worst_slack_ns'],
+                    f'{view}/{kind}: launch query found slack below global minimum')
+            path = group['worst']
+            details = path['details']
+            group['report'] = path['report']
+            group['breakdown'] = breakdown(details)
+            group['report_file'] = 'groups/' + comparison_name(name, kind)
+            group['cellonly_report_file'] = '../cellonly/' + comparison_name(name, kind)
+            cell_report = rec / view / 'cellonly' / comparison_name(name, kind)
+            cell_text = cell_report.read_text()
+            cell = parse_full_report(cell_text)
+            require(cell_text.strip() == 'No paths found.' or
+                    (cell['data_rows'] and cell['slack'] is not None),
+                    f'{cell_report}: incomplete cell-only path report')
+            group.update(compare_paths(details, cell))
+            for member in group['paths'].values():
+                member.pop('report')
+                member.pop('details')
+        main[kind]['groups'] = groups
     main['sram_reports'] = {}
+    log = main['log']
     for i in range(3):
+        for pin in ('A*', 'D*', 'WEN*', 'CEN', 'GWEN'):
+            require(f'm{i}|{pin}' in log['into'], f'{view}: missing SRAM M{i} {pin} coverage')
+        for kind in ('setup', 'hold'):
+            require(log['out'].get(f'm{i}|{kind}', {}).get('endpoints', 0) > 0,
+                    f'{view}: missing SRAM M{i} {kind} launch coverage')
+        require(all(f'm{i}->m{j}' in log['s2s'] for j in range(3)),
+                f'{view}: missing SRAM M{i} to SRAM coverage')
         for name in ('clk_to_q_setup', 'clk_to_q_hold', 'into_D_setup', 'into_D_hold', 'into_A_setup'):
-            p = os.path.join(rec, view, 'main', 'sram_m%d_%s.rpt' % (i, name))
-            if os.path.exists(p):
-                d = parse_full_report(open(p).read())
-                rows = [{'pin': r['pin'], 'cell': r['cell'], 'delay_ns': r['delay_ns'], 'slew_ns': r['slew_ns'],
-                         'fanout': r['fanout'], 'cap_pf': r['cap_pf']} for r in d['rows'] if 'u_macro' in r['pin']]
-                main['sram_reports']['m%d_%s' % (i, name)] = {
-                    'slack_ns': d['slack'], 'data_arrival_ns': d['data_arrival'],
-                    'check_time_ns': d['check_time'], 'startpoint': d['startpoint'], 'endpoint': d['endpoint'],
-                    'sram_pins_on_path': rows}
+            d = parse_full_report((rec / view / 'main' / f'sram_m{i}_{name}.rpt').read_text())
+            require(d['slack'] is not None, f'{view}: missing SRAM M{i} {name} path')
+            main['sram_reports'][f'm{i}_{name}'] = {
+                'slack_ns': d['slack'], 'data_arrival_ns': d['data_arrival'],
+                'check_time_ns': d['check_time'], 'startpoint': d['startpoint'], 'endpoint': d['endpoint'],
+                'sram_pins_on_path': [row for row in d['data_rows'] if 'u_macro' in row['pin']]}
     return v
 
 
-def archived_baselines():
+def archived_baselines(archive):
+    klt = archive / 's00/files/build/pnr/klt'
+    filenames = {view: f'jpeg_codec_top_route_corner_{view}_metrics.json' for view in SRAM_PAIR}
+    filenames['route_stage'] = 'jpeg_codec_top_route_metrics.json'
     base = {}
-    for view in SRAM_PAIR:
-        p = '%s/jpeg_codec_top_route_corner_%s_metrics.json' % (KLT_DIR, view)
-        if os.path.exists(p):
-            d = json.load(open(p))
-            base[view] = {'setup_ws': d.get('timing__setup__ws'), 'hold_ws': d.get('timing__hold__ws'),
-                          'setup_tns': d.get('timing__setup__tns')}
-    p = KLT_DIR + '/jpeg_codec_top_route_metrics.json'
-    if os.path.exists(p):
-        d = json.load(open(p))
-        base['route_stage'] = {'setup_ws': d.get('timing__setup__ws'), 'hold_ws': d.get('timing__hold__ws'),
-                               'setup_tns': d.get('timing__setup__tns'),
-                               'gr_wirelength': d.get('global_route__wirelength'),
-                               'gr_vias': d.get('global_route__vias')}
+    for view, filename in filenames.items():
+        d = json.loads((klt / filename).read_text())
+        base[view] = {'setup_ws': metric(d, 'timing__setup__ws'), 'hold_ws': metric(d, 'timing__hold__ws'),
+                      'setup_tns': metric(d, 'timing__setup__tns')}
+        if view == 'route_stage':
+            base[view].update(gr_wirelength=d.get('global_route__wirelength'),
+                              gr_vias=d.get('global_route__vias'))
     return base
 
 
-def main():
-    rec = sys.argv[1]
-    views = sys.argv[2:]
-    data = {'views': {}, 'baselines': archived_baselines()}
-    for view in views:
-        data['views'][view] = analyse_view(rec, view)
-    with open(os.path.join(rec, 'summary.json'), 'w') as fh:
-        json.dump(data, fh, indent=1, sort_keys=True, default=str)
+def write_evidence(rec, data, markdown):
+    for view, result in data['views'].items():
+        main = rec / view / 'main'
+        (main / 'groups').mkdir()
+        for kind in ('setup', 'hold'):
+            timing = result['main'][kind]
+            with (main / f'paths_{kind}.json').open('x') as stream:
+                json.dump(timing['paths'], stream, sort_keys=True, separators=(',', ':'))
+            for group in timing['groups'].values():
+                with (main / group['report_file']).open('x') as stream:
+                    stream.write(group.pop('report'))
+    with (rec / 'summary.json').open('x') as stream:
+        json.dump(data, stream, indent=1, sort_keys=True)
+    with (rec / 'summary.md').open('x') as stream:
+        stream.write(markdown)
 
+
+def render_summary(data, views, archive):
     out = []
     w = out.append
     w('# Preliminary wire-aware STA of the archived route: summary\n')
     w('Generated by `flow/sta-postroute-estimate.sh` (OpenROAD `-metrics`, `report_check_types')
     w('-format end`, `report_checks -format summary/full`). Physical database rebuilt from the')
-    w('archived routed DEF of `%s` with every `+ ROUTED` clause removed;' % RECORD_ROOT)
+    w('archived routed DEF of `%s` with every `+ ROUTED` clause removed;' % archive)
     w('interconnect is `estimate_parasitics -global_routing` on a fresh `global_route` of the')
     w('archived placement (the original GCell guides did not survive in DEF). 20 ns clock on')
     w('`clk`, propagated; the `main` and `cellonly` sessions carry the saved sweep\'s constraints')
@@ -478,9 +533,8 @@ def main():
                 m.get('timing__unclocked__registers'), m.get('flow__warnings__count'), m.get('flow__errors__count')))
     rs = data['baselines'].get('route_stage', {})
     w('')
-    w('Archived route-stage global route (OpenROAD 26Q4-1310-g98c6045c72, on the CTS database before')
-    w('antenna repair): wirelength %s um. Its via metric (%s) is not the same quantity as this' % (rs.get('gr_wirelength'), rs.get('gr_vias')))
-    w('build\'s `Final number of vias`.\n')
+    w('Archived route-stage wirelength %s µm. Its via metric (%s) counts a different quantity '
+      'from this build’s `Final number of vias`.\n' % (rs.get('gr_wirelength'), rs.get('gr_vias')))
 
     w('## SRAM coverage (main session)\n')
     w('Endpoints are timing paths found by `find_timing_paths`, one per endpoint; slacks in ns.')
@@ -586,10 +640,11 @@ def main():
     w('')
 
     w('## Failing setup groups ranked by required slack recovery at 20 ns\n')
-    w('Group = path type :: launch module -> capture module, from the startpoint and endpoint of')
-    w('each failing path. Required recovery is the largest shortfall over the views run (the')
-    w('signoff view binds); `views failing` counts views with at least one failing endpoint in')
-    w('the group. Cells are `failing endpoints / worst slack (ns)`; `0 (met)` is a measured zero.\n')
+    w('OpenROAD searches each launch hierarchy independently, including SRAM clock pins and '
+      'non-clock inputs. The paths are then grouped by capture module. Counts are distinct '
+      'within each pair, so an endpoint can contribute to several groups. Design-wide totals '
+      'and TNS use one winner per capture pin. The largest miss across the views run sets the '
+      'required recovery. Cells show failing endpoints and worst slack in ns.\n')
     rank = {}
     for view in views:
         for gname, g in data['views'][view]['main']['setup']['groups'].items():
@@ -619,26 +674,29 @@ def main():
 
     w('## The five modules decision 0007 left open\n')
     w('Failing setup paths (`endpoints / worst slack (ns)`) launched by each module (`launched`)')
-    w('and captured by it (`captured`), per view; paths launched by a module and captured in an')
-    w('SRAM count under `launched` only. `0 (met)` is a measured zero: no failing path was')
-    w('found for that role at that view.\n')
+    w('and captured by it (`captured`), per view. Counts deduplicate capture pins across the '
+      'matching groups for each role. `0 (met)` means that role has no failing paths.\n')
     w('| module | role | ' + ' | '.join(views) + ' |')
     w('|---|---|' + '---|' * len(views))
     for mod in DECISION_0007_MODULES:
         for role in ('launched', 'captured'):
             cells = []
             for view in views:
-                sel = [p['slack_ns'] for p in data['views'][view]['main']['setup']['paths'] if p['launch' if role == 'launched' else 'capture'] == mod]
-                cells.append('%d / %s' % (len(sel), f(min(sel))) if sel else '0 (met)')
+                side = 'launch' if role == 'launched' else 'capture'
+                paths = [p for group in data['views'][view]['main']['setup']['groups'].values()
+                         if group['worst'][side] == mod for p in group['paths'].values()]
+                cells.append('%d / %s' % (len({p['endpoint'] for p in paths}),
+                                          f(min(p['slack_ns'] for p in paths))) if paths else '0 (met)')
             w('| `%s` | %s | %s |' % (mod, role, ' | '.join(cells)))
     w('')
 
     w('## Worst path of every failing group, per view (main session)\n')
-    w('`clk l/c (skew)`: launch and capture clock network delay (ns, propagated) and their')
-    w('difference; `arr`: data arrival (ns); `cell`: cell stages after the launch flop; `maxfan`:')
-    w('largest fanout on the path; `hf`: delay sum (ns) of nets with fanout >= %d; `wire`: arrival' % HIGH_FANOUT)
-    w('minus the cell-only arrival of the same endpoint (ns; `n/a` when not re-reported). Reports:')
-    w('`<view>/main/groups/`.\n')
+    w('Clock columns give propagated launch and capture insertion and capture-minus-launch '
+      'skew. Data delay excludes launch insertion. The wire effect compares data delay with '
+      'layer RC enabled and zeroed, including changes in cell delay from wire load and slew. '
+      'Only identical pin sequences and transitions qualify. `n/a` means the comparison is '
+      'unavailable. The full reports include data-pin transitions, nets, fanout, capacitance '
+      'and slew. Driver delay at fanout ≥ %d includes the cell arc into each driver.\n' % HIGH_FANOUT)
     for view in views:
         v = data['views'][view]['main']
         w('### `%s`\n' % view)
@@ -646,15 +704,16 @@ def main():
         if not groups:
             w('No failing setup group at this view.\n')
         else:
-            w('| group | endpoints | worst slack (ns) | startpoint -> endpoint | clk l/c (skew) | arr | cell | maxfan | hf | wire | report |')
-            w('|---|---:|---:|---|---|---:|---:|---:|---:|---:|---|')
+            w('| group | endpoints | worst slack (ns) | startpoint -> endpoint | clk l/c (skew) | data delay (ns) | stages | max fanout | high-fanout driver delay (ns) | wire effect (ns) | cell-only slack (ns) | report |')
+            w('|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---|')
             for gname, g in groups:
                 b = g.get('breakdown', {})
-                w('| `%s` | %d | %s | `%s` -> `%s` | %s / %s (%s) | %s | %s | %s | %s | %s | %s |' % (
+                w('| `%s` | %d | %s | `%s` -> `%s` | %s / %s (%s) | %s | %s | %s | %s | %s | %s | %s |' % (
                     gname, g['endpoints'], f(g['worst_slack_ns']), g['worst']['startpoint'], g['worst']['endpoint'],
                     f(b.get('launch_clk_delay_ns')), f(b.get('capture_clk_delay_ns')), f(b.get('clock_skew_ns')),
-                    f(b.get('data_arrival_ns')), b.get('cell_stages'), b.get('max_fanout'),
-                    f(b.get('high_fanout_delay_sum_ns')), f(g.get('wire_delay_ns')), g.get('report_file', 'n/a')))
+                    f(b.get('data_path_ns')), b.get('cell_stages'), b.get('max_fanout'),
+                    f(b.get('high_fanout_delay_sum_ns')), f(g.get('wire_delay_ns')), f(g.get('cellonly_slack_ns')),
+                    g.get('report_file', 'n/a')))
         hg = sorted(v['hold']['groups'].items(), key=lambda kv: kv[1]['worst_slack_ns'])
         if hg:
             w('\nHold:\n')
@@ -668,31 +727,37 @@ def main():
         w('')
 
     w('## The three groups with the largest recovery: delay and fanout breakdown\n')
-    w('Rows are the four largest-delay nets of the binding view\'s worst path (wire-aware), then')
-    w('every net on it with fanout >= %d. `wire share` is the cell-only comparison.\n' % HIGH_FANOUT)
+    w('The tables list the four largest wire-aware driver arcs and each driver with '
+      'fanout ≥ %d in the binding view. Net names are in the linked full reports.\n' % HIGH_FANOUT)
     for n, (gname, r) in enumerate(ordered[:3], 1):
         view = r['worst_view']
         g = data['views'][view]['main']['setup']['groups'][gname]
         b = g.get('breakdown', {})
         w('### %d. `%s` at `%s`: %s ns, `%s` -> `%s`\n' % (
             n, gname, view, f(g['worst_slack_ns']), g['worst']['startpoint'], g['worst']['endpoint']))
-        w('Arrival %s ns (cell-only %s: wire %s ns, share %s); clock network launch %s / capture %s ns; %d cell stages;\n' % (
-            f(b.get('data_arrival_ns')), f(g.get('cellonly_data_arrival_ns')), f(g.get('wire_delay_ns')),
-            ('%.1f%%' % (100 * g['wire_fraction'])) if g.get('wire_fraction') is not None else 'n/a',
-            f(b.get('launch_clk_delay_ns')), f(b.get('capture_clk_delay_ns')), b.get('cell_stages', 0)))
-        w('sum of cell-plus-wire delays %s ns, of which high-fanout nets %s ns.\n' % (
-            f(b.get('sum_cell_delay_ns')), f(b.get('high_fanout_delay_sum_ns'))))
-        w('| pin | cell | fanout | cap (pF) | slew (ns) | delay (ns) |')
-        w('|---|---|---:|---:|---:|---:|')
+        fraction = g.get('wire_fraction')
+        w('Data delay %s ns, matched cell-only data delay %s ns, cell-only slack %s ns. '
+          'Wire effect %s ns (%s of data delay). Launch/capture insertion %s/%s ns. '
+          '%d driver stages and %s ns of high-fanout driver-arc delay.\n' % (
+              f(b['data_path_ns']), f(g.get('cellonly_data_path_ns')), f(g.get('cellonly_slack_ns')),
+              f(g.get('wire_delay_ns')), f(100 * fraction, 1) + '%' if fraction is not None else 'n/a',
+              f(b['launch_clk_delay_ns']), f(b['capture_clk_delay_ns']), b['cell_stages'],
+              f(b['high_fanout_delay_sum_ns'])))
+        w('| driver pin | net | cell | fanout | cap (pF) | slew (ns) | driver delay (ns) |')
+        w('|---|---|---|---:|---:|---:|---:|')
         for row in b.get('largest_delay_rows', []):
-            w('| `%s` | `%s` | %s | %s | %s | %s |' % (row['pin'], row['cell'], row['fanout'], f(row['cap_pf']), f(row['slew_ns']), f(row['delay_ns'])))
+            w('| `%s` | `%s` | `%s` | %s | %s | %s | %s |' % (
+                    row['pin'], row['net'] or 'n/a', row['cell'], row['fanout'],
+                    f(row['cap_pf']), f(row['slew_ns']), f(row['delay_ns'])))
         w('')
         w('Nets with fanout >= %d on this path:\n' % HIGH_FANOUT)
         if b.get('high_fanout_nets'):
-            w('| pin | cell | fanout | cap (pF) | slew (ns) | delay (ns) |')
-            w('|---|---|---:|---:|---:|---:|')
+            w('| driver pin | net | cell | fanout | cap (pF) | slew (ns) | driver delay (ns) |')
+            w('|---|---|---|---:|---:|---:|---:|')
             for row in b['high_fanout_nets']:
-                w('| `%s` | `%s` | %s | %s | %s | %s |' % (row['pin'], row['cell'], row['fanout'], f(row['cap_pf']), f(row['slew_ns']), f(row['delay_ns'])))
+                w('| `%s` | `%s` | `%s` | %s | %s | %s | %s |' % (
+                    row['pin'], row['net'] or 'n/a', row['cell'], row['fanout'],
+                    f(row['cap_pf']), f(row['slew_ns']), f(row['delay_ns'])))
         else:
             w('None.')
         w('')
@@ -702,7 +767,9 @@ def main():
     w('`tt_025C_3v30` row is the only one with the prescribed pairing; the route-stage STA')
     w('(`jpeg_codec_top_route_metrics.json`, same session as the route, `set_wire_rc` absent) is')
     w('the second nominal baseline. Deltas are replay minus saved, in ns; the other views are')
-    w('shown for scale only, since their saved rows used the nominal SRAM view.\n')
+    w('shown for scale only, since their saved rows used the nominal SRAM view. The nominal '
+      'comparison changes both the guides and the OpenROAD build, so their contributions '
+      'to the replay delta are unresolved.\n')
     w('| view | SRAM Liberty | replay setup WS | saved sweep setup WS | delta | replay hold WS | saved sweep hold WS | delta | replay setup TNS | saved setup TNS |')
     w('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|')
     for view in views:
@@ -724,7 +791,9 @@ def main():
 
     w('## `cellonly` and `io` sessions\n')
     w('`cellonly` sets every layer\'s RC to 0 before the estimate (pin capacitance only); `io`')
-    w('is the main session plus 2 ns input and output delays on the non-clock ports.\n')
+    w('is the main session plus 2 ns input and output delays on the non-clock ports. '
+      'The summary requires the logged delay port lists to match the ports missing delay '
+      'in the main session, and the I/O session to report zero ports missing delay.\n')
     w('| view | session | setup WS (ns) | setup TNS (ns) | setup endpoints | hold WS (ns) | hold TNS (ns) | hold endpoints |')
     w('|---|---|---:|---:|---:|---:|---:|---:|')
     for view in views:
@@ -736,6 +805,8 @@ def main():
     w('')
     for view in views:
         v = data['views'][view]['io']
+        w('`%s` applied delays to %d inputs and %d outputs.\n' %
+          (view, len(v['log']['io_inputs']), len(v['log']['io_outputs'])))
         if v['hold']['groups'] or v['setup']['groups']:
             w('`io` session at `%s`, failing groups (setup, then hold):\n' % view)
             for kind in ('setup', 'hold'):
@@ -753,7 +824,33 @@ def main():
                 seen.append((key, line))
         w('- `%s`: %s' % (view, '; '.join('`%s`' % s[1] for s in seen) or 'none'))
 
-    sys.stdout.write('\n'.join(out) + '\n')
+    return '\n'.join(out) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    queries = commands.add_parser('cell-queries')
+    queries.add_argument('base', type=Path)
+    summary = commands.add_parser('summarize')
+    summary.add_argument('--archive', required=True, type=Path)
+    summary.add_argument('--check', action='store_true', help='validate without writing')
+    summary.add_argument('record', type=Path)
+    summary.add_argument('views', nargs='+', choices=SRAM_PAIR)
+    args = parser.parse_args()
+    try:
+        if args.command == 'cell-queries':
+            cell_queries(args.base)
+            return
+        require(len(set(args.views)) == len(args.views), 'duplicate views')
+        data = {'archive': str(args.archive), 'baselines': archived_baselines(args.archive),
+                'views': {view: analyse_view(args.record, view) for view in args.views}}
+        if not args.check:
+            require(not any((args.record / name).exists() for name in ('summary.json', 'summary.md')),
+                    f'{args.record}: a summary already exists')
+            write_evidence(args.record, data, render_summary(data, args.views, args.archive))
+    except (OSError, ValueError, KeyError) as error:
+        sys.exit(f'STA evidence error: {error}')
 
 
 if __name__ == '__main__':
