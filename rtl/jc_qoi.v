@@ -73,11 +73,15 @@ module jc_qoi (
   reg [7:0]  ar, ag, ab;
   reg [1:0]  acnt;
   reg        px_last;       // the pixel being coded is the frame's last
+  reg [15:0] col, row;
+  wire       col_end = (col == cfg_width - 16'd1);
+  wire       last_new = col_end & (row == cfg_height - 16'd1);
   wire       have = (acnt == 2'd3);
   wire       take = (state == S_TAKE) & have;
 
+  // A take can overlap the next pixel's R byte only within the same frame.
   assign in_ready = (state != S_IDLE) & (state != S_DONE) & ~px_last &
-                    (~have | take);
+                    (~have | (take & ~last_new));
   wire in_fire = in_valid & in_ready;
 
   always @(posedge clk) begin
@@ -101,14 +105,11 @@ module jc_qoi (
   reg [23:0] pprev;         // the pixel before cur
   reg [5:0]  run;           // pending run length, 1..62 when non-zero
   reg [5:0]  idx;           // clear counter, then index hash of cur
-  reg [15:0] col, row;
 
   wire [23:0] apix = {ar, ag, ab};
   wire        eq   = (apix == cur);
   // QOI_COLOR_HASH(r, g, b, 255) mod 64; 255 * 11 mod 64 = 53
   wire [5:0]  hsh  = 6'd3 * ar[5:0] + 6'd5 * ag[5:0] + 6'd7 * ab[5:0] + 6'd53;
-  wire        col_end = (col == cfg_width - 16'd1);
-  wire        last_new = col_end & (row == cfg_height - 16'd1);
 
   // ---- chunk selection (valid in S_DEC) -----------------------------------
   wire [7:0] vr  = cur[23:16] - pprev[23:16];

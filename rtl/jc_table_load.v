@@ -19,7 +19,7 @@
 //          not run 0..15 x size 1..10, 0x00 or 0xF0; a code that does not
 //          fit its length (Kraft overflow, i.e. a code length above 16); an
 //          AC table with no 0x00 (EOB) among its BITS-counted symbols
-//          (decision record 0016: without it a frame cannot terminate).
+//          (decision record 0016: it can corrupt the scan or stall a frame).
 //          Duplicate symbols are not checked (spec section 6 lists no rule).
 // A failed table stays invalid and its raw bytes and lookups are left as the
 // failed attempt wrote them (record 0005 Consequences: no restore).
