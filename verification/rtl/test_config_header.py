@@ -469,9 +469,9 @@ def bad_tables():
         ("ac size 0 run 1", "ac1", bytes([0, 0, 0, 0, 0, 0, 0, 3] + [0] * 8)
          + bytes([0x00, 0x10, 0x01])),
         ("ac 0xFF", "ac0", bytes([0, 0, 0, 0, 0, 0, 0, 3] + [0] * 8)
-         + bytes([0xFF, 0x01, 0x02])),
+         + bytes([0xFF, 0x01, 0x00])),
         ("ac 0xE0", "ac1", bytes([0, 0, 0, 0, 0, 0, 0, 3] + [0] * 8)
-         + bytes([0x01, 0xE0, 0x02])),
+         + bytes([0x00, 0xE0, 0x02])),
         ("ac size 11 last", "ac0", bytes([0, 0, 0, 0, 0, 0, 0, 3] + [0] * 8)
          + bytes(ac_ok[:2] + [0xFB])),
         ("ac 163 symbols", "ac0", bytes([0] * 15 + [163]) + b""),
@@ -498,6 +498,10 @@ async def test_bad_huffman_rejected(dut):
     await reset(dut)
     before = await snapshot(dut)
     for label, name, payload in bad_tables():
+        # AC cases for other rules must count an EOB, or the missing-EOB rule
+        # would reject them on its own and hide a hole in the rule under test
+        if name.startswith("ac") and len(payload) > 16 and "EOB" not in label:
+            assert 0x00 in payload[16:16 + sum(payload[:16])], label
         await write_table(dut, name, payload)
         await commit(dut)
         assert cause(dut) == E_BAD_HUFF, f"{label}: cause {cause(dut)}"
