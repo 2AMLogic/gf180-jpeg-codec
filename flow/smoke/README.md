@@ -14,14 +14,26 @@ Do not install tools host-wide; use throwaway environments.
 # 1. PDK at the pin (once; installs under ~/.ciel)
 uvx --from ciel==2.6.1 ciel enable --pdk-family gf180mcu f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
 
-# 2. Check the pin, then run every stage with a pinned klt
+# 2. Run with the klt and KLayout versions from the clean record
 . flow/pdk.env
-KLT="uvx --from klayout-tools==X.Y.Z klt" flow/smoke/run.sh   # X.Y.Z: the klt in records/*/versions.txt
+uv run --no-project --with 'klayout==0.30.12' \
+  --with 'git+https://github.com/2AMLogic/klayout-tools@2c76207293cbe69d2dc4c2cded75d711de04d65e' \
+  flow/smoke/run.sh
 ```
 
-`run.sh` needs `yosys`, `openroad` and `klayout` on `PATH` and writes one JSON
-report per stage plus `versions.txt` to `records/<timestamp>-<sha>/`. A failing
-stage is recorded as it ran. Records are append-only.
+`run.sh` needs `yosys`, `openroad` and `klayout` on `PATH`. The Yosys and
+OpenROAD builds used for the clean run are in
+[`versions.txt`](records/20261018T034016Z-c7560c9/versions.txt).
+Each invocation writes one JSON report per stage plus `versions.txt` to
+`records/<timestamp>-<sha>/`. The wrapper records failures and attempts all
+six stages. Records are append-only. Runs that start in the same second get
+a suffix if needed.
+
+Each record has a matching work directory at `flow/smoke/.klt/<record-name>/`.
+It holds the counter source and four requests for that run. Synthesis writes
+the netlist directly to `.klt/synthesize/` inside the work directory. The
+routed files are under `.klt/place-and-route/` there, and extract writes
+`smoke_counter.gate.spice` beside the requests.
 
 ## Stage requests
 
