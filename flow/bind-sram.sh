@@ -14,7 +14,7 @@
 # name): the script refuses unless exactly one such line exists.
 #
 #   flow/bind-sram.sh           write netlist-pnr/jpeg_codec_top_pnr.v
-#   flow/bind-sram.sh --check   exit 0 iff the committed derived netlist equals
+#   flow/bind-sram.sh --check   exit 0 iff the generated netlist equals
 #                               a fresh derivation of netlist/jpeg_codec_top_synth.v
 set -euo pipefail
 cd "$(dirname "$0")"
