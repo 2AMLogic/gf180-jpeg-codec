@@ -19,7 +19,6 @@ set -uo pipefail
 request=flow/place-and-route.json
 work=flow/.klt/place-and-route
 out=build/pnr
-pdk=gf180mcuD
 copy_interval=${ROUTE_COPY_INTERVAL_S:-120}
 
 mkdir -p "$out/klt" || exit 1
@@ -79,10 +78,10 @@ record_timeline() {
   echo "open_pdks pin=$OPEN_PDKS_REV"
   echo "vcpus=$(nproc)"
   free -g | head -n 2
-  echo "== klt pdk find --pdk $pdk"
-  klt pdk find --pdk "$pdk" 2>&1
+  echo "== klt pdk find --pdk $PDK"
+  klt pdk find --pdk "$PDK" 2>&1
   echo "== SOURCES"
-  cat "$PDK_ROOT/$pdk/SOURCES" 2>&1
+  cat "$PDK_ROOT/$PDK/SOURCES" 2>&1
   echo "== /etc/eda-batch-image.json"
   cat /etc/eda-batch-image.json 2>&1
   echo "== request sha256"
@@ -106,9 +105,9 @@ coproc SYNC {
 syncer=$SYNC_PID
 sync_fd=${SYNC[1]}
 
-log "start: klt place-and-route $request --pdk $pdk --backend local (request threads per $request)"
+log "start: klt place-and-route $request --pdk $PDK --backend local (request threads per $request)"
 start=$(date +%s)
-klt place-and-route "$request" --pdk "$pdk" --backend local --format json \
+klt place-and-route "$request" --pdk "$PDK" --backend local --format json \
   > "$out/place-and-route.json" 2> "$out/place-and-route.stderr"
 rc=$?
 elapsed=$(( $(date +%s) - start ))

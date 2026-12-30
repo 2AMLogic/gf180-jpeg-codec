@@ -225,7 +225,8 @@ the path 2am#6548 documents for `klt place-and-route`.
 The submitter archives one committed revision, extracts that archive for
 validation, and sends the same archive after preflight passes. It reads the
 klt pin (`0.10.13`) from the packaged `flow/route-klt.version` and uses the
-packaged `flow/pdk.env` with the local PDK. `flow/preflight-route.py` runs the
+packaged `flow/pdk.env` with the local PDK; the variant it exports goes to
+preflight and to the fleet's `--needs pdk:<variant>`. `flow/preflight-route.py` runs the
 pin's local place-and-route entry point up to the first OpenROAD invocation.
 The worker expects one route using the default `.klt/place-and-route` output
 directory. The first pinned job

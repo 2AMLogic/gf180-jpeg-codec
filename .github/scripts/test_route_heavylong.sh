@@ -14,6 +14,7 @@ cat > "$scratch/bin/klt" <<'EOF'
 #!/usr/bin/env bash
 set -eu
 touch klt-invoked
+printf '%s\n' "$*" >> klt-args
 case "$1" in
   --version) echo "klt ${VERSION:-0.10.13}" ;;
   pdk) exit 0 ;;
@@ -144,6 +145,9 @@ run_worker() {
   mkdir -p "$scratch/$name/flow"
   cd "$scratch/$name"
   cp "$root/flow/"{pdk.env,read-route-klt.sh,route-job.sh} flow/
+  if [[ -n ${STAGED_PDK-} ]]; then
+    sed -i "s/^export PDK=.*/export PDK=$STAGED_PDK/" flow/pdk.env
+  fi
   if [[ ${PIN-} != absent ]]; then
     printf '%s\n' "${PIN-$(cat "$root/flow/route-klt.version")}" > flow/route-klt.version
   fi
@@ -170,6 +174,16 @@ PIN=0.99.0 run_worker moved-pin 0 VERSION=0.99.0
 PIN=0.99.0 run_worker moved-pin-stale 2
 grep -qF 'expected klt 0.99.0 with SRAM Liberty support, got: klt 0.10.13' build/pnr/job.log
 [[ ! -e invoked ]]
+# The worker takes the variant from the staged pin, not from a literal or the
+# caller's PDK.
+mkdir "$PDK_ROOT/gf180mcuC"
+{ cat "$PDK_ROOT/gf180mcuD/SOURCES"; echo 'fixture_variant gf180mcuC'; } \
+  > "$PDK_ROOT/gf180mcuC/SOURCES"
+STAGED_PDK=gf180mcuC run_worker staged-pdk 0 PDK=gf180mcuA
+grep -qxF 'pdk find --pdk gf180mcuC' klt-args
+grep -qxF 'place-and-route flow/place-and-route.json --pdk gf180mcuC --backend local --format json' klt-args
+grep -qxF 'fixture_variant gf180mcuC' build/pnr/environment.txt
+grep -qF -- '--pdk gf180mcuC --backend local' build/pnr/job.log
 run_worker good 0
 [[ -s build/pnr/klt/jpeg_codec_top_route.sdf && ! -e build/pnr/klt/route.odb ]]
 # The timeline names each copied file once, with its mtime; no copy interval
@@ -373,12 +387,27 @@ submit_dry
 [[ $(cat "$scratch/uv-args") == "run --quiet --no-project --with klayout-tools==0.10.13 python3 $submit_repo/flow/preflight-route.py flow/place-and-route.json gf180mcuD" ]]
 grep -qF -- "--commit $commit " "$REPO_SCRIPT_OUT/submitted-args"
 grep -qF -- "--pip klayout-tools==0.10.13 " "$REPO_SCRIPT_OUT/submitted-args"
+grep -qF -- "--needs pdk:gf180mcuD " "$REPO_SCRIPT_OUT/submitted-args"
 [[ $(cat "$REPO_SCRIPT_OUT/submitted-version") == 0.10.13 ]]
 expected_sha=$(sha256sum "$committed_request" | cut -d' ' -f1)
 [[ $(cat "$scratch/uv-args.request.sha") == "$expected_sha" ]]
 [[ $(cat "$REPO_SCRIPT_OUT/submitted-request.sha") == "$expected_sha" ]]
 archive_sha=$(cat "$REPO_SCRIPT_OUT/submitted-archive.sha")
 grep -qF "source.tar.gz sha256 $archive_sha " "$scratch/submit.err"
+
+# Preflight and --needs take the variant from the committed pin, even when the
+# checkout's pin and the caller's PDK differ and PDK_ROOT is relative.
+commit_pin() {
+  git -C "$submit_repo" -c user.name=Fixture -c user.email=fixture@example.invalid \
+    -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "$1" -- flow/pdk.env
+}
+sed -i 's/^export PDK=.*/export PDK=gf180mcuC/' "$flow/pdk.env"
+commit_pin "Staged PDK variant"
+cp "$root/flow/pdk.env" "$flow/pdk.env"
+submit_dry PDK=gf180mcuA PDK_ROOT=../pdk
+[[ $(cat "$scratch/uv-args") == *" flow/place-and-route.json gf180mcuC" ]]
+grep -qF -- "--needs pdk:gf180mcuC " "$REPO_SCRIPT_OUT/submitted-args"
+commit_pin "Restore PDK variant"
 
 # A refused preflight, an off-pin PDK, or an unpackaged input never submits.
 rm "$REPO_SCRIPT_OUT/"submitted-{args,request.sha,archive.sha,bound.sha}
