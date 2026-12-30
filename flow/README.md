@@ -142,8 +142,12 @@ compatibility check enabled. It compares major and minor versions, so it
 permits this patch version difference.
 [Route tool pin](../spec/decision-records/0015-route-tool-pin.md)
 
-```sh
-set -e
+For a local run, generate and verify the request's netlist before invoking
+`klt place-and-route`.
+
+```bash
+set -eo pipefail
+flow/bind-sram.sh
 flow/bind-sram.sh --check
 request=flow/place-and-route.json
 ```
@@ -152,14 +156,18 @@ The `heavy` job requests sixteen OpenROAD threads and 7,200 seconds (the
 profile's own ceiling; a larger `job_timeout_s` does not lift it). The
 600-second wait covers launch capacity. The bound netlist and vendored macro
 views resolve inside the request directory, which klt uploads as a tree.
-`flow/` in a checkout is over 1 GB, so export the committed inputs and set
-`request` to the copy before submitting. The archive includes the locked
-SRAM views under `macros/`, which the copied request uses for all three
-instances.
+`flow/` in a checkout is over 1 GB. From the revision to submit, export the
+request and the locked SRAM views to a fresh directory. Generate its netlist
+with the binder and synthesized source from that same commit. Only these
+inputs sit under the request directory that klt uploads.
 
-```sh
+```bash
+set -eo pipefail
+revision=$(git rev-parse HEAD)
 bundle=$(mktemp -d)
-git archive HEAD:flow place-and-route.json netlist-pnr macros | tar -x -C "$bundle"
+git archive "$revision:flow" place-and-route.json macros | tar -x -C "$bundle"
+mkdir "$bundle/netlist-pnr"
+flow/export-bound-netlist.sh "$revision" > "$bundle/netlist-pnr/jpeg_codec_top_pnr.v"
 request="$bundle/place-and-route.json"
 ```
 
@@ -171,9 +179,9 @@ flow/route-batch.sh "$request" --job-status "$job_id" --format json
 flow/route-batch.sh "$request" --attach "$manifest" --format json > route-response.json
 ```
 
-Keep the submission manifest and the request tree for collection. To attach
-from a later session, set `request` to the same request and `manifest` to
-the saved manifest before running the attach command.
+Keep the commit SHA, submission manifest and request tree for collection.
+To attach from a later session, set `request` to the same request and
+`manifest` to the saved manifest before running the attach command.
 
 On success, preserve the response and the routed GDS, DEF, Verilog, SPEF
 and SDF from the request's `.klt/place-and-route/` directory under
@@ -247,12 +255,13 @@ flow/route-heavylong.sh --submit             # upload, launch, print the group i
 flow/route-heavylong.sh --collect <group>    # wait for the shard and print the fresh download directory
 ```
 
-The tarball is `git archive HEAD` of `flow/place-and-route.json`,
-`flow/netlist-pnr/`, `flow/macros/`, `flow/pdk.env`, `flow/route-job.sh`,
-`flow/route-klt.version` and `flow/read-route-klt.sh`. Commit before submitting
-so the group id ends in the commit's short SHA and `job.json` records
-`source_sha256`. Collection requires fleet access and the submitter. Each
-attempt, including a retry, creates a fresh directory under
+The submitter takes the request, SRAM views, PDK and klt pins, pin reader and
+worker script from one commit. It binds that commit's synthesized netlist in
+a temporary directory and adds the result to the tarball at
+`flow/netlist-pnr/jpeg_codec_top_pnr.v`. Preflight runs on an extraction of
+the finished tarball. Commit before submitting so the group id ends in the
+commit's short SHA and `job.json` records `source_sha256`. Collection requires
+fleet access and the submitter. Each attempt creates a fresh directory under
 `flow/.klt/route-heavylong/<group>/` (or `$REPO_SCRIPT_OUT/<group>/`).
 Use the printed directory for that attempt's `group.json` and `s00/`.
 The collected `s00/files/build/pnr/`
@@ -277,11 +286,13 @@ SRAM Liberty the request declares for its corner first; the SDF is a
 complete `DELAYFILE` and carries a `CLK`-to-`Q` `IOPATH` on each of the
 three SRAM instances (`u_m0.u_macro` in the SDF's `.`-divided
 hierarchy); the response and worker klt versions are the pin; and the
-request, bound netlist and SRAM views the worker hashed are the
-committed ones. Its JSON summary carries the artifact SHA-256s and the
-response's route facts to quote in the record. Lint runs it on the stub
-worker's output (`.github/scripts/test_route_heavylong.sh`), so the
-checks are exercised without a PDK. A check whose input is absent
+worker hashes match the expected inputs. Run the checker from the revision
+that produced the job. It compares the request and SRAM views in that checkout
+and derives the netlist hash from `HEAD` for both the response and the worker
+log. The checkout's generated netlist can be absent or stale. The JSON summary
+carries the artifact SHA-256s and the response's route facts to quote in the
+record. Lint exercises these checks on the stub worker's output in
+`.github/scripts/test_route_heavylong.sh`. A check whose input is absent
 (`worker_inputs` without `environment.txt`, `sdf_sram_arcs` without the
 SDF) is listed with status `skip` and does not by itself fail the run;
 quote it with the result.
@@ -455,12 +466,12 @@ stderr only, as before; the record's `README.md` lists the files).
 `netlist/jpeg_codec_top_synth.v`: one `sed` substitution renames the single
 `gf180_sram_256x32` instantiation (inside `jc_sram_wrap`, instantiated three
 times) to `sram_256x32`, and the script refuses unless exactly one such line
-exists. `flow/bind-sram.sh --check` exits 0 iff the committed derived netlist
-equals a fresh derivation; lint step 11 (`.github/scripts/lint.sh`) runs
-that check, so CI fails if the synthesized netlist changes without
-re-deriving. `place-and-route.json` now reads the derived
-netlist. The name binding itself requires no re-synthesis or attestation
-refresh.
+exists. Git ignores the generated `netlist-pnr/` directory.
+`flow/bind-sram.sh --check` compares the local output with a fresh derivation
+and exits 1 if the output is missing or stale. Lint step 11 generates the
+netlist, checks it and exercises the route and SRAM timing inputs.
+`place-and-route.json` reads the generated file. The name binding itself
+requires no re-synthesis or attestation refresh.
 The decision was auto-selected under `--yolo`, not a human ruling.
 
 Not done here: the full route (multi-hour), the item 2 envelope and the

@@ -25,9 +25,9 @@
 #   instance (klt writes `-divider .`, so `u_m0/u_macro` is `u_m0.u_macro`);
 # - the response's `klt_version`, and the worker's banner in `environment.txt`
 #   when present, are the pin `route-heavylong.sh` installs;
-# - the response's `provenance.input` is the committed bound netlist and,
-#   with `environment.txt`, the request, netlist and SRAM views the worker
-#   hashed are the committed ones.
+# - the response's `provenance.input` matches a fresh bind of HEAD and,
+#   with `environment.txt`, the worker hashes match that bind and the request
+#   and SRAM views in this checkout.
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 dir="${1:-}"
@@ -39,10 +39,14 @@ if ! pin=$(bash "$here/read-route-klt.sh" "$here/route-klt.version"); then
   echo "check-route.sh: missing or invalid klt pin in $here/route-klt.version" >&2
   exit 2
 fi
-python3 - "$dir" "$here" "$pin" <<'PY'
+if ! netlist_hash=$(bash "$here/export-bound-netlist.sh" HEAD | sha256sum | cut -d' ' -f1); then
+  echo "check-route.sh: could not derive the P&R netlist from HEAD" >&2
+  exit 2
+fi
+python3 - "$dir" "$here" "$pin" "$netlist_hash" <<'PY'
 import hashlib, json, os, re, sys
 
-out, flow, pin = sys.argv[1:4]
+out, flow, pin, netlist_hash = sys.argv[1:]
 request = json.load(open(os.path.join(flow, "place-and-route.json")))
 top = request["hdl_toplevel"]
 corner = request["pdk"]["corner"]
@@ -228,14 +232,13 @@ facts["klt_worker"] = banner[1] if banner else None
 check("klt_pin", bool(pin) and facts["klt"] == pin and facts["klt_worker"] in (None, pin),
       expected=pin or None, response=facts["klt"], worker=facts["klt_worker"])
 
-netlist_hash = sha256(os.path.join(flow, "netlist-pnr", f"{top}_pnr.v"))
 check("netlist_is_committed",
       (provenance.get("input") or {}).get("content_hash") == f"sha256:{netlist_hash}",
       netlist_sha256=netlist_hash)
 
 if env:
-    committed = {}
-    for rel in ["place-and-route.json", "netlist-pnr/jpeg_codec_top_pnr.v"] + sorted(
+    committed = {request["netlist"]: netlist_hash}
+    for rel in ["place-and-route.json"] + sorted(
             f"macros/gf180-sram/{n}" for n in os.listdir(os.path.join(flow, "macros", "gf180-sram"))):
         committed[rel] = sha256(os.path.join(flow, rel))
     recorded = {(path[5:] if path.startswith("flow/") else path): digest

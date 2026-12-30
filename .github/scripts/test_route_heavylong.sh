@@ -91,6 +91,53 @@ exec /bin/ps "$@"
 EOF
 chmod +x "$scratch/bin/"*
 
+# Use a checkout with the production inputs and no tracked P&R netlist.
+submit_repo="$scratch/submit-repo"
+flow="$submit_repo/flow"
+mkdir -p "$flow/netlist"
+cp "$root/.gitignore" "$submit_repo/"
+cp "$root/flow/"{bind-sram.sh,export-bound-netlist.sh,check-route.sh,route-heavylong.sh,preflight-route.py} \
+   "$root/flow/"{route-job.sh,read-route-klt.sh,route-klt.version,pdk.env,place-and-route.json} "$flow/"
+cp -R "$root/flow/macros" "$flow/"
+src="$flow/netlist/jpeg_codec_top_synth.v"
+cp "$root/flow/netlist/jpeg_codec_top_synth.v" "$src"
+git -C "$submit_repo" init -q
+commit_fixture() {
+  git -C "$submit_repo" add .gitignore flow
+  git -C "$submit_repo" -c user.name=Fixture -c user.email=fixture@example.invalid \
+    -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "$1"
+}
+commit_fixture "Packaged request"
+committed_request="$scratch/request.json"
+cp "$submit_repo/flow/place-and-route.json" "$committed_request"
+commit=$(git -C "$submit_repo" rev-parse --short=7 HEAD)
+
+bound_rel=$(jq -er .netlist "$committed_request")
+bound="$flow/$bound_rel"
+rc=0
+bash "$flow/bind-sram.sh" --check || rc=$?
+[[ $rc == 1 && ! -e $bound ]]
+mkdir -p "$(dirname "$bound")"
+echo stale > "$bound"
+rc=0
+bash "$flow/bind-sram.sh" --check || rc=$?
+[[ $rc == 1 && $(cat "$bound") == stale ]]
+bash "$flow/bind-sram.sh"
+bash "$flow/bind-sram.sh" --check
+expected_bound_sha=$(sha256sum "$bound" | cut -d' ' -f1)
+[[ -z $(git -C "$submit_repo" status --porcelain) ]]
+mv "$flow/netlist-pnr" "$scratch/worker-netlist"
+for count in 0 2; do
+  : > "$src"
+  for ((i=0; i<count; i++)); do
+    echo "  gf180_sram_256x32 u_macro$i (" >> "$src"
+  done
+  rc=0
+  bash "$flow/bind-sram.sh" || rc=$?
+  [[ $rc == 2 && ! -e $bound ]]
+done
+git -C "$submit_repo" restore flow/netlist/jpeg_codec_top_synth.v
+
 run_worker() {
   local name=$1 expected=$2 rc=0
   shift 2
@@ -100,7 +147,8 @@ run_worker() {
   if [[ ${PIN-} != absent ]]; then
     printf '%s\n' "${PIN-$(cat "$root/flow/route-klt.version")}" > flow/route-klt.version
   fi
-  ln -s "$root/flow/"{place-and-route.json,netlist-pnr,macros} flow/
+  ln -s "$flow/"{place-and-route.json,macros} flow/
+  ln -s "$scratch/worker-netlist" flow/netlist-pnr
   env "$@" bash flow/route-job.sh || rc=$?
   [[ $rc == "$expected" ]] || { echo "$name exited $rc, expected $expected" >&2; exit 1; }
 }
@@ -151,7 +199,7 @@ fi
 
 check_route() {  # $1 = worker name, $2 = comma-joined failing checks ("-" for none)
   local rc=0 failed
-  bash "$root/flow/check-route.sh" "$scratch/$1/build/pnr" > "$scratch/$1/check.json" || rc=$?
+  bash "$flow/check-route.sh" "$scratch/$1/build/pnr" > "$scratch/$1/check.json" || rc=$?
   [[ $rc == $([[ $2 == - ]] && echo 0 || echo 1) ]] || { echo "$1: check-route exited $rc" >&2; exit 1; }
   failed=$(jq -r '[.checks[] | select(.status == "fail") | .name] | sort | join(",")' "$scratch/$1/check.json")
   [[ $failed == $([[ $2 == - ]] && echo "" || echo "$2") ]] \
@@ -166,20 +214,37 @@ skipped() {  # $1 = worker name
 check_route good -
 [[ $(arc_counts good) == '{"u_m0.u_macro":32,"u_m1.u_macro":32,"u_m2.u_macro":32}' ]]
 [[ -z $(skipped good) ]]
-mkdir "$scratch/checker"
-cp "$root/flow/"{check-route.sh,read-route-klt.sh} "$scratch/checker/"
-mkdir "$scratch/checker/bin"
+[[ ! -e $bound && -z $(git -C "$submit_repo" status --porcelain) ]]
+mkdir -p "$(dirname "$bound")"
+echo stale > "$bound"
+echo '// uncommitted synthesis' >> "$src"
+check_route good -
+[[ $(cat "$bound") == stale ]]
+
+# Reject each independent claim about the bound bytes.
+good="$scratch/good/build/pnr"
+stale_sha=$(sha256sum "$bound" | cut -d' ' -f1)
+cp "$good/place-and-route.json" "$scratch/good-response.json"
+jq --arg hash "sha256:$stale_sha" '.provenance.input.content_hash = $hash' \
+  "$scratch/good-response.json" > "$good/place-and-route.json"
+check_route good netlist_is_committed
+mv "$scratch/good-response.json" "$good/place-and-route.json"
+cp "$good/environment.txt" "$scratch/good-environment.txt"
+sed -i "s/^$expected_bound_sha /$stale_sha /" "$good/environment.txt"
+check_route good worker_inputs
+mv "$scratch/good-environment.txt" "$good/environment.txt"
+mkdir -p "$scratch/checker/bin"
 cat > "$scratch/checker/bin/python3" <<'EOF'
 #!/usr/bin/env bash
 touch "${CHECKER_INVOKED:?}"
 EOF
 chmod +x "$scratch/checker/bin/python3"
 for pin in 'pin="0.10.13"' 0.10..13 absent; do
-  if [[ $pin == absent ]]; then rm "$scratch/checker/route-klt.version"
-  else printf '%s\n' "$pin" > "$scratch/checker/route-klt.version"; fi
+  if [[ $pin == absent ]]; then rm "$flow/route-klt.version"
+  else printf '%s\n' "$pin" > "$flow/route-klt.version"; fi
   rc=0
   PATH="$scratch/checker/bin:$PATH" CHECKER_INVOKED="$scratch/checker/invoked" \
-    bash "$scratch/checker/check-route.sh" "$scratch/good/build/pnr" \
+    bash "$flow/check-route.sh" "$scratch/good/build/pnr" \
     > "$scratch/checker/out" 2> "$scratch/checker/err" || rc=$?
   [[ $rc == 2 && ! -s "$scratch/checker/out" && ! -e "$scratch/checker/invoked" ]] \
     || { echo "checker reached Python or exited $rc for pin '$pin'" >&2; exit 1; }
@@ -187,14 +252,14 @@ for pin in 'pin="0.10.13"' 0.10..13 absent; do
   grep -qF '/route-klt.version' "$scratch/checker/err"
 done
 # The checker compares the response with its checkout's pin, not a literal.
-echo 0.99.0 > "$scratch/checker/route-klt.version"
-ln -s "$root/flow/"{place-and-route.json,netlist-pnr,macros} "$scratch/checker/"
+echo 0.99.0 > "$flow/route-klt.version"
 rc=0
-bash "$scratch/checker/check-route.sh" "$scratch/good/build/pnr" > "$scratch/checker/out" || rc=$?
+bash "$flow/check-route.sh" "$scratch/good/build/pnr" > "$scratch/checker/out" || rc=$?
 [[ $rc == 1 ]]
 jq -e '([.checks[] | select(.status == "fail") | .name] == ["klt_pin"])
   and ([.checks[] | select(.name == "klt_pin") | .expected] == ["0.99.0"])' \
   "$scratch/checker/out" > /dev/null
+git -C "$submit_repo" restore flow/route-klt.version
 run_worker no-cell 0 NOCELL=1
 check_route no-cell sdf_sram_arcs
 run_worker no-arcs 0 NOARCS=1
@@ -221,7 +286,7 @@ check_route cut-sdf sdf_sram_arcs
 for partial in '' '{"status":'; do
   printf '%s' "$partial" > "$scratch/cut-sdf/build/pnr/place-and-route.json"
   rc=0
-  bash "$root/flow/check-route.sh" "$scratch/cut-sdf/build/pnr" > "$scratch/cut-sdf/check.json" || rc=$?
+  bash "$flow/check-route.sh" "$scratch/cut-sdf/build/pnr" > "$scratch/cut-sdf/check.json" || rc=$?
   [[ $rc == 1 ]]
   jq -e '.checks[] | select(.name == "response") | .status == "fail" and has("error")' \
     "$scratch/cut-sdf/check.json" >/dev/null
@@ -254,8 +319,12 @@ if "--tarball" in sys.argv:
     with tarfile.open(source) as archive:
         request = archive.extractfile("flow/place-and-route.json").read()
         version = archive.extractfile("flow/route-klt.version").read()
+        bound = archive.extractfile("flow/netlist-pnr/jpeg_codec_top_pnr.v").read()
+        assert "flow/netlist/jpeg_codec_top_synth.v" not in archive.getnames()
+        assert "flow/bind-sram.sh" not in archive.getnames()
         assert archive.getmember("flow/read-route-klt.sh").isfile()
     (out / "submitted-request.sha").write_text(hashlib.sha256(request).hexdigest())
+    (out / "submitted-bound.sha").write_text(hashlib.sha256(bound).hexdigest())
     (out / "submitted-version").write_text(version.decode())
     (out / "submitted-archive.sha").write_text(hashlib.sha256(source.read_bytes()).hexdigest())
     print("rs-stub-0000000-abcdef0")
@@ -272,22 +341,6 @@ if group == "rs-B" or (out.parent / "first").exists():
 (out.parent / "first").touch()
 (files / "jpeg_codec_top.gds").write_text("fixture")
 EOF
-submit_repo="$scratch/submit-repo"
-mkdir -p "$submit_repo/flow/"{macros,netlist-pnr}
-cp "$root/flow/"{route-heavylong.sh,preflight-route.py,route-job.sh,read-route-klt.sh,route-klt.version,pdk.env,place-and-route.json} "$submit_repo/flow/"
-printf 'module jpeg_codec_top; endmodule\n' > "$submit_repo/flow/netlist-pnr/jpeg_codec_top_pnr.v"
-echo fixture > "$submit_repo/flow/macros/sram.lib"
-git -C "$submit_repo" init -q
-commit_fixture() {
-  git -C "$submit_repo" add flow
-  git -C "$submit_repo" -c user.name=Fixture -c user.email=fixture@example.invalid \
-    -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "$1"
-}
-commit_fixture "Packaged request"
-committed_request="$scratch/request.json"
-cp "$submit_repo/flow/place-and-route.json" "$committed_request"
-commit=$(git -C "$submit_repo" rev-parse --short=7 HEAD)
-
 cat > "$scratch/bin/uv" <<'EOF'
 #!/usr/bin/env bash
 set -eu
@@ -301,6 +354,7 @@ if [[ ! -f $(dirname "$request")/$netlist ]]; then
   echo "missing netlist in payload: $netlist" >&2
   exit 1
 fi
+sha256sum "$(dirname "$request")/$netlist" | cut -d' ' -f1 > "$UV_ARGS.bound.sha"
 EOF
 chmod +x "$scratch/bin/uv"
 submit_dry() {
@@ -308,11 +362,14 @@ submit_dry() {
      "$@" bash flow/route-heavylong.sh --submit --dry-run \
      > "$scratch/submit.out" 2> "$scratch/submit.err")
 }
-# Validate and upload the committed request and pin even when the checkout is dirty.
+# The request, pin, synthesized source and ignored bound output in the checkout are all dirty.
 request="$submit_repo/flow/place-and-route.json"
 jq '.netlist = "uncommitted.v"' "$committed_request" > "$request"
 echo 0.99.0 > "$submit_repo/flow/route-klt.version"
+git -C "$submit_repo" check-ignore -q "flow/$bound_rel"
 submit_dry
+[[ $(cat "$scratch/uv-args.bound.sha") == "$expected_bound_sha" ]]
+[[ $(cat "$REPO_SCRIPT_OUT/submitted-bound.sha") == "$expected_bound_sha" ]]
 [[ $(cat "$scratch/uv-args") == "run --quiet --no-project --with klayout-tools==0.10.13 python3 $submit_repo/flow/preflight-route.py flow/place-and-route.json gf180mcuD" ]]
 grep -qF -- "--commit $commit " "$REPO_SCRIPT_OUT/submitted-args"
 grep -qF -- "--pip klayout-tools==0.10.13 " "$REPO_SCRIPT_OUT/submitted-args"
@@ -324,15 +381,26 @@ archive_sha=$(cat "$REPO_SCRIPT_OUT/submitted-archive.sha")
 grep -qF "source.tar.gz sha256 $archive_sha " "$scratch/submit.err"
 
 # A refused preflight, an off-pin PDK, or an unpackaged input never submits.
-rm "$REPO_SCRIPT_OUT/"submitted-{args,request.sha,archive.sha}
+rm "$REPO_SCRIPT_OUT/"submitted-{args,request.sha,archive.sha,bound.sha}
 rc=0
 submit_dry UV_RC=1 || rc=$?
 [[ $rc == 1 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
 rc=0
 submit_dry PDK_ROOT="$scratch/no-pdk" || rc=$?
 [[ $rc == 2 && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
+# A committed source the binder refuses must stop before preflight and upload.
+git -C "$submit_repo" restore flow/place-and-route.json flow/route-klt.version
+echo 'module jpeg_codec_top; endmodule' > "$src"
+commit_fixture "No SRAM instantiation"
+rm "$scratch/uv-args"
+rc=0
+submit_dry || rc=$?
+[[ $rc == 2 && ! -e "$scratch/uv-args" && ! -e "$REPO_SCRIPT_OUT/submitted-args" ]]
+grep -qF 'expected exactly 1 gf180_sram_256x32 instantiation' "$scratch/submit.err"
+git -C "$submit_repo" restore --source="$commit" flow/netlist/jpeg_codec_top_synth.v
+
 jq '.netlist = "outside.v"' "$committed_request" > "$request"
-cp "$submit_repo/flow/netlist-pnr/jpeg_codec_top_pnr.v" "$submit_repo/flow/outside.v"
+cp "$scratch/worker-netlist/jpeg_codec_top_pnr.v" "$flow/outside.v"
 commit_fixture "Request uses an unpackaged netlist"
 rc=0
 submit_dry || rc=$?

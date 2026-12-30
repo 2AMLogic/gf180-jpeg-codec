@@ -93,7 +93,8 @@ two-hour session limit (`flow/README.md`, "Full-route attempt").
 
 1. **#31 Layout: finish the route.** Every blocker named on the issue has
    cleared and its hold was lifted on 2026-12-20 (auto-selected in an
-   attended decision round, not an operator ruling). Done when
+   attended decision round, not an operator ruling). Run `flow/bind-sram.sh`
+   to prepare the netlist for a local route. Done when
    `klt place-and-route flow/place-and-route.json` reproduces a committed
    routed GDS, the response reports `power.pdn: true`, and the routed DEF,
    routed Verilog, SPEF and SDF are recorded. The `--check ... --rerun`
