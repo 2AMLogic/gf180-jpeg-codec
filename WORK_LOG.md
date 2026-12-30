@@ -11,6 +11,13 @@ Maintained by the Guide triage role.
 
 ### 2026-12-29
 
+- **PR #436**: flow: preliminary wire-aware STA of the archived route at the five §10 pairings (#432)
+- **PR #433**: chore(loom): resync installed Loom to v0.20.203
+- **PR #430**: fix(rtl): reject AC Huffman tables without EOB at commit
+- **PR #431**: fix: stop QOI input at the final pixel of each frame
+- **Issue #432** (closed): Name the paths that miss timing on the routed codec at the five signoff views
+- **Issue #429** (closed): A committed AC table without an EOB code can leave a JPEG frame unable to finish (jc_bitpack)
+- **Issue #428** (closed): jc_qoi accepts one pixel byte past the frame's last pixel; a streaming host loses it and the next frame hangs
 - **Issue #165** (closed): Verify full synthesis reproduces the committed netlist on a provisioned worker
 - **PR #426**: chore(loom): resync installed Loom to v0.20.200
 
