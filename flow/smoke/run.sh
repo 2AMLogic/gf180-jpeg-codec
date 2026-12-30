@@ -6,7 +6,7 @@
 #
 #   flow/smoke/run.sh        (from anywhere; needs klt, yosys, openroad, klayout)
 set -uo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 # shellcheck source=../pdk.env
 . ../pdk.env || exit 2
 
@@ -19,9 +19,16 @@ KLT="${KLT:-klt}"
 . ../klt-watchdog.sh
 TOP=smoke_counter
 LIB=gf180mcu_fd_sc_mcu9t5v0
-SHA=$(git rev-parse --short HEAD)
+SHA=$(git rev-parse --short HEAD) || exit 1
 REC="records/$(date -u +%Y%m%dT%H%M%SZ)-$SHA"
-mkdir -p "$REC"
+mkdir -p records .klt || exit 1
+# Reserve a new record even when two runs start in the same second.
+if ! mkdir "$REC" 2>/dev/null; then
+  REC=$(mktemp -d "$REC-XXXXXX") || exit 1
+fi
+WORK=".klt/${REC##*/}"
+mkdir "$WORK" || exit 1
+cp "$TOP.v" synthesize.json place-and-route.json lvs.json sta.json "$WORK/" || exit 1
 rc=0
 
 stage() {  # stage <name> <command...>; the JSON report is stdout, stderr kept beside it
@@ -36,18 +43,14 @@ stage() {  # stage <name> <command...>; the JSON report is stdout, stderr kept b
   fi
 }
 
-stage synthesize "$KLT" synthesize synthesize.json --format json
-# synthesize writes the netlist under a per-run directory; place-and-route.json
-# names a stable path, so copy the newest one there.
-mkdir -p .klt/synthesize
-cp "$(ls -t .klt/synthesize/run-*/${TOP}_synth.v | head -1)" ".klt/synthesize/${TOP}_synth.v"
-stage place-and-route "$KLT" place-and-route place-and-route.json --format json
-GDS=".klt/place-and-route/$TOP.gds"
+stage synthesize "$KLT" synthesize "$WORK/synthesize.json" --format json
+stage place-and-route "$KLT" place-and-route "$WORK/place-and-route.json" --format json
+GDS="$WORK/.klt/place-and-route/$TOP.gds"
 stage drc "$KLT" drc "$GDS" --deck gf180mcu --top "$TOP" --format json
 stage extract "$KLT" extract "$GDS" --deck gf180mcu --abstract-cells "${LIB}__*" \
-  --def-net-names -o "$TOP.gate.spice" --format json
-stage lvs "$KLT" lvs lvs.json --format json
-stage sta "$KLT" sta sta.json --format json
+  --def-net-names -o "$WORK/$TOP.gate.spice" --format json
+stage lvs "$KLT" lvs "$WORK/lvs.json" --format json
+stage sta "$KLT" sta "$WORK/sta.json" --format json
 
 {
   echo "klt:      $("$KLT" --version)"

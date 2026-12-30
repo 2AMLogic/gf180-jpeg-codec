@@ -265,6 +265,8 @@ STUB
 # Test double for klt (lint step 9, issue #156). Mode via STUB_MODE:
 #   hang       always hang (default): spawn a sleeping child and wait on it
 #   synthesize hang only when $1 is synthesize (smoke's later stages run on)
+#   smoke-pass, smoke-fail
+#              write a smoke netlist or exit 7; P&R reads the requested input
 #   negctl     hang only when the request's hdl_toplevel is jpeg_codec_top
 #              (sta-preroute's negative control)
 #   negctl-fail
@@ -291,6 +293,29 @@ case "${1:-}" in --version)
   exit 0 ;;
 esac
 mode="${STUB_MODE:-hang}"
+if [[ "$mode" == smoke-* ]]; then
+  set -e
+  case "$1" in
+    synthesize)
+      [ "$mode" = smoke-pass ] || exit 7
+      dir=$(jq -er '.outputs.dir // ".klt/synthesize/run-stub"' "$2")
+      dir="$(dirname "$2")/$dir"
+      mkdir -p "$dir"
+      echo '// current smoke netlist' > "$dir/smoke_counter_synth.v"
+      ;;
+    place-and-route)
+      netlist=$(jq -er '.netlist' "$2")
+      netlist="$(dirname "$2")/$netlist"
+      if [ ! -f "$netlist" ]; then
+        echo 'missing smoke netlist' >&2
+        exit 1
+      fi
+      cat "$netlist" >&2
+      ;;
+  esac
+  echo '{}'
+  exit 0
+fi
 if [ "$mode" = pass ]; then
   d=$(jq -r '.outputs.dir // empty' "${2:-}" 2> /dev/null)
   if [ -n "$d" ]; then
@@ -475,6 +500,29 @@ STUB
     | grep -q 'PRE-wrapper-line|stub deliberate failure|stub deliberate failure|POST-wrapper-line rc=7|' \
     || bad "--check redir: '-' passthrough truncated, collided or reordered the caller's file (cat: $(cat "$wd/redir.out"))"
 
+  smoke_record() { sed -n 's/^records in flow\/smoke\///p' "$1"; }
+
+  # A warm checkout has both a legacy run-* netlist and a successful run
+  # immediately before the failure. Neither may reach P&R after synthesis fails.
+  legacy="$fl/smoke/.klt/synthesize/run-old"
+  mkdir -p "$legacy"
+  echo '// previous smoke netlist' > "$legacy/smoke_counter_synth.v"
+  wd_run smoke-pass "$wd/smoke-pass" bash "$fl/smoke/run.sh"
+  pass_rec=$(smoke_record "$wd/smoke-pass.out")
+  grep -qx 'caller-survived rc=0' "$wd/smoke-pass.out" \
+    || bad "smoke pass: expected wrapper rc=0"
+  grep -qx '// current smoke netlist' "$fl/smoke/$pass_rec/place-and-route.stderr" \
+    || bad "smoke pass: P&R did not read the synthesized netlist"
+
+  wd_run smoke-fail "$wd/smoke-fail" bash "$fl/smoke/run.sh"
+  fail_rec=$(smoke_record "$wd/smoke-fail.out")
+  grep -qx 'caller-survived rc=1' "$wd/smoke-fail.out" \
+    && grep -qx -- '--- synthesize FAILED (rc=7)' "$wd/smoke-fail.err" \
+    || bad "smoke failure: expected wrapper rc=1 after synthesis rc=7"
+  grep -qx 'missing smoke netlist' "$fl/smoke/$fail_rec/place-and-route.stderr" \
+    || bad "smoke failure: P&R should report a missing input after synthesis fails"
+  [ "$pass_rec" != "$fail_rec" ] || bad "smoke failure: reused the preceding record"
+
   # smoke/run.sh: only the synthesize stage hangs; the flow must record it
   # (rc=124) and carry on, exiting non-zero at the end.
   wd_run synthesize "$wd/smoke" bash "$fl/smoke/run.sh"
@@ -482,10 +530,13 @@ STUB
     || bad "smoke hang: expected wrapper rc=1 (tail: $(tail -n 1 "$wd/smoke.out"))"
   grep -q -- '--- synthesize FAILED (rc=124)' "$wd/smoke.err" \
     || bad "smoke hang: synthesize stage not recorded as FAILED (rc=124)"
-  smoke_rec=$(sed -n 's/^records in flow\/smoke\///p' "$wd/smoke.out" | head -n 1)
+  smoke_rec=$(smoke_record "$wd/smoke.out")
   if [ -z "$smoke_rec" ]; then
     bad "smoke hang: could not locate the run's record directory"
   else
+    for stage in synthesize place-and-route drc extract lvs sta; do
+      [ -f "$fl/smoke/$smoke_rec/$stage.json" ] || bad "smoke hang: missing $stage report"
+    done
     [ -f "$fl/smoke/$smoke_rec/synthesize.watchdog.diag.txt" ] \
       || bad "smoke hang: no synthesize.watchdog.diag.txt in the run's record directory"
   fi
