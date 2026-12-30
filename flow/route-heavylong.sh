@@ -27,7 +27,6 @@ pin_file=flow/route-klt.version
 pin_reader=flow/read-route-klt.sh
 inputs=("$request" flow/macros flow/pdk.env flow/route-job.sh "$pin_file" "$pin_reader")
 profile=heavylong
-pdk=gf180mcuD
 
 [ -f "$submit" ] || { echo "route-heavylong.sh: no $submit (set REPO_SCRIPT_SUBMIT)" >&2; exit 2; }
 
@@ -66,18 +65,19 @@ case "${1:-}" in
       PDK_ROOT="$(realpath -m -- "$PDK_ROOT")"
       export PDK_ROOT
     fi
+    # The packaged pin selects the deck for preflight and the fleet's --needs.
+    # shellcheck disable=SC1091
+    . "$payload/flow/pdk.env" || exit 2
     (
       cd "$payload" || exit 2
-      # shellcheck disable=SC1091
-      . flow/pdk.env || exit 2
       KLT_LOCK_DIR="$stage/locks" uv run --quiet --no-project --with "klayout-tools==$pin" \
-        python3 "$here/preflight-route.py" "$request" "$pdk"
+        python3 "$here/preflight-route.py" "$request" "$PDK"
     )
     echo "source.tar.gz sha256 $(sha256sum "$archive" | cut -d' ' -f1) from $commit: ${inputs[*]} flow/netlist-pnr/jpeg_codec_top_pnr.v" >&2
     python3 "$submit" --tarball "$archive" \
       --script flow/route-job.sh --output build/pnr \
       --repo "${REPO_SCRIPT_REPO:-2AMLogic/gf180-jpeg-codec}" --issue 31 --commit "$short_commit" \
-      --image-profile "$profile" --needs "pdk:$pdk" --pip "klayout-tools==$pin" \
+      --image-profile "$profile" --needs "pdk:$PDK" --pip "klayout-tools==$pin" \
       --out "$out" --wait-for-capacity 600 --no-wait "${dry[@]}"
     ;;
   --collect)
