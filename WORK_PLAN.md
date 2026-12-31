@@ -8,7 +8,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-30T15:14:31Z (snapshot; compare against live labels)_
+_Generated: 2026-12-31T04:16:16Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -72,13 +72,11 @@ Issues carrying `loom:curated`.
 - **#33**: T1 item 4 (LVS clean): gate-level LVS of the routed encoder with power_connectivity *(curated)* *(held)*
 - **#34**: T1 item 5 (corner verification): five-view klt sta plus the bit-exact klt functional-verification suite *(curated)* *(held)*
 - **#354**: Vendor the gf180-sram Liberty and declare macros[].lib: the post-route SPEF/SDF currently time nothing through the three memories *(curated)* *(held)*
-- **#377**: Stop committing the 8.5 MB derived P&R netlist; generate it with bind-sram.sh before place-and-route *(curated)* *(held)*
 - **#434**: jc_table_load: the table-load write path into M1/M2 misses the 20 ns clock at three views (wire-aware estimate, #432) *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
-- **#424**: Use the staged PDK pin throughout heavylong route submission and execution *(hermit)*
-- **#437**: Remove the smoke flow’s newest-netlist copy *(hermit)*
+- **#442**: Retire the jpeg_codec_top negative control in flow/sta-preroute.sh *(hermit)*
 
 ## Epics
 
@@ -96,7 +94,7 @@ _None._
 | Held, no other bucket | 5 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 7 |
-| Architect / Hermit proposals | 2 |
+| Curated | 6 |
+| Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

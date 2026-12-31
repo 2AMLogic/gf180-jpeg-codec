@@ -9,6 +9,15 @@ Maintained by the Guide triage role.
 
 ## Entries
 
+### 2026-12-30
+
+- **PR #441**: fix: isolate smoke flow inputs by invocation
+- **PR #440**: fix: use the staged PDK pin throughout the heavylong route
+- **PR #439**: refactor: generate the place-and-route netlist from committed inputs
+- **Issue #437** (closed): Remove the smoke flow’s newest-netlist copy
+- **Issue #424** (closed): Use the staged PDK pin throughout heavylong route submission and execution
+- **Issue #377** (closed): Stop committing the 8.5 MB derived P&R netlist; generate it with bind-sram.sh before place-and-route
+
 ### 2026-12-29
 
 - **PR #436**: flow: preliminary wire-aware STA of the archived route at the five §10 pairings (#432)
