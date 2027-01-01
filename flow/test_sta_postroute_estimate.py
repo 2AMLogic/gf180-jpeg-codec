@@ -64,6 +64,11 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'full path report differs'):
             STA.analyse_kind(self.base, 'setup', self.metrics)
 
+    def test_duplicated_path_block_is_an_error(self):
+        (self.base / 'viol_setup_full.rpt').write_text(path_report() * 2)
+        with self.assertRaisesRegex(ValueError, 'full path report differs'):
+            STA.analyse_kind(self.base, 'setup', self.metrics)
+
     def launch_report(self, body, end=1):
         keys = ['TOP_REGISTERS', 'u_m0', 'u_m1', 'u_m2']
         text = 'Launch manifest: ' + ' '.join(keys) + '\n'
@@ -80,6 +85,22 @@ class EvidenceTests(unittest.TestCase):
         probes = self.launch_report(path_report(source='u_m1/u_macro'))
         groups = STA.independent_groups(self.base, 'setup', probes, [])
         self.assertEqual(len(groups), 1)
+
+    def test_groups_keep_full_detail_only_for_the_first_worst_path(self):
+        body = (path_report(source='u_m1/u_macro/Q[4]') + path_report(source='u_m1/u_macro/Q[5]')
+                + path_report(source='u_m1/u_macro/Q[6]', arrival=23.8))
+        probes = self.launch_report(body, end=3)
+        groups = STA.independent_groups(self.base, 'setup', probes, [])
+        group = groups['out_of_sram :: SRAM:M1 -> jc_downsample']
+        member = group['paths']['u_ds/_4841_/D']
+        self.assertEqual(set(member), {'startpoint', 'endpoint', 'slack_ns', 'path_type',
+                                       'launch', 'capture', 'group', 'clock_pin'})
+        self.assertEqual((member['startpoint'], member['slack_ns']), ('u_m1/u_macro/Q[4]/Q', -0.5))
+        self.assertEqual((group['worst']['startpoint'], group['worst']['slack_ns']),
+                         ('u_m1/u_macro/Q[4]/Q', -0.5))
+        self.assertEqual(group['worst']['clock_pin'], 'u_m1/u_macro/Q[4]/CLK')
+        self.assertIn('report', group['worst'])
+        self.assertIn('details', group['worst'])
 
     def test_heading_without_its_paths_is_an_error(self):
         probes = self.launch_report('')

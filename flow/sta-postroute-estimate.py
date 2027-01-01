@@ -279,6 +279,10 @@ def path_record(start, end, slack):
             'group': f'{kind} :: {launch} -> {capture}'}
 
 
+def compact(path):
+    return {key: value for key, value in path.items() if key not in ('report', 'details')}
+
+
 def group_paths(paths):
     groups = {}
     for path in paths:
@@ -286,7 +290,7 @@ def group_paths(paths):
         ep = path['endpoint']
         previous = group['paths'].get(ep)
         if previous is None or path['slack_ns'] < previous['slack_ns']:
-            group['paths'][ep] = path
+            group['paths'][ep] = compact(path)
         if path['slack_ns'] < group['worst']['slack_ns']:
             group['worst'] = path
     for group in groups.values():
@@ -331,17 +335,25 @@ def analyse_kind(base, kind, metrics):
     require(worst['slack'] is not None and close_to_report(worst['slack'], ws),
             f'{label}: worst-path report differs from {ws}')
     paths = [path_record(*row) for row in summary]
-    detailed = parse_paths(base / f'viol_{kind}_full.rpt')
-    require(len(detailed) == len(paths) and
-            {(p['endpoint'], p['slack_ns']) for p in detailed} == set(ct_slacks.items()),
-            f'{label}: full path report differs from endpoint list')
+    check_detail(parse_paths(base / f'viol_{kind}_full.rpt'), ct_slacks.items(),
+                 f'{label}: full path report differs from endpoint list')
     return {'worst_slack_ns': ws, 'tns_ns': tns, 'failing_endpoints': len(ct),
             'paths': paths, 'groups': group_paths(paths),
             'tns_residual_ns': ct_sum - tns, 'lists_agree': True, 'worst_report_matches': True}
 
 
+def check_detail(paths, expected, message):
+    """Each streamed path must take one distinct expected (endpoint, slack) pair."""
+    remaining = set(expected)
+    for path in paths:
+        key = (path['endpoint'], path['slack_ns'])
+        require(key in remaining, message)
+        remaining.remove(key)
+    require(not remaining, message)
+
+
 def parse_paths(report):
-    paths = []
+    """Yield each path of a full report with its raw block and parsed rows."""
     for raw in full_reports(report):
         details = parse_full_report(raw)
         rows = details['data_rows']
@@ -353,8 +365,7 @@ def parse_paths(report):
             start = rows[1]['pin']
         path = path_record(start, rows[-1]['pin'], details['slack'])
         path.update(report=raw, clock_pin=clock_pin, details=details)
-        paths.append(path)
-    return paths
+        yield path
 
 
 def launch_blocks(report):
@@ -489,10 +500,8 @@ def analyse_view(rec, view):
         groups = independent_groups(rec / view / 'io', kind, io['out'], ports)
         require_winners(v['io'][kind], groups, f'{view}/io/{kind}')
         for group in groups.values():
-            for member in group['paths'].values():
-                member.pop('report')
-                member.pop('details')
-            group.pop('report', None)
+            del group['worst']['report']
+            del group['worst']['details']
         v['io'][kind]['groups'] = groups
     for kind in ('setup', 'hold'):
         groups = independent_groups(rec / view / 'main', kind, main['log']['out'], ports)
@@ -501,6 +510,8 @@ def analyse_view(rec, view):
             path = group['worst']
             details = path['details']
             group['report'] = path['report']
+            del path['report']
+            del path['details']
             group['breakdown'] = breakdown(details)
             group['report_file'] = 'groups/' + comparison_name(name, kind)
             group['cellonly_report_file'] = '../cellonly/' + comparison_name(name, kind)
@@ -511,9 +522,6 @@ def analyse_view(rec, view):
                     (cell['data_rows'] and cell['slack'] is not None),
                     f'{cell_report}: incomplete cell-only path report')
             group.update(compare_paths(details, cell))
-            for member in group['paths'].values():
-                member.pop('report')
-                member.pop('details')
         main[kind]['groups'] = groups
     main['annotation'] = parse_annotation(rec / view / 'main')
     main['sram_reports'] = {}
