@@ -235,12 +235,12 @@ STUB
   PATH="$wd/bin:$PATH" PDK_ROOT="$wd/pdk" PDK=gf180mcuA \
     "$fl/route-batch.sh" "route inputs/place-and-route.json" \
     --submit-only --format json > "$wd/route-args" || bad "batch route invocation"
-  diff -u <(printf '%s\n' --from klayout-tools==0.10.13 klt place-and-route \
+  diff -u <(printf '%s\n' --from klayout-tools==0.10.18 klt place-and-route \
       "route inputs/place-and-route.json" --submit-only --format json \
       --backend batch --pdk gf180mcuD) "$wd/route-args" \
     || bad "batch route must pass the pinned client and explicit GF180 variant"
 
-  for pin in 'pin="0.10.13"' 0.10..13 '' absent; do
+  for pin in 'pin="0.10.18"' 0.10..18 '' absent; do
     if [ "$pin" = absent ]; then rm -f "$fl/route-klt.version"
     else printf '%s\n' "$pin" > "$fl/route-klt.version"; fi
     rm -f "$wd/route-args"

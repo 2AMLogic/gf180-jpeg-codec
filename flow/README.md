@@ -98,7 +98,7 @@ Remove this section once klayout-tools#6076 is fixed.
 Each of the three SRAM instances binds the nominal export corner
 `tt_025C_3v30` through `macros[].lib` to
 `macros/gf180-sram/sram_256x32__tt_025C_3v30.lib`, relative to the request,
-and since `bcc08f0` also keys `default` to that file: klt 0.10.13 reads the
+and since `bcc08f0` also keys `default` to that file: klt from 0.10.13 reads the
 macro Liberty in every corner of the route stage's sweep and refuses a map
 with no entry for a swept corner (klayout-tools#9346), so the sweep times
 the SRAM at `tt_025C_3v30` at all 15 corners.
@@ -133,8 +133,9 @@ Liberty arcs loaded for the nominal corner, including the SRAM timing arcs.
 Run from the repository root on a host runtime with the pinned PDK, the AWS
 CLI, the `batch-runner-submit` profile and `KLT_BATCH_PROVISION_SCRIPT` set
 to the fleet's `infra/aws/batch-fleet-provision.sh`. `flow/route-batch.sh` uses
-the 0.10.13 client for submission, status and collection. The release in
-`flow/route-klt.version` is one line of numeric components separated by dots.
+the client release `flow/route-klt.version` names (0.10.18 since 2027-01-02)
+for submission, status and collection. That file
+is one line of numeric components separated by dots.
 The wrapper checks `flow/pdk.env` and passes `--pdk gf180mcuD` explicitly so the
 job selects the codec's metal stack on the worker. The heavy image build
 pins runner klt 0.10.9 for the OpenROAD flow and post-route STA. Keep the
@@ -198,16 +199,18 @@ jobs without Liberty hit the 7,200 s heavy ceiling on bound netlist SHA-256
 `29816b82…` (`timeout`, exit 124, 7,208 s and 7,211 s end to end). The only
 timeout attach envelope contains a KLayout DEF layer-mapping warning from
 the GDS merge reader. It gives neither the active operation at timeout nor
-any per-stage duration. The current bound netlist `57dbe8c4…` with the
-measured SRAM Liberty has no fleet runtime measurement yet.
+any per-stage duration. The bound netlist that followed, `57dbe8c4…`, with the
+measured SRAM Liberty had no fleet runtime measurement at that point; the
+heavylong records below supply it.
 
 **The independent `--check … --rerun` pass is still open on #31.** Client
-0.10.13 compares `environment.remote.job_id` during
+0.10.13 compared `environment.remote.job_id` during
 `--check route-response.json --rerun`. Each submission gets a fresh ID, so
-even replaying the same worker report returns exit 3 for drift. Preserve the
-original reports and use a released client that handles per-job metadata for
-both the reference run and the independent rerun before recording a
-reproduction pass.
+even replaying the same worker report returned exit 3 for drift. The 0.10.18
+pin's source drops the per-job batch values from both sides of that
+comparison (klayout-tools#11718); no codec rerun has exercised it. Use one
+release for both the reference run and the independent rerun before recording
+a reproduction pass.
 
 The [earlier December 27 submission](records/20261227T181940Z-batch-submit-ed59aaf/)
 reached upload and stopped before launch on a Codex container without the
@@ -224,7 +227,7 @@ the path 2am#6548 documents for `klt place-and-route`.
 
 The submitter archives one committed revision, extracts that archive for
 validation, and sends the same archive after preflight passes. It reads the
-klt pin (`0.10.13`) from the packaged `flow/route-klt.version` and uses the
+klt pin (`0.10.18`) from the packaged `flow/route-klt.version` and uses the
 packaged `flow/pdk.env` with the local PDK; the variant it exports goes to
 preflight and to the fleet's `--needs pdk:<variant>`. `flow/preflight-route.py` runs the
 pin's local place-and-route entry point up to the first OpenROAD invocation.
@@ -241,6 +244,11 @@ pin loads the nominal SRAM Liberty in post-route STA before SDF export
 and prints each DEF-to-GDS merge pass with its time on stderr and in
 `<top>_post_route_progress.json`
 ([klayout-tools#10927](https://github.com/2AMLogic/klayout-tools/pull/10927)).
+From 0.10.18 the same log also names each step after the merge (the
+pin-connectivity audit, the well-overlap check, SPEF extraction, SPEF STA and
+the SDF write) before it starts, and the audit ends `unchecked` at
+`request.pin_audit_timeout_s` (default 3600 s)
+([klayout-tools#11787](https://github.com/2AMLogic/klayout-tools/pull/11787)).
 The job records versions, deck revision and input hashes in `environment.txt`.
 It snapshots the working directory every two minutes, excluding `.odb`
 checkpoints, so the harness can preserve stage scripts and logs on interruption.
@@ -313,7 +321,7 @@ from merge completion to TERM is unknown. The pinned run below timed both
 the sweep and the merge. Its per-pass merge timing came from
 [klayout-tools#11673](https://github.com/2AMLogic/klayout-tools/issues/11673).
 
-**On the pin, 2026-12-28.** The first job with klt 0.10.13 installed
+**On the 0.10.13 pin, 2026-12-28.** The first job with klt 0.10.13 installed
 stopped after 41 s because the request's `macros[].lib` named only
 `tt_025C_3v30`. The pin requires a macro Liberty for every swept corner
 (klayout-tools#9346). [First pinned run](records/20261228T095443Z-heavylong-route-2052e8f/)
@@ -339,7 +347,18 @@ among those operations or identify the one active at TERM. The pin audit is
 a candidate because it runs first and extracts the flat top-cell netlist.
 [Post-merge instrumentation issue](https://github.com/2AMLogic/klayout-tools/issues/11743)
 
-The record also carries the item-2 envelope path rehearsed on the December 27
+**On the 0.10.18 pin, 2027-01-02.** Job
+`rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00` launched at
+00:09:00Z with 16 threads on a Spot `m6i.8xlarge`, on the same request
+(`ef229ad0…`) and the current bound netlist (`01774401…`, resynthesized after
+the December 29 RTL fixes). Preflight passed on the pin. The record holds the
+submission only: the job was still running when it was written and ends by
+08:09:36Z. Collect it with the command in the record; do not resubmit. It is
+the first codec route whose log names each step after the merge, so a run
+that reaches the cap again says which step held it.
+[0.10.18 submission record](records/20270102T000146Z-heavylong-route-9f2bf23/)
+
+The December 28 record also carries the item-2 envelope path rehearsed on the December 27
 stream (mint with `--attest 2 --input` on 0.10.13; the 0.9.2 grader reads it
 `met`), for a collection to apply once a run completes and a rerun supplies
 the regeneration hash. The pinned stream's geometry digest differs from the
@@ -407,7 +426,7 @@ abstract existed; the next section is the current one.
 The [December 27 fleet record](records/20261227T194625Z-batch-route-a86ad08/)
 covers eight jobs on the earlier netlist and macro pin. The
 [heavylong job](records/20261227T235310Z-heavylong-route-cf285e4/) on the
-current netlist (`57dbe8c4…`) with the measured SRAM Liberty routed to
+December 27 bound netlist (`57dbe8c4…`) with the measured SRAM Liberty routed to
 0 violations (19 min 03 s of detailed routing on 16 threads), then reached
 its 28,800 s ceiling. Its routed DEF, Verilog and GDS are committed; no SPEF,
 SDF or response was collected. On December 28 the pin refused that request
@@ -420,6 +439,12 @@ The operation active at TERM is unknown. The record includes routed DEF,
 Verilog and GDS. Item 2 still needs a completed response with `power.pdn: true`,
 the SPEF and SDF, the item-2 envelope and the `--check … --rerun` pass.
 [Post-merge tracking issue](https://github.com/2AMLogic/klayout-tools/issues/11743)
+That issue closed upstream on 2026-12-29; klt 0.10.18 is the first published
+release with the change, which names the steps after the merge.
+On 2027-01-02 the pin moved to it and job
+[`rs-20270102T000146Z-9f2bf23-…-s00`](records/20270102T000146Z-heavylong-route-9f2bf23/)
+was submitted on the current bound netlist (`01774401…`); it is not yet
+collected.
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records

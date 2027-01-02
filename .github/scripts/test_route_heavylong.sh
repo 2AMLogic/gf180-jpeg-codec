@@ -16,7 +16,7 @@ set -eu
 touch klt-invoked
 printf '%s\n' "$*" >> klt-args
 case "$1" in
-  --version) echo "klt ${VERSION:-0.10.13}" ;;
+  --version) echo "klt ${VERSION:-0.10.18}" ;;
   pdk) exit 0 ;;
   place-and-route)
     touch invoked
@@ -70,7 +70,7 @@ case "$1" in
       [[ -f $attempted ]] || exit 8
       rm stage-marker
     fi
-    printf '{"status":"ok","stage_reached":"route","power":{"pdn":true},"provenance":{"klt_version":"%s","pdk":{"name":"gf180mcuD"},"input":{"content_hash":"sha256:%s"}},"gds_path":{"path":"x/jpeg_codec_top.gds"},"def_path":{"path":"x/jpeg_codec_top.def"},"verilog_path":{"path":"x/jpeg_codec_top.v"},"spef_sta":{"spef_path":"x/jpeg_codec_top_route.spef","sdf_path":"x/jpeg_codec_top_route.sdf"}}\n' "${VERSION:-0.10.13}" "$net"
+    printf '{"status":"ok","stage_reached":"route","power":{"pdn":true},"provenance":{"klt_version":"%s","pdk":{"name":"gf180mcuD"},"input":{"content_hash":"sha256:%s"}},"gds_path":{"path":"x/jpeg_codec_top.gds"},"def_path":{"path":"x/jpeg_codec_top.def"},"verilog_path":{"path":"x/jpeg_codec_top.v"},"spef_sta":{"spef_path":"x/jpeg_codec_top_route.spef","sdf_path":"x/jpeg_codec_top_route.sdf"}}\n' "${VERSION:-0.10.18}" "$net"
     exit "${ROUTE_RC:-0}"
     ;;
 esac
@@ -160,9 +160,9 @@ run_worker() {
 run_worker stale 2 VERSION=0.10.0
 [[ ! -e invoked ]]
 PIN='' run_worker empty-pin 2
-PIN='pin="0.10.13"' run_worker malformed-pin 2
-PIN=0.10..13 run_worker doubled-dot-pin 2
-PIN=$'0.10.13\n' run_worker extra-line-pin 2
+PIN='pin="0.10.18"' run_worker malformed-pin 2
+PIN=0.10..18 run_worker doubled-dot-pin 2
+PIN=$'0.10.18\n' run_worker extra-line-pin 2
 PIN=absent run_worker missing-pin 2
 for name in empty-pin malformed-pin doubled-dot-pin extra-line-pin missing-pin; do
   [[ ! -e "$scratch/$name/klt-invoked" && ! -e "$scratch/$name/build/pnr/pdk.env.txt" ]]
@@ -172,7 +172,7 @@ done
 PIN=0.99.0 run_worker moved-pin 0 VERSION=0.99.0
 [[ -s build/pnr/klt/jpeg_codec_top_route.sdf ]]
 PIN=0.99.0 run_worker moved-pin-stale 2
-grep -qF 'expected klt 0.99.0 with SRAM Liberty support, got: klt 0.10.13' build/pnr/job.log
+grep -qF 'expected klt 0.99.0 with SRAM Liberty support, got: klt 0.10.18' build/pnr/job.log
 [[ ! -e invoked ]]
 # The worker takes the variant from the staged pin, not from a literal or the
 # caller's PDK.
@@ -253,7 +253,7 @@ cat > "$scratch/checker/bin/python3" <<'EOF'
 touch "${CHECKER_INVOKED:?}"
 EOF
 chmod +x "$scratch/checker/bin/python3"
-for pin in 'pin="0.10.13"' 0.10..13 absent; do
+for pin in 'pin="0.10.18"' 0.10..18 absent; do
   if [[ $pin == absent ]]; then rm "$flow/route-klt.version"
   else printf '%s\n' "$pin" > "$flow/route-klt.version"; fi
   rc=0
@@ -287,7 +287,7 @@ run_worker other-sdf 0 SDF_TARGET=smoke_route.sdf
 check_route other-sdf sdf_macro_liberty
 # A response from another klt, under a worker banner that reads the pin.
 run_worker old-response 0
-sed -i 's/"klt_version":"0.10.13"/"klt_version":"0.10.0"/' "$scratch/old-response/build/pnr/place-and-route.json"
+sed -i 's/"klt_version":"0.10.18"/"klt_version":"0.10.0"/' "$scratch/old-response/build/pnr/place-and-route.json"
 check_route old-response klt_pin
 # A cut tail leaves every SRAM cell intact.
 run_worker cut-sdf 0
@@ -305,9 +305,9 @@ for partial in '' '{"status":'; do
   jq -e '.checks[] | select(.name == "response") | .status == "fail" and has("error")' \
     "$scratch/cut-sdf/check.json" >/dev/null
 done
-sed -i 's/^klt: klt 0.10.13/klt: klt 0.10.0/' "$scratch/good/build/pnr/environment.txt"
+sed -i 's/^klt: klt 0.10.18/klt: klt 0.10.0/' "$scratch/good/build/pnr/environment.txt"
 check_route good klt_pin
-sed -i 's/^klt: klt 0.10.0/klt: klt 0.10.13/; s/  flow\/macros\/gf180-sram\/sram_256x32.gds$/  flow\/macros\/gf180-sram\/other.gds/' \
+sed -i 's/^klt: klt 0.10.0/klt: klt 0.10.18/; s/  flow\/macros\/gf180-sram\/sram_256x32.gds$/  flow\/macros\/gf180-sram\/other.gds/' \
   "$scratch/good/build/pnr/environment.txt"
 check_route good worker_inputs
 rm "$scratch/good/build/pnr/environment.txt"
@@ -384,11 +384,11 @@ git -C "$submit_repo" check-ignore -q "flow/$bound_rel"
 submit_dry
 [[ $(cat "$scratch/uv-args.bound.sha") == "$expected_bound_sha" ]]
 [[ $(cat "$REPO_SCRIPT_OUT/submitted-bound.sha") == "$expected_bound_sha" ]]
-[[ $(cat "$scratch/uv-args") == "run --quiet --no-project --with klayout-tools==0.10.13 python3 $submit_repo/flow/preflight-route.py flow/place-and-route.json gf180mcuD" ]]
+[[ $(cat "$scratch/uv-args") == "run --quiet --no-project --with klayout-tools==0.10.18 python3 $submit_repo/flow/preflight-route.py flow/place-and-route.json gf180mcuD" ]]
 grep -qF -- "--commit $commit " "$REPO_SCRIPT_OUT/submitted-args"
-grep -qF -- "--pip klayout-tools==0.10.13 " "$REPO_SCRIPT_OUT/submitted-args"
+grep -qF -- "--pip klayout-tools==0.10.18 " "$REPO_SCRIPT_OUT/submitted-args"
 grep -qF -- "--needs pdk:gf180mcuD " "$REPO_SCRIPT_OUT/submitted-args"
-[[ $(cat "$REPO_SCRIPT_OUT/submitted-version") == 0.10.13 ]]
+[[ $(cat "$REPO_SCRIPT_OUT/submitted-version") == 0.10.18 ]]
 expected_sha=$(sha256sum "$committed_request" | cut -d' ' -f1)
 [[ $(cat "$scratch/uv-args.request.sha") == "$expected_sha" ]]
 [[ $(cat "$REPO_SCRIPT_OUT/submitted-request.sha") == "$expected_sha" ]]
@@ -438,7 +438,7 @@ grep -qF 'missing netlist in payload: outside.v' "$scratch/submit.err"
 
 rm -f "$REPO_SCRIPT_OUT/"submitted-{args,version} "$scratch/uv-args"
 version_file="$submit_repo/flow/route-klt.version"
-for pin in 'pin="0.10.13"' 0.10..13 '' absent; do
+for pin in 'pin="0.10.18"' 0.10..18 '' absent; do
   case "$pin" in
     absent) rm "$version_file" ;;
     '') : > "$version_file" ;;
