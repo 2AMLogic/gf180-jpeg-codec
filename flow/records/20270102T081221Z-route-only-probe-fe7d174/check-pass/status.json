@@ -1,0 +1,21 @@
+{
+"job_id": "rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461-s00",
+"state": "failed",
+"detail": "job command exited 3",
+"instance_id": "i-013f535d96d39d861",
+"instance_type": "m6i.8xlarge",
+"availability_zone": "us-east-1f",
+"region": "us-east-1",
+"ami_id": "ami-015cfcfe55ee56ef9",
+"lifecycle": "spot",
+"spot": true,
+"concurrency": "16",
+"physical_cores": "16",
+"vcpus": "32",
+"tool": "repo-script",
+"exit_code": "3",
+"cpu_busy_fraction": "0.1684",
+"started_at": "2027-01-02T09:06:11Z",
+"updated_at": "2027-01-02T09:52:02Z",
+"elapsed_seconds": 2751
+}

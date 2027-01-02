@@ -434,8 +434,12 @@ this pin:** nothing suggests it would fit the cap. The cost is filed as
 `rs-20270102T081221Z-fe7d174-…-s00` ran the request with `post_route_spef` and
 `post_route_sdf` off. klt exited 0 after 44 min 42 s with `ok_partial`,
 `power.pdn: true` and no open nets, and the GDS, DEF and Verilog are
-byte-identical to the job above, on another machine and image build. The
-committed request is unchanged: switching it is an open decision on #31.
+byte-identical to the job above, on another machine and image build. A third
+run with `--check … --rerun` gave the same bytes again, but klt reported
+`drifted` (exit 3): it compares the absolute path of `macros[].lib`, which holds
+the job's directory
+([klayout-tools#12660](https://github.com/2AMLogic/klayout-tools/issues/12660)).
+The committed request is unchanged: switching it is an open decision on #31.
 [Probe record](records/20270102T081221Z-route-only-probe-fe7d174/)
 
 **OpenRCX, measured as an alternative SPEF source, 2027-01-02.** On that job's

@@ -66,10 +66,27 @@ regenerated hash) and graded with the pinned 0.9.2. Nothing cites it.
   either committed (99,992,842 bytes, under GitHub's 100 MiB limit) or unpacked
   before grading.
 
-@@CHECK@@
+## The `--check --rerun` pass: same bytes, but klt reports drift
+
+Job `rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461-s00`
+(`i-013f535d96d39d861`, klt 2,705 s) ran the same probe request with
+`--check <this response> --rerun`. It produced the **same GDS, DEF and Verilog a
+third time** ([`artifacts.sha256`](check-pass/artifacts.sha256)).
+
+klt exited **3, `drifted`**, so the reproduction check on #31 is **not met**. All
+six drifted fields are `macros.<n>.lib.<key>`, and each differs only in the job's
+own directory: `/var/tmp/eda-job-<id>/…/sram_256x32__tt_025C_3v30.lib`
+([comparison](check-pass/place-and-route.check.json)). Nothing else drifted.
+
+On this pin no fleet pass can read `match`, because every job gets a new
+directory. Filed as
+[klayout-tools#12660](https://github.com/2AMLogic/klayout-tools/issues/12660).
+Until that is released, running both routes from one fixed path would avoid it.
+That has not been tried.
 
 ## Files
 
+- `check-pass/`: the `--check --rerun` job's comparison, logs and digests.
 - `job/`: the request as run and the submitter's output.
 - `group.json`, `s00/`: the collection, without the routed files (identical to
   the ones in the other record), the OpenROAD logs, the library-limit reports

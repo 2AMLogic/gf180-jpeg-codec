@@ -1,0 +1,21 @@
+preflight ok: flow/place-and-route.json on klt 0.10.18
+source.tar.gz sha256 88b557d5af66789379784bd0fc908a0242aa4722746492c555c14526754a84a0 from ef5545ef22b6aadb261fdd87b460e2c386c526eb: flow/place-and-route.json flow/macros flow/pdk.env flow/route-job.sh flow/route-klt.version flow/read-route-klt.sh flow/records/20270102T081221Z-route-only-probe-fe7d174/s00/files/build/pnr/place-and-route.json flow/netlist-pnr/jpeg_codec_top_pnr.v
+[repo-script-submit] needs ok: profile=heavylong image=ami-015cfcfe55ee56ef9 namespace=eda-batch-runner-heavy
+[repo-script-submit] group rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461: uploading 1 shard(s) to s3://2am-batch-jobs-221082181346/jobs/
+[repo-script-submit] launching on the heavylong image
+launch job=rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461-s00 instances=1 capacity=spot image=ami-015cfcfe55ee56ef9 template=eda-batch-runner@v22 boundary=shared
+  pool: 4 instance type(s) x 5 AZ(s) = 20 combinations
+  already running: 20 (cap 64), 336 vCPU (budget 1024, enforce)
+  in flight: 19 other reservation(s), 608 vCPU — counted against the budget until EC2 shows their instances (2am#9936)
+  waiting: 5 other launch(es) holding 160 vCPU, still deciding or between checks — not counted against this one (2am#10172)
+  heavylong slice: 32 of 128 vCPU (that profile's instances plus any untagged; the 336 above is every profile, against the shared 1024)
+  trace: run_id=f2812c51-bfca-4a99-a4c6-9ed3e48a8359 attempt=1 trace=0c2a05d963a9d7f16a93c9fea185a41a
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461-s00/start-2027-01-02T09:05:33Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+  attempt 1: 1 instance(s) — i-013f535d96d39d861
+launched 1 instance(s) for job rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461-s00
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461-s00/start-2027-01-02T09:05:33Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+group rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461
+  rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461-s00
+[repo-script-submit] submitted; collect with: <fleet>/2am/infra/aws/repo-script-submit.py --collect rs-20270102T090231Z-ef5545e-91b88d6c9ba237a502ca38df32954461 --out <dir>
