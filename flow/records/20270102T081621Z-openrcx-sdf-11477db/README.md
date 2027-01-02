@@ -59,13 +59,41 @@ its log. Filed as
 
 ## Reproduce
 
-From the repository root, with `<repo>` and `<PDK_ROOT>` filled in and the
-route record's DEF decompressed beside `extract-request.json`:
+Run this from the repository root, in one shell. Stay in the root: the
+`openroad` wrapper on the dispatch workers mounts the working directory, and
+would not see the checkout from elsewhere. Set `PDK_ROOT` to your own install.
 
 ```sh
-uvx --from klayout-tools==0.10.18 klt extract extract-request.json --format json
-openroad -no_init -exit sdf.tcl
-uvx --from klayout-tools==0.10.18 python coupling-cost.py jpeg_codec_top.gds
+export PDK_ROOT=$HOME/.ciel          # the directory that holds gf180mcuD/
+rec=flow/records/20270102T081621Z-openrcx-sdf-11477db
+route=flow/records/20270102T000146Z-heavylong-route-9f2bf23/s00/files/build/pnr/klt
+work=flow/.klt/orcx                  # gitignored; sdf.tcl names this path
+
+mkdir -p $work
+gunzip -c $route/jpeg_codec_top.def.gz > $work/jpeg_codec_top.def
+gunzip -c $route/jpeg_codec_top.gds.gz > $work/jpeg_codec_top.gds
+for f in extract-request.json sdf.tcl; do
+  sed -e "s|<repo>|$PWD|g" -e "s|<PDK_ROOT>|$PDK_ROOT|g" $rec/$f > $work/$f
+done
+
+uvx --from klayout-tools==0.10.18 klt extract $work/extract-request.json --format json > $work/extract-report.json
+openroad -no_init -exit $work/sdf.tcl > $work/sdf.log 2>&1
 ```
+
+`klt extract` resolves the DEF and `out/` beside its request, so the SPEF lands
+at `$work/out/jpeg_codec_top.nom.spef`, which is the path `sdf.tcl` reads. The
+SDF is written to `$work/jpeg_codec_top_route.sdf`.
+
+The cost probe needs only the GDS and took about 6 minutes:
+
+```sh
+uvx --from klayout-tools==0.10.18 python $rec/coupling-cost.py $work/jpeg_codec_top.gds
+```
+
+These commands were run from a clean checkout on 2027-01-02, after the results
+above were recorded. The SPEF and SDF had the same byte counts, and `sdf.log`
+was identical once host paths were masked. With the SPEF moved away, `sdf.tcl`
+stopped at `read_spef` with exit 1. The cost probe gave 66 ms and 7,628 ms per
+check.
 
 The SPEF and SDF carry a date line, so their hashes do not reproduce.

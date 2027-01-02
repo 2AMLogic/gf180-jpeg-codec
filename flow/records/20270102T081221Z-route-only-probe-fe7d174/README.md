@@ -52,8 +52,21 @@ Three warnings matter downstream:
 ## Why the shard reads `failed`
 
 `flow/route-job.sh` requires a SPEF and an SDF, so it exited 1 after klt's exit
-0. `flow/check-route.sh` fails only the three SPEF and SDF checks and passes the
-rest ([`check-route.json`](check-route.json)).
+0. `flow/check-route.sh` also exits 1 on this route
+([`check-route.json`](check-route.json)). Four checks fail, one is skipped and
+the other nine pass:
+
+| Check | Result | Why |
+|---|---|---|
+| `artifact.spef`, `artifact.sdf` | fail | The probe switched both steps off. |
+| `sdf_macro_liberty` | fail | No stage script writes an SDF. |
+| `worker_inputs` | fail | The worker ran the probe request (`e3568cd2…`), not the committed one (`ef229ad0…`). |
+| `sdf_sram_arcs` | skip | There is no SDF to read. |
+
+The `worker_inputs` failure is expected and correct: this route did not run the
+committed request. `e3568cd2…` is the hash of the
+[request as run](job/place-and-route.request.json), which differs only in the
+two flags. The netlist and all seven SRAM views match the committed files.
 
 ## Item 2 envelope, rehearsed on this stream
 
