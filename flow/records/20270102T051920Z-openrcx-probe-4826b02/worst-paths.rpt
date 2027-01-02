@@ -1,0 +1,76 @@
+Startpoint: u_ds/_4766_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_ds/_4804_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   4.018711    4.018711   clock network delay (propagated)
+   0.000000    4.018711 ^ u_ds/_4766_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+   0.978937    4.997648 ^ u_ds/_4766_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+   0.368436    5.366085 v u_ds/_1869_/Z (gf180mcu_fd_sc_mcu9t5v0__xor2_1)
+   0.001776    5.367861 v u_ds/_4804_/D (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+               5.367861   data arrival time
+
+   0.000000    0.000000   clock clk (rise edge)
+   4.368998    4.368998   clock network delay (propagated)
+   0.000000    4.368998   clock reconvergence pessimism
+               4.368998 ^ u_ds/_4804_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+   0.152748    4.521747   library hold time
+               4.521747   data required time
+-----------------------------------------------------------------
+               4.521747   data required time
+              -5.367861   data arrival time
+-----------------------------------------------------------------
+               0.846114   slack (MET)
+
+
+Startpoint: u_tl/_3968_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_m1/u_macro (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock clk (rise edge)
+   4.339782    4.339782   clock network delay (propagated)
+   0.000000    4.339782 ^ u_tl/_3968_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+   2.542725    6.882507 ^ u_tl/_3968_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+   0.737280    7.619788 v u_tl/_1971_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+   0.805972    8.425760 ^ u_tl/_1972_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+   1.179379    9.605139 ^ u_tl/_1975_/Z (gf180mcu_fd_sc_mcu9t5v0__and2_1)
+   0.690352   10.295491 ^ u_tl/_1981_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+   0.250503   10.545994 v u_tl/_1982_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+   0.636502   11.182496 ^ u_tl/_1983_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
+   0.291444   11.473940 v u_tl/_2219_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+   0.701131   12.175071 v u_tl/_2220_/Z (gf180mcu_fd_sc_mcu9t5v0__or2_1)
+   0.544217   12.719288 ^ u_tl/_2222_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
+   0.279780   12.999068 v u_tl/_2225_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
+   0.260290   13.259358 ^ u_tl/_2226_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   0.327182   13.586540 v u_tl/_2227_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+   2.890923   16.477463 ^ u_tl/_2228_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
+   3.194030   19.671494 v u_tl/u_rom/_0552_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   3.031326   22.702820 ^ u_tl/u_rom/_0555_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+   2.373353   25.076174 ^ u_tl/u_rom/_0556_/Z (gf180mcu_fd_sc_mcu9t5v0__or2_1)
+   0.456362   25.532536 v u_tl/u_rom/_0629_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai22_1)
+   4.200148   29.732683 ^ u_tl/_2203_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi222_1)
+   0.588599   30.321281 v u_tl/_2204_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+   1.809355   32.130638 ^ u_arb1/_519_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+   0.804423   32.935059 v u_arb1/_521_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand4_1)
+   0.002565   32.937626 v u_m1/u_macro/D[1] (sram_256x32)
+              32.937626   data arrival time
+
+  20.000000   20.000000   clock clk (rise edge)
+   3.723347   23.723347   clock network delay (propagated)
+   0.000000   23.723347   clock reconvergence pessimism
+              23.723347 ^ u_m1/u_macro/CLK (sram_256x32)
+   0.400000   24.123348   library setup time
+              24.123348   data required time
+-----------------------------------------------------------------
+              24.123348   data required time
+             -32.937626   data arrival time
+-----------------------------------------------------------------
+              -8.814278   slack (VIOLATED)
+
+

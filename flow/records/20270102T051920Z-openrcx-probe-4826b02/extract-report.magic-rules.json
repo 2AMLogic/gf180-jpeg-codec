@@ -1,0 +1,111 @@
+{
+  "schema_version": 8,
+  "engine": "openrcx",
+  "engine_version": "26Q3-1510-g6cb3f2b704",
+  "design": "jpeg_codec_top",
+  "def": {
+    "path": null,
+    "scope": "external",
+    "sha256": "sha256:ee389b903ed6e97c9c0af39a8d3b3df0ec0e1e196d031646cc1a2c5073b567cb"
+  },
+  "lefs": [
+    {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:38afbef95529165e1d8999d5b5613c4aec9869df8c1ce6b5555e74586ba4c826"
+    },
+    {
+      "path": "flow/macros/gf180-sram/sram_256x32.lef",
+      "scope": "repo",
+      "sha256": "sha256:c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a"
+    }
+  ],
+  "merge_via_res": true,
+  "def_net_count": 72829,
+  "corners": {
+    "nom": {
+      "spef": {
+        "path": null,
+        "scope": "external",
+        "sha256": "sha256:6954ce4df7b0942df28f1f25d8b76fecd70efc1832da51d3ebf6f2922fb1cd23",
+        "request_dir_path": "out-magic/jpeg_codec_top.nom.spef"
+      },
+      "rules": {
+        "path": null,
+        "scope": "external",
+        "sha256": "sha256:ad430c26f39a60cbcd1bf70c447203ba28b2582d9dfaaa83543067aa74be7308"
+      },
+      "tech_lef": {
+        "path": null,
+        "scope": "external",
+        "sha256": "sha256:80bf186e7fcc2c4b1bae9b8ee0e67100acf4f643e71a58daadc3f354f0836508"
+      },
+      "net_count": 58227,
+      "engine_version": "26Q3-1510-g6cb3f2b704",
+      "engine_log": {
+        "invocation_id": "dceb390451ea4f1cab754b684dd204ec",
+        "script_name": "openrcx_jpeg_codec_top_nom.tcl",
+        "script_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "script_sha256": "d7c7d97455e8c0b5d8857af6fb6a38665ad8d1f69e10f32b50d5a9eedd0c6478",
+        "metrics_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "argv": [
+          "openroad",
+          "-no_init",
+          "-exit",
+          "-metrics",
+          "<external>",
+          "<external>"
+        ],
+        "env_overrides": {
+          "KLT_OPENROAD_INVOCATION_ID": "dceb390451ea4f1cab754b684dd204ec",
+          "KLT_OPENROAD_CIDFILE": "<external>"
+        },
+        "outcome": "exited",
+        "returncode": 0,
+        "container_id": null,
+        "directory": {
+          "path": null,
+          "scope": "external"
+        },
+        "stdout_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "stderr_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "metadata_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "retention_errors": []
+      }
+    }
+  },
+  "warnings": [
+    "nom: the SPEF has 58227 nets but the DEF declares 72829; the others have no parasitics"
+  ],
+  "provenance": {
+    "klt_version": "0.10.18",
+    "klt_git_commit": "1878a840167d2727683d3b3834e67fe2f7e2b288",
+    "klt_reinstall_spec": "klayout-tools==0.10.18",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "content_hash": "sha256:ee389b903ed6e97c9c0af39a8d3b3df0ec0e1e196d031646cc1a2c5073b567cb",
+      "role": "layout"
+    },
+    "engine": {
+      "name": "openroad",
+      "version": "26Q3-1510-g6cb3f2b704"
+    }
+  }
+}

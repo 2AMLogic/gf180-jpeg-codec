@@ -1,0 +1,15 @@
+{
+  "engine": "openrcx",
+  "file": "jpeg_codec_top.def",
+  "lefs": [
+    "<PDK_ROOT>/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lef/gf180mcu_fd_sc_mcu9t5v0.lef",
+    "<repo>/flow/macros/gf180-sram/sram_256x32.lef"
+  ],
+  "corners": {
+    "nom": {
+      "rules": "<PDK_ROOT>/gf180mcuD/libs.tech/librelane/rules.openrcx.gf180mcuD.nom",
+      "tech_lef": "<PDK_ROOT>/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/techlef/gf180mcu_fd_sc_mcu9t5v0__nom.tlef"
+    }
+  },
+  "output_dir": "out"
+}

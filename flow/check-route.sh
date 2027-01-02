@@ -29,7 +29,9 @@
 #   `environment.txt` announces that list, or that left a `--check` comparison,
 #   fails without it; a job from before the list existed skips it;
 # - the SDF is one complete `DELAYFILE` and carries `IOPATH` arcs from `CLK` to `Q` on every declared macro
-#   instance (klt writes `-divider .`, so `u_m0/u_macro` is `u_m0.u_macro`);
+#   instance. The routed DEF is flat, so with klt's `-divider .` the instance
+#   `u_m0/u_macro` reads `u_m0\/u_macro`, a `/` inside one name; the
+#   hierarchical spelling `u_m0.u_macro` is the same instance here;
 # - the response's `klt_version`, and the worker's banner in `environment.txt`
 #   when present, are the pin `route-heavylong.sh` installs;
 # - the response's `provenance.input` matches a fresh bind of HEAD and,
@@ -262,7 +264,7 @@ if os.path.isfile(sdf) and os.path.getsize(sdf):
             if inst is None:
                 m = re.search(r"\(\s*INSTANCE(?=[\s)])\s*([^\s()]*)", line)
                 if m:
-                    name = m[1].strip('"').replace("\\", "")
+                    name = m[1].strip('"').replace("\\", "").replace("/", ".")
                     inst = name if name in instances else False
                     if inst is False:
                         block = []
