@@ -1,0 +1,9 @@
+{
+  "comment": "Technology-LEF rules OpenROAD discloses it does not apply, which flow/check-route.sh accepts in a route response that reads status ok_partial. Any other disclosed rule fails the check. These four are the cut layers' end-of-line enclosure: stated in the gf180mcu technology LEF, not enforced by the router, and reported by every gf180mcu route on klt 0.10.18 (klayout-tools#10982). Accepting them here says the route finished; it says nothing about DRC. The PDK-deck DRC of the routed GDS (item 3, #32) is what checks the enclosure.",
+  "accepted": [
+    { "layer": "Via1", "property": "LEF58_EOLENCLOSURE" },
+    { "layer": "Via2", "property": "LEF58_EOLENCLOSURE" },
+    { "layer": "Via3", "property": "LEF58_EOLENCLOSURE" },
+    { "layer": "Via4", "property": "LEF58_EOLENCLOSURE" }
+  ]
+}

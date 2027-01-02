@@ -210,7 +210,10 @@ even replaying the same worker report returned exit 3 for drift. The 0.10.18
 pin's source drops the per-job batch values from both sides of that
 comparison (klayout-tools#11718); no codec rerun has exercised it. Use one
 release for both the reference run and the independent rerun before recording
-a reproduction pass.
+a reproduction pass. A route that outlives the `heavy` ceiling is rerun on
+`heavylong` instead: `flow/route-heavylong.sh --submit --check <report>`
+([below](#long-route-the-heavylong-profile)), a local-backend run on the
+worker, so its report carries no `environment.remote` to compare.
 
 The [earlier December 27 submission](records/20261227T181940Z-batch-submit-ed59aaf/)
 reached upload and stopped before launch on a Codex container without the
@@ -257,12 +260,59 @@ checkpoints, so the harness can preserve stage scripts and logs on interruption.
 processes sorted by CPU usage. The job joins the snapshot writer before the
 final copy. Success requires that copy, a successful route response with
 `power.pdn: true` and all five nonempty routed files in the declared output.
+`artifacts.sha256` lists those five files' SHA-256 as the worker wrote them.
+
+**A successful response reads `ok` or `ok_partial`.** On the 0.10.18 pin klt
+reports `status: ok_partial`, still exit 0, whenever OpenROAD discloses a
+technology-LEF rule it does not apply
+([klayout-tools#10982](https://github.com/2AMLogic/klayout-tools/issues/10982)),
+and its documentation states that every gf180mcu route does: the deck's LEF
+states `LEF58_EOLENCLOSURE` on `Via1`–`Via4` and the router does not enforce
+it. A smoke-counter route on the pin on this PDK reads exactly that
+(2027-01-02, local OpenROAD `26Q3-1510-g6cb3f2b704`, not a codec result; the
+fleet image's build differs, and what a codec response names is not known
+until one is collected). The job therefore accepts both
+words and logs the rules an `ok_partial` names; it used to require `ok`,
+which no gf180mcu route on this pin can report. Which rules are acceptable is
+`flow/check-route.sh`'s question, answered from
+`flow/route-lef-rule-skips.json`: the four rules above, by layer and
+property. An `ok_partial` that names any other rule, or none, fails the
+check. Accepting a skip says the route finished; it is not a DRC result. The
+cut layers' end-of-line enclosure is checked by the PDK-deck DRC of the
+routed GDS (item 3, #32), and whether the 0.9.2 grader reads an `ok_partial`
+response for item 11 is unverified.
 
 ```sh
 flow/route-heavylong.sh --submit --dry-run   # stage only: checks --needs against the image manifest
 flow/route-heavylong.sh --submit             # upload, launch, print the group id (does not wait)
 flow/route-heavylong.sh --collect <group>    # wait for the shard and print the fresh download directory
+flow/route-heavylong.sh --submit --check <record>/s00/files/build/pnr/place-and-route.json
+                                             # the reproduction pass against a committed response
 ```
+
+**The reproduction pass** (`--submit --check REPORT`) is the fleet form of
+`klt place-and-route flow/place-and-route.json --check REPORT --rerun`, which
+a dispatch worker cannot run: it routes the request again. REPORT is a
+committed response of this request, named by its path in the repository. The
+submitter refuses one that is not tracked at `HEAD`, did not reach `route`
+with `ok` or `ok_partial`, or was routed from another netlist than `HEAD`
+binds, before preflight and upload. The report travels in the tarball and the
+job passes it to klt. The job writes klt's comparison to
+`place-and-route.check.json` and the fresh report inside it to
+`place-and-route.json`, so the collection reads like a first run's and
+`flow/check-route.sh` applies to it unchanged. It exits 0 on `status: match`,
+3 on `drifted`, as klt does, and keeps the regenerated files either way.
+Compare the two runs' `artifacts.sha256` before claiming a regenerated hash.
+The SDF's digest differs between any two runs: OpenSTA writes a `DATE` line
+into its header.
+**No codec reproduction pass has run.** The job script was run both ways
+with the pinned klt on a stand-in (the smoke counter under the codec's top
+name, no macros, two threads, local, 2027-01-02): the first run exited 0 on
+`ok_partial` with the four rules logged, the `--check` run exited 0 with
+`status: match` and an empty `drift`, and the two `artifacts.sha256` agreed
+on the GDS, DEF, Verilog and SPEF and differed on the SDF, in the `DATE`
+line only. That says the mode works. It does not say the codec's 16-thread
+route reproduces.
 
 The submitter takes the request, SRAM views, PDK and klt pins, pin reader and
 worker script from one commit. It binds that commit's synthesized netlist in
@@ -287,9 +337,10 @@ three instances in the SDF before citing timing.
 
 `flow/check-route.sh` makes those checks mechanical. Given a
 collection's `s00/files/build/pnr` (or a record's copy of it), it exits
-0 only when the response reads `status: ok`, `stage_reached: route` and
-`power.pdn: true` on PDK `gf180mcuD`; the five artifacts the response
-names are nonempty under `klt/`, at the sizes `klt-files.txt` lists;
+0 only when the response reads `status: ok` or an explained `ok_partial`
+(above), `stage_reached: route` and `power.pdn: true` on PDK `gf180mcuD`;
+the five artifacts the response names are nonempty under `klt/`, at the
+sizes `klt-files.txt` lists and with the SHA-256s in `artifacts.sha256`;
 every stage script that `write_sdf`s that SDF has `read_liberty`'d the
 SRAM Liberty the request declares for its corner first; the SDF is a
 complete `DELAYFILE` and carries a `CLK`-to-`Q` `IOPATH` on each of the
@@ -303,8 +354,11 @@ carries the artifact SHA-256s and the response's route facts to quote in the
 record. Lint exercises these checks on the stub worker's output in
 `.github/scripts/test_route_heavylong.sh`. A check whose input is absent
 (`worker_inputs` without `environment.txt`, `sdf_sram_arcs` without the
-SDF) is listed with status `skip` and does not by itself fail the run;
-quote it with the result.
+SDF, `worker_digests` for a job from before the worker wrote
+`artifacts.sha256`) is listed with status `skip` and does not by itself
+fail the run; quote it with the result. The summary's
+`facts.skipped_lef_rules` lists the rules an `ok_partial` response names:
+quote those with a `pass` too.
 
 **Ran on the fleet, 2026-12-27 23:55Z – 2026-12-28 07:55Z**
 ([record](records/20261227T235310Z-heavylong-route-cf285e4/)). Job
@@ -357,6 +411,15 @@ submission only: the job was still running when it was written and ends by
 the first codec route whose log names each step after the merge, so a run
 that reaches the cap again says which step held it.
 [0.10.18 submission record](records/20270102T000146Z-heavylong-route-9f2bf23/)
+
+That job carries the job script as it stood at `9f2bf23`, which requires
+`status: ok`. If klt finishes, the response will read `ok_partial` (above),
+so the script logs `missing successful route response with power.pdn true`
+and the shard ends `failed` with exit 1 **after** klt's own exit 0 and the
+final copy. The files are still collected. Read `klt exit` in `job.log`
+for klt's result and grade the collection with `flow/check-route.sh` from a
+revision that has `flow/route-lef-rule-skips.json`. `worker_digests` is
+skipped for it.
 
 The December 28 record also carries the item-2 envelope path rehearsed on the December 27
 stream (mint with `--attest 2 --input` on 0.10.13; the 0.9.2 grader reads it

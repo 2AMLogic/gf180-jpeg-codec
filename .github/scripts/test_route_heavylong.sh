@@ -20,6 +20,16 @@ case "$1" in
   pdk) exit 0 ;;
   place-and-route)
     touch invoked
+    # `--check REPORT --rerun` reroutes, then prints the comparison around the
+    # fresh report. An unreadable REPORT is an error before any stage.
+    reference=
+    args="$*"
+    if [[ " $args " == *" --check "* ]]; then
+      [[ " $args " == *" --rerun "* ]] || exit 1
+      reference=${args#*--check }
+      reference=${reference%% *}
+      [[ -r $reference ]] || exit 1
+    fi
     # A request klt refuses at validation leaves no working directory.
     if [[ -n ${NOWORK:-} ]]; then printf '{"error":{"message":"refused"}}\n'; exit "${ROUTE_RC:-1}"; fi
     mkdir -p flow/.klt/place-and-route
@@ -70,8 +80,30 @@ case "$1" in
       [[ -f $attempted ]] || exit 8
       rm stage-marker
     fi
-    printf '{"status":"ok","stage_reached":"route","power":{"pdn":true},"provenance":{"klt_version":"%s","pdk":{"name":"gf180mcuD"},"input":{"content_hash":"sha256:%s"}},"gds_path":{"path":"x/jpeg_codec_top.gds"},"def_path":{"path":"x/jpeg_codec_top.def"},"verilog_path":{"path":"x/jpeg_codec_top.v"},"spef_sta":{"spef_path":"x/jpeg_codec_top_route.spef","sdf_path":"x/jpeg_codec_top_route.sdf"}}\n' "${VERSION:-0.10.18}" "$net"
-    exit "${ROUTE_RC:-0}"
+    response=$(jq -cn --arg status "${STATUS:-ok}" --arg version "${VERSION:-0.10.18}" \
+      --arg net "$net" --argjson skipped "${SKIPPED:-null}" '
+      {status: $status, stage_reached: "route", power: {pdn: true},
+       provenance: {klt_version: $version, pdk: {name: "gf180mcuD"},
+                    input: {content_hash: ("sha256:" + $net)}},
+       gds_path: {path: "x/jpeg_codec_top.gds"}, def_path: {path: "x/jpeg_codec_top.def"},
+       verilog_path: {path: "x/jpeg_codec_top.v"},
+       spef_sta: {spef_path: "x/jpeg_codec_top_route.spef",
+                  sdf_path: "x/jpeg_codec_top_route.sdf"}}
+      + (if $skipped == null then {} else {lef_rule_coverage: {skipped_rules: $skipped}} end)')
+    if [[ -z $reference ]]; then
+      printf '%s\n' "$response"
+      exit "${ROUTE_RC:-0}"
+    fi
+    drift='[]'
+    if [[ ${CHECK_STATUS:-match} == drifted ]]; then
+      drift='[{"field":"wirelength_um","committed":1,"fresh":2}]'
+    fi
+    jq -cn --arg report "$reference" --arg status "${CHECK_STATUS:-match}" \
+      --argjson drift "$drift" --argjson fresh "$response" \
+      '{schema_version: 1, mode: "rerun", report: $report, status: $status, drift: $drift, fresh: $fresh}'
+    if [[ -n ${CHECK_RC:-} ]]; then exit "$CHECK_RC"; fi
+    [[ ${CHECK_STATUS:-match} == match ]] || exit 3
+    exit 0
     ;;
 esac
 EOF
@@ -98,7 +130,8 @@ flow="$submit_repo/flow"
 mkdir -p "$flow/netlist"
 cp "$root/.gitignore" "$submit_repo/"
 cp "$root/flow/"{bind-sram.sh,export-bound-netlist.sh,check-route.sh,route-heavylong.sh,preflight-route.py} \
-   "$root/flow/"{route-job.sh,read-route-klt.sh,route-klt.version,pdk.env,place-and-route.json} "$flow/"
+   "$root/flow/"{route-job.sh,read-route-klt.sh,route-klt.version,pdk.env,place-and-route.json} \
+   "$root/flow/route-lef-rule-skips.json" "$flow/"
 cp -R "$root/flow/macros" "$flow/"
 src="$flow/netlist/jpeg_codec_top_synth.v"
 cp "$root/flow/netlist/jpeg_codec_top_synth.v" "$src"
@@ -139,6 +172,7 @@ for count in 0 2; do
 done
 git -C "$submit_repo" restore flow/netlist/jpeg_codec_top_synth.v
 
+job_args=()  # arguments for route-job.sh in the next run_worker
 run_worker() {
   local name=$1 expected=$2 rc=0
   shift 2
@@ -153,7 +187,7 @@ run_worker() {
   fi
   ln -s "$flow/"{place-and-route.json,macros} flow/
   ln -s "$scratch/worker-netlist" flow/netlist-pnr
-  env "$@" bash flow/route-job.sh || rc=$?
+  env "$@" bash flow/route-job.sh "${job_args[@]}" || rc=$?
   [[ $rc == "$expected" ]] || { echo "$name exited $rc, expected $expected" >&2; exit 1; }
 }
 
@@ -188,10 +222,13 @@ run_worker good 0
 [[ -s build/pnr/klt/jpeg_codec_top_route.sdf && ! -e build/pnr/klt/route.odb ]]
 # The timeline names each copied file once, with its mtime; no copy interval
 # passed, so there is no process snapshot.
-[[ $(awk '{print $4}' build/pnr/timeline.log | sort | tr '\n' ' ') \
+[[ $(awk '{print $4}' build/pnr/timeline.log | LC_ALL=C sort | tr '\n' ' ') \
   == "./jpeg_codec_top.def ./jpeg_codec_top.gds ./jpeg_codec_top.v ./jpeg_codec_top_route.sdf ./jpeg_codec_top_route.spef ./pnr_jpeg_codec_top_route_spef.tcl " ]]
 [[ $(awk 'NF != 4 || $1 !~ /^20[0-9]{2}-/' build/pnr/timeline.log | wc -l) == 0 ]]
 [[ ! -e build/pnr/process.log ]]
+[[ $(awk '{print $2}' build/pnr/artifacts.sha256 | tr '\n' ' ') \
+  == "jpeg_codec_top.gds jpeg_codec_top.def jpeg_codec_top.v jpeg_codec_top_route.spef jpeg_codec_top_route.sdf " ]]
+(cd build/pnr/klt && sha256sum --quiet -c ../artifacts.sha256)
 run_worker failed-copy 1 FAIL_COPY=yes
 [[ -s flow/.klt/place-and-route/jpeg_codec_top.gds && ! -e build/pnr/klt/jpeg_codec_top.gds ]]
 grep -q 'final copy failed' build/pnr/job.log
@@ -203,7 +240,12 @@ grep -q 'periodic copy failed' build/pnr/job.log
 [[ -s build/pnr/process.log ]]
 [[ $(cat "$scratch/ps-args") == '-eo pid,etimes,time,pcpu,rss,nlwp,comm --sort=-pcpu' ]]
 run_worker empty 1 EMPTY=jpeg_codec_top_route.sdf
+grep -q 'missing or empty routed artifact: jpeg_codec_top_route.sdf' build/pnr/job.log
 run_worker failed-route 7 ROUTE_RC=7
+# klt exits 0 only with `ok` or `ok_partial`; the job does not take its word
+# for anything else.
+run_worker failed-status 1 STATUS=failed
+grep -q 'missing successful route response with power.pdn true' build/pnr/job.log
 run_worker refused 7 NOWORK=1 ROUTE_RC=7
 [[ ! -e flow/.klt/place-and-route && ! -e build/pnr/timeline.log ]]
 if grep -q 'copy failed' build/pnr/job.log; then
@@ -228,6 +270,79 @@ skipped() {  # $1 = worker name
 check_route good -
 [[ $(arc_counts good) == '{"u_m0.u_macro":32,"u_m1.u_macro":32,"u_m2.u_macro":32}' ]]
 [[ -z $(skipped good) ]]
+[[ $(jq -c '.facts.skipped_lef_rules' "$scratch/good/check.json") == '[]' ]]
+
+# On the pin every gf180mcu route reads `ok_partial` and names the four
+# cut-layer rules OpenROAD skips. That passes, with the rules in the summary;
+# any other skipped rule, or an `ok_partial` that names none, does not.
+lef_rules() {  # $1... = "Layer PROPERTY"
+  local rule
+  for rule in "$@"; do
+    jq -cn --arg layer "${rule% *}" --arg property "${rule#* }" \
+      '{layer: $layer, property: $property, code: "ODB-0388", kind: "unsupported"}'
+  done | jq -cs .
+}
+eol=(Via{1,2,3,4}" LEF58_EOLENCLOSURE")
+run_worker partial 0 STATUS=ok_partial SKIPPED="$(lef_rules "${eol[@]}")"
+grep -qF 'status ok_partial: OpenROAD skipped technology-LEF rules: Via1 LEF58_EOLENCLOSURE, Via2 LEF58_EOLENCLOSURE, Via3 LEF58_EOLENCLOSURE, Via4 LEF58_EOLENCLOSURE' \
+  build/pnr/job.log
+check_route partial -
+[[ -z $(skipped partial) ]]
+[[ $(jq -c '.facts.skipped_lef_rules' "$scratch/partial/check.json") \
+  == '["Via1 LEF58_EOLENCLOSURE","Via2 LEF58_EOLENCLOSURE","Via3 LEF58_EOLENCLOSURE","Via4 LEF58_EOLENCLOSURE"]' ]]
+run_worker partial-other 0 STATUS=ok_partial SKIPPED="$(lef_rules "${eol[@]}" 'Metal2 LEF58_SPACING')"
+check_route partial-other lef_rule_skips
+[[ $(jq -c '.checks[] | select(.name == "lef_rule_skips") | .not_accepted' "$scratch/partial-other/check.json") \
+  == '["Metal2 LEF58_SPACING"]' ]]
+run_worker partial-unexplained 0 STATUS=ok_partial
+grep -qF 'OpenROAD skipped technology-LEF rules: none listed' build/pnr/job.log
+check_route partial-unexplained lef_rule_skips
+run_worker partial-malformed 0 STATUS=ok_partial SKIPPED='["Via1 LEF58_EOLENCLOSURE"]'
+check_route partial-malformed lef_rule_skips
+# A response that did not finish fails on its status; its rules are not judged.
+check_route failed-status response
+[[ $(skipped failed-status) == lef_rule_skips ]]
+
+# The reproduction pass: the job hands klt a committed report, keeps the
+# comparison and the fresh report, and exits as klt does.
+rerun_line='place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --check records/report.json --rerun --format json'
+job_args=(--check records/report.json)
+for name in rerun rerun-drifted rerun-unmatched; do
+  mkdir -p "$scratch/$name/records"
+  cp "$scratch/partial/build/pnr/place-and-route.json" "$scratch/$name/records/report.json"
+done
+run_worker rerun 0 STATUS=ok_partial SKIPPED="$(lef_rules "${eol[@]}")"
+grep -qxF "$rerun_line" klt-args
+jq -e '.mode == "rerun" and .status == "match" and .drift == []' build/pnr/place-and-route.check.json > /dev/null
+cmp <(jq -S .fresh build/pnr/place-and-route.check.json) <(jq -S . build/pnr/place-and-route.json)
+grep -qF 'check: status match, 0 drifted field(s) against records/report.json' build/pnr/job.log
+grep -qxF "$(sha256sum records/report.json)" build/pnr/environment.txt
+(cd build/pnr/klt && sha256sum --quiet -c ../artifacts.sha256)
+check_route rerun -
+run_worker rerun-drifted 3 CHECK_STATUS=drifted
+grep -qF 'check: status drifted, 1 drifted field(s) against records/report.json' build/pnr/job.log
+jq -e '.status == "ok"' build/pnr/place-and-route.json > /dev/null
+[[ -s build/pnr/klt/jpeg_codec_top.gds && -s build/pnr/artifacts.sha256 ]]
+# Exit 0 is not a match unless the comparison says so.
+run_worker rerun-unmatched 1 CHECK_STATUS=drifted CHECK_RC=0
+grep -q 'klt exited 0 without a matching rerun comparison' build/pnr/job.log
+# No report in the source, or one that is not a report: refused before klt runs.
+job_args=(--check records/absent.json)
+run_worker rerun-absent 2
+mkdir -p "$scratch/rerun-empty/records"
+echo '[]' > "$scratch/rerun-empty/records/absent.json"
+run_worker rerun-empty 2
+for name in rerun-absent rerun-empty; do
+  [[ ! -e "$scratch/$name/invoked" ]]
+  grep -qF 'refused: --check records/absent.json is not a place-and-route report in the source' \
+    "$scratch/$name/build/pnr/job.log"
+done
+job_args=(--check)
+run_worker rerun-usage 2
+job_args=(--rerun records/report.json)
+run_worker rerun-flag 2
+[[ ! -e "$scratch/rerun-usage/klt-invoked" && ! -e "$scratch/rerun-flag/klt-invoked" ]]
+job_args=()
 [[ ! -e $bound && -z $(git -C "$submit_repo" status --porcelain) ]]
 mkdir -p "$(dirname "$bound")"
 echo stale > "$bound"
@@ -265,6 +380,21 @@ for pin in 'pin="0.10.18"' 0.10..18 absent; do
   grep -qF 'missing or invalid klt pin in' "$scratch/checker/err"
   grep -qF '/route-klt.version' "$scratch/checker/err"
 done
+# The accepted skips are the checkout's too: without a readable list there is
+# no verdict, rather than one that accepts nothing or everything.
+git -C "$submit_repo" restore flow/route-klt.version
+for skips in absent '{"accepted":[{"layer":"Via1"}]}' '[]'; do
+  if [[ $skips == absent ]]; then rm "$flow/route-lef-rule-skips.json"
+  else printf '%s\n' "$skips" > "$flow/route-lef-rule-skips.json"; fi
+  rc=0
+  PATH="$scratch/checker/bin:$PATH" CHECKER_INVOKED="$scratch/checker/invoked" \
+    bash "$flow/check-route.sh" "$scratch/good/build/pnr" \
+    > "$scratch/checker/out" 2> "$scratch/checker/err" || rc=$?
+  [[ $rc == 2 && ! -s "$scratch/checker/out" && ! -e "$scratch/checker/invoked" ]] \
+    || { echo "checker reached Python or exited $rc for skips '$skips'" >&2; exit 1; }
+  grep -qF 'missing or invalid accepted-skips list in' "$scratch/checker/err"
+done
+git -C "$submit_repo" restore flow/route-lef-rule-skips.json
 # The checker compares the response with its checkout's pin, not a literal.
 echo 0.99.0 > "$flow/route-klt.version"
 rc=0
@@ -292,10 +422,15 @@ check_route old-response klt_pin
 # A cut tail leaves every SRAM cell intact.
 run_worker cut-sdf 0
 truncate -s -2 "$scratch/cut-sdf/build/pnr/klt/jpeg_codec_top_route.sdf"
-check_route cut-sdf sdf_sram_arcs,worker_sizes
-rm "$scratch/cut-sdf/build/pnr/klt-files.txt"
+check_route cut-sdf sdf_sram_arcs,worker_digests,worker_sizes
+# The same size with other bytes is caught by the digests alone.
+printf ' \n' >> "$scratch/cut-sdf/build/pnr/klt/jpeg_codec_top_route.sdf"
+check_route cut-sdf sdf_sram_arcs,worker_digests
+truncate -s -2 "$scratch/cut-sdf/build/pnr/klt/jpeg_codec_top_route.sdf"
+# A job from before the worker wrote either listing skips both.
+rm "$scratch/cut-sdf/build/pnr/klt-files.txt" "$scratch/cut-sdf/build/pnr/artifacts.sha256"
 check_route cut-sdf sdf_sram_arcs
-[[ $(skipped cut-sdf) == worker_sizes ]]
+[[ $(skipped cut-sdf) == worker_digests,worker_sizes ]]
 # What an interrupted job leaves: an opened, unwritten or partial response.
 for partial in '' '{"status":'; do
   printf '%s' "$partial" > "$scratch/cut-sdf/build/pnr/place-and-route.json"
@@ -314,7 +449,7 @@ rm "$scratch/good/build/pnr/environment.txt"
 check_route good -
 [[ $(skipped good) == worker_inputs ]]
 rm "$scratch/good/build/pnr/klt/jpeg_codec_top_route.sdf"
-check_route good artifact.sdf,worker_sizes
+check_route good artifact.sdf,worker_digests,worker_sizes
 [[ $(skipped good) == sdf_sram_arcs,worker_inputs ]]
 
 export REPO_SCRIPT_SUBMIT="$scratch/submit.py" REPO_SCRIPT_OUT="$scratch/collections"
@@ -341,6 +476,14 @@ if "--tarball" in sys.argv:
     (out / "submitted-bound.sha").write_text(hashlib.sha256(bound).hexdigest())
     (out / "submitted-version").write_text(version.decode())
     (out / "submitted-archive.sha").write_text(hashlib.sha256(source.read_bytes()).hexdigest())
+    if "--shard" in sys.argv:
+        shard = sys.argv[sys.argv.index("--shard") + 1]
+        flag, _, report = shard.partition(" ")
+        assert flag == "--check" and " " not in report, shard
+        with tarfile.open(source) as archive:
+            reference = archive.extractfile(report).read()
+        (out / "submitted-shard").write_text(shard)
+        (out / "submitted-report.sha").write_text(hashlib.sha256(reference).hexdigest())
     print("rs-stub-0000000-abcdef0")
     sys.exit(0)
 
@@ -371,9 +514,10 @@ fi
 sha256sum "$(dirname "$request")/$netlist" | cut -d' ' -f1 > "$UV_ARGS.bound.sha"
 EOF
 chmod +x "$scratch/bin/uv"
+submit_args=()  # options between --submit and --dry-run in the next submit_dry
 submit_dry() {
   (cd "$submit_repo" && env PDK_ROOT="$scratch/pdk" UV_ARGS="$scratch/uv-args" \
-     "$@" bash flow/route-heavylong.sh --submit --dry-run \
+     "$@" bash flow/route-heavylong.sh --submit "${submit_args[@]}" --dry-run \
      > "$scratch/submit.out" 2> "$scratch/submit.err")
 }
 # The request, pin, synthesized source and ignored bound output in the checkout are all dirty.
@@ -394,6 +538,59 @@ expected_sha=$(sha256sum "$committed_request" | cut -d' ' -f1)
 [[ $(cat "$REPO_SCRIPT_OUT/submitted-request.sha") == "$expected_sha" ]]
 archive_sha=$(cat "$REPO_SCRIPT_OUT/submitted-archive.sha")
 grep -qF "source.tar.gz sha256 $archive_sha " "$scratch/submit.err"
+[[ ! -e "$REPO_SCRIPT_OUT/submitted-shard" ]]
+
+# The reproduction pass carries a committed report of HEAD's bound netlist, and
+# names it to the worker. Anything else is refused before preflight and upload.
+records="$submit_repo/flow/records/r1"
+mkdir -p "$records"
+commit_report() {  # $1 = file under flow/records/r1, $2 = status, $3 = netlist sha256
+  jq -n --arg status "$2" --arg hash "sha256:$3" \
+    '{status: $status, stage_reached: "route", provenance: {input: {content_hash: $hash}}}' \
+    > "$records/$1"
+  git -C "$submit_repo" add -f -- "flow/records/r1/$1"
+  git -C "$submit_repo" -c user.name=Fixture -c user.email=fixture@example.invalid \
+    -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "Report $1" -- "flow/records/r1/$1"
+}
+commit_report place-and-route.json ok_partial "$expected_bound_sha"
+commit_report failed.json failed "$expected_bound_sha"
+commit_report other-netlist.json ok "$stale_sha"
+echo '{"status":"ok","stage_reached":"route"}' > "$records/uncommitted.json"
+submit_args=(--check flow/records/r1/place-and-route.json)
+submit_dry
+[[ $(cat "$REPO_SCRIPT_OUT/submitted-shard") == '--check flow/records/r1/place-and-route.json' ]]
+[[ $(cat "$REPO_SCRIPT_OUT/submitted-report.sha") \
+  == "$(sha256sum "$records/place-and-route.json" | cut -d' ' -f1)" ]]
+[[ $(cat "$REPO_SCRIPT_OUT/submitted-bound.sha") == "$expected_bound_sha" ]]
+grep -qF ' flow/records/r1/place-and-route.json flow/netlist-pnr/jpeg_codec_top_pnr.v' "$scratch/submit.err"
+refuse_check() {  # $1 = expected exit, $2 = stderr text, rest = options after --submit
+  local expected=$1 text=$2 rc=0
+  shift 2
+  submit_args=("$@")
+  rm -f "$REPO_SCRIPT_OUT/submitted-args" "$scratch/uv-args"
+  submit_dry || rc=$?
+  [[ $rc == "$expected" && ! -e "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$scratch/uv-args" ]] \
+    || { echo "submitter reached uv or the fleet, or exited $rc, for: $*" >&2; exit 1; }
+  grep -qF -- "$text" "$scratch/submit.err"
+}
+refuse_check 2 'is not a file committed at' --check flow/records/r1/uncommitted.json
+refuse_check 2 'is not a file committed at' --check flow/records/r1/../r1/place-and-route.json
+refuse_check 2 'is not a file committed at' --check flow/records/r1
+refuse_check 2 'is not a file committed at' --check "$records/place-and-route.json"
+refuse_check 2 'is not a response that reached route' --check flow/records/r1/failed.json
+refuse_check 2 'is not a response that reached route' --check flow/place-and-route.json
+refuse_check 2 'was routed from another netlist' --check flow/records/r1/other-netlist.json
+# A bare --check takes the next word as its report; an option is not a path.
+refuse_check 2 '--check --dry-run is not a file committed at' --check
+refuse_check 2 '--submit [--check REPORT] [--dry-run]' --check ''
+refuse_check 2 '--submit [--check REPORT] [--dry-run]' \
+  --check flow/records/r1/place-and-route.json --check flow/records/r1/place-and-route.json
+refuse_check 2 '--submit [--check REPORT] [--dry-run]' --dry-run
+refuse_check 2 '--submit [--check REPORT] [--dry-run]' --rerun
+submit_args=()
+rm "$REPO_SCRIPT_OUT/"submitted-{shard,report.sha}
+submit_dry
+[[ -s "$REPO_SCRIPT_OUT/submitted-args" && ! -e "$REPO_SCRIPT_OUT/submitted-shard" ]]
 
 # Preflight and --needs take the variant from the committed pin, even when the
 # checkout's pin and the caller's PDK differ and PDK_ROOT is relative.

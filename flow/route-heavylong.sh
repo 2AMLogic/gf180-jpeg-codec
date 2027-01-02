@@ -3,8 +3,16 @@
 # `heavylong` profile (the heavy image on a 32-vCPU instance, 28,800 s job cap),
 # or collect a job submitted earlier:
 #
-#   flow/route-heavylong.sh --submit [--dry-run]   stage, upload, launch; prints the group id
+#   flow/route-heavylong.sh --submit [--check REPORT] [--dry-run]   stage, upload, launch; prints the group id
 #   flow/route-heavylong.sh --collect GROUP [SECS]  wait up to SECS (default 9000) and collect
+#
+# `--check REPORT` submits the reproduction pass instead of a first route:
+# REPORT is a committed `klt place-and-route` response of this request (a
+# record's `place-and-route.json`, by its path in the repository). It travels
+# in the tarball and the job runs `klt place-and-route REQUEST --check REPORT
+# --rerun` (flow/route-job.sh). REPORT must be tracked at HEAD, read `route`
+# reached with `ok` or `ok_partial`, and name HEAD's bound netlist: a rerun
+# of anything else would spend a whole route to report drift.
 #
 # klt's own batch backend accepts only the `heavy` profile (7,200 s), which the
 # codec route outlives (flow/records/20261227T194625Z-batch-route-a86ad08/).
@@ -28,16 +36,31 @@ pin_reader=flow/read-route-klt.sh
 inputs=("$request" flow/macros flow/pdk.env flow/route-job.sh "$pin_file" "$pin_reader")
 profile=heavylong
 
+usage() {
+  sed -n '6,7p' "$0" | sed 's/^# //' >&2
+  exit 2
+}
+
 [ -f "$submit" ] || { echo "route-heavylong.sh: no $submit (set REPO_SCRIPT_SUBMIT)" >&2; exit 2; }
 
 case "${1:-}" in
   --submit)
-    if [ $# -gt 2 ] || { [ $# -eq 2 ] && [ "$2" != "--dry-run" ]; }; then
-      sed -n '6,7p' "$0" | sed 's/^# //' >&2
-      exit 2
-    fi
+    shift
     dry=()
-    if [ "${2:-}" = "--dry-run" ]; then dry=(--dry-run); fi
+    report=
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        --dry-run)
+          [ ${#dry[@]} -eq 0 ] || usage
+          dry=(--dry-run) ;;
+        --check)
+          { [ -z "$report" ] && [ $# -ge 2 ] && [ -n "$2" ]; } || usage
+          report=$2
+          shift ;;
+        *) usage ;;
+      esac
+      shift
+    done
     commit="$(git -C "$root" rev-parse --verify HEAD)"
     if ! git -C "$root" cat-file -e "$commit:$pin_file" 2>/dev/null; then
       echo "route-heavylong.sh: missing $pin_file at commit $commit" >&2
@@ -50,6 +73,29 @@ case "${1:-}" in
     payload="$stage/payload"
     bound="$stage/jpeg_codec_top_pnr.v"
     bash "$here/export-bound-netlist.sh" "$commit" > "$bound"
+    shard=()
+    if [ -n "$report" ]; then
+      # The path is an argument on the worker and a member of the archive.
+      if [[ ! $report =~ ^[A-Za-z0-9._][A-Za-z0-9._/-]*$ || /$report/ == */../* ]] \
+          || [ "$(git -C "$root" cat-file -t "$commit:$report" 2>/dev/null)" != blob ]; then
+        echo "route-heavylong.sh: --check $report is not a file committed at $commit" >&2
+        exit 2
+      fi
+      reference="$stage/reference.json"
+      git -C "$root" cat-file blob "$commit:$report" > "$reference"
+      if ! jq -e '(.status == "ok" or .status == "ok_partial") and .stage_reached == "route"' \
+          "$reference" > /dev/null 2>&1; then
+        echo "route-heavylong.sh: --check $report is not a response that reached route" >&2
+        exit 2
+      fi
+      if [ "$(jq -r '.provenance.input.content_hash' "$reference")" \
+          != "sha256:$(sha256sum "$bound" | cut -d' ' -f1)" ]; then
+        echo "route-heavylong.sh: --check $report was routed from another netlist than $commit binds" >&2
+        exit 2
+      fi
+      inputs+=("$report")
+      shard=(--shard "--check $report")
+    fi
     # The first prefix places the extra file at the request path. The empty
     # prefix keeps the Git-tracked worker inputs at their repository paths.
     git -C "$root" archive --format=tar.gz -o "$archive" \
@@ -78,7 +124,7 @@ case "${1:-}" in
       --script flow/route-job.sh --output build/pnr \
       --repo "${REPO_SCRIPT_REPO:-2AMLogic/gf180-jpeg-codec}" --issue 31 --commit "$short_commit" \
       --image-profile "$profile" --needs "pdk:$PDK" --pip "klayout-tools==$pin" \
-      --out "$out" --wait-for-capacity 600 --no-wait "${dry[@]}"
+      --out "$out" --wait-for-capacity 600 --no-wait "${shard[@]}" "${dry[@]}"
     ;;
   --collect)
     group="${2:-}"
@@ -93,7 +139,6 @@ case "${1:-}" in
     exec python3 "$submit" --collect "$group" --image-profile "$profile" --out "$collection" --wait "${3:-9000}"
     ;;
   *)
-    sed -n '6,7p' "$0" | sed 's/^# //' >&2
-    exit 2
+    usage
     ;;
 esac
