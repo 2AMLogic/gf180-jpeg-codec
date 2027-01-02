@@ -260,7 +260,9 @@ checkpoints, so the harness can preserve stage scripts and logs on interruption.
 processes sorted by CPU usage. The job joins the snapshot writer before the
 final copy. Success requires that copy, a successful route response with
 `power.pdn: true` and all five nonempty routed files in the declared output.
-`artifacts.sha256` lists those five files' SHA-256 as the worker wrote them.
+`artifacts.sha256` lists those five files' SHA-256 as the worker wrote them. A
+job that cannot write the list fails, and `environment.txt` announces it, so a
+list lost later is a failed check, not a skipped one.
 
 **A successful response reads `ok` or `ok_partial`.** On the 0.10.18 pin klt
 reports `status: ok_partial`, still exit 0, whenever OpenROAD discloses a
@@ -298,8 +300,11 @@ flow/route-heavylong.sh --submit --check <record>/s00/files/build/pnr/place-and-
 a dispatch worker cannot run: it routes the request again. REPORT is a
 committed response of this request, named by its path in the repository. The
 submitter refuses one that is not tracked at `HEAD`, did not reach `route`
-with `ok` or `ok_partial`, or was routed from another netlist than `HEAD`
-binds, before preflight and upload. The report travels in the tarball and the
+with `ok` or `ok_partial`, was routed from another netlist than `HEAD`
+binds, or does not name the klt release `HEAD` pins, before preflight and
+upload. The release check is the flow's own: klt leaves its version out of the
+comparison, so a report from another release could still read `match`. The job
+repeats it before klt runs. The report travels in the tarball and the
 job passes it to klt. The job writes klt's comparison to
 `place-and-route.check.json` and the fresh report inside it to
 `place-and-route.json`, so the collection reads like a first run's and
@@ -368,8 +373,9 @@ record. Lint exercises these checks on the stub worker's output in
 `.github/scripts/test_route_heavylong.sh`. A check whose input is absent
 (`worker_inputs` without `environment.txt`, `sdf_sram_arcs` without the
 SDF, `worker_digests` for a job from before the worker wrote
-`artifacts.sha256`) is listed with status `skip` and does not by itself
-fail the run; quote it with the result. The summary's
+`artifacts.sha256`; one that announces the list in `environment.txt`, or left
+a `place-and-route.check.json`, fails without it) is listed with status `skip`
+and does not by itself fail the run; quote it with the result. The summary's
 `facts.skipped_lef_rules` lists the rules an `ok_partial` response names:
 quote those with a `pass` too.
 

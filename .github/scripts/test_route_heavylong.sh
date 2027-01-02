@@ -69,6 +69,7 @@ case "$1" in
       [[ -z ${LATELIB:-} ]] || echo "$lib"
     } > pnr_jpeg_codec_top_route_spef.tcl
     if [[ -n ${EMPTY:-} ]]; then : > "$EMPTY"; fi
+    if [[ -n ${NO_DIGESTS:-} ]]; then mkdir ../../../build/pnr/artifacts.sha256; fi
     if [[ ${FAIL_PERIODIC_COPY:-} == yes ]]; then
       echo fixture > stage-marker
       # Let the periodic copy see this file, then remove it before the final one.
@@ -229,6 +230,10 @@ run_worker good 0
 [[ $(awk '{print $2}' build/pnr/artifacts.sha256 | tr '\n' ' ') \
   == "jpeg_codec_top.gds jpeg_codec_top.def jpeg_codec_top.v jpeg_codec_top_route.spef jpeg_codec_top_route.sdf " ]]
 (cd build/pnr/klt && sha256sum --quiet -c ../artifacts.sha256)
+# A job that cannot write its digests does not succeed, whatever klt said.
+run_worker failed-digests 1 NO_DIGESTS=yes
+grep -q 'klt exit 0 ' build/pnr/job.log
+grep -q 'artifacts.sha256 is missing or incomplete' build/pnr/job.log
 run_worker failed-copy 1 FAIL_COPY=yes
 [[ -s flow/.klt/place-and-route/jpeg_codec_top.gds && ! -e build/pnr/klt/jpeg_codec_top.gds ]]
 grep -q 'final copy failed' build/pnr/job.log
@@ -267,6 +272,7 @@ arc_counts() {  # $1 = worker name
 skipped() {  # $1 = worker name
   jq -r '[.checks[] | select(.status == "skip") | .name] | sort | join(",")' "$scratch/$1/check.json"
 }
+check_route failed-digests worker_digests
 check_route good -
 [[ $(arc_counts good) == '{"u_m0.u_macro":32,"u_m1.u_macro":32,"u_m2.u_macro":32}' ]]
 [[ -z $(skipped good) ]]
@@ -299,6 +305,21 @@ grep -qF 'OpenROAD skipped technology-LEF rules: none listed' build/pnr/job.log
 check_route partial-unexplained lef_rule_skips
 run_worker partial-malformed 0 STATUS=ok_partial SKIPPED='["Via1 LEF58_EOLENCLOSURE"]'
 check_route partial-malformed lef_rule_skips
+# Every shape but a list of {layer, property} strings is a failed check in the
+# summary, not a traceback in its place, under either accepted status.
+count=0
+for rules in 42 '"Via1"' '{}' false '[42]' '[{"layer":["Via1"],"property":"LEF58_EOLENCLOSURE"}]' \
+    '[{"layer":"Via1","property":{}}]' '[{"layer":"Via1"}]'; do
+  for status in ok ok_partial; do
+    name=partial-malformed-$((count += 1))
+    run_worker "$name" 0 STATUS="$status" SKIPPED="$rules"
+    check_route "$name" lef_rule_skips
+    jq -e '.checks[] | select(.name == "lef_rule_skips") | .malformed' "$scratch/$name/check.json" > /dev/null
+  done
+done
+run_worker partial-coverage 0 STATUS=ok
+sed -i 's/^{/{"lef_rule_coverage":42,/' build/pnr/place-and-route.json
+check_route partial-coverage lef_rule_skips
 # A response that did not finish fails on its status; its rules are not judged.
 check_route failed-status response
 [[ $(skipped failed-status) == lef_rule_skips ]]
@@ -319,6 +340,14 @@ grep -qF 'check: status match, 0 drifted field(s) against records/report.json' b
 grep -qxF "$(sha256sum records/report.json)" build/pnr/environment.txt
 (cd build/pnr/klt && sha256sum --quiet -c ../artifacts.sha256)
 check_route rerun -
+# A lost digest list fails a job that announced it, so it cannot hide a file
+# changed at its own size. Without the announcement, the comparison tells.
+sed -i 's/fixture/Fixture/' build/pnr/klt/jpeg_codec_top.gds
+check_route rerun worker_digests
+rm build/pnr/artifacts.sha256
+check_route rerun worker_digests
+sed -i '/^artifact digests: /d' build/pnr/environment.txt
+check_route rerun worker_digests
 run_worker rerun-drifted 3 CHECK_STATUS=drifted
 grep -qF 'check: status drifted, 1 drifted field(s) against records/report.json' build/pnr/job.log
 jq -e '.status == "ok"' build/pnr/place-and-route.json > /dev/null
@@ -337,6 +366,21 @@ for name in rerun-absent rerun-empty; do
   grep -qF 'refused: --check records/absent.json is not a place-and-route report in the source' \
     "$scratch/$name/build/pnr/job.log"
 done
+# klt would compare a report from another release, or one that names none, and
+# could call it a match.
+job_args=(--check records/report.json)
+for name in rerun-other-klt rerun-no-klt; do
+  mkdir -p "$scratch/$name/records"
+  edit='del(.provenance.klt_version)'
+  [[ $name == rerun-no-klt ]] || edit='.provenance.klt_version = "0.10.13"'
+  jq "$edit" "$scratch/partial/build/pnr/place-and-route.json" > "$scratch/$name/records/report.json"
+  run_worker "$name" 2
+  [[ ! -e klt-invoked ]]
+  grep -qF 'refused: --check records/report.json does not name the pinned klt 0.10.18' build/pnr/job.log
+done
+job_args=(--check '')
+run_worker rerun-blank 2
+[[ ! -e klt-invoked ]]
 job_args=(--check)
 run_worker rerun-usage 2
 job_args=(--rerun records/report.json)
@@ -429,6 +473,8 @@ check_route cut-sdf sdf_sram_arcs,worker_digests
 truncate -s -2 "$scratch/cut-sdf/build/pnr/klt/jpeg_codec_top_route.sdf"
 # A job from before the worker wrote either listing skips both.
 rm "$scratch/cut-sdf/build/pnr/klt-files.txt" "$scratch/cut-sdf/build/pnr/artifacts.sha256"
+check_route cut-sdf sdf_sram_arcs,worker_digests
+sed -i '/^artifact digests: /d' "$scratch/cut-sdf/build/pnr/environment.txt"
 check_route cut-sdf sdf_sram_arcs
 [[ $(skipped cut-sdf) == worker_digests,worker_sizes ]]
 # What an interrupted job leaves: an opened, unwritten or partial response.
@@ -544,9 +590,10 @@ grep -qF "source.tar.gz sha256 $archive_sha " "$scratch/submit.err"
 # names it to the worker. Anything else is refused before preflight and upload.
 records="$submit_repo/flow/records/r1"
 mkdir -p "$records"
-commit_report() {  # $1 = file under flow/records/r1, $2 = status, $3 = netlist sha256
-  jq -n --arg status "$2" --arg hash "sha256:$3" \
-    '{status: $status, stage_reached: "route", provenance: {input: {content_hash: $hash}}}' \
+commit_report() {  # $1 = file under flow/records/r1, $2 = status, $3 = netlist sha256, $4 = klt ("" for none)
+  jq -n --arg status "$2" --arg hash "sha256:$3" --arg klt "${4-0.10.18}" \
+    '{status: $status, stage_reached: "route", provenance: ({input: {content_hash: $hash}}
+      + if $klt == "" then {} else {klt_version: $klt} end)}' \
     > "$records/$1"
   git -C "$submit_repo" add -f -- "flow/records/r1/$1"
   git -C "$submit_repo" -c user.name=Fixture -c user.email=fixture@example.invalid \
@@ -555,6 +602,11 @@ commit_report() {  # $1 = file under flow/records/r1, $2 = status, $3 = netlist 
 commit_report place-and-route.json ok_partial "$expected_bound_sha"
 commit_report failed.json failed "$expected_bound_sha"
 commit_report other-netlist.json ok "$stale_sha"
+commit_report old-klt.json ok "$expected_bound_sha" 0.10.13
+commit_report no-klt.json ok "$expected_bound_sha" ''
+# The checkout's uncommitted pin, which is not the one packaged.
+commit_report dirty-klt.json ok "$expected_bound_sha" 0.99.0
+[[ $(cat "$flow/route-klt.version") == 0.99.0 ]]
 echo '{"status":"ok","stage_reached":"route"}' > "$records/uncommitted.json"
 submit_args=(--check flow/records/r1/place-and-route.json)
 submit_dry
@@ -580,6 +632,9 @@ refuse_check 2 'is not a file committed at' --check "$records/place-and-route.js
 refuse_check 2 'is not a response that reached route' --check flow/records/r1/failed.json
 refuse_check 2 'is not a response that reached route' --check flow/place-and-route.json
 refuse_check 2 'was routed from another netlist' --check flow/records/r1/other-netlist.json
+refuse_check 2 'was routed on klt 0.10.13, not the pinned 0.10.18' --check flow/records/r1/old-klt.json
+refuse_check 2 'was routed on klt (none named), not the pinned 0.10.18' --check flow/records/r1/no-klt.json
+refuse_check 2 'was routed on klt 0.99.0, not the pinned 0.10.18' --check flow/records/r1/dirty-klt.json
 # A bare --check takes the next word as its report; an option is not a path.
 refuse_check 2 '--check --dry-run is not a file committed at' --check
 refuse_check 2 '--submit [--check REPORT] [--dry-run]' --check ''

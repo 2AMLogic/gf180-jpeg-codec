@@ -25,8 +25,9 @@
 #   that `write_sdf`s the response-named SDF `read_liberty`s, before that
 #   write, each `macros[].lib` the request declares for its corner;
 # - the artifact sizes are those the worker listed in `klt-files.txt`, and
-#   their SHA-256s those it wrote to `artifacts.sha256` (jobs from before that
-#   file existed skip the second);
+#   their SHA-256s those it wrote to `artifacts.sha256`. A job whose
+#   `environment.txt` announces that list, or that left a `--check` comparison,
+#   fails without it; a job from before the list existed skips it;
 # - the SDF is one complete `DELAYFILE` and carries `IOPATH` arcs from `CLK` to `Q` on every declared macro
 #   instance (klt writes `-divider .`, so `u_m0/u_macro` is `u_m0.u_macro`);
 # - the response's `klt_version`, and the worker's banner in `environment.txt`
@@ -112,19 +113,25 @@ with open(os.path.join(flow, "route-lef-rule-skips.json")) as f:
     accepted = {(r["layer"], r["property"]) for r in json.load(f)["accepted"]}
 coverage = response.get("lef_rule_coverage")
 rules = coverage.get("skipped_rules") if isinstance(coverage, dict) else None
-skipped = [(r.get("layer"), r.get("property")) for r in rules or [] if isinstance(r, dict)]
-malformed_rules = rules is not None and (not isinstance(rules, list) or len(skipped) != len(rules))
+listed_rules = rules if isinstance(rules, list) else []
+skipped = [(r["layer"], r["property"]) for r in listed_rules if isinstance(r, dict)
+           and isinstance(r.get("layer"), str) and isinstance(r.get("property"), str)]
+malformed_rules = (not isinstance(coverage, (dict, type(None)))
+                   or not isinstance(rules, (list, type(None)))
+                   or len(skipped) != len(listed_rules))
 if status in ("ok", "ok_partial"):
     check("lef_rule_skips",
           not malformed_rules and all(rule in accepted for rule in skipped)
           and (bool(skipped) or status == "ok"),
-          response_status=status,
+          response_status=status, malformed=malformed_rules,
           skipped=[f"{layer} {prop}" for layer, prop in skipped],
           not_accepted=[f"{layer} {prop}" for layer, prop in skipped if (layer, prop) not in accepted])
 else:
     skip("lef_rule_skips", f"the response status is {status!r}")
 
 klt_dir = os.path.join(out, "klt")
+env_path = os.path.join(out, "environment.txt")
+env = open(env_path, errors="replace").read() if os.path.isfile(env_path) else ""
 
 
 def leaf(path):
@@ -164,8 +171,11 @@ if os.path.isfile(digests_path):
     differ = {a["path"]: {"worker": written.get(a["path"]), "found": a.get("sha256")}
               for a in artifacts.values() if a["path"] and written.get(a["path"]) != a.get("sha256")}
     check("worker_digests", bool(written) and not differ, differ=differ)
+elif (re.search(r"^artifact digests: artifacts\.sha256$", env, re.M)
+      or os.path.exists(os.path.join(out, "place-and-route.check.json"))):
+    check("worker_digests", False, error="artifacts.sha256 is absent from a job that writes it")
 else:
-    skip("worker_digests", "artifacts.sha256 is absent")
+    skip("worker_digests", "artifacts.sha256 is absent, and nothing says the job wrote one")
 
 sdf_name = artifacts["sdf"]["path"]
 scripts = []
@@ -266,8 +276,6 @@ if os.path.isfile(sdf) and os.path.getsize(sdf):
 else:
     skip("sdf_sram_arcs", "no nonempty SDF under klt/")
 
-env_path = os.path.join(out, "environment.txt")
-env = open(env_path, errors="replace").read() if os.path.isfile(env_path) else ""
 banner = re.search(r"^klt: klt (\S+)", env, re.M)
 facts["klt"] = provenance.get("klt_version")
 facts["klt_worker"] = banner[1] if banner else None

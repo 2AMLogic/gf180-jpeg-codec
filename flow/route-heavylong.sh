@@ -11,8 +11,9 @@
 # record's `place-and-route.json`, by its path in the repository). It travels
 # in the tarball and the job runs `klt place-and-route REQUEST --check REPORT
 # --rerun` (flow/route-job.sh). REPORT must be tracked at HEAD, read `route`
-# reached with `ok` or `ok_partial`, and name HEAD's bound netlist: a rerun
-# of anything else would spend a whole route to report drift.
+# reached with `ok` or `ok_partial`, name HEAD's bound netlist, and come from
+# the klt release HEAD pins: a rerun of anything else would spend a whole route
+# to report drift, or to compare two releases, which klt does not report.
 #
 # klt's own batch backend accepts only the `heavy` profile (7,200 s), which the
 # codec route outlives (flow/records/20261227T194625Z-batch-route-a86ad08/).
@@ -104,6 +105,14 @@ case "${1:-}" in
     tar -xzf "$archive" -C "$payload"
     if ! pin=$(bash "$payload/$pin_reader" "$payload/$pin_file"); then
       echo "route-heavylong.sh: missing or invalid klt pin in the packaged $pin_file" >&2
+      exit 2
+    fi
+    # klt leaves its own version out of the comparison, so a report from another
+    # release, or one that names none, could still read `match`.
+    if [ -n "$report" ] && ! jq -e --arg pin "$pin" '.provenance.klt_version == $pin' \
+        "$reference" > /dev/null; then
+      echo "route-heavylong.sh: --check $report was routed on klt $(jq -r \
+        '.provenance.klt_version // "(none named)"' "$reference"), not the pinned $pin" >&2
       exit 2
     fi
     # Keep a caller's relative PDK_ROOT relative to the original directory.

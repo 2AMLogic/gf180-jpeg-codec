@@ -25,8 +25,10 @@
 # `build/pnr/place-and-route.check.json` and its `fresh` report to
 # `build/pnr/place-and-route.json`, so `build/pnr/` reads like a first run's.
 # The job exits 0 on `status: match`, 3 on `drifted` (klt's own codes), and
-# keeps the regenerated artifacts either way. `build/pnr/artifacts.sha256`
-# lists the SHA-256 of the five routed files in both modes.
+# keeps the regenerated artifacts either way. REPORT must come from the pinned
+# klt release. `build/pnr/artifacts.sha256` lists the SHA-256 of the five routed
+# files in both modes; `environment.txt` announces it, so that
+# flow/check-route.sh can tell a lost list from a job that never wrote one.
 set -uo pipefail
 
 request=flow/place-and-route.json
@@ -37,7 +39,7 @@ copy_interval=${ROUTE_COPY_INTERVAL_S:-120}
 report=
 case $# in
   0) ;;
-  2) [[ $1 == --check ]] || { echo "usage: flow/route-job.sh [--check REPORT]" >&2; exit 2; }
+  2) [[ $1 == --check && -n $2 ]] || { echo "usage: flow/route-job.sh [--check REPORT]" >&2; exit 2; }
      report=$2 ;;
   *) echo "usage: flow/route-job.sh [--check REPORT]" >&2; exit 2 ;;
 esac
@@ -57,6 +59,12 @@ fi
 # A reproduction pass against nothing would cost a whole route to say so.
 if [[ -n $report ]] && ! jq -e 'type == "object" and has("status")' "$report" >/dev/null 2>&1; then
   log "refused: --check $report is not a place-and-route report in the source"
+  exit 2
+fi
+# klt leaves its own version out of the comparison: two releases can `match`.
+if [[ -n $report ]] && ! jq -e --arg pin "$pin" '.provenance.klt_version == $pin' \
+    "$report" >/dev/null 2>&1; then
+  log "refused: --check $report does not name the pinned klt $pin"
   exit 2
 fi
 
@@ -103,6 +111,7 @@ record_timeline() {
   echo "PDK_VARIANT=${PDK_VARIANT:-}"
   echo "open_pdks pin=$OPEN_PDKS_REV"
   echo "vcpus=$(nproc)"
+  echo "artifact digests: artifacts.sha256"
   free -g | head -n 2
   echo "== klt pdk find --pdk $PDK"
   klt pdk find --pdk "$PDK" 2>&1
@@ -160,8 +169,12 @@ fi
 ) > "$out/klt-files.txt" || exit 1
 artifacts=(jpeg_codec_top.{gds,def,v} jpeg_codec_top_route.{spef,sdf})
 # The digests a reproduction pass is compared on, taken where the files were
-# written. A file that is absent is reported by the loop below.
-(cd "$out/klt" && sha256sum -- "${artifacts[@]}") > "$out/artifacts.sha256" 2>/dev/null
+# written. A failure is logged here and fails the job below, after klt's own
+# exit code and the loop that names an absent file.
+digests=written
+# `||`, not `if !`: bash does not invert a failed redirection of a subshell.
+(cd "$out/klt" && sha256sum -- "${artifacts[@]}") > "$out/artifacts.sha256" 2>/dev/null || digests=failed
+[[ $digests == written ]] || log "artifacts.sha256 is missing or incomplete"
 if [[ -n $report ]]; then
   # A drifted comparison still routed: keep its fresh report and say what moved.
   if jq -e '.fresh | type == "object"' "$response" > /dev/null 2>&1; then
@@ -198,3 +211,4 @@ for artifact in "${artifacts[@]}"; do
     exit 1
   fi
 done
+[[ $digests == written ]] || exit 1
