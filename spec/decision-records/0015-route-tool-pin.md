@@ -60,3 +60,24 @@ a stream from this pin is compared only with another from this pin: unrouted
 single-pin net markers are drawn on the manufacturing grid
 (klayout-tools#12379), and the `define_pdn_grid -instances` selectors in the
 floorplan script are anchored (`^u_m0/u_macro$`, klayout-tools#12384).
+
+## Amendment, 2027-01-02: what a finished route reads on this pin
+
+On 0.10.18 a finished gf180mcu route reports `status: ok_partial`, not `ok`,
+with exit 0: OpenROAD discloses that it does not apply the technology LEF's
+`LEF58_EOLENCLOSURE` on `Via1`–`Via4`, and klt lists the four in
+`lef_rule_coverage.skipped_rules` (klayout-tools#10982). The release's own
+documentation says every gf180mcu run reads this way, and a smoke-counter
+route on the pin and this PDK does (2027-01-02). The 0.10.13 pin had no
+codec response to show it either way.
+
+So the route job and `flow/check-route.sh` accept `ok_partial`, the checker
+only when every rule the response names is listed in
+`flow/route-lef-rule-skips.json` and at least one is named. The list holds
+those four rules and nothing else; a response naming a fifth fails. This is
+a statement about what "the route finished" looks like on the pin. It does
+not waive the rule: the cut layers' end-of-line enclosure is a DRC question
+for the PDK deck on the routed GDS (item 3, #32). Whether the 0.9.2 grader
+accepts an `ok_partial` response where item 11 (#40) reads `power.pdn` is not
+verified here.
+[Stand-in record](../../flow/records/20270102T025606Z-route-job-standin-a0849b4/)

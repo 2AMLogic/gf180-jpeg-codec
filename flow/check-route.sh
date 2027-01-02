@@ -13,14 +13,21 @@
 # those before quoting a `pass`.
 #
 # What it verifies, read from the committed request rather than hardcoded:
-# - the response: `status: ok`, `stage_reached: route`, `power.pdn: true`,
-#   PDK `gf180mcuD`;
+# - the response: `status: ok` or `ok_partial`, `stage_reached: route`,
+#   `power.pdn: true`, PDK `gf180mcuD`;
+# - `ok_partial` is explained: klt reports it when OpenROAD discloses
+#   technology-LEF rules it does not apply, and every rule the response lists
+#   in `lef_rule_coverage.skipped_rules` is one `route-lef-rule-skips.json`
+#   accepts. An `ok_partial` that lists none, or lists another, fails;
 # - the five routed artifacts the response names (GDS, DEF, Verilog, SPEF,
 #   SDF) are under `klt/` by file name and not empty;
 # - the SDF was produced with the macro timing loaded: every stage script
 #   that `write_sdf`s the response-named SDF `read_liberty`s, before that
 #   write, each `macros[].lib` the request declares for its corner;
-# - the artifact sizes are those the worker listed in `klt-files.txt`;
+# - the artifact sizes are those the worker listed in `klt-files.txt`, and
+#   their SHA-256s those it wrote to `artifacts.sha256`. A job whose
+#   `environment.txt` announces that list, or that left a `--check` comparison,
+#   fails without it; a job from before the list existed skips it;
 # - the SDF is one complete `DELAYFILE` and carries `IOPATH` arcs from `CLK` to `Q` on every declared macro
 #   instance (klt writes `-divider .`, so `u_m0/u_macro` is `u_m0.u_macro`);
 # - the response's `klt_version`, and the worker's banner in `environment.txt`
@@ -37,6 +44,11 @@ if [ $# -gt 1 ] || [ -z "$dir" ] || [ ! -d "$dir" ] || [ ! -f "$dir/place-and-ro
 fi
 if ! pin=$(bash "$here/read-route-klt.sh" "$here/route-klt.version"); then
   echo "check-route.sh: missing or invalid klt pin in $here/route-klt.version" >&2
+  exit 2
+fi
+if ! jq -e '.accepted | type == "array" and all(.[]; (.layer | type) == "string"
+    and (.property | type) == "string")' "$here/route-lef-rule-skips.json" > /dev/null 2>&1; then
+  echo "check-route.sh: missing or invalid accepted-skips list in $here/route-lef-rule-skips.json" >&2
   exit 2
 fi
 if ! netlist_hash=$(bash "$here/export-bound-netlist.sh" HEAD | sha256sum | cut -d' ' -f1); then
@@ -85,15 +97,41 @@ try:
 except ValueError as exc:
     error = {"error": f"not JSON: {exc}"}
 provenance = response.get("provenance") or {}
+status = response.get("status")
 check("response",
-      response.get("status") == "ok" and response.get("stage_reached") == "route"
+      status in ("ok", "ok_partial") and response.get("stage_reached") == "route"
       and (response.get("power") or {}).get("pdn") is True
       and (provenance.get("pdk") or {}).get("name") == "gf180mcuD",
-      response_status=response.get("status"), stage_reached=response.get("stage_reached"),
+      response_status=status, stage_reached=response.get("stage_reached"),
       power_pdn=(response.get("power") or {}).get("pdn"),
       pdk=(provenance.get("pdk") or {}).get("name"), **error)
 
+# `ok_partial` is klt's word for a finished run in which OpenROAD disclosed
+# technology-LEF rules it skipped. It passes only as far as it is explained:
+# at least one rule listed, and each of them accepted by name in the flow.
+with open(os.path.join(flow, "route-lef-rule-skips.json")) as f:
+    accepted = {(r["layer"], r["property"]) for r in json.load(f)["accepted"]}
+coverage = response.get("lef_rule_coverage")
+rules = coverage.get("skipped_rules") if isinstance(coverage, dict) else None
+listed_rules = rules if isinstance(rules, list) else []
+skipped = [(r["layer"], r["property"]) for r in listed_rules if isinstance(r, dict)
+           and isinstance(r.get("layer"), str) and isinstance(r.get("property"), str)]
+malformed_rules = (not isinstance(coverage, (dict, type(None)))
+                   or not isinstance(rules, (list, type(None)))
+                   or len(skipped) != len(listed_rules))
+if status in ("ok", "ok_partial"):
+    check("lef_rule_skips",
+          not malformed_rules and all(rule in accepted for rule in skipped)
+          and (bool(skipped) or status == "ok"),
+          response_status=status, malformed=malformed_rules,
+          skipped=[f"{layer} {prop}" for layer, prop in skipped],
+          not_accepted=[f"{layer} {prop}" for layer, prop in skipped if (layer, prop) not in accepted])
+else:
+    skip("lef_rule_skips", f"the response status is {status!r}")
+
 klt_dir = os.path.join(out, "klt")
+env_path = os.path.join(out, "environment.txt")
+env = open(env_path, errors="replace").read() if os.path.isfile(env_path) else ""
 
 
 def leaf(path):
@@ -124,6 +162,20 @@ if os.path.isfile(listing_path):
     check("worker_sizes", bool(listed) and not differ, differ=differ)
 else:
     skip("worker_sizes", "klt-files.txt is absent")
+
+digests_path = os.path.join(out, "artifacts.sha256")
+if os.path.isfile(digests_path):
+    with open(digests_path, errors="replace") as f:
+        written = dict((name, digest) for digest, name in
+                       re.findall(r"^([0-9a-f]{64}) [ *](\S+)$", f.read(), re.M))
+    differ = {a["path"]: {"worker": written.get(a["path"]), "found": a.get("sha256")}
+              for a in artifacts.values() if a["path"] and written.get(a["path"]) != a.get("sha256")}
+    check("worker_digests", bool(written) and not differ, differ=differ)
+elif (re.search(r"^artifact digests: artifacts\.sha256$", env, re.M)
+      or os.path.exists(os.path.join(out, "place-and-route.check.json"))):
+    check("worker_digests", False, error="artifacts.sha256 is absent from a job that writes it")
+else:
+    skip("worker_digests", "artifacts.sha256 is absent, and nothing says the job wrote one")
 
 sdf_name = artifacts["sdf"]["path"]
 scripts = []
@@ -224,8 +276,6 @@ if os.path.isfile(sdf) and os.path.getsize(sdf):
 else:
     skip("sdf_sram_arcs", "no nonempty SDF under klt/")
 
-env_path = os.path.join(out, "environment.txt")
-env = open(env_path, errors="replace").read() if os.path.isfile(env_path) else ""
 banner = re.search(r"^klt: klt (\S+)", env, re.M)
 facts["klt"] = provenance.get("klt_version")
 facts["klt_worker"] = banner[1] if banner else None
@@ -256,6 +306,7 @@ facts.update({
     "timing_status": response.get("timing_status"),
     "worst_setup_slack_ns": response.get("worst_setup_slack_ns"),
     "route_drc_violation_count": response.get("route_drc_violation_count"),
+    "skipped_lef_rules": [f"{layer} {prop}" for layer, prop in skipped],
     "detailed_route": (response.get("congestion") or {}).get("detailed_route"),
 })
 failed = any(c["status"] == "fail" for c in checks)

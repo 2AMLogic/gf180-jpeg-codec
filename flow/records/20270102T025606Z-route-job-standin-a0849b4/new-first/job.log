@@ -1,0 +1,3 @@
+[route-job 2027-01-02T02:57:33Z] start: klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local (request threads per flow/place-and-route.json)
+[route-job 2027-01-02T02:58:47Z] klt exit 0 after 74 s
+[route-job 2027-01-02T02:58:47Z] status ok_partial: OpenROAD skipped technology-LEF rules: Via1 LEF58_EOLENCLOSURE, Via2 LEF58_EOLENCLOSURE, Via3 LEF58_EOLENCLOSURE, Via4 LEF58_EOLENCLOSURE
