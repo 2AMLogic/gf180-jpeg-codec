@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "step": "def_to_gds_merge",
+  "status": "in_progress",
+  "hdl_toplevel": "jpeg_codec_top",
+  "gds": "jpeg_codec_top.gds",
+  "pid": 1689,
+  "started_at": "2027-01-02T00:49:50.136000+00:00",
+  "updated_at": "2027-01-02T00:52:25.725652+00:00",
+  "elapsed_s": 155.6,
+  "current_pass": "spef_extraction",
+  "passes": [
+    {
+      "pass": "def_read",
+      "elapsed_s": 8.282
+    },
+    {
+      "pass": "library_merge",
+      "elapsed_s": 1.129
+    },
+    {
+      "pass": "single_pin_nets",
+      "elapsed_s": 23.067
+    },
+    {
+      "pass": "merge_checks",
+      "elapsed_s": 0.162
+    },
+    {
+      "pass": "min_area_repair",
+      "elapsed_s": 0.011
+    },
+    {
+      "pass": "power_stack_repair",
+      "elapsed_s": 0.0
+    },
+    {
+      "pass": "m4_grid_repair",
+      "elapsed_s": 0.0
+    },
+    {
+      "pass": "via_pad_trim",
+      "elapsed_s": 0.0
+    },
+    {
+      "pass": "dbu_refine",
+      "elapsed_s": 4.439
+    },
+    {
+      "pass": "gds_write",
+      "elapsed_s": 5.394
+    },
+    {
+      "pass": "pin_connectivity_audit",
+      "elapsed_s": 109.768
+    },
+    {
+      "pass": "well_overlap_check",
+      "elapsed_s": 2.178
+    }
+  ]
+}

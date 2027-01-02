@@ -1,0 +1,47 @@
+{
+  "invocation_id": "4bb68f190b6a451a9264764655ffd0dd",
+  "script_name": "pnr_jpeg_codec_top_cts.tcl",
+  "script_path": {
+    "path": "flow/.klt/place-and-route/pnr_jpeg_codec_top_cts.tcl",
+    "scope": "repo"
+  },
+  "script_sha256": "bb541883bc047c1c89124eea4acfd0c66c447e7f4d4e453f17ad79f27204c1c8",
+  "metrics_path": {
+    "path": "flow/.klt/place-and-route/jpeg_codec_top_cts_metrics.json",
+    "scope": "repo"
+  },
+  "argv": [
+    "openroad",
+    "-no_init",
+    "-exit",
+    "-threads",
+    "16",
+    "-metrics",
+    "flow/.klt/place-and-route/jpeg_codec_top_cts_metrics.json",
+    "flow/.klt/place-and-route/pnr_jpeg_codec_top_cts.tcl"
+  ],
+  "env_overrides": {
+    "KLT_OPENROAD_INVOCATION_ID": "4bb68f190b6a451a9264764655ffd0dd",
+    "KLT_OPENROAD_CIDFILE": "flow/.klt/place-and-route/openroad-logs/4bb68f190b6a451a9264764655ffd0dd/container.cid"
+  },
+  "outcome": "exited",
+  "returncode": 0,
+  "container_id": null,
+  "directory": {
+    "path": "flow/.klt/place-and-route/openroad-logs/4bb68f190b6a451a9264764655ffd0dd",
+    "scope": "repo"
+  },
+  "stdout_path": {
+    "path": "flow/.klt/place-and-route/openroad-logs/4bb68f190b6a451a9264764655ffd0dd/stdout.log",
+    "scope": "repo"
+  },
+  "stderr_path": {
+    "path": "flow/.klt/place-and-route/openroad-logs/4bb68f190b6a451a9264764655ffd0dd/stderr.log",
+    "scope": "repo"
+  },
+  "metadata_path": {
+    "path": "flow/.klt/place-and-route/openroad-logs/4bb68f190b6a451a9264764655ffd0dd/invocation.json",
+    "scope": "repo"
+  },
+  "retention_errors": []
+}

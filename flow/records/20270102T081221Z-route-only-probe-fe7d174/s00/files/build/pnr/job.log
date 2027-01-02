@@ -1,0 +1,5 @@
+[route-job 2027-01-02T08:15:48Z] start: klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local (request threads per flow/place-and-route.json)
+[route-job 2027-01-02T09:00:30Z] klt exit 0 after 2682 s
+[route-job 2027-01-02T09:00:31Z] artifacts.sha256 is missing or incomplete
+[route-job 2027-01-02T09:00:31Z] status ok_partial: OpenROAD skipped technology-LEF rules: Via1 LEF58_EOLENCLOSURE, Via2 LEF58_EOLENCLOSURE, Via3 LEF58_EOLENCLOSURE, Via4 LEF58_EOLENCLOSURE
+[route-job 2027-01-02T09:00:31Z] missing or empty routed artifact: jpeg_codec_top_route.spef

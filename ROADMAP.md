@@ -85,22 +85,20 @@ unchanged since 2026-11-26) reads 3 met, 1 not applicable, 7 unmet of 11:
 | 10 Repo hygiene | met | `manifests/attest/item10.json` |
 | 11 Power delivery | unmet | #40, needs #31 and #33 |
 
-No routed GDS exists. The one full-route attempt (2026-12-10, one thread)
-passed floorplan, placement and CTS and was killed in detailed routing at a
-two-hour session limit (`flow/README.md`, "Full-route attempt").
+Routed GDS files exist, and the route reproduces byte for byte (2027-01-02), but
+none is cited for item 2 yet: klt's own SPEF extraction does not finish on this
+design, so the committed request never returns a response.
+[Probe record](flow/records/20270102T081221Z-route-only-probe-fe7d174/)
 
 ## Now
 
-1. **#31 Layout: finish the route.** Every blocker named on the issue has
-   cleared and its hold was lifted on 2026-12-20 (auto-selected in an
-   attended decision round, not an operator ruling). Run `flow/bind-sram.sh`
-   to prepare the netlist for a local route. Done when
-   `klt place-and-route flow/place-and-route.json` reproduces a committed
-   routed GDS, the response reports `power.pdn: true`, and the routed DEF,
-   routed Verilog, SPEF and SDF are recorded. The `--check ... --rerun`
-   pass must succeed and item 2 must read `met`.
-   The run needs a worker that allows more than two hours of detailed
-   routing; `flow/README.md` "Cold start" has the invocation and tool pin.
+1. **#31 Layout: decide where SPEF and SDF come from, then cite the GDS.** The
+   route takes about 45 min on the fleet's `heavylong` profile. klt's SPEF
+   extraction then runs into the 8 h cap. OpenRCX extracted the same route in
+   under a minute, but using it changes how the timing evidence is made, which
+   needs an operator ruling on #31. Done when the routed GDS, DEF, Verilog,
+   SPEF and SDF are recorded, the `--check ... --rerun` pass succeeds and item 2
+   reads `met`.
 2. **#354, the remainder.** The Liberty is vendored and declared (PR #355).
    The #31 request specifies SDF export at the nominal `tt_025C_3v30` corner.
    Check that the routed SDF contains clock-to-Q arcs for all three SRAMs

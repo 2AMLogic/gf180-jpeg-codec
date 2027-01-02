@@ -1,0 +1,19 @@
+[harness 2027-01-02T08:15:20Z] watchdog armed: unconditional poweroff in 90m
+[harness 2027-01-02T08:15:20Z] instance=i-05fa0938015af62b7 type=m6i.8xlarge az=us-east-1d ami=ami-015cfcfe55ee56ef9 lifecycle=spot
+[harness 2027-01-02T08:15:20Z] job=rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e-s00 bucket=2am-batch-jobs-221082181346 prefix=jobs
+[harness 2027-01-02T08:15:20Z] watchdog armed: unconditional poweroff in 486m
+[harness 2027-01-02T08:15:20Z] profile=heavylong
+[harness 2027-01-02T08:15:20Z] aws CLI already on the image
+[harness 2027-01-02T08:15:20Z] cpu: vcpus=32 physical_cores=16
+[harness 2027-01-02T08:15:28Z] concurrency: 16 (cores_per_job=1, physical_cores=16, vcpus=32)
+[harness 2027-01-02T08:15:28Z] status=running (fetching inputs)
+[harness 2027-01-02T08:15:29Z] inputs: 3 listed object(s) present (aws s3 cp exit 0)
+[harness 2027-01-02T08:15:30Z] status=running (executing)
+[harness 2027-01-02T08:15:30Z] running (timeout 28800s): RS_SRC_SHA256=4930c0c63f10db808acb2b964c104a3e791c005ec38a38522f04a4e8d2fa9d76 bash "$EDA_INPUT_DIR/repo-script-run.sh"
+[repo-script-run 2027-01-02T08:15:42Z] running flow/route-job.sh (0 args)
+[route-job 2027-01-02T08:15:48Z] start: klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local (request threads per flow/place-and-route.json)
+[route-job 2027-01-02T09:00:30Z] klt exit 0 after 2682 s
+[route-job 2027-01-02T09:00:31Z] artifacts.sha256 is missing or incomplete
+[route-job 2027-01-02T09:00:31Z] status ok_partial: OpenROAD skipped technology-LEF rules: Via1 LEF58_EOLENCLOSURE, Via2 LEF58_EOLENCLOSURE, Via3 LEF58_EOLENCLOSURE, Via4 LEF58_EOLENCLOSURE
+[route-job 2027-01-02T09:00:31Z] missing or empty routed artifact: jpeg_codec_top_route.spef
+[repo-script-run 2027-01-02T09:00:31Z] script exited 1

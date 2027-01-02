@@ -1,0 +1,173 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+[WARNING STA-1140] /var/tmp/eda-job-rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00/src/flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib line 57, library sram_256x32__tt_025C_3v30 already exists.
+[WARNING STA-1140] /var/tmp/eda-job-rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00/src/flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib line 57, library sram_256x32__tt_025C_3v30 already exists.
+===KLT_MAX_TRANSITION_LIBRARY_VIOLATIONS_BEGIN===
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+u_mb/_483_/A1                           6.00    6.62   -0.62 (VIOLATED)
+u_mb/_307_/A1                           6.00    6.62   -0.62 (VIOLATED)
+u_arb0/_302_/I                          6.00    6.62   -0.62 (VIOLATED)
+u_ds/_2488_/A1                          6.00    6.62   -0.62 (VIOLATED)
+u_ds/_2551_/A1                          6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_2241_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1449_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1831_/B                          6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_2117_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1377_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_dct/_1083_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_dct/_0948_/A2                         6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1426_/I                          6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1491_/I                          6.00    6.62   -0.62 (VIOLATED)
+u_cfg/_580_/I                           6.00    6.62   -0.62 (VIOLATED)
+u_cfg/_459_/I                           6.00    6.62   -0.62 (VIOLATED)
+u_cfg/_597_/A2                          6.00    6.62   -0.62 (VIOLATED)
+u_hdr/_1103_/A3                         6.00    6.61   -0.61 (VIOLATED)
+u_omux/_57_/I                           6.00    6.61   -0.61 (VIOLATED)
+u_arb1/_551_/A1                         6.00    6.61   -0.61 (VIOLATED)
+_227_/A1                                6.00    6.61   -0.61 (VIOLATED)
+u_hdr/_0956_/I                          6.00    6.61   -0.61 (VIOLATED)
+u_hdr/_1039_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_hdr/_1172_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_hdr/_1126_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_arb1/_544_/I                          6.00    6.61   -0.61 (VIOLATED)
+u_omux/_68_/A1                          6.00    6.61   -0.61 (VIOLATED)
+u_omux/_65_/B                           6.00    6.61   -0.61 (VIOLATED)
+u_omux/_67_/A1                          6.00    6.61   -0.61 (VIOLATED)
+u_arb1/_549_/A2                         6.00    6.61   -0.61 (VIOLATED)
+u_pack/_0491_/A1                        6.00    6.61   -0.61 (VIOLATED)
+u_pack/_0558_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_arb2/_407_/I                          6.00    6.61   -0.61 (VIOLATED)
+u_arb2/_405_/A2                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1369_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1397_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1471_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1358_/I                         6.00    6.61   -0.61 (VIOLATED)
+ANTENNA_108/I                           6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1411_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_2410_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_2443_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_quant/_2623_/I                        6.00    6.61   -0.61 (VIOLATED)
+u_cfg/_565_/B                           6.00    6.61   -0.61 (VIOLATED)
+u_quant/_2630_/I                        6.00    6.61   -0.61 (VIOLATED)
+u_dct/_0846_/I                          6.00    6.61   -0.61 (VIOLATED)
+u_dct/_0900_/B                          6.00    6.61   -0.61 (VIOLATED)
+u_dct/_0905_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_dct/u_eng/_23843_/C                   6.00    6.61   -0.61 (VIOLATED)
+u_dct/u_eng/_23838_/I                   6.00    6.61   -0.61 (VIOLATED)
+fanout2/Z                               6.00    6.61   -0.61 (VIOLATED)
+u_dct/_0908_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_dct/u_rf/_1976_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2445_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2328_/I1                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2211_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2094_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/_0871_/I0                         6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_1859_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_eng/_14505_/ZN                  6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_1741_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2560_/I0                    6.00    6.04   -0.04 (VIOLATED)
+
+===KLT_MAX_TRANSITION_LIBRARY_VIOLATIONS_END===
+===KLT_MAX_CAPACITANCE_LIBRARY_VIOLATIONS_BEGIN===
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+fanout2/Z                               0.63    0.72   -0.09 (VIOLATED)
+
+u_arb1/_307_/ZN                         0.31    0.32   -0.01 (VIOLATED)
+
+u_dct/u_eng/_14505_/ZN                  0.10    0.10   -0.01 (VIOLATED)
+
+u_dct/u_eng/_14271_/ZN                  0.10    0.10   -0.00 (VIOLATED)
+
+===KLT_MAX_CAPACITANCE_LIBRARY_VIOLATIONS_END===
+===KLT_MAX_TRANSITION_VIOLATIONS_BEGIN===
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+u_mb/_483_/A1                           6.00    6.62   -0.62 (VIOLATED)
+u_mb/_307_/A1                           6.00    6.62   -0.62 (VIOLATED)
+u_arb0/_302_/I                          6.00    6.62   -0.62 (VIOLATED)
+u_ds/_2488_/A1                          6.00    6.62   -0.62 (VIOLATED)
+u_ds/_2551_/A1                          6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_2241_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1449_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1831_/B                          6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_2117_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1377_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_dct/_1083_/A1                         6.00    6.62   -0.62 (VIOLATED)
+u_dct/_0948_/A2                         6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1426_/I                          6.00    6.62   -0.62 (VIOLATED)
+u_qoi/_1491_/I                          6.00    6.62   -0.62 (VIOLATED)
+u_cfg/_580_/I                           6.00    6.62   -0.62 (VIOLATED)
+u_cfg/_459_/I                           6.00    6.62   -0.62 (VIOLATED)
+u_cfg/_597_/A2                          6.00    6.62   -0.62 (VIOLATED)
+u_hdr/_1103_/A3                         6.00    6.61   -0.61 (VIOLATED)
+u_omux/_57_/I                           6.00    6.61   -0.61 (VIOLATED)
+u_arb1/_551_/A1                         6.00    6.61   -0.61 (VIOLATED)
+_227_/A1                                6.00    6.61   -0.61 (VIOLATED)
+u_hdr/_0956_/I                          6.00    6.61   -0.61 (VIOLATED)
+u_hdr/_1039_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_hdr/_1172_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_hdr/_1126_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_arb1/_544_/I                          6.00    6.61   -0.61 (VIOLATED)
+u_omux/_68_/A1                          6.00    6.61   -0.61 (VIOLATED)
+u_omux/_65_/B                           6.00    6.61   -0.61 (VIOLATED)
+u_omux/_67_/A1                          6.00    6.61   -0.61 (VIOLATED)
+u_arb1/_549_/A2                         6.00    6.61   -0.61 (VIOLATED)
+u_pack/_0491_/A1                        6.00    6.61   -0.61 (VIOLATED)
+u_pack/_0558_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_arb2/_407_/I                          6.00    6.61   -0.61 (VIOLATED)
+u_arb2/_405_/A2                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1369_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1397_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1471_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1358_/I                         6.00    6.61   -0.61 (VIOLATED)
+ANTENNA_108/I                           6.00    6.61   -0.61 (VIOLATED)
+u_huff/_1411_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_2410_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_huff/_2443_/I                         6.00    6.61   -0.61 (VIOLATED)
+u_quant/_2623_/I                        6.00    6.61   -0.61 (VIOLATED)
+u_cfg/_565_/B                           6.00    6.61   -0.61 (VIOLATED)
+u_quant/_2630_/I                        6.00    6.61   -0.61 (VIOLATED)
+u_dct/_0846_/I                          6.00    6.61   -0.61 (VIOLATED)
+u_dct/_0900_/B                          6.00    6.61   -0.61 (VIOLATED)
+u_dct/_0905_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_dct/u_eng/_23843_/C                   6.00    6.61   -0.61 (VIOLATED)
+u_dct/u_eng/_23838_/I                   6.00    6.61   -0.61 (VIOLATED)
+fanout2/Z                               6.00    6.61   -0.61 (VIOLATED)
+u_dct/_0908_/A1                         6.00    6.61   -0.61 (VIOLATED)
+u_dct/u_rf/_1976_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2445_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2328_/I1                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2211_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2094_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/_0871_/I0                         6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_1859_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_eng/_14505_/ZN                  6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_1741_/I0                    6.00    6.04   -0.04 (VIOLATED)
+u_dct/u_rf/_2560_/I0                    6.00    6.04   -0.04 (VIOLATED)
+
+===KLT_MAX_TRANSITION_VIOLATIONS_END===
+===KLT_MAX_CAPACITANCE_VIOLATIONS_BEGIN===
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+fanout2/Z                               0.63    0.72   -0.09 (VIOLATED)
+
+u_arb1/_307_/ZN                         0.31    0.32   -0.01 (VIOLATED)
+
+u_dct/u_eng/_14505_/ZN                  0.10    0.10   -0.01 (VIOLATED)
+
+u_dct/u_eng/_14271_/ZN                  0.10    0.10   -0.00 (VIOLATED)
+
+===KLT_MAX_CAPACITANCE_VIOLATIONS_END===

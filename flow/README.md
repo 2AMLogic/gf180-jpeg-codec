@@ -316,14 +316,13 @@ wall-clock `DATE` line into its header. Upstream fixed the line in
 [klayout-tools#12511](https://github.com/2AMLogic/klayout-tools/pull/12511)
 (`8c1e680d`); the `v0.10.18` tag is behind that merge, so the pin does not
 have it.
-**No codec reproduction pass has run.** The job script was run both ways
+The job script was run both ways
 with the pinned klt on a stand-in (the smoke counter under the codec's top
 name, no macros, two threads, local, 2027-01-02): the first run exited 0 on
 `ok_partial` with the four rules logged, the `--check` run exited 0 with
 `status: match` and an empty `drift`, and the two `artifacts.sha256` agreed
 on the GDS, DEF, Verilog and SPEF and differed on the SDF, in the `DATE`
-line only. That says the mode works. It does not say the codec's 16-thread
-route reproduces.
+line only. That says the mode works.
 [Stand-in record](records/20270102T025606Z-route-job-standin-a0849b4/)
 
 The fleet's `heavylong` image is not fixed between two submissions. A dry run
@@ -420,43 +419,41 @@ among those operations or identify the one active at TERM. The pin audit is
 a candidate because it runs first and extracts the flat top-cell netlist.
 [Post-merge instrumentation issue](https://github.com/2AMLogic/klayout-tools/issues/11743)
 
-**On the 0.10.18 pin, 2027-01-02.** Job
-`rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00` launched at
-00:09:00Z with 16 threads on a Spot `m6i.8xlarge`, on the same request
-(`ef229ad0…`) and the current bound netlist (`01774401…`, resynthesized after
-the December 29 RTL fixes). Preflight passed on the pin. The record holds the
-submission only: the job was still running when it was written and ends by
-08:09:36Z. Collect it with the command in the record; do not resubmit. It is
-the first codec route whose log names each step after the merge, so a run
-that reaches the cap again says which step held it.
-[0.10.18 submission record](records/20270102T000146Z-heavylong-route-9f2bf23/)
+**On the 0.10.18 pin, 2027-01-02: ended at the cap in SPEF extraction.** Job
+`rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00` ran the same
+request (`ef229ad0…`) on the current bound netlist (`01774401…`). It had its GDS
+40 min after klt started, with 0 routing DRC violations. klt then spent 7 h
+17 min in `spef_extraction`, most of it on a single item of the
+`vertical_coupling` phase (6 of 177,791 net-levels at the first heartbeat and at
+the last). There is no SPEF, SDF or response. **Do not resubmit this request on
+this pin:** nothing suggests it would fit the cap. The cost is filed as
+[klayout-tools#12653](https://github.com/2AMLogic/klayout-tools/issues/12653).
+[Route record](records/20270102T000146Z-heavylong-route-9f2bf23/)
 
-The collector still read the job `still running` at 02:30:17Z and, after a
-6,900 s wait, at 04:26:00Z, 4 h 16 min after it started. Nothing has been
-downloaded.
+**The same route without the SPEF and SDF steps finishes, and reproduces.** Job
+`rs-20270102T081221Z-fe7d174-…-s00` ran the request with `post_route_spef` and
+`post_route_sdf` off. klt exited 0 after 44 min 42 s with `ok_partial`,
+`power.pdn: true` and no open nets, and the GDS, DEF and Verilog are
+byte-identical to the job above, on another machine and image build. A third
+run with `--check … --rerun` gave the same bytes again, but klt reported
+`drifted` (exit 3): it compares the absolute path of `macros[].lib`, which holds
+the job's directory
+([klayout-tools#12660](https://github.com/2AMLogic/klayout-tools/issues/12660)).
+The committed request is unchanged: switching it is an open decision on #31.
+[Probe record](records/20270102T081221Z-route-only-probe-fe7d174/)
 
-That job carries the job script as it stood at `9f2bf23`, which requires
-`status: ok`. If klt finishes and the response reads `ok_partial` (above),
-the script logs `missing successful route response with power.pdn true`
-and the shard ends `failed` with exit 1 **after** klt's own exit 0 and the
-final copy. The files are still collected. Read `klt exit` in `job.log`
-for klt's result and grade the collection with `flow/check-route.sh` from a
-revision that has `flow/route-lef-rule-skips.json`. `worker_digests` is
-skipped for it.
-
-Grade it with a checker that also reads the SRAM instances as OpenSTA writes
-them for a flat DEF (`u_m0\/u_macro`). Before 2027-01-02 05:45Z
-`flow/check-route.sh` looked only for `u_m0.u_macro` and would have failed
-`sdf_sram_arcs` on a good route.
-
-**OpenRCX, measured as an alternative SPEF source, 2027-01-02.** On the
-December 28 routed DEF, `klt extract` with `"engine": "openrcx"` and the PDK's
-nominal rules wrote a SPEF covering every routed net in 24 s, and `klt sta`
-wrote an SDF from it with all three SRAMs' arcs. The committed request does not
-use it. Its nominal setup slack is -8.81 ns, where the global-route estimate on
-the same DEF read -0.43 ns. `klt sta` itself did not finish
+**OpenRCX, measured as an alternative SPEF source, 2027-01-02.** On that job's
+routed DEF, `klt extract` with `"engine": "openrcx"` and the PDK's nominal rules
+wrote a SPEF covering every routed net in 42 s. A plain OpenROAD script then
+wrote a complete SDF in 46 s, with all three SRAMs' arcs. The script stands in
+for `klt sta`, which does not finish on this design
 ([klayout-tools#12641](https://github.com/2AMLogic/klayout-tools/issues/12641)).
-[Probe record](records/20270102T051920Z-openrcx-probe-4826b02/)
+Nominal setup slack with these wires is **-9.41 ns**, where the route stage's
+estimate read +0.97 ns. The committed request does not use OpenRCX, and
+`klt place-and-route` cannot select it
+([klayout-tools#12654](https://github.com/2AMLogic/klayout-tools/issues/12654)).
+[Record on the current route](records/20270102T081621Z-openrcx-sdf-11477db/),
+[first probe](records/20270102T051920Z-openrcx-probe-4826b02/)
 
 The December 28 record also carries the item-2 envelope path rehearsed on the December 27
 stream (mint with `--attest 2 --input` on 0.10.13; the 0.9.2 grader reads it
@@ -543,8 +540,8 @@ That issue closed upstream on 2026-12-29; klt 0.10.18 is the first published
 release with the change, which names the steps after the merge.
 On 2027-01-02 the pin moved to it and job
 [`rs-20270102T000146Z-9f2bf23-…-s00`](records/20270102T000146Z-heavylong-route-9f2bf23/)
-was submitted on the current bound netlist (`01774401…`); it is not yet
-collected.
+routed the current bound netlist (`01774401…`). It reached the same ceiling, in
+klt's SPEF extraction.
 
 `gf180-sram` published the full-macro abstract on 2026-12-06.
 `reuse.lock.json` pins `2AMLogic/gf180-sram` at `6727ff0` and records

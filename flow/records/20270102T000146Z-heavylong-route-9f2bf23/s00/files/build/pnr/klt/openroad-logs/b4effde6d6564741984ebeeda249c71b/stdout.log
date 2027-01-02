@@ -1,0 +1,65 @@
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+[WARNING STA-1140] /var/tmp/eda-job-rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00/src/flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib line 57, library sram_256x32__tt_025C_3v30 already exists.
+[WARNING STA-1140] /var/tmp/eda-job-rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00/src/flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib line 57, library sram_256x32__tt_025C_3v30 already exists.
+===KLT_MAX_TRANSITION_LIBRARY_VIOLATIONS_BEGIN===
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+u_quant/_4741_/I1                       4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_25/I                            4.00    4.03   -0.03 (VIOLATED)
+u_quant/_4743_/A1                       4.00    4.03   -0.03 (VIOLATED)
+u_quant/_4740_/A1                       4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_26/I                            4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_24/I                            4.00    4.03   -0.03 (VIOLATED)
+u_hdr/_1275_/I1                         4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_22/I                            4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_27/I                            4.00    4.03   -0.03 (VIOLATED)
+u_tl/_2389_/I0                          4.00    4.03   -0.03 (VIOLATED)
+u_huff/_1527_/I0                        4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_23/I                            4.00    4.03   -0.03 (VIOLATED)
+
+===KLT_MAX_TRANSITION_LIBRARY_VIOLATIONS_END===
+===KLT_MAX_CAPACITANCE_LIBRARY_VIOLATIONS_BEGIN===
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+fanout2/Z                               0.72    0.75   -0.02 (VIOLATED)
+
+u_arb1/_307_/ZN                         0.34    0.35   -0.00 (VIOLATED)
+
+===KLT_MAX_CAPACITANCE_LIBRARY_VIOLATIONS_END===
+===KLT_MAX_TRANSITION_VIOLATIONS_BEGIN===
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+u_quant/_4741_/I1                       4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_25/I                            4.00    4.03   -0.03 (VIOLATED)
+u_quant/_4743_/A1                       4.00    4.03   -0.03 (VIOLATED)
+u_quant/_4740_/A1                       4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_26/I                            4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_24/I                            4.00    4.03   -0.03 (VIOLATED)
+u_hdr/_1275_/I1                         4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_22/I                            4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_27/I                            4.00    4.03   -0.03 (VIOLATED)
+u_tl/_2389_/I0                          4.00    4.03   -0.03 (VIOLATED)
+u_huff/_1527_/I0                        4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_23/I                            4.00    4.03   -0.03 (VIOLATED)
+
+===KLT_MAX_TRANSITION_VIOLATIONS_END===
+===KLT_MAX_CAPACITANCE_VIOLATIONS_BEGIN===
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+fanout2/Z                               0.72    0.75   -0.02 (VIOLATED)
+
+u_arb1/_307_/ZN                         0.34    0.35   -0.00 (VIOLATED)
+
+===KLT_MAX_CAPACITANCE_VIOLATIONS_END===

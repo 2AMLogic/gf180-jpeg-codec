@@ -1,0 +1,28 @@
+max_transition
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+u_quant/_4741_/I1                       4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_25/I                            4.00    4.03   -0.03 (VIOLATED)
+u_quant/_4743_/A1                       4.00    4.03   -0.03 (VIOLATED)
+u_quant/_4740_/A1                       4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_26/I                            4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_24/I                            4.00    4.03   -0.03 (VIOLATED)
+u_hdr/_1275_/I1                         4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_22/I                            4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_27/I                            4.00    4.03   -0.03 (VIOLATED)
+u_tl/_2389_/I0                          4.00    4.03   -0.03 (VIOLATED)
+u_huff/_1527_/I0                        4.00    4.03   -0.03 (VIOLATED)
+ANTENNA_23/I                            4.00    4.03   -0.03 (VIOLATED)
+
+
+max_capacitance
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+fanout2/Z                               0.72    0.75   -0.02 (VIOLATED)
+
+u_arb1/_307_/ZN                         0.34    0.35   -0.00 (VIOLATED)
+

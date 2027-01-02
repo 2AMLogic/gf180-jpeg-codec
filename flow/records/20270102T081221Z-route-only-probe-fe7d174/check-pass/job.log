@@ -1,0 +1,4 @@
+[route-job 2027-01-02T09:06:54Z] start: klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --check flow/records/20270102T081221Z-route-only-probe-fe7d174/s00/files/build/pnr/place-and-route.json --rerun (request threads per flow/place-and-route.json)
+[route-job 2027-01-02T09:51:59Z] klt exit 3 after 2705 s
+[route-job 2027-01-02T09:52:00Z] artifacts.sha256 is missing or incomplete
+[route-job 2027-01-02T09:52:00Z] check: status drifted, 6 drifted field(s) against flow/records/20270102T081221Z-route-only-probe-fe7d174/s00/files/build/pnr/place-and-route.json

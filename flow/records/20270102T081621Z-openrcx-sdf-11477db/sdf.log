@@ -1,0 +1,107 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via1 :"
+  	EOLENCLOSURE 0.34 0.06 ;"
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via2 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via3 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via4 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0227] LEF file: <PDK_ROOT>/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/techlef/gf180mcu_fd_sc_mcu9t5v0__nom.tlef, created 15 layers, 56 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file <PDK_ROOT>/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lef/gf180mcu_fd_sc_mcu9t5v0.lef at line 2.
+
+[INFO ODB-0227] LEF file: <PDK_ROOT>/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu9t5v0/lef/gf180mcu_fd_sc_mcu9t5v0.lef, created 229 library cells
+[INFO ODB-0227] LEF file: <repo>/flow/macros/gf180-sram/sram_256x32.lef, created 1 library cells
+[INFO ODB-0127] Reading DEF file: <repo>/flow/.klt/orcx/jpeg_codec_top.def
+[INFO ODB-0128] Design: jpeg_codec_top
+[INFO ODB-0094] 		Created 100000 Insts
+[INFO ODB-0094] 		Created 200000 Insts
+[INFO ODB-0130]     Created 52 pins.
+[INFO ODB-0131]     Created 295707 components and 1321123 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 1107396 connections.
+[INFO ODB-0133]     Created 72852 nets and 212932 connections.
+[INFO ODB-0134] Finished DEF file: <repo>/flow/.klt/orcx/jpeg_codec_top.def
+Found 14808 unannotated drivers.
+Found 0 partially unannotated drivers.
+== setup
+worst slack max -9.41
+tns max -404.28
+worst slack min 0.56
+tns min 0.00
+failing_endpoints 148
+Startpoint: u_tl/_4269_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_m1/u_macro (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     2    0.32    0.00    0.00    0.00 ^ clk (in)
+     1    0.02    0.12    0.34    0.34 ^ clkbuf_regs_0_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     2    0.18    0.74    0.58    0.92 ^ clkbuf_0_clk_regs/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     2    0.18    0.72    0.65    1.57 ^ clkbuf_1_0_0_clk_regs/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     4    0.33    1.28    0.98    2.55 ^ clkbuf_2_0_0_clk_regs/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     4    0.19    0.75    0.68    3.23 ^ clkbuf_4_1_0_clk_regs/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+    16    0.39    1.49    1.11    4.33 ^ clkbuf_6_7__f_clk_regs/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     8    0.10    0.42    0.50    4.84 ^ clkbuf_leaf_796_clk_regs/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+                  0.42    0.00    4.84 ^ u_tl/_4269_/CLK (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+    14    0.12    1.94    1.88    6.72 ^ u_tl/_4269_/Q (gf180mcu_fd_sc_mcu9t5v0__dffq_1)
+     2    0.01    0.55    0.39    7.10 v u_tl/_2119_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     4    0.05    1.56    1.08    8.19 ^ u_tl/_2120_/ZN (gf180mcu_fd_sc_mcu9t5v0__nor2_1)
+     6    0.05    0.92    0.60    8.78 v u_tl/_2121_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     4    0.06    1.16    0.97    9.75 ^ u_tl/_2134_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.02    0.85    0.71   10.46 ^ u_tl/_2361_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor2_1)
+     1    0.01    0.54    0.27   10.73 v u_tl/_2362_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+     2    0.03    0.57    0.53   11.25 ^ u_tl/_2363_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand2_1)
+     2    0.02    0.43    0.33   11.58 v u_tl/_2365_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     2    0.02    0.81    0.61   12.19 ^ u_tl/_2368_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
+     1    0.01    0.52    0.30   12.49 v u_tl/_2369_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai21_1)
+     1    0.01    0.29    0.29   12.78 ^ u_tl/_2370_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     2    0.02    0.53    0.33   13.11 v u_tl/_2371_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi21_1)
+     2    0.10    2.97    1.92   15.03 ^ u_tl/_2372_/ZN (gf180mcu_fd_sc_mcu9t5v0__xnor3_1)
+    14    0.19    2.74    2.35   17.38 v u_tl/u_rom/_0552_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+    10    0.15    2.98    2.62   20.00 ^ u_tl/u_rom/_0555_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+    11    0.19    2.96    2.03   22.03 ^ u_tl/u_rom/_0556_/Z (gf180mcu_fd_sc_mcu9t5v0__or2_1)
+     1    0.04    1.25    0.86   22.89 v u_tl/u_rom/_1004_/ZN (gf180mcu_fd_sc_mcu9t5v0__oai33_1)
+     1    0.24   10.69    6.72   29.62 ^ u_tl/_2342_/ZN (gf180mcu_fd_sc_mcu9t5v0__aoi222_1)
+     2    0.04    2.22    1.22   30.84 v u_tl/_2343_/ZN (gf180mcu_fd_sc_mcu9t5v0__clkinv_1)
+     1    0.09    2.70    1.92   32.76 ^ u_arb1/_513_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand3_1)
+     1    0.05    1.58    1.15   33.91 v u_arb1/_516_/ZN (gf180mcu_fd_sc_mcu9t5v0__nand4_1)
+                  1.58    0.00   33.92 v u_m1/u_macro/D[2] (sram_256x32)
+                                 33.92   data arrival time
+
+                         20.00   20.00   clock clk (rise edge)
+                          0.00   20.00   clock source latency
+     2    0.32    0.00    0.00   20.00 ^ clk (in)
+     1    0.02    0.12    0.19   20.19 ^ delaybuf_0_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   20.40 ^ delaybuf_1_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   20.61 ^ delaybuf_2_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   20.82 ^ delaybuf_3_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   21.03 ^ delaybuf_4_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   21.25 ^ delaybuf_5_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   21.46 ^ delaybuf_6_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   21.67 ^ delaybuf_7_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   21.87 ^ delaybuf_8_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   22.08 ^ delaybuf_9_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   22.30 ^ delaybuf_10_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   22.51 ^ delaybuf_11_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.12    0.21   22.72 ^ delaybuf_12_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.13    0.22   22.94 ^ delaybuf_13_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     1    0.02    0.13    0.22   23.16 ^ delaybuf_14_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     2    0.11    0.47    0.43   23.59 ^ clkbuf_0_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+     2    0.12    0.52    0.51   24.10 ^ clkbuf_1_0__f_clk/Z (gf180mcu_fd_sc_mcu9t5v0__buf_4)
+                  0.52    0.01   24.10 ^ u_m1/u_macro/CLK (sram_256x32)
+                          0.00   24.10   clock reconvergence pessimism
+                          0.40   24.50   library setup time
+                                 24.50   data required time
+-----------------------------------------------------------------------------
+                                 24.50   data required time
+                                -33.92   data arrival time
+-----------------------------------------------------------------------------
+                                 -9.41   slack (VIOLATED)
+
+
+clk period_min = 29.41 fmax = 34.00

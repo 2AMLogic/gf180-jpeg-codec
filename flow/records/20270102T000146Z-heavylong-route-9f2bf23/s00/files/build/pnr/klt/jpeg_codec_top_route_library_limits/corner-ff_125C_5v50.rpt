@@ -1,0 +1,52 @@
+max_transition
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+u_quant/_4741_/I1                       3.60    4.02   -0.42 (VIOLATED)
+ANTENNA_25/I                            3.60    4.02   -0.42 (VIOLATED)
+u_quant/_4743_/A1                       3.60    4.02   -0.42 (VIOLATED)
+u_quant/_4740_/A1                       3.60    4.02   -0.42 (VIOLATED)
+ANTENNA_26/I                            3.60    4.02   -0.42 (VIOLATED)
+ANTENNA_24/I                            3.60    4.02   -0.42 (VIOLATED)
+u_hdr/_1275_/I1                         3.60    4.02   -0.42 (VIOLATED)
+ANTENNA_22/I                            3.60    4.02   -0.42 (VIOLATED)
+ANTENNA_27/I                            3.60    4.02   -0.42 (VIOLATED)
+u_tl/_2389_/I0                          3.60    4.02   -0.42 (VIOLATED)
+u_huff/_1527_/I0                        3.60    4.02   -0.42 (VIOLATED)
+ANTENNA_23/I                            3.60    4.02   -0.42 (VIOLATED)
+u_quant/_4695_/A1                       3.60    3.78   -0.18 (VIOLATED)
+u_quant/_4691_/A1                       3.60    3.78   -0.18 (VIOLATED)
+ANTENNA_45/I                            3.60    3.78   -0.18 (VIOLATED)
+ANTENNA_43/I                            3.60    3.78   -0.18 (VIOLATED)
+u_quant/_4692_/I1                       3.60    3.78   -0.18 (VIOLATED)
+ANTENNA_44/I                            3.60    3.78   -0.18 (VIOLATED)
+u_hdr/_1258_/I1                         3.60    3.78   -0.18 (VIOLATED)
+ANTENNA_41/I                            3.60    3.78   -0.18 (VIOLATED)
+u_tl/_2409_/I0                          3.60    3.77   -0.17 (VIOLATED)
+ANTENNA_46/I                            3.60    3.77   -0.17 (VIOLATED)
+u_huff/_1452_/I0                        3.60    3.77   -0.17 (VIOLATED)
+ANTENNA_42/I                            3.60    3.77   -0.17 (VIOLATED)
+u_hdr/_1266_/I1                         3.60    3.67   -0.07 (VIOLATED)
+u_quant/_4719_/A1                       3.60    3.67   -0.07 (VIOLATED)
+u_quant/_4717_/I1                       3.60    3.67   -0.07 (VIOLATED)
+u_quant/_4716_/A1                       3.60    3.67   -0.07 (VIOLATED)
+u_tl/_2394_/I0                          3.60    3.67   -0.07 (VIOLATED)
+u_huff/_1459_/I0                        3.60    3.67   -0.07 (VIOLATED)
+u_huff/_2007_/I0                        3.60    3.61   -0.01 (VIOLATED)
+u_quant/_4631_/I1                       3.60    3.61   -0.01 (VIOLATED)
+u_quant/_4633_/A1                       3.60    3.61   -0.01 (VIOLATED)
+u_quant/_4630_/A1                       3.60    3.61   -0.01 (VIOLATED)
+u_tl/_2419_/I0                          3.60    3.61   -0.01 (VIOLATED)
+u_hdr/_1238_/I1                         3.60    3.60   -0.00 (VIOLATED)
+
+
+max_capacitance
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+fanout2/Z                               0.72    0.74   -0.03 (VIOLATED)
+
+u_arb1/_307_/ZN                         0.32    0.34   -0.02 (VIOLATED)
+
