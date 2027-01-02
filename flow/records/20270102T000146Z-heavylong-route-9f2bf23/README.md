@@ -1,0 +1,108 @@
+# Issue #31 — codec route on the 0.10.18 pin, `heavylong`, 2027-01-02
+
+Job `rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00` is the
+committed route request on klt **0.10.18**, 16 OpenROAD threads, on the
+`heavylong` profile (28,800 s ceiling). It is the first codec route on a
+release that names the steps after the DEF→GDS merge and limits the
+pin-connectivity audit
+([klayout-tools#11787](https://github.com/2AMLogic/klayout-tools/pull/11787)).
+The [December 28 job](../20261228T100121Z-heavylong-route-bcc08f0/) on
+0.10.13 wrote its GDS 42 min 25 s in and was ended at the cap 7 h 17 min
+later, in a step the tool did not name.
+
+## Result: submitted and running; nothing collected yet
+
+**This record holds the submission only.** The job was `running` /
+`executing` when last read (below). No output, wall time or response exists
+in this directory, and none of it is evidence for item 2, which stays
+`unmet` / `no_evidence`.
+
+**Collect, do not resubmit.** The job ends by 2027-01-02T08:09:36Z at the
+latest (28,800 s after `started_at`). From a host with the
+`batch-runner-submit` profile, at the submitting commit or a descendant that
+leaves `flow/place-and-route.json`, `flow/route-klt.version`, the synthesized
+netlist and the SRAM views unchanged:
+
+```sh
+BATCH_SUBMIT_PROFILE=batch-runner-submit flow/route-heavylong.sh --collect \
+  rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9
+flow/check-route.sh <collection>/s00/files/build/pnr
+```
+
+## What this job can and cannot show
+
+- **Which step holds the time after the merge.** `place-and-route.stderr`
+  and `jpeg_codec_top_post_route_progress.json` now carry a `started` line
+  and elapsed seconds for `pin_connectivity_audit`, `well_overlap_check`,
+  `spef_extraction`, `spef_sta` and `sdf_write`, and the extraction prints
+  its own stages. Read the last `started` line and the extraction heartbeat
+  (`parasitics_compute` phase, completed of total) before anything else.
+- **Whether the audit fits its limit.** The request leaves
+  `pin_audit_timeout_s` at the default 3600 s. Past it the audit reads
+  `unchecked` with `time_limit_exceeded: true`; quote that with the result
+  if it happens. The upstream pull request measured this audit on the
+  December 28 stream at about 170 s, and once at 578 s on a contended host,
+  each time `checked` with 0 open.
+- **Not known in advance: whether SPEF extraction finishes under the cap.**
+  The upstream change makes that step visible; it does not bound it or make
+  it faster. On the December 28 stream the upstream author's direct
+  extraction reached `parasitics_compute` at 1,220 s and was still in it
+  1,071 s later when stopped. 0.10.18 also searches coupling candidates
+  through a box index (klayout-tools#12187), unmeasured on this design.
+- **Not a reproducibility result against either earlier stream.** The bound
+  netlist, the klt release and the image all differ from December 28 (next
+  section).
+
+## What is different from the December 28 run
+
+| | `bcc08f0`, 2026-12-28 | `9f2bf23`, this job |
+|---|---|---|
+| klt | 0.10.13 | **0.10.18** (`--pip`, checked by `route-job.sh`) |
+| Steps after the merge | unnamed, audit unbounded | named before they start; audit limited to 3600 s |
+| Bound netlist SHA-256 | `57dbe8c4…` | `017744012a147729cd38b94facf1f123b7be2446a19cbc9c250bfc82cdbfe4b8` |
+| Synthesized netlist | `cb65e6fc…`, 73,175 instances | `29a69192…`, 73,183 instances, after the RTL fixes `7cffcd0` and `c215116` (2026-12-29) |
+| Request SHA-256 | `ef229ad0…` | the same, `ef229ad0fe0b17cf9fe02ef2c200b93cc36375084f32c367ce02fe55c07f693b` |
+| Image | `ami-0acb2e711dd62cf72`, template `eda-batch-runner@v19` | `ami-0b9d55da80622d603` (created 2026-12-29), template `eda-batch-runner@v22` |
+| Source tarball | request, netlist, SRAM views, `pdk.env`, job script | the same plus `flow/route-klt.version` and `flow/read-route-klt.sh` (the worker reads the pin from the tarball) |
+
+Unchanged: the seven SRAM views at the `6727ff0` pin of `reuse.lock.json`
+(hashes in [`job/preflight.txt`](job/preflight.txt)), PDK `open_pdks
+f6eeac7d`, `threads: 16`, `target_stage: route`, `post_route_spef` and
+`post_route_sdf: true`.
+
+Two changes in 0.10.18 move bytes even for an unchanged design: unrouted
+single-pin net markers are drawn on the manufacturing grid
+(klayout-tools#12379), and the floorplan script's `define_pdn_grid
+-instances` selectors are anchored (klayout-tools#12384). Decision
+[0015](../../../spec/decision-records/0015-route-tool-pin.md) carries the pin
+move.
+
+## Setup
+
+| Input | Value |
+|---|---|
+| Group / job | `rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9` / `…-s00`, job kind `repo-script`, profile `heavylong`, one shard |
+| Source | `git archive 9f2bf23` of `flow/place-and-route.json`, `flow/macros/`, `flow/pdk.env`, `flow/route-job.sh`, `flow/route-klt.version`, `flow/read-route-klt.sh`, plus that commit's bound netlist at `flow/netlist-pnr/jpeg_codec_top_pnr.v` (SHA-256 `d38fba5411fa408c4a4211e508358971f901b40a8e0642cc0d90158cd18311a8`) |
+| Request | SHA-256 `ef229ad0…`: `threads: 16`, `target_stage: route`, `post_route_spef` / `post_route_sdf: true`, three `sram_256x32` macros whose `lib` keys `tt_025C_3v30` and `default` to the measured `tt_025C_3v30` view, 30 % utilisation, 20 ns clock |
+| Instance | `i-0d8ef995e89878698`, `m6i.8xlarge`, 32 vCPU / 16 physical cores, Spot, `us-east-1d`; launched 00:09:00Z, executing from 00:09:36Z (`job/start-2027-01-02T00:09:00Z.json`, `job/status.submitted.json`) |
+| Job cap | 28,800 s (`job/job.json` `timeout_seconds`) |
+| Command | `flow/route-job.sh` → `klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --format json` |
+| Submitted | 00:01:33Z from `loom-crew-10` (`cloud-profile:batch-runner-submit`) with `BATCH_SUBMIT_PROFILE=batch-runner-submit flow/route-heavylong.sh --submit` (2am `infra/aws/repo-script-submit.py`, `--no-wait --wait-for-capacity 600`), from a clean worktree at `9f2bf23`; the launch waited about seven minutes for the shared vCPU budget (`job/submit.log`) |
+
+The pin's pre-stage checks passed on the packaged request before upload:
+`preflight ok: flow/place-and-route.json on klt 0.10.18`, in both the dry run
+([`job/preflight.txt`](job/preflight.txt)) and the submission
+(`job/submit.log`). The submitter's `stale image` warning is in the log, as
+on every record here.
+
+## Files
+
+- `job/job.json`, `job/spec.json` — the submission as the fleet holds it
+  (`source_sha256`, cap 28,800 s, Spot, `pip: klayout-tools==0.10.18`).
+- `job/start-2027-01-02T00:09:00Z.json` — the fleet's launch record.
+- `job/status.submitted.json` — the job's status 7 s after the script started.
+- `job/submit.log` — the submitter's output, stderr then stdout.
+- `job/preflight.txt` — the dry run that preceded the submission, and the
+  SHA-256 of every file in the tarball.
+- `job/route-job.sh`, `job/source.tar.gz.sha256` — the job script as the
+  tarball carried it, and the tarball's digest.

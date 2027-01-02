@@ -1,0 +1,20 @@
+# flow/route-heavylong.sh --submit --dry-run on loom-crew-10, 2027-01-02T00:00:56Z to 00:01:17Z (exit 0), at 9f2bf23, PDK_ROOT=/home/ubuntu/.ciel (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7)
+source.tar.gz sha256 d38fba5411fa408c4a4211e508358971f901b40a8e0642cc0d90158cd18311a8 from 9f2bf23f9f885714f94f67fff5b51967353dc9ff: flow/place-and-route.json flow/macros flow/pdk.env flow/route-job.sh flow/route-klt.version flow/read-route-klt.sh flow/netlist-pnr/jpeg_codec_top_pnr.v
+preflight ok: flow/place-and-route.json on klt 0.10.18
+[repo-script-submit] needs ok: profile=heavylong image=ami-0b9d55da80622d603 namespace=eda-batch-runner-heavy
+[repo-script-submit] dry run: group rs-20270102T000115Z-9f2bf23-16a7ef200c8214de05d65ad7ac20cbdc, 1 shard(s) staged in /home/ubuntu/GitHub/gf180-jpeg-codec/.loom/worktrees/issue-31/flow/.klt/route-heavylong/stage (nothing uploaded or launched)
+rs-20270102T000115Z-9f2bf23-16a7ef200c8214de05d65ad7ac20cbdc-s00
+# sha256 of the packaged inputs (tar -xzf source.tar.gz)
+ef229ad0fe0b17cf9fe02ef2c200b93cc36375084f32c367ce02fe55c07f693b  flow/place-and-route.json
+017744012a147729cd38b94facf1f123b7be2446a19cbc9c250bfc82cdbfe4b8  flow/netlist-pnr/jpeg_codec_top_pnr.v
+a6d6a9bde13b5146d76b6e8e71e79f8390d3e02df7809b49dfe978fbbb777ce1  flow/route-klt.version
+421f221313869f67351bc14b403827c19ed8aad24cb91dd6fc331f75f8e21460  flow/route-job.sh
+cc9b0739f4848c34c4d397c42095a26510d8bd2dd7e3c2fb696238e9853402a2  flow/read-route-klt.sh
+c83e5f2661c1f361366f6c97f57fb382326bbfb79ddff3466bf54d2d38e7e601  flow/pdk.env
+3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260  flow/macros/gf180-sram/sram_256x32.gds
+c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a  flow/macros/gf180-sram/sram_256x32.lef
+7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e  flow/macros/gf180-sram/sram_256x32__ff_125C_3v63.lib
+b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721  flow/macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib
+0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168  flow/macros/gf180-sram/sram_256x32__ss_125C_2v97.lib
+9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc  flow/macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib
+dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165  flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib

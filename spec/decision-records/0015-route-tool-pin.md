@@ -27,3 +27,36 @@ attested its bytes with the generator command and regenerated hash. Version
 0.9.2 graded the fixture's item 2 `met` and returned `match` on the envelope
 check with the same regeneration arguments. The codec needs its own routed
 stream and rerun before it can cite an envelope.
+
+## Amendment, 2027-01-02: the pin moves to 0.10.18
+
+`flow/route-klt.version` now reads `0.10.18`, for the batch client and for
+the `heavylong` worker alike; the text above is kept as written on
+2026-12-27. Synthesis and the T1 grader stay on 0.9.2 (decision 0009).
+
+Why: the December 28 route on 0.10.13 wrote its GDS 42 min 25 s in and was
+ended at the 28,800 s cap 7 h 17 min later, inside a step the tool did not
+name.
+[Pinned run record](../../flow/records/20261228T100121Z-heavylong-route-bcc08f0/)
+Upstream [PR #11787](https://github.com/2AMLogic/klayout-tools/pull/11787)
+(`a25a5135`) narrates the steps after the merge and gives the
+pin-connectivity audit a time limit (`request.pin_audit_timeout_s`, default
+3600 s, after which the audit reads `unchecked`). 0.10.18, published
+2027-01-01, is the first release on PyPI whose tag contains that commit:
+0.10.14 predates it, the 0.10.15 tag is behind it, and 0.10.16 and 0.10.17
+were tagged but not published. The request leaves the limit at its default.
+
+What the move does not establish: that SPEF extraction on the codec's
+stream finishes inside the cap. The upstream change makes that step
+visible; it does not bound it or make it faster.
+
+The rerun gap named above is closed in this release's source, unexercised
+here: `place_and_route_rerun.py` drops `environment.remote.job_id` and the
+other per-job batch values from both sides of a `--check … --rerun`
+comparison (klayout-tools#11718).
+
+Two changes in 0.10.18 alter bytes a rerun on 0.10.13 would have produced, so
+a stream from this pin is compared only with another from this pin: unrouted
+single-pin net markers are drawn on the manufacturing grid
+(klayout-tools#12379), and the `define_pdn_grid -instances` selectors in the
+floorplan script are anchored (`^u_m0/u_macro$`, klayout-tools#12384).

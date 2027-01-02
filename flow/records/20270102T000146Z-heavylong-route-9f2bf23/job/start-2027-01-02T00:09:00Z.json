@@ -1,0 +1,22 @@
+{
+  "record_type": "ephemeral_compute",
+  "event": "start",
+  "job_id": "rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00",
+  "fleet": "batch-runner",
+  "component": "eda-batch-job",
+  "region": "us-east-1",
+  "instance_id": "i-0d8ef995e89878698",
+  "ami_id": "ami-0b9d55da80622d603",
+  "spot": true,
+  "instances": 1,
+  "capacity": "spot",
+  "instance_type": "m6i.8xlarge",
+  "sweep_id": "step-builder-31-1798847807",
+  "pin_check": "attempted",
+  "expected_pin_digest": "d320f3d7b028234673497302673178632f994f88b32f25d7b8ea889eb2587f0b",
+  "image_pin_digest": "a73cbede0577cca195e7d053467893d886e2bb1876d92d15bb1c612436f7f198",
+  "cores_per_job": "1",
+  "daily_budget_usd": "500",
+  "emitted_at": "2027-01-02T00:09:00Z",
+  "emitted_by": "batch-fleet-provision.sh (2am#363)"
+}

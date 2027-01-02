@@ -1,0 +1,24 @@
+source.tar.gz sha256 d38fba5411fa408c4a4211e508358971f901b40a8e0642cc0d90158cd18311a8 from 9f2bf23f9f885714f94f67fff5b51967353dc9ff: flow/place-and-route.json flow/macros flow/pdk.env flow/route-job.sh flow/route-klt.version flow/read-route-klt.sh flow/netlist-pnr/jpeg_codec_top_pnr.v
+WARNING: stale image for profile=heavylong: resolved AMI ami-0b9d55da80622d603 (created 2026-12-29T14:31:35.000Z) has PinDigest=a73cbede0577cca195e7d053467893d886e2bb1876d92d15bb1c612436f7f198, expected d320f3d7b028234673497302673178632f994f88b32f25d7b8ea889eb2587f0b from this checkout's infra/aws (batch-image-pins-heavy.env) — pass --require-current-image to refuse instead
+preflight ok: flow/place-and-route.json on klt 0.10.18
+[repo-script-submit] needs ok: profile=heavylong image=ami-0b9d55da80622d603 namespace=eda-batch-runner-heavy
+[repo-script-submit] group rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9: uploading 1 shard(s) to s3://2am-batch-jobs-221082181346/jobs/
+[repo-script-submit] launching on the heavylong image
+  waiting for the shared vCPU budget (2am#7252): 224 of 1024 running + 800 vCPU in flight (2am#9936) + 64 vCPU of it under 2 durable request(s) of finished job(s) — diagnostic only, still counted (2am#10251) + 32 vCPU held by 1 other launch(es) with unconfirmed admission, counted here (2am#10327), only 0 type(s) fit the -32 left (floor 2); re-check in 15s, 529 s left of --wait-for-capacity 600
+  waiting for the shared vCPU budget (2am#7252): 240 of 1024 running + 768 vCPU in flight (2am#9936) + 64 vCPU of it under 2 durable request(s) of finished job(s) — diagnostic only, still counted (2am#10251) + 192 vCPU held by 6 other launch(es) with unconfirmed admission, counted here (2am#10327) + 192 vCPU held by 6 other waiting launch(es), not counted here (2am#10172), only 0 type(s) fit the -176 left (floor 2); re-check in 30s, 406 s left of --wait-for-capacity 600
+launch job=rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00 instances=1 capacity=spot image=ami-0b9d55da80622d603 template=eda-batch-runner@v22 boundary=shared
+  pool: 4 instance type(s) x 5 AZ(s) = 20 combinations
+  already running: 12 (cap 64), 208 vCPU (budget 1024, enforce)
+  in flight: 23 other reservation(s), 736 vCPU — counted against the budget until EC2 shows their instances (2am#9936)
+  finished jobs: 2 of those are durable request(s) of finished job(s) holding 64 vCPU — diagnostic only, counted until proven settled (2am#10251)
+  heavylong slice: 32 of 128 vCPU (that profile's instances plus any untagged; the 208 above is every profile, against the shared 1024)
+  trace: run_id=fd52db34-115a-4d85-b9aa-4467122265c8 attempt=1 trace=9a457af2c9e6646dbeb5a628f9dc3506
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00/start-2027-01-02T00:09:00Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+  attempt 1: 1 instance(s) — i-0d8ef995e89878698
+launched 1 instance(s) for job rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00/start-2027-01-02T00:09:00Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+group rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9
+  rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9-s00
+[repo-script-submit] submitted; collect with: /home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --collect rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9 --out <dir>
