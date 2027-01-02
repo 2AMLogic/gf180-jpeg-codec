@@ -17,4 +17,4 @@ launched 1 instance(s) for job rs-20270102T081221Z-fe7d174-2074a895df8848b3dca89
   otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
 group rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e
   rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e-s00
-[repo-script-submit] submitted; collect with: /home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --collect rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e --out <dir>
+[repo-script-submit] submitted; collect with: <fleet>/2am/infra/aws/repo-script-submit.py --collect rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e --out <dir>

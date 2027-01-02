@@ -316,14 +316,13 @@ wall-clock `DATE` line into its header. Upstream fixed the line in
 [klayout-tools#12511](https://github.com/2AMLogic/klayout-tools/pull/12511)
 (`8c1e680d`); the `v0.10.18` tag is behind that merge, so the pin does not
 have it.
-**No codec reproduction pass has run.** The job script was run both ways
+The job script was run both ways
 with the pinned klt on a stand-in (the smoke counter under the codec's top
 name, no macros, two threads, local, 2027-01-02): the first run exited 0 on
 `ok_partial` with the four rules logged, the `--check` run exited 0 with
 `status: match` and an empty `drift`, and the two `artifacts.sha256` agreed
 on the GDS, DEF, Verilog and SPEF and differed on the SDF, in the `DATE`
-line only. That says the mode works. It does not say the codec's 16-thread
-route reproduces.
+line only. That says the mode works.
 [Stand-in record](records/20270102T025606Z-route-job-standin-a0849b4/)
 
 The fleet's `heavylong` image is not fixed between two submissions. A dry run
@@ -431,7 +430,13 @@ this pin:** nothing suggests it would fit the cap. The cost is filed as
 [klayout-tools#12653](https://github.com/2AMLogic/klayout-tools/issues/12653).
 [Route record](records/20270102T000146Z-heavylong-route-9f2bf23/)
 
-@@PROBE@@
+**The same route without the SPEF and SDF steps finishes, and reproduces.** Job
+`rs-20270102T081221Z-fe7d174-…-s00` ran the request with `post_route_spef` and
+`post_route_sdf` off. klt exited 0 after 44 min 42 s with `ok_partial`,
+`power.pdn: true` and no open nets, and the GDS, DEF and Verilog are
+byte-identical to the job above, on another machine and image build. The
+committed request is unchanged: switching it is an open decision on #31.
+[Probe record](records/20270102T081221Z-route-only-probe-fe7d174/)
 
 **OpenRCX, measured as an alternative SPEF source, 2027-01-02.** On that job's
 routed DEF, `klt extract` with `"engine": "openrcx"` and the PDK's nominal rules
