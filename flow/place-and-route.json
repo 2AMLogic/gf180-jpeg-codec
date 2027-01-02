@@ -121,8 +121,8 @@
   },
   "seed": 1,
   "target_stage": "route",
-  "post_route_spef": true,
-  "post_route_sdf": true,
+  "post_route_spef": false,
+  "post_route_sdf": false,
   "batch": {
     "job_timeout_s": 7200,
     "capacity_wait_s": 600
