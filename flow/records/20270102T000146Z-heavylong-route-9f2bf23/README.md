@@ -112,3 +112,58 @@ on every record here.
   SHA-256 of every file in the tarball.
 - `job/route-job.sh`, `job/source.tar.gz.sha256` — the job script as the
   tarball carried it, and the tarball's digest.
+
+## Later polls, 2027-01-02 02:30Z – 04:26Z: still running
+
+Added by the next builder step; everything above is as it was written at
+02:00Z.
+
+From dispatch worker `loom-crew-8`
+(`LOOM_WORKER_CAPABILITIES=cloud-profile:batch-runner-submit`), with
+`BATCH_SUBMIT_PROFILE=batch-runner-submit flow/route-heavylong.sh --collect
+rs-20270102T000146Z-9f2bf23-0a96c535bb1ba7b3719acb7658f1e2e9 <secs>`:
+
+| Read | Collector | Since `started_at` |
+|---|---|---|
+| 02:30:17Z (`0`) | exit 3, `still running after 0s` | 2 h 20 min 41 s |
+| 04:26:00Z (`6900`, started 02:30Z) | exit 3, `still running after 6900s` | 4 h 16 min 24 s |
+
+Neither read downloaded a file, so this record still holds no output, wall
+time or response, and the step the job is in is still not known. Item 2
+stays `unmet` / `no_evidence`. The job ends by 08:09:36Z. The collection
+command above stands.
+
+### The job's own script will fail a route that finishes
+
+`job/route-job.sh` ends with a gate that requires `.status == "ok"`. On klt
+0.10.18 a finished gf180mcu route reads `status: ok_partial`, exit 0: OpenROAD
+discloses that it skips `LEF58_EOLENCLOSURE` on `Via1`–`Via4`
+(klayout-tools#10982). That script, byte for byte, was run with the pinned
+klt on a stand-in design and exited 1 after `klt exit 0`, logging `missing
+successful route response with power.pdn true`.
+[Stand-in record](../20270102T025606Z-route-job-standin-a0849b4/)
+
+What the codec response will name is not known: the fleet image's OpenROAD
+is another build than the stand-in's. If it is `ok_partial`, then on
+collection:
+
+- the shard reads `failed`, exit 1, and `check-route.sh` at `9f2bf23` fails
+  `response`. Neither says the route failed. Read the `klt exit` line of
+  `job.log`: the gate runs after klt's exit 0, the final copy and
+  `klt-files.txt`, so the files are all collected.
+- grade the collection with `flow/check-route.sh` from a revision that has
+  `flow/route-lef-rule-skips.json` (`a0849b4` or later, which leave the
+  request, the klt pin, the synthesized netlist and the SRAM views
+  unchanged). It passes `ok_partial` only for the four rules above and lists
+  them in `facts.skipped_lef_rules`. `worker_digests` will read `skip`: this
+  job wrote no `artifacts.sha256`.
+
+### The image has moved under the reproduction pass
+
+A `flow/route-heavylong.sh --submit --dry-run` at 03:01Z resolved
+`ami-015cfcfe55ee56ef9` for `heavylong`; this job runs on
+`ami-0b9d55da80622d603`. A reproduction pass
+(`--submit --check <this record>/s00/files/build/pnr/place-and-route.json`,
+new at `a0849b4`) submitted now would route on the newer image. Compare the
+`openroad:` and `/etc/eda-batch-image.json` lines of the two
+`environment.txt` files before reading a drift as the design's.

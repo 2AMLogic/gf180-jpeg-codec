@@ -425,9 +425,13 @@ the first codec route whose log names each step after the merge, so a run
 that reaches the cap again says which step held it.
 [0.10.18 submission record](records/20270102T000146Z-heavylong-route-9f2bf23/)
 
+The collector still read the job `still running` at 02:30:17Z and, after a
+6,900 s wait, at 04:26:00Z, 4 h 16 min after it started. Nothing has been
+downloaded.
+
 That job carries the job script as it stood at `9f2bf23`, which requires
-`status: ok`. If klt finishes, the response will read `ok_partial` (above),
-so the script logs `missing successful route response with power.pdn true`
+`status: ok`. If klt finishes and the response reads `ok_partial` (above),
+the script logs `missing successful route response with power.pdn true`
 and the shard ends `failed` with exit 1 **after** klt's own exit 0 and the
 final copy. The files are still collected. Read `klt exit` in `job.log`
 for klt's result and grade the collection with `flow/check-route.sh` from a
