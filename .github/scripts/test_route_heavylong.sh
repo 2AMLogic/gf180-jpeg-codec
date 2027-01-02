@@ -45,7 +45,10 @@ case "$1" in
       printf '  (DELAY\n   (ABSOLUTE\n    (INTERCONNECT a u_m1.u_macro.CLK (1:2:3))\n   )\n  )\n )\n'
       for inst in u_m0 u_m1 u_m2; do
         [[ -n ${NOCELL:-} && $inst == u_m1 ]] && continue
-        printf ' (CELL\n  (CELLTYPE "sram_256x32")\n  (INSTANCE %s.u_macro)\n' "$inst"
+        # A flat DEF's SDF escapes the `/` in the name (`u_m0\/u_macro`); the
+        # hierarchical spelling `u_m0.u_macro` has to be read as well.
+        divider='\/'; [[ $inst != u_m2 ]] || divider=.
+        printf ' (CELL\n  (CELLTYPE "sram_256x32")\n  (INSTANCE %s%su_macro)\n' "$inst" "$divider"
         printf '  (DELAY\n   (ABSOLUTE\n'
         if [[ -z ${NOARCS:-} || $inst != u_m1 ]]; then
           for bit in {0..31}; do

@@ -444,6 +444,20 @@ for klt's result and grade the collection with `flow/check-route.sh` from a
 revision that has `flow/route-lef-rule-skips.json`. `worker_digests` is
 skipped for it.
 
+Grade it with a checker that also reads the SRAM instances as OpenSTA writes
+them for a flat DEF (`u_m0\/u_macro`). Before 2027-01-02 05:45Z
+`flow/check-route.sh` looked only for `u_m0.u_macro` and would have failed
+`sdf_sram_arcs` on a good route.
+
+**OpenRCX, measured as an alternative SPEF source, 2027-01-02.** On the
+December 28 routed DEF, `klt extract` with `"engine": "openrcx"` and the PDK's
+nominal rules wrote a SPEF covering every routed net in 24 s, and `klt sta`
+wrote an SDF from it with all three SRAMs' arcs. The committed request does not
+use it. Its nominal setup slack is -8.81 ns, where the global-route estimate on
+the same DEF read -0.43 ns. `klt sta` itself did not finish
+([klayout-tools#12641](https://github.com/2AMLogic/klayout-tools/issues/12641)).
+[Probe record](records/20270102T051920Z-openrcx-probe-4826b02/)
+
 The December 28 record also carries the item-2 envelope path rehearsed on the December 27
 stream (mint with `--attest 2 --input` on 0.10.13; the 0.9.2 grader reads it
 `met`), for a collection to apply once a run completes and a rerun supplies
