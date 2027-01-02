@@ -13,9 +13,15 @@ later, in a step the tool did not name.
 ## Result: submitted and running; nothing collected yet
 
 **This record holds the submission only.** The job was `running` /
-`executing` when last read (below). No output, wall time or response exists
-in this directory, and none of it is evidence for item 2, which stays
-`unmet` / `no_evidence`.
+`executing` at every read from 00:09:45Z to 01:59:58Z, 1 h 50 min after it
+started. Its status object was byte-identical to
+[`job/status.submitted.json`](job/status.submitted.json) at the last read,
+and its prefix in the bucket held only the inputs, `job.json` and that
+status: the harness uploads outputs when the job ends. So which step the job
+was in at 01:59:58Z is not known from here. It had not been refused or
+failed by then; the December 28 refusal came 41 s in. No output, wall time
+or response exists in this directory, and none of it is evidence for
+item 2, which stays `unmet` / `no_evidence`.
 
 **Collect, do not resubmit.** The job ends by 2027-01-02T08:09:36Z at the
 latest (28,800 s after `started_at`). From a host with the
