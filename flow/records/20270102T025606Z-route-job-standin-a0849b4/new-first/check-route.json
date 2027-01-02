@@ -1,0 +1,182 @@
+{
+ "checks": [
+  {
+   "name": "response",
+   "pdk": "gf180mcuD",
+   "power_pdn": true,
+   "response_status": "ok_partial",
+   "stage_reached": "route",
+   "status": "pass"
+  },
+  {
+   "name": "lef_rule_skips",
+   "not_accepted": [],
+   "response_status": "ok_partial",
+   "skipped": [
+    "Via1 LEF58_EOLENCLOSURE",
+    "Via2 LEF58_EOLENCLOSURE",
+    "Via3 LEF58_EOLENCLOSURE",
+    "Via4 LEF58_EOLENCLOSURE"
+   ],
+   "status": "pass"
+  },
+  {
+   "bytes": 98496,
+   "name": "artifact.gds",
+   "path": "jpeg_codec_top.gds",
+   "sha256": "eb363e0d79203fdf5301b75b81956fa6cce74a9b28902e2772b91b28eb174234",
+   "status": "pass"
+  },
+  {
+   "bytes": 42632,
+   "name": "artifact.def",
+   "path": "jpeg_codec_top.def",
+   "sha256": "79f3ac24a966366ccbd71b0a85af18d9ded26c26e88c5261ef40f8c402605927",
+   "status": "pass"
+  },
+  {
+   "bytes": 3073,
+   "name": "artifact.verilog",
+   "path": "jpeg_codec_top.v",
+   "sha256": "0967e2bbef92613d5a09cff014fe91eea73e5933ad5e637912d1970ca72264b7",
+   "status": "pass"
+  },
+  {
+   "bytes": 12978,
+   "name": "artifact.spef",
+   "path": "jpeg_codec_top_route.spef",
+   "sha256": "b631fbd0820be0867db911a8d841aee657b73f7a1ebab5485a998764f91aa49a",
+   "status": "pass"
+  },
+  {
+   "bytes": 19812,
+   "name": "artifact.sdf",
+   "path": "jpeg_codec_top_route.sdf",
+   "sha256": "394546dba743733b13ade3595070144e4153d9138809bdbf9761855eb5a42d0e",
+   "status": "pass"
+  },
+  {
+   "differ": {},
+   "name": "worker_sizes",
+   "status": "pass"
+  },
+  {
+   "differ": {},
+   "name": "worker_digests",
+   "status": "pass"
+  },
+  {
+   "expected": [
+    "sram_256x32__tt_025C_3v30.lib"
+   ],
+   "name": "sdf_macro_liberty",
+   "scripts": [
+    {
+     "macro_libs": [],
+     "script": "pnr_jpeg_codec_top_route_spef.tcl"
+    }
+   ],
+   "status": "fail"
+  },
+  {
+   "clk_to_q_iopaths": {},
+   "complete_delayfile": true,
+   "name": "sdf_sram_arcs",
+   "status": "fail"
+  },
+  {
+   "expected": "0.10.18",
+   "name": "klt_pin",
+   "response": "0.10.18",
+   "status": "pass",
+   "worker": "0.10.18"
+  },
+  {
+   "name": "netlist_is_committed",
+   "netlist_sha256": "017744012a147729cd38b94facf1f123b7be2446a19cbc9c250bfc82cdbfe4b8",
+   "status": "fail"
+  },
+  {
+   "name": "worker_inputs",
+   "recorded": {
+    "macros/gf180-sram/sram_256x32.gds": "3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260",
+    "macros/gf180-sram/sram_256x32.lef": "c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a",
+    "macros/gf180-sram/sram_256x32__ff_125C_3v63.lib": "7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e",
+    "macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib": "b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721",
+    "macros/gf180-sram/sram_256x32__ss_125C_2v97.lib": "0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168",
+    "macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib": "9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc",
+    "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib": "dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165",
+    "netlist-pnr/jpeg_codec_top_pnr.v": "c1357dcaef986b0eee8383aa5fa49a3cf915086ffd190c82ab41be311d8865c4",
+    "place-and-route.json": "541519ac31a261bf8d0e1111b9a5221f02cd83ba3e0054e30cd13913a006f384"
+   },
+   "status": "fail"
+  }
+ ],
+ "dir": "<standin>/build-first/pnr",
+ "facts": {
+  "artifacts": {
+   "def": {
+    "bytes": 42632,
+    "path": "jpeg_codec_top.def",
+    "sha256": "79f3ac24a966366ccbd71b0a85af18d9ded26c26e88c5261ef40f8c402605927"
+   },
+   "gds": {
+    "bytes": 98496,
+    "path": "jpeg_codec_top.gds",
+    "sha256": "eb363e0d79203fdf5301b75b81956fa6cce74a9b28902e2772b91b28eb174234"
+   },
+   "sdf": {
+    "bytes": 19812,
+    "path": "jpeg_codec_top_route.sdf",
+    "sha256": "394546dba743733b13ade3595070144e4153d9138809bdbf9761855eb5a42d0e"
+   },
+   "spef": {
+    "bytes": 12978,
+    "path": "jpeg_codec_top_route.spef",
+    "sha256": "b631fbd0820be0867db911a8d841aee657b73f7a1ebab5485a998764f91aa49a"
+   },
+   "verilog": {
+    "bytes": 3073,
+    "path": "jpeg_codec_top.v",
+    "sha256": "0967e2bbef92613d5a09cff014fe91eea73e5933ad5e637912d1970ca72264b7"
+   }
+  },
+  "detailed_route": {
+   "converged": true,
+   "drc_violations_per_iteration": [
+    5,
+    2,
+    1,
+    0
+   ],
+   "first_iteration_drc_violation_count": 5,
+   "iteration_count": 4
+  },
+  "engine_version": "26Q3-1510-g6cb3f2b704",
+  "input_sha256": {
+   "macros/gf180-sram/sram_256x32.gds": "3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260",
+   "macros/gf180-sram/sram_256x32.lef": "c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a",
+   "macros/gf180-sram/sram_256x32__ff_125C_3v63.lib": "7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e",
+   "macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib": "b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721",
+   "macros/gf180-sram/sram_256x32__ss_125C_2v97.lib": "0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168",
+   "macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib": "9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc",
+   "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib": "dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165",
+   "netlist-pnr/jpeg_codec_top_pnr.v": "017744012a147729cd38b94facf1f123b7be2446a19cbc9c250bfc82cdbfe4b8",
+   "place-and-route.json": "ef229ad0fe0b17cf9fe02ef2c200b93cc36375084f32c367ce02fe55c07f693b"
+  },
+  "klt": "0.10.18",
+  "klt_worker": "0.10.18",
+  "route_drc_violation_count": 0,
+  "skipped_lef_rules": [
+   "Via1 LEF58_EOLENCLOSURE",
+   "Via2 LEF58_EOLENCLOSURE",
+   "Via3 LEF58_EOLENCLOSURE",
+   "Via4 LEF58_EOLENCLOSURE"
+  ],
+  "threads": 2,
+  "timing_status": "constrained",
+  "top": "jpeg_codec_top",
+  "worst_setup_slack_ns": -4.86514
+ },
+ "status": "fail"
+}

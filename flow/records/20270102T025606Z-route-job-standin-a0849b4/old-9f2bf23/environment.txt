@@ -1,0 +1,44 @@
+klt: klt 0.10.18
+openroad: 26Q3-1510-g6cb3f2b704 
+klayout: 
+yosys: Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+PDK_ROOT=~/.ciel
+PDK_VARIANT=
+open_pdks pin=f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+vcpus=32
+               total        used        free      shared  buff/cache   available
+Mem:             124           9          16           1         101         114
+== klt pdk find --pdk gf180mcuD
+root: ~/.ciel
+variant: gf180mcuD
+version: open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+resolved_via: PDK_ROOT environment variable
+store_layout: manager_family
+install:
+  sha256: 307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918
+  version: f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+  via: artifact-broker
+  synced: 2026-12-11T08:37:50Z
+warning: shadowed same-variant install: ~/.volare (search root: ~/.volare)
+assets:
+  ngspice: ~/.ciel/gf180mcuD/libs.tech/ngspice
+  xschem: ~/.ciel/gf180mcuD/libs.tech/xschem
+  klayout: ~/.ciel/gf180mcuD/libs.tech/klayout
+  magic: ~/.ciel/gf180mcuD/libs.tech/magic
+  netgen: ~/.ciel/gf180mcuD/libs.tech/netgen
+  libs_ref: ~/.ciel/gf180mcuD/libs.ref
+compatibility: match
+== SOURCES
+open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+== /etc/eda-batch-image.json
+cat: /etc/eda-batch-image.json: No such file or directory
+== request sha256
+541519ac31a261bf8d0e1111b9a5221f02cd83ba3e0054e30cd13913a006f384  flow/place-and-route.json
+c1357dcaef986b0eee8383aa5fa49a3cf915086ffd190c82ab41be311d8865c4  flow/netlist-pnr/jpeg_codec_top_pnr.v
+7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e  flow/macros/gf180-sram/sram_256x32__ff_125C_3v63.lib
+b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721  flow/macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib
+3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260  flow/macros/gf180-sram/sram_256x32.gds
+c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a  flow/macros/gf180-sram/sram_256x32.lef
+0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168  flow/macros/gf180-sram/sram_256x32__ss_125C_2v97.lib
+9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc  flow/macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib
+dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165  flow/macros/gf180-sram/sram_256x32__tt_025C_3v30.lib

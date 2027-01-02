@@ -1,0 +1,4 @@
+[route-job 2027-01-02T02:58:49Z] start: klt place-and-route flow/place-and-route.json --pdk gf180mcuD --backend local --check records/report.json --rerun (request threads per flow/place-and-route.json)
+[route-job 2027-01-02T02:59:15Z] klt exit 0 after 26 s
+[route-job 2027-01-02T02:59:15Z] check: status match, 0 drifted field(s) against records/report.json
+[route-job 2027-01-02T02:59:15Z] status ok_partial: OpenROAD skipped technology-LEF rules: Via1 LEF58_EOLENCLOSURE, Via2 LEF58_EOLENCLOSURE, Via3 LEF58_EOLENCLOSURE, Via4 LEF58_EOLENCLOSURE

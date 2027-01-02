@@ -271,7 +271,10 @@ states `LEF58_EOLENCLOSURE` on `Via1`–`Via4` and the router does not enforce
 it. A smoke-counter route on the pin on this PDK reads exactly that
 (2027-01-02, local OpenROAD `26Q3-1510-g6cb3f2b704`, not a codec result; the
 fleet image's build differs, and what a codec response names is not known
-until one is collected). The job therefore accepts both
+until one is collected;
+[stand-in record](records/20270102T025606Z-route-job-standin-a0849b4/)). The
+job script as it stood at `9f2bf23` exited 1 on that response after klt's own
+exit 0. The job therefore accepts both
 words and logs the rules an `ok_partial` names; it used to require `ok`,
 which no gf180mcu route on this pin can report. Which rules are acceptable is
 `flow/check-route.sh`'s question, answered from
@@ -280,7 +283,7 @@ property. An `ok_partial` that names any other rule, or none, fails the
 check. Accepting a skip says the route finished; it is not a DRC result. The
 cut layers' end-of-line enclosure is checked by the PDK-deck DRC of the
 routed GDS (item 3, #32), and whether the 0.9.2 grader reads an `ok_partial`
-response for item 11 is unverified.
+response for item 11 (#40) is unverified.
 
 ```sh
 flow/route-heavylong.sh --submit --dry-run   # stage only: checks --needs against the image manifest
@@ -303,8 +306,11 @@ job passes it to klt. The job writes klt's comparison to
 `flow/check-route.sh` applies to it unchanged. It exits 0 on `status: match`,
 3 on `drifted`, as klt does, and keeps the regenerated files either way.
 Compare the two runs' `artifacts.sha256` before claiming a regenerated hash.
-The SDF's digest differs between any two runs: OpenSTA writes a `DATE` line
-into its header.
+The SDF's digest differs between any two runs on this pin: OpenSTA writes a
+wall-clock `DATE` line into its header. Upstream fixed the line in
+[klayout-tools#12511](https://github.com/2AMLogic/klayout-tools/pull/12511)
+(`8c1e680d`); the `v0.10.18` tag is behind that merge, so the pin does not
+have it.
 **No codec reproduction pass has run.** The job script was run both ways
 with the pinned klt on a stand-in (the smoke counter under the codec's top
 name, no macros, two threads, local, 2027-01-02): the first run exited 0 on
@@ -313,6 +319,13 @@ name, no macros, two threads, local, 2027-01-02): the first run exited 0 on
 on the GDS, DEF, Verilog and SPEF and differed on the SDF, in the `DATE`
 line only. That says the mode works. It does not say the codec's 16-thread
 route reproduces.
+[Stand-in record](records/20270102T025606Z-route-job-standin-a0849b4/)
+
+The fleet's `heavylong` image is not fixed between two submissions. A dry run
+at 2027-01-02 03:01Z resolved `ami-015cfcfe55ee56ef9`; the job launched at
+00:09Z runs on `ami-0b9d55da80622d603`. Compare the `openroad:` and
+`/etc/eda-batch-image.json` lines of the two `environment.txt` files before
+reading a drifted reproduction pass as a property of the design.
 
 The submitter takes the request, SRAM views, PDK and klt pins, pin reader and
 worker script from one commit. It binds that commit's synthesized netlist in

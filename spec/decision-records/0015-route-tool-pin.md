@@ -78,5 +78,6 @@ those four rules and nothing else; a response naming a fifth fails. This is
 a statement about what "the route finished" looks like on the pin. It does
 not waive the rule: the cut layers' end-of-line enclosure is a DRC question
 for the PDK deck on the routed GDS (item 3, #32). Whether the 0.9.2 grader
-accepts an `ok_partial` response where item 11 reads `power.pdn` is not
+accepts an `ok_partial` response where item 11 (#40) reads `power.pdn` is not
 verified here.
+[Stand-in record](../../flow/records/20270102T025606Z-route-job-standin-a0849b4/)
