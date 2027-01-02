@@ -1,0 +1,39 @@
+klt place-and-route post-route: def_read started (0s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+Warning: No mapping for purpose 'BLOCKAGE' - layer is ignored (line=297171, cell=, file=jpeg_codec_top.def)
+klt place-and-route post-route: def_read finished in 8.2s (8s total)
+klt place-and-route post-route: library_merge started (9s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: library_merge finished in 1.2s (10s total)
+klt place-and-route post-route: single_pin_nets started (10s total)
+klt place-and-route post-route: single_pin_nets still running (20s in stage, 30s total)
+klt place-and-route post-route: single_pin_nets finished in 23.5s (34s total)
+klt place-and-route post-route: merge_checks started (34s total)
+klt place-and-route post-route: merge_checks finished in 0.2s (34s total)
+klt place-and-route post-route: min_area_repair started (34s total)
+klt place-and-route post-route: min_area_repair finished in 0.0s (34s total)
+klt place-and-route post-route: power_stack_repair started (34s total)
+klt place-and-route post-route: power_stack_repair finished in 0.0s (34s total)
+klt place-and-route post-route: m4_grid_repair started (34s total)
+klt place-and-route post-route: m4_grid_repair finished in 0.0s (34s total)
+klt place-and-route post-route: via_pad_trim started (34s total)
+klt place-and-route post-route: via_pad_trim finished in 0.0s (34s total)
+klt place-and-route post-route: dbu_refine started (34s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: dbu_refine finished in 4.5s (39s total)
+klt place-and-route post-route: gds_write started (39s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: gds_write finished in 5.4s (44s total)
+klt place-and-route post-route: pin_connectivity_audit started (44s total)
+klt place-and-route post-route: pin_connectivity_audit reading and extracting the merged GDS: routed_signal_net_count=58251, terminal_count=198969
+klt place-and-route post-route: pin_connectivity_audit still running (30s in stage, 74s total)
+klt place-and-route post-route: pin_connectivity_audit still running (60s in stage, 104s total)
+klt place-and-route post-route: pin_connectivity_audit probing net terminals: instance_count=295707
+klt place-and-route post-route: pin_connectivity_audit still running (90s in stage, 134s total)
+klt place-and-route post-route: pin_connectivity_audit still running (120s in stage, 164s total)
+klt place-and-route post-route: pin_connectivity_audit finished in 120.8s (165s total)
+klt place-and-route post-route: well_overlap_check started (165s total)
+klt place-and-route post-route: well_overlap_check finished in 2.3s (167s total)
+klt place-and-route: warning: macro pin gap (issue #10486): u_m0/u_macro.south (107 of 107 pins wired) faces the die boundary across 40.32 um: 4 whole GCell rows offer 74 horizontal routing tracks (Metal3 48, Metal5 26) for 107 wired pins. Nets that find no track there are routed through macro interiors and fail global routing with route_blocked_gcell_overflow; widen the gap or move pins to an edge with more room (stages[0].macro_pin_gaps)
+klt place-and-route: warning: macro pin gap (issue #10486): u_m1/u_macro.south (107 of 107 pins wired) faces the die boundary across 40.32 um: 4 whole GCell rows offer 74 horizontal routing tracks (Metal3 48, Metal5 26) for 107 wired pins. Nets that find no track there are routed through macro interiors and fail global routing with route_blocked_gcell_overflow; widen the gap or move pins to an edge with more room (stages[0].macro_pin_gaps)
+klt place-and-route: warning: macro pin gap (issue #10486): u_m2/u_macro.south (107 of 107 pins wired) faces the die boundary across 40.32 um: 4 whole GCell rows offer 74 horizontal routing tracks (Metal3 48, Metal5 26) for 107 wired pins. Nets that find no track there are routed through macro interiors and fail global routing with route_blocked_gcell_overflow; widen the gap or move pins to an edge with more room (stages[0].macro_pin_gaps)
+klt place-and-route: warning: tap cells inside the macro keep-out blockage (issue #10925): DEF 'jpeg_codec_top.def' places 71 tapcell(s) and 738 endcap(s) inside a macros[].halo/keepout placement blockage (power.placed.tapcells_in_blockage, power.placed.endcaps_in_blockage). The blockage binds the placer only: tapcell reads neither field, so tap cells along the rows and the end caps at cut row ends can land inside it. To keep the band empty, state library.tapcell.row_cut_halo on both axes at or beyond the keep-out, which cuts every row in it -- a row cut, not a placement-only keep-out (see docs/cli/place-and-route.md, 'Macro keep-outs')
+klt place-and-route: warning: macro P/G pin (issue #11122): whether wiring touches the macro supply pins was not measured: the LEF reader resolved no pin geometry for instance u_m0/u_macro
+klt place-and-route: warning: gf180mcu deck warning (issue #7311): effective tapcell pitch 30 um (a request.power.tapcell.distance_um override) exceeds the 15 um reach of klt drc --deck gf180mcu's comp.tap_distance.nwell.mv.1 and comp.tap_distance.psub.mv.1 rules (5V/6V cells), so the placed design may fail them; the pitch is a placement input, not a measured diffusion-to-tap distance -- run klt drc --deck gf180mcu on gds_path, or lower request.power.tapcell.distance_um
+klt place-and-route: warning: OpenROAD skipped 4 technology LEF rules it does not support or could not parse (Via1 LEF58_EOLENCLOSURE [ODB-0388]; Via2 LEF58_EOLENCLOSURE [ODB-0388]; Via3 LEF58_EOLENCLOSURE [ODB-0388]; Via4 LEF58_EOLENCLOSURE [ODB-0388]). See lef_rule_coverage.skipped_rules.

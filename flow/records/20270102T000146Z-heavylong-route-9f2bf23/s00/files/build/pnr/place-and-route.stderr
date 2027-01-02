@@ -1,0 +1,1663 @@
+klt place-and-route post-route: def_read started (0s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+Warning: No mapping for purpose 'BLOCKAGE' - layer is ignored (line=297171, cell=, file=jpeg_codec_top.def)
+klt place-and-route post-route: def_read finished in 8.3s (8s total)
+klt place-and-route post-route: library_merge started (9s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: library_merge finished in 1.1s (10s total)
+klt place-and-route post-route: single_pin_nets started (10s total)
+klt place-and-route post-route: single_pin_nets still running (20s in stage, 30s total)
+klt place-and-route post-route: single_pin_nets finished in 23.1s (34s total)
+klt place-and-route post-route: merge_checks started (34s total)
+klt place-and-route post-route: merge_checks finished in 0.2s (34s total)
+klt place-and-route post-route: min_area_repair started (34s total)
+klt place-and-route post-route: min_area_repair finished in 0.0s (34s total)
+klt place-and-route post-route: power_stack_repair started (34s total)
+klt place-and-route post-route: power_stack_repair finished in 0.0s (34s total)
+klt place-and-route post-route: m4_grid_repair started (34s total)
+klt place-and-route post-route: m4_grid_repair finished in 0.0s (34s total)
+klt place-and-route post-route: via_pad_trim started (34s total)
+klt place-and-route post-route: via_pad_trim finished in 0.0s (34s total)
+klt place-and-route post-route: dbu_refine started (34s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: dbu_refine finished in 4.4s (38s total)
+klt place-and-route post-route: gds_write started (38s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: gds_write finished in 5.4s (44s total)
+klt place-and-route post-route: pin_connectivity_audit started (44s total)
+klt place-and-route post-route: pin_connectivity_audit reading and extracting the merged GDS: routed_signal_net_count=58251, terminal_count=198969
+klt place-and-route post-route: pin_connectivity_audit still running (30s in stage, 74s total)
+klt place-and-route post-route: pin_connectivity_audit still running (60s in stage, 104s total)
+klt place-and-route post-route: pin_connectivity_audit probing net terminals: instance_count=295707
+klt place-and-route post-route: pin_connectivity_audit still running (90s in stage, 134s total)
+klt place-and-route post-route: pin_connectivity_audit finished in 109.8s (153s total)
+klt place-and-route post-route: well_overlap_check started (153s total)
+klt place-and-route post-route: well_overlap_check finished in 2.2s (156s total)
+klt place-and-route post-route: spef_extraction started (156s total)
+klt place-and-route post-route: spef_extraction still running (8s in stage, 164s total)
+klt extract: read_layout started (0s total)
+klt extract: read_layout finished in 1.2s (1s total)
+klt place-and-route post-route: spef_extraction still running (38s in stage, 194s total)
+klt place-and-route post-route: spef_extraction still running (68s in stage, 224s total)
+klt place-and-route post-route: spef_extraction still running (98s in stage, 254s total)
+klt extract: device_extraction started (83s total)
+klt extract: region_preparation started (83s total)
+klt extract: region_preparation still running (7s in stage, 90s total)
+klt extract: l2n_extract_netlist started (104s total) -- no further output until it returns
+klt place-and-route post-route: spef_extraction still running (178s in stage, 333s total)
+klt extract: l2n_extract_netlist still running (59s in stage, 163s total)
+klt extract: l2n_extract_netlist finished in 58.7s (163s total)
+klt extract: region_preparation finished in 79.6s (163s total)
+klt extract: netlist_postprocess started (163s total)
+klt extract: abstract_cell_wiring started (176s total)
+klt place-and-route post-route: spef_extraction still running (208s in stage, 363s total)
+klt extract: abstract_cell_wiring still running (17s in stage, 193s total) -- 5524/295707 instances
+klt place-and-route post-route: spef_extraction still running (238s in stage, 393s total)
+klt extract: abstract_cell_wiring still running (47s in stage, 223s total) -- 155751/295707 instances
+klt place-and-route post-route: spef_extraction still running (268s in stage, 423s total)
+klt extract: abstract_cell_wiring still running (77s in stage, 253s total) -- 257135/295707 instances
+klt extract: abstract_cell_wiring still running (107s in stage, 283s total) -- 276226/295707 instances
+klt place-and-route post-route: spef_extraction still running (298s in stage, 453s total)
+klt extract: abstract_cell_pin_joins started (298s total)
+klt extract: abstract_cell_pin_joins still running (15s in stage, 313s total)
+klt place-and-route post-route: spef_extraction still running (328s in stage, 484s total)
+klt extract: abstract_cell_pin_joins still running (45s in stage, 343s total)
+klt place-and-route post-route: spef_extraction still running (358s in stage, 514s total)
+klt extract: abstract_cell_pin_joins still running (75s in stage, 373s total)
+klt place-and-route post-route: spef_extraction still running (388s in stage, 544s total)
+klt extract: abstract_cell_pin_joins still running (105s in stage, 403s total)
+klt place-and-route post-route: spef_extraction still running (418s in stage, 574s total)
+klt extract: abstract_cell_pin_joins finished in 112.8s (411s total)
+klt extract: abstract_cell_tied_pin_check started (411s total)
+klt extract: abstract_cell_tied_pin_check finished in 2.5s (413s total)
+klt extract: abstract_cell_wiring finished in 236.9s (413s total) -- 295707/295707 instances
+klt extract: netlist_postprocess still running (270s in stage, 433s total)
+klt place-and-route post-route: spef_extraction still running (448s in stage, 604s total)
+klt extract: netlist_postprocess still running (300s in stage, 463s total)
+klt place-and-route post-route: spef_extraction still running (478s in stage, 634s total)
+klt extract: netlist_postprocess still running (330s in stage, 493s total)
+klt place-and-route post-route: spef_extraction still running (508s in stage, 664s total)
+klt extract: netlist_postprocess still running (360s in stage, 523s total)
+klt place-and-route post-route: spef_extraction still running (538s in stage, 694s total)
+klt extract: netlist_postprocess still running (390s in stage, 553s total)
+klt place-and-route post-route: spef_extraction still running (568s in stage, 724s total)
+klt extract: netlist_postprocess still running (420s in stage, 583s total)
+klt place-and-route post-route: spef_extraction still running (598s in stage, 754s total)
+klt extract: netlist_postprocess still running (463s in stage, 626s total)
+klt place-and-route post-route: spef_extraction still running (641s in stage, 796s total)
+klt extract: netlist_postprocess still running (494s in stage, 657s total)
+klt place-and-route post-route: spef_extraction still running (672s in stage, 828s total)
+klt extract: netlist_postprocess still running (524s in stage, 687s total)
+klt place-and-route post-route: spef_extraction still running (706s in stage, 862s total)
+klt extract: parasitics_compute started (704s total)
+klt place-and-route post-route: spef_extraction still running (739s in stage, 894s total)
+klt extract: parasitics_compute still running (20s in stage, 724s total)
+klt extract: parasitics_compute still running (53s in stage, 757s total) -- phase ground_rc -- 6/73061 nets
+klt place-and-route post-route: spef_extraction still running (772s in stage, 927s total)
+klt extract: parasitics_compute still running (86s in stage, 790s total) -- phase ground_rc -- 6/73061 nets
+klt place-and-route post-route: spef_extraction still running (805s in stage, 960s total)
+klt extract: parasitics_compute still running (116s in stage, 820s total) -- phase ground_rc -- 32/73061 nets
+klt place-and-route post-route: spef_extraction still running (839s in stage, 994s total)
+klt extract: parasitics_compute still running (146s in stage, 850s total) -- phase ground_rc -- 32/73061 nets
+klt place-and-route post-route: spef_extraction still running (869s in stage, 1024s total)
+klt extract: parasitics_compute still running (176s in stage, 880s total) -- phase ground_rc -- 277/73061 nets
+klt place-and-route post-route: spef_extraction still running (899s in stage, 1054s total)
+klt extract: parasitics_compute still running (206s in stage, 910s total) -- phase ground_rc -- 4028/73061 nets
+klt place-and-route post-route: spef_extraction still running (929s in stage, 1084s total)
+klt extract: parasitics_compute still running (236s in stage, 940s total) -- phase ground_rc -- 5583/73061 nets
+klt place-and-route post-route: spef_extraction still running (959s in stage, 1114s total)
+klt extract: parasitics_compute still running (266s in stage, 970s total) -- phase ground_rc -- 7177/73061 nets
+klt place-and-route post-route: spef_extraction still running (989s in stage, 1144s total)
+klt extract: parasitics_compute still running (296s in stage, 1000s total) -- phase ground_rc -- 8517/73061 nets
+klt place-and-route post-route: spef_extraction still running (1019s in stage, 1174s total)
+klt extract: parasitics_compute still running (326s in stage, 1030s total) -- phase ground_rc -- 9634/73061 nets
+klt place-and-route post-route: spef_extraction still running (1049s in stage, 1204s total)
+klt extract: parasitics_compute still running (356s in stage, 1060s total) -- phase ground_rc -- 11027/73061 nets
+klt place-and-route post-route: spef_extraction still running (1079s in stage, 1235s total)
+klt extract: parasitics_compute still running (386s in stage, 1090s total) -- phase ground_rc -- 12329/73061 nets
+klt place-and-route post-route: spef_extraction still running (1109s in stage, 1265s total)
+klt extract: parasitics_compute still running (416s in stage, 1120s total) -- phase ground_rc -- 13663/73061 nets
+klt place-and-route post-route: spef_extraction still running (1139s in stage, 1295s total)
+klt extract: parasitics_compute still running (446s in stage, 1150s total) -- phase ground_rc -- 15054/73061 nets
+klt place-and-route post-route: spef_extraction still running (1169s in stage, 1325s total)
+klt extract: parasitics_compute still running (476s in stage, 1180s total) -- phase ground_rc -- 16338/73061 nets
+klt place-and-route post-route: spef_extraction still running (1199s in stage, 1355s total)
+klt extract: parasitics_compute still running (506s in stage, 1210s total) -- phase ground_rc -- 17630/73061 nets
+klt place-and-route post-route: spef_extraction still running (1229s in stage, 1385s total)
+klt extract: parasitics_compute still running (536s in stage, 1240s total) -- phase ground_rc -- 18932/73061 nets
+klt place-and-route post-route: spef_extraction still running (1259s in stage, 1415s total)
+klt extract: parasitics_compute still running (566s in stage, 1270s total) -- phase ground_rc -- 20220/73061 nets
+klt place-and-route post-route: spef_extraction still running (1289s in stage, 1445s total)
+klt extract: parasitics_compute still running (596s in stage, 1300s total) -- phase ground_rc -- 21424/73061 nets
+klt place-and-route post-route: spef_extraction still running (1319s in stage, 1475s total)
+klt extract: parasitics_compute still running (626s in stage, 1330s total) -- phase ground_rc -- 22709/73061 nets
+klt place-and-route post-route: spef_extraction still running (1349s in stage, 1505s total)
+klt extract: parasitics_compute still running (656s in stage, 1360s total) -- phase ground_rc -- 24140/73061 nets
+klt place-and-route post-route: spef_extraction still running (1379s in stage, 1535s total)
+klt extract: parasitics_compute still running (686s in stage, 1390s total) -- phase ground_rc -- 25657/73061 nets
+klt place-and-route post-route: spef_extraction still running (1409s in stage, 1565s total)
+klt extract: parasitics_compute still running (716s in stage, 1420s total) -- phase ground_rc -- 27235/73061 nets
+klt place-and-route post-route: spef_extraction still running (1439s in stage, 1595s total)
+klt extract: parasitics_compute still running (746s in stage, 1450s total) -- phase ground_rc -- 28819/73061 nets
+klt place-and-route post-route: spef_extraction still running (1469s in stage, 1625s total)
+klt extract: parasitics_compute still running (776s in stage, 1480s total) -- phase ground_rc -- 30643/73061 nets
+klt place-and-route post-route: spef_extraction still running (1499s in stage, 1655s total)
+klt extract: parasitics_compute still running (806s in stage, 1510s total) -- phase ground_rc -- 32671/73061 nets
+klt place-and-route post-route: spef_extraction still running (1529s in stage, 1685s total)
+klt extract: parasitics_compute still running (836s in stage, 1541s total) -- phase ground_rc -- 34597/73061 nets
+klt place-and-route post-route: spef_extraction still running (1559s in stage, 1715s total)
+klt extract: parasitics_compute still running (866s in stage, 1571s total) -- phase ground_rc -- 36723/73061 nets
+klt place-and-route post-route: spef_extraction still running (1589s in stage, 1745s total)
+klt extract: parasitics_compute still running (896s in stage, 1601s total) -- phase ground_rc -- 38818/73061 nets
+klt place-and-route post-route: spef_extraction still running (1619s in stage, 1775s total)
+klt extract: parasitics_compute still running (926s in stage, 1631s total) -- phase ground_rc -- 41038/73061 nets
+klt place-and-route post-route: spef_extraction still running (1649s in stage, 1805s total)
+klt extract: parasitics_compute still running (956s in stage, 1661s total) -- phase ground_rc -- 43484/73061 nets
+klt place-and-route post-route: spef_extraction still running (1679s in stage, 1835s total)
+klt extract: parasitics_compute still running (987s in stage, 1691s total) -- phase ground_rc -- 45947/73061 nets
+klt place-and-route post-route: spef_extraction still running (1709s in stage, 1865s total)
+klt extract: parasitics_compute still running (1017s in stage, 1721s total) -- phase ground_rc -- 48090/73061 nets
+klt place-and-route post-route: spef_extraction still running (1739s in stage, 1895s total)
+klt extract: parasitics_compute still running (1047s in stage, 1751s total) -- phase ground_rc -- 50556/73061 nets
+klt place-and-route post-route: spef_extraction still running (1769s in stage, 1925s total)
+klt extract: parasitics_compute still running (1077s in stage, 1781s total) -- phase ground_rc -- 53108/73061 nets
+klt place-and-route post-route: spef_extraction still running (1799s in stage, 1955s total)
+klt extract: parasitics_compute still running (1107s in stage, 1811s total) -- phase ground_rc -- 55856/73061 nets
+klt place-and-route post-route: spef_extraction still running (1829s in stage, 1985s total)
+klt extract: parasitics_compute still running (1137s in stage, 1841s total) -- phase ground_rc -- 58764/73061 nets
+klt place-and-route post-route: spef_extraction still running (1859s in stage, 2015s total)
+klt extract: parasitics_compute still running (1167s in stage, 1871s total) -- phase ground_rc -- 61714/73061 nets
+klt place-and-route post-route: spef_extraction still running (1889s in stage, 2045s total)
+klt extract: parasitics_compute still running (1197s in stage, 1901s total) -- phase ground_rc -- 65183/73061 nets
+klt place-and-route post-route: spef_extraction still running (1919s in stage, 2075s total)
+klt extract: parasitics_compute still running (1227s in stage, 1931s total) -- phase ground_rc -- 69036/73061 nets
+klt place-and-route post-route: spef_extraction still running (1949s in stage, 2105s total)
+klt extract: parasitics_compute still running (1257s in stage, 1962s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (1980s in stage, 2136s total)
+klt extract: parasitics_compute still running (1289s in stage, 1994s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2012s in stage, 2168s total)
+klt extract: parasitics_compute still running (1322s in stage, 2026s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2045s in stage, 2200s total)
+klt extract: parasitics_compute still running (1355s in stage, 2059s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2078s in stage, 2233s total)
+klt extract: parasitics_compute still running (1388s in stage, 2092s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2110s in stage, 2265s total)
+klt extract: parasitics_compute still running (1420s in stage, 2124s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2142s in stage, 2298s total)
+klt extract: parasitics_compute still running (1452s in stage, 2156s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2174s in stage, 2330s total)
+klt extract: parasitics_compute still running (1483s in stage, 2188s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2206s in stage, 2362s total)
+klt extract: parasitics_compute still running (1515s in stage, 2220s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2238s in stage, 2394s total)
+klt extract: parasitics_compute still running (1547s in stage, 2251s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2270s in stage, 2426s total)
+klt extract: parasitics_compute still running (1579s in stage, 2283s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2302s in stage, 2458s total)
+klt extract: parasitics_compute still running (1611s in stage, 2315s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2334s in stage, 2490s total)
+klt extract: parasitics_compute still running (1643s in stage, 2347s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2366s in stage, 2521s total)
+klt extract: parasitics_compute still running (1675s in stage, 2379s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2399s in stage, 2554s total)
+klt extract: parasitics_compute still running (1708s in stage, 2412s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2431s in stage, 2586s total)
+klt extract: parasitics_compute still running (1740s in stage, 2444s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2463s in stage, 2619s total)
+klt extract: parasitics_compute still running (1772s in stage, 2476s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2495s in stage, 2651s total)
+klt extract: parasitics_compute still running (1804s in stage, 2508s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2527s in stage, 2683s total)
+klt extract: parasitics_compute still running (1836s in stage, 2540s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2559s in stage, 2715s total)
+klt extract: parasitics_compute still running (1868s in stage, 2572s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2592s in stage, 2748s total)
+klt extract: parasitics_compute still running (1901s in stage, 2605s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2624s in stage, 2780s total)
+klt extract: parasitics_compute still running (1932s in stage, 2637s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2656s in stage, 2812s total)
+klt extract: parasitics_compute still running (1965s in stage, 2669s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2688s in stage, 2844s total)
+klt extract: parasitics_compute still running (1997s in stage, 2701s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2721s in stage, 2876s total)
+klt extract: parasitics_compute still running (2029s in stage, 2733s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2753s in stage, 2908s total)
+klt extract: parasitics_compute still running (2061s in stage, 2765s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2785s in stage, 2940s total)
+klt extract: parasitics_compute still running (2093s in stage, 2797s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2817s in stage, 2973s total)
+klt extract: parasitics_compute still running (2126s in stage, 2830s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2850s in stage, 3006s total)
+klt extract: parasitics_compute still running (2158s in stage, 2862s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2882s in stage, 3038s total)
+klt extract: parasitics_compute still running (2190s in stage, 2894s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2914s in stage, 3070s total)
+klt extract: parasitics_compute still running (2222s in stage, 2926s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2947s in stage, 3102s total)
+klt extract: parasitics_compute still running (2254s in stage, 2958s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (2980s in stage, 3135s total)
+klt extract: parasitics_compute still running (2286s in stage, 2990s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3012s in stage, 3167s total)
+klt extract: parasitics_compute still running (2317s in stage, 3021s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3044s in stage, 3199s total)
+klt extract: parasitics_compute still running (2349s in stage, 3054s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3076s in stage, 3231s total)
+klt extract: parasitics_compute still running (2382s in stage, 3086s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3108s in stage, 3264s total)
+klt extract: parasitics_compute still running (2414s in stage, 3118s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3140s in stage, 3296s total)
+klt extract: parasitics_compute still running (2446s in stage, 3150s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3172s in stage, 3328s total)
+klt extract: parasitics_compute still running (2478s in stage, 3182s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3205s in stage, 3360s total)
+klt extract: parasitics_compute still running (2510s in stage, 3215s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3237s in stage, 3393s total)
+klt extract: parasitics_compute still running (2543s in stage, 3247s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3269s in stage, 3425s total)
+klt extract: parasitics_compute still running (2575s in stage, 3279s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3301s in stage, 3457s total)
+klt extract: parasitics_compute still running (2607s in stage, 3311s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3334s in stage, 3489s total)
+klt extract: parasitics_compute still running (2639s in stage, 3343s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3366s in stage, 3522s total)
+klt extract: parasitics_compute still running (2672s in stage, 3376s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3398s in stage, 3554s total)
+klt extract: parasitics_compute still running (2704s in stage, 3408s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3430s in stage, 3586s total)
+klt extract: parasitics_compute still running (2736s in stage, 3440s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3463s in stage, 3618s total)
+klt extract: parasitics_compute still running (2769s in stage, 3474s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3495s in stage, 3651s total)
+klt extract: parasitics_compute still running (2802s in stage, 3506s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3527s in stage, 3683s total)
+klt extract: parasitics_compute still running (2834s in stage, 3538s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3560s in stage, 3715s total)
+klt extract: parasitics_compute still running (2866s in stage, 3571s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3593s in stage, 3749s total)
+klt extract: parasitics_compute still running (2899s in stage, 3603s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3625s in stage, 3781s total)
+klt extract: parasitics_compute still running (2931s in stage, 3635s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3658s in stage, 3813s total)
+klt extract: parasitics_compute still running (2964s in stage, 3668s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3690s in stage, 3846s total)
+klt extract: parasitics_compute still running (2996s in stage, 3700s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3723s in stage, 3878s total)
+klt extract: parasitics_compute still running (3029s in stage, 3733s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3755s in stage, 3911s total)
+klt extract: parasitics_compute still running (3061s in stage, 3765s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3787s in stage, 3942s total)
+klt extract: parasitics_compute still running (3094s in stage, 3798s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3819s in stage, 3975s total)
+klt extract: parasitics_compute still running (3127s in stage, 3831s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3852s in stage, 4007s total)
+klt extract: parasitics_compute still running (3160s in stage, 3864s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3884s in stage, 4040s total)
+klt extract: parasitics_compute still running (3192s in stage, 3896s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3917s in stage, 4072s total)
+klt extract: parasitics_compute still running (3224s in stage, 3928s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3949s in stage, 4105s total)
+klt extract: parasitics_compute still running (3257s in stage, 3961s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (3981s in stage, 4137s total)
+klt extract: parasitics_compute still running (3289s in stage, 3993s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4014s in stage, 4169s total)
+klt extract: parasitics_compute still running (3322s in stage, 4026s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4046s in stage, 4202s total)
+klt extract: parasitics_compute still running (3355s in stage, 4059s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4079s in stage, 4234s total)
+klt extract: parasitics_compute still running (3388s in stage, 4092s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4111s in stage, 4267s total)
+klt extract: parasitics_compute still running (3420s in stage, 4124s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4144s in stage, 4300s total)
+klt extract: parasitics_compute still running (3453s in stage, 4157s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4177s in stage, 4332s total)
+klt extract: parasitics_compute still running (3486s in stage, 4190s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4209s in stage, 4365s total)
+klt extract: parasitics_compute still running (3518s in stage, 4222s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4242s in stage, 4398s total)
+klt extract: parasitics_compute still running (3552s in stage, 4256s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4275s in stage, 4430s total)
+klt extract: parasitics_compute still running (3585s in stage, 4289s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4307s in stage, 4463s total)
+klt extract: parasitics_compute still running (3617s in stage, 4321s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4340s in stage, 4496s total)
+klt extract: parasitics_compute still running (3650s in stage, 4354s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4373s in stage, 4529s total)
+klt extract: parasitics_compute still running (3683s in stage, 4387s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4407s in stage, 4562s total)
+klt extract: parasitics_compute still running (3715s in stage, 4419s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4439s in stage, 4595s total)
+klt extract: parasitics_compute still running (3747s in stage, 4451s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4471s in stage, 4627s total)
+klt extract: parasitics_compute still running (3779s in stage, 4483s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4503s in stage, 4659s total)
+klt extract: parasitics_compute still running (3811s in stage, 4515s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4535s in stage, 4691s total)
+klt extract: parasitics_compute still running (3844s in stage, 4548s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4567s in stage, 4723s total)
+klt extract: parasitics_compute still running (3876s in stage, 4580s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4599s in stage, 4755s total)
+klt extract: parasitics_compute still running (3908s in stage, 4612s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4631s in stage, 4787s total)
+klt extract: parasitics_compute still running (3940s in stage, 4644s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4664s in stage, 4819s total)
+klt extract: parasitics_compute still running (3972s in stage, 4676s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4696s in stage, 4851s total)
+klt extract: parasitics_compute still running (4004s in stage, 4708s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4728s in stage, 4883s total)
+klt extract: parasitics_compute still running (4036s in stage, 4740s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4760s in stage, 4916s total)
+klt extract: parasitics_compute still running (4068s in stage, 4772s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4792s in stage, 4948s total)
+klt extract: parasitics_compute still running (4101s in stage, 4805s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4824s in stage, 4980s total)
+klt extract: parasitics_compute still running (4133s in stage, 4837s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4857s in stage, 5012s total)
+klt extract: parasitics_compute still running (4165s in stage, 4869s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4889s in stage, 5044s total)
+klt extract: parasitics_compute still running (4197s in stage, 4901s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4921s in stage, 5076s total)
+klt extract: parasitics_compute still running (4229s in stage, 4933s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4953s in stage, 5109s total)
+klt extract: parasitics_compute still running (4261s in stage, 4966s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (4985s in stage, 5141s total)
+klt extract: parasitics_compute still running (4294s in stage, 4998s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5017s in stage, 5173s total)
+klt extract: parasitics_compute still running (4326s in stage, 5030s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5050s in stage, 5205s total)
+klt extract: parasitics_compute still running (4358s in stage, 5062s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5082s in stage, 5238s total)
+klt extract: parasitics_compute still running (4390s in stage, 5094s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5115s in stage, 5271s total)
+klt extract: parasitics_compute still running (4423s in stage, 5127s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5147s in stage, 5303s total)
+klt extract: parasitics_compute still running (4455s in stage, 5159s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5180s in stage, 5335s total)
+klt extract: parasitics_compute still running (4486s in stage, 5190s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5212s in stage, 5368s total)
+klt extract: parasitics_compute still running (4519s in stage, 5223s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5244s in stage, 5400s total)
+klt extract: parasitics_compute still running (4551s in stage, 5255s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5276s in stage, 5431s total)
+klt extract: parasitics_compute still running (4583s in stage, 5287s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5308s in stage, 5464s total)
+klt extract: parasitics_compute still running (4615s in stage, 5320s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5340s in stage, 5496s total)
+klt extract: parasitics_compute still running (4648s in stage, 5352s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5372s in stage, 5528s total)
+klt extract: parasitics_compute still running (4680s in stage, 5384s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5405s in stage, 5560s total)
+klt extract: parasitics_compute still running (4712s in stage, 5416s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5437s in stage, 5593s total)
+klt extract: parasitics_compute still running (4744s in stage, 5449s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5469s in stage, 5625s total)
+klt extract: parasitics_compute still running (4777s in stage, 5481s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5502s in stage, 5657s total)
+klt extract: parasitics_compute still running (4809s in stage, 5513s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5534s in stage, 5689s total)
+klt extract: parasitics_compute still running (4841s in stage, 5546s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5566s in stage, 5722s total)
+klt extract: parasitics_compute still running (4874s in stage, 5578s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5599s in stage, 5754s total)
+klt extract: parasitics_compute still running (4905s in stage, 5609s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5631s in stage, 5787s total)
+klt extract: parasitics_compute still running (4938s in stage, 5642s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5663s in stage, 5819s total)
+klt extract: parasitics_compute still running (4970s in stage, 5674s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5696s in stage, 5851s total)
+klt extract: parasitics_compute still running (5002s in stage, 5706s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5728s in stage, 5884s total)
+klt extract: parasitics_compute still running (5035s in stage, 5739s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5760s in stage, 5916s total)
+klt extract: parasitics_compute still running (5067s in stage, 5771s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5793s in stage, 5948s total)
+klt extract: parasitics_compute still running (5099s in stage, 5803s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5825s in stage, 5981s total)
+klt extract: parasitics_compute still running (5132s in stage, 5836s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5857s in stage, 6013s total)
+klt extract: parasitics_compute still running (5164s in stage, 5868s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5891s in stage, 6046s total)
+klt extract: parasitics_compute still running (5196s in stage, 5900s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5924s in stage, 6080s total)
+klt extract: parasitics_compute still running (5229s in stage, 5933s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5958s in stage, 6113s total)
+klt extract: parasitics_compute still running (5261s in stage, 5965s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (5990s in stage, 6146s total)
+klt extract: parasitics_compute still running (5294s in stage, 5998s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6023s in stage, 6179s total)
+klt extract: parasitics_compute still running (5326s in stage, 6030s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6057s in stage, 6212s total)
+klt extract: parasitics_compute still running (5358s in stage, 6062s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6089s in stage, 6245s total)
+klt extract: parasitics_compute still running (5391s in stage, 6095s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6122s in stage, 6277s total)
+klt extract: parasitics_compute still running (5423s in stage, 6127s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6154s in stage, 6310s total)
+klt extract: parasitics_compute still running (5457s in stage, 6161s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6186s in stage, 6342s total)
+klt extract: parasitics_compute still running (5489s in stage, 6193s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6219s in stage, 6374s total)
+klt extract: parasitics_compute still running (5522s in stage, 6226s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6251s in stage, 6407s total)
+klt extract: parasitics_compute still running (5554s in stage, 6258s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6285s in stage, 6440s total)
+klt extract: parasitics_compute still running (5587s in stage, 6291s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6317s in stage, 6473s total)
+klt extract: parasitics_compute still running (5619s in stage, 6323s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6350s in stage, 6505s total)
+klt extract: parasitics_compute still running (5652s in stage, 6356s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6382s in stage, 6538s total)
+klt extract: parasitics_compute still running (5685s in stage, 6389s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6415s in stage, 6570s total)
+klt extract: parasitics_compute still running (5717s in stage, 6421s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6447s in stage, 6603s total)
+klt extract: parasitics_compute still running (5750s in stage, 6454s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6480s in stage, 6636s total)
+klt extract: parasitics_compute still running (5782s in stage, 6486s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6513s in stage, 6668s total)
+klt extract: parasitics_compute still running (5815s in stage, 6519s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6545s in stage, 6701s total)
+klt extract: parasitics_compute still running (5847s in stage, 6551s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6578s in stage, 6734s total)
+klt extract: parasitics_compute still running (5880s in stage, 6584s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6610s in stage, 6766s total)
+klt extract: parasitics_compute still running (5912s in stage, 6616s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6643s in stage, 6799s total)
+klt extract: parasitics_compute still running (5945s in stage, 6649s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6676s in stage, 6831s total)
+klt extract: parasitics_compute still running (5977s in stage, 6681s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6708s in stage, 6864s total)
+klt extract: parasitics_compute still running (6010s in stage, 6714s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6741s in stage, 6896s total)
+klt extract: parasitics_compute still running (6042s in stage, 6746s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6774s in stage, 6930s total)
+klt extract: parasitics_compute still running (6075s in stage, 6779s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6807s in stage, 6962s total)
+klt extract: parasitics_compute still running (6107s in stage, 6811s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6838s in stage, 6994s total)
+klt extract: parasitics_compute still running (6140s in stage, 6844s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6870s in stage, 7026s total)
+klt extract: parasitics_compute still running (6172s in stage, 6876s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6903s in stage, 7059s total)
+klt extract: parasitics_compute still running (6205s in stage, 6909s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6936s in stage, 7091s total)
+klt extract: parasitics_compute still running (6237s in stage, 6941s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (6968s in stage, 7124s total)
+klt extract: parasitics_compute still running (6270s in stage, 6974s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7001s in stage, 7156s total)
+klt extract: parasitics_compute still running (6302s in stage, 7006s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7033s in stage, 7189s total)
+klt extract: parasitics_compute still running (6335s in stage, 7039s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7065s in stage, 7220s total)
+klt extract: parasitics_compute still running (6367s in stage, 7071s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7097s in stage, 7253s total)
+klt extract: parasitics_compute still running (6400s in stage, 7104s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7130s in stage, 7285s total)
+klt extract: parasitics_compute still running (6432s in stage, 7136s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7162s in stage, 7318s total)
+klt extract: parasitics_compute still running (6465s in stage, 7169s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7195s in stage, 7350s total)
+klt extract: parasitics_compute still running (6498s in stage, 7202s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7227s in stage, 7383s total)
+klt extract: parasitics_compute still running (6530s in stage, 7234s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7260s in stage, 7415s total)
+klt extract: parasitics_compute still running (6563s in stage, 7267s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7292s in stage, 7448s total)
+klt extract: parasitics_compute still running (6595s in stage, 7299s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7325s in stage, 7481s total)
+klt extract: parasitics_compute still running (6628s in stage, 7332s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7358s in stage, 7513s total)
+klt extract: parasitics_compute still running (6660s in stage, 7364s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7390s in stage, 7546s total)
+klt extract: parasitics_compute still running (6693s in stage, 7397s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7423s in stage, 7578s total)
+klt extract: parasitics_compute still running (6726s in stage, 7430s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7455s in stage, 7611s total)
+klt extract: parasitics_compute still running (6758s in stage, 7462s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7488s in stage, 7644s total)
+klt extract: parasitics_compute still running (6791s in stage, 7495s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7521s in stage, 7676s total)
+klt extract: parasitics_compute still running (6824s in stage, 7528s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7553s in stage, 7709s total)
+klt extract: parasitics_compute still running (6856s in stage, 7560s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7586s in stage, 7742s total)
+klt extract: parasitics_compute still running (6889s in stage, 7593s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7619s in stage, 7774s total)
+klt extract: parasitics_compute still running (6921s in stage, 7625s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7651s in stage, 7807s total)
+klt extract: parasitics_compute still running (6954s in stage, 7658s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7684s in stage, 7839s total)
+klt extract: parasitics_compute still running (6987s in stage, 7691s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7717s in stage, 7872s total)
+klt extract: parasitics_compute still running (7019s in stage, 7723s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7749s in stage, 7905s total)
+klt extract: parasitics_compute still running (7052s in stage, 7756s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7782s in stage, 7937s total)
+klt extract: parasitics_compute still running (7085s in stage, 7789s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7814s in stage, 7970s total)
+klt extract: parasitics_compute still running (7117s in stage, 7821s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7848s in stage, 8004s total)
+klt extract: parasitics_compute still running (7150s in stage, 7854s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7881s in stage, 8036s total)
+klt extract: parasitics_compute still running (7182s in stage, 7887s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7913s in stage, 8069s total)
+klt extract: parasitics_compute still running (7215s in stage, 7919s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7946s in stage, 8101s total)
+klt extract: parasitics_compute still running (7248s in stage, 7952s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (7978s in stage, 8134s total)
+klt extract: parasitics_compute still running (7280s in stage, 7984s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8011s in stage, 8166s total)
+klt extract: parasitics_compute still running (7313s in stage, 8017s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8043s in stage, 8199s total)
+klt extract: parasitics_compute still running (7345s in stage, 8049s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8076s in stage, 8232s total)
+klt extract: parasitics_compute still running (7378s in stage, 8082s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8109s in stage, 8264s total)
+klt extract: parasitics_compute still running (7410s in stage, 8114s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8141s in stage, 8297s total)
+klt extract: parasitics_compute still running (7443s in stage, 8147s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8175s in stage, 8330s total)
+klt extract: parasitics_compute still running (7476s in stage, 8180s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8207s in stage, 8363s total)
+klt extract: parasitics_compute still running (7509s in stage, 8213s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8240s in stage, 8396s total)
+klt extract: parasitics_compute still running (7542s in stage, 8246s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8273s in stage, 8428s total)
+klt extract: parasitics_compute still running (7575s in stage, 8279s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8306s in stage, 8461s total)
+klt extract: parasitics_compute still running (7607s in stage, 8311s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8338s in stage, 8494s total)
+klt extract: parasitics_compute still running (7640s in stage, 8344s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8371s in stage, 8526s total)
+klt extract: parasitics_compute still running (7673s in stage, 8377s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8404s in stage, 8560s total)
+klt extract: parasitics_compute still running (7705s in stage, 8409s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8436s in stage, 8592s total)
+klt extract: parasitics_compute still running (7739s in stage, 8443s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8469s in stage, 8624s total)
+klt extract: parasitics_compute still running (7772s in stage, 8476s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8502s in stage, 8657s total)
+klt extract: parasitics_compute still running (7804s in stage, 8509s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8534s in stage, 8690s total)
+klt extract: parasitics_compute still running (7837s in stage, 8541s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8567s in stage, 8723s total)
+klt extract: parasitics_compute still running (7870s in stage, 8574s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8600s in stage, 8756s total)
+klt extract: parasitics_compute still running (7903s in stage, 8607s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8633s in stage, 8788s total)
+klt extract: parasitics_compute still running (7936s in stage, 8640s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8665s in stage, 8821s total)
+klt extract: parasitics_compute still running (7968s in stage, 8672s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8699s in stage, 8855s total)
+klt extract: parasitics_compute still running (8001s in stage, 8705s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8732s in stage, 8887s total)
+klt extract: parasitics_compute still running (8034s in stage, 8738s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8765s in stage, 8920s total)
+klt extract: parasitics_compute still running (8066s in stage, 8771s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8797s in stage, 8953s total)
+klt extract: parasitics_compute still running (8099s in stage, 8803s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8830s in stage, 8986s total)
+klt extract: parasitics_compute still running (8132s in stage, 8836s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8863s in stage, 9018s total)
+klt extract: parasitics_compute still running (8165s in stage, 8869s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8895s in stage, 9051s total)
+klt extract: parasitics_compute still running (8197s in stage, 8901s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8928s in stage, 9084s total)
+klt extract: parasitics_compute still running (8230s in stage, 8934s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8961s in stage, 9116s total)
+klt extract: parasitics_compute still running (8263s in stage, 8967s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (8993s in stage, 9149s total)
+klt extract: parasitics_compute still running (8295s in stage, 8999s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9027s in stage, 9183s total)
+klt extract: parasitics_compute still running (8328s in stage, 9032s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9060s in stage, 9216s total)
+klt extract: parasitics_compute still running (8361s in stage, 9065s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9093s in stage, 9248s total)
+klt extract: parasitics_compute still running (8393s in stage, 9098s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9125s in stage, 9281s total)
+klt extract: parasitics_compute still running (8426s in stage, 9130s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9158s in stage, 9314s total)
+klt extract: parasitics_compute still running (8459s in stage, 9163s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9192s in stage, 9347s total)
+klt extract: parasitics_compute still running (8492s in stage, 9196s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9224s in stage, 9380s total)
+klt extract: parasitics_compute still running (8524s in stage, 9228s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9257s in stage, 9413s total)
+klt extract: parasitics_compute still running (8557s in stage, 9261s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9290s in stage, 9445s total)
+klt extract: parasitics_compute still running (8590s in stage, 9294s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9323s in stage, 9478s total)
+klt extract: parasitics_compute still running (8623s in stage, 9327s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9355s in stage, 9511s total)
+klt extract: parasitics_compute still running (8655s in stage, 9359s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9388s in stage, 9544s total)
+klt extract: parasitics_compute still running (8688s in stage, 9392s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9421s in stage, 9577s total)
+klt extract: parasitics_compute still running (8721s in stage, 9425s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9454s in stage, 9609s total)
+klt extract: parasitics_compute still running (8754s in stage, 9458s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9486s in stage, 9642s total)
+klt extract: parasitics_compute still running (8786s in stage, 9490s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9519s in stage, 9675s total)
+klt extract: parasitics_compute still running (8819s in stage, 9523s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9552s in stage, 9708s total)
+klt extract: parasitics_compute still running (8852s in stage, 9556s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9585s in stage, 9740s total)
+klt extract: parasitics_compute still running (8885s in stage, 9589s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9618s in stage, 9773s total)
+klt extract: parasitics_compute still running (8918s in stage, 9622s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9650s in stage, 9806s total)
+klt extract: parasitics_compute still running (8950s in stage, 9654s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9683s in stage, 9839s total)
+klt extract: parasitics_compute still running (8983s in stage, 9687s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9716s in stage, 9872s total)
+klt extract: parasitics_compute still running (9016s in stage, 9720s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9749s in stage, 9904s total)
+klt extract: parasitics_compute still running (9049s in stage, 9753s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9781s in stage, 9937s total)
+klt extract: parasitics_compute still running (9081s in stage, 9785s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9814s in stage, 9970s total)
+klt extract: parasitics_compute still running (9114s in stage, 9818s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9847s in stage, 10003s total)
+klt extract: parasitics_compute still running (9147s in stage, 9851s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9880s in stage, 10035s total)
+klt extract: parasitics_compute still running (9180s in stage, 9884s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9913s in stage, 10068s total)
+klt extract: parasitics_compute still running (9213s in stage, 9917s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9945s in stage, 10101s total)
+klt extract: parasitics_compute still running (9245s in stage, 9949s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (9978s in stage, 10134s total)
+klt extract: parasitics_compute still running (9278s in stage, 9982s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10011s in stage, 10167s total)
+klt extract: parasitics_compute still running (9311s in stage, 10015s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10044s in stage, 10199s total)
+klt extract: parasitics_compute still running (9344s in stage, 10048s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10076s in stage, 10232s total)
+klt extract: parasitics_compute still running (9376s in stage, 10081s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10109s in stage, 10265s total)
+klt extract: parasitics_compute still running (9409s in stage, 10113s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10142s in stage, 10298s total)
+klt extract: parasitics_compute still running (9442s in stage, 10146s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10175s in stage, 10331s total)
+klt extract: parasitics_compute still running (9475s in stage, 10179s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10208s in stage, 10364s total)
+klt extract: parasitics_compute still running (9508s in stage, 10212s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10241s in stage, 10396s total)
+klt extract: parasitics_compute still running (9541s in stage, 10245s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10274s in stage, 10429s total)
+klt extract: parasitics_compute still running (9574s in stage, 10278s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10307s in stage, 10462s total)
+klt extract: parasitics_compute still running (9607s in stage, 10311s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10339s in stage, 10495s total)
+klt extract: parasitics_compute still running (9639s in stage, 10343s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10372s in stage, 10528s total)
+klt extract: parasitics_compute still running (9672s in stage, 10376s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10405s in stage, 10561s total)
+klt extract: parasitics_compute still running (9705s in stage, 10409s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10438s in stage, 10594s total)
+klt extract: parasitics_compute still running (9738s in stage, 10442s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10471s in stage, 10627s total)
+klt extract: parasitics_compute still running (9771s in stage, 10475s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10504s in stage, 10659s total)
+klt extract: parasitics_compute still running (9804s in stage, 10508s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10537s in stage, 10692s total)
+klt extract: parasitics_compute still running (9837s in stage, 10541s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10570s in stage, 10725s total)
+klt extract: parasitics_compute still running (9871s in stage, 10575s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10603s in stage, 10758s total)
+klt extract: parasitics_compute still running (9904s in stage, 10608s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10635s in stage, 10791s total)
+klt extract: parasitics_compute still running (9936s in stage, 10641s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10668s in stage, 10824s total)
+klt extract: parasitics_compute still running (9969s in stage, 10673s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10701s in stage, 10857s total)
+klt extract: parasitics_compute still running (10002s in stage, 10706s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10734s in stage, 10890s total)
+klt extract: parasitics_compute still running (10035s in stage, 10739s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10767s in stage, 10923s total)
+klt extract: parasitics_compute still running (10068s in stage, 10772s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10800s in stage, 10956s total)
+klt extract: parasitics_compute still running (10101s in stage, 10805s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10832s in stage, 10988s total)
+klt extract: parasitics_compute still running (10133s in stage, 10837s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10864s in stage, 11020s total)
+klt extract: parasitics_compute still running (10166s in stage, 10870s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10897s in stage, 11053s total)
+klt extract: parasitics_compute still running (10199s in stage, 10903s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10929s in stage, 11085s total)
+klt extract: parasitics_compute still running (10231s in stage, 10935s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10961s in stage, 11117s total)
+klt extract: parasitics_compute still running (10264s in stage, 10968s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (10994s in stage, 11150s total)
+klt extract: parasitics_compute still running (10297s in stage, 11001s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11027s in stage, 11183s total)
+klt extract: parasitics_compute still running (10329s in stage, 11033s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11059s in stage, 11215s total)
+klt extract: parasitics_compute still running (10361s in stage, 11065s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11092s in stage, 11248s total)
+klt extract: parasitics_compute still running (10393s in stage, 11097s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11124s in stage, 11280s total)
+klt extract: parasitics_compute still running (10425s in stage, 11129s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11157s in stage, 11313s total)
+klt extract: parasitics_compute still running (10457s in stage, 11162s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11189s in stage, 11345s total)
+klt extract: parasitics_compute still running (10490s in stage, 11194s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11222s in stage, 11378s total)
+klt extract: parasitics_compute still running (10523s in stage, 11227s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11254s in stage, 11410s total)
+klt extract: parasitics_compute still running (10555s in stage, 11260s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11287s in stage, 11443s total)
+klt extract: parasitics_compute still running (10587s in stage, 11292s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11319s in stage, 11475s total)
+klt extract: parasitics_compute still running (10620s in stage, 11324s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11351s in stage, 11507s total)
+klt extract: parasitics_compute still running (10653s in stage, 11357s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11383s in stage, 11539s total)
+klt extract: parasitics_compute still running (10685s in stage, 11389s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11416s in stage, 11571s total)
+klt extract: parasitics_compute still running (10718s in stage, 11422s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11448s in stage, 11604s total)
+klt extract: parasitics_compute still running (10751s in stage, 11455s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11481s in stage, 11637s total)
+klt extract: parasitics_compute still running (10783s in stage, 11487s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11514s in stage, 11669s total)
+klt extract: parasitics_compute still running (10815s in stage, 11519s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11546s in stage, 11701s total)
+klt extract: parasitics_compute still running (10847s in stage, 11551s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11578s in stage, 11733s total)
+klt extract: parasitics_compute still running (10879s in stage, 11583s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11610s in stage, 11765s total)
+klt extract: parasitics_compute still running (10911s in stage, 11615s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11642s in stage, 11797s total)
+klt extract: parasitics_compute still running (10943s in stage, 11647s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11675s in stage, 11830s total)
+klt extract: parasitics_compute still running (10975s in stage, 11679s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11707s in stage, 11863s total)
+klt extract: parasitics_compute still running (11008s in stage, 11712s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11740s in stage, 11896s total)
+klt extract: parasitics_compute still running (11040s in stage, 11744s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11772s in stage, 11928s total)
+klt extract: parasitics_compute still running (11072s in stage, 11776s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11806s in stage, 11962s total)
+klt extract: parasitics_compute still running (11105s in stage, 11809s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11838s in stage, 11994s total)
+klt extract: parasitics_compute still running (11137s in stage, 11841s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11870s in stage, 12026s total)
+klt extract: parasitics_compute still running (11170s in stage, 11874s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11903s in stage, 12059s total)
+klt extract: parasitics_compute still running (11202s in stage, 11906s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11935s in stage, 12091s total)
+klt extract: parasitics_compute still running (11235s in stage, 11939s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (11968s in stage, 12124s total)
+klt extract: parasitics_compute still running (11268s in stage, 11972s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12000s in stage, 12156s total)
+klt extract: parasitics_compute still running (11301s in stage, 12005s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12033s in stage, 12189s total)
+klt extract: parasitics_compute still running (11334s in stage, 12038s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12066s in stage, 12222s total)
+klt extract: parasitics_compute still running (11367s in stage, 12071s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12099s in stage, 12255s total)
+klt extract: parasitics_compute still running (11399s in stage, 12103s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12131s in stage, 12287s total)
+klt extract: parasitics_compute still running (11431s in stage, 12135s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12163s in stage, 12319s total)
+klt extract: parasitics_compute still running (11463s in stage, 12167s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12195s in stage, 12351s total)
+klt extract: parasitics_compute still running (11495s in stage, 12199s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12227s in stage, 12383s total)
+klt extract: parasitics_compute still running (11527s in stage, 12231s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12259s in stage, 12415s total)
+klt extract: parasitics_compute still running (11560s in stage, 12264s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12292s in stage, 12448s total)
+klt extract: parasitics_compute still running (11593s in stage, 12297s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12325s in stage, 12481s total)
+klt extract: parasitics_compute still running (11626s in stage, 12330s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12358s in stage, 12514s total)
+klt extract: parasitics_compute still running (11658s in stage, 12362s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12391s in stage, 12547s total)
+klt extract: parasitics_compute still running (11691s in stage, 12395s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12423s in stage, 12579s total)
+klt extract: parasitics_compute still running (11723s in stage, 12427s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12455s in stage, 12611s total)
+klt extract: parasitics_compute still running (11755s in stage, 12459s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12487s in stage, 12643s total)
+klt extract: parasitics_compute still running (11787s in stage, 12492s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12519s in stage, 12675s total)
+klt extract: parasitics_compute still running (11820s in stage, 12524s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12552s in stage, 12707s total)
+klt extract: parasitics_compute still running (11852s in stage, 12556s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12584s in stage, 12739s total)
+klt extract: parasitics_compute still running (11884s in stage, 12588s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12616s in stage, 12771s total)
+klt extract: parasitics_compute still running (11916s in stage, 12620s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12648s in stage, 12803s total)
+klt extract: parasitics_compute still running (11949s in stage, 12653s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12680s in stage, 12835s total)
+klt extract: parasitics_compute still running (11981s in stage, 12685s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12712s in stage, 12867s total)
+klt extract: parasitics_compute still running (12013s in stage, 12717s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12745s in stage, 12900s total)
+klt extract: parasitics_compute still running (12045s in stage, 12749s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12778s in stage, 12933s total)
+klt extract: parasitics_compute still running (12077s in stage, 12781s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12811s in stage, 12966s total)
+klt extract: parasitics_compute still running (12110s in stage, 12814s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12843s in stage, 12998s total)
+klt extract: parasitics_compute still running (12142s in stage, 12846s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12875s in stage, 13031s total)
+klt extract: parasitics_compute still running (12174s in stage, 12878s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12907s in stage, 13063s total)
+klt extract: parasitics_compute still running (12206s in stage, 12910s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12939s in stage, 13095s total)
+klt extract: parasitics_compute still running (12238s in stage, 12942s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (12972s in stage, 13128s total)
+klt extract: parasitics_compute still running (12270s in stage, 12974s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13004s in stage, 13160s total)
+klt extract: parasitics_compute still running (12302s in stage, 13006s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13037s in stage, 13193s total)
+klt extract: parasitics_compute still running (12334s in stage, 13038s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13069s in stage, 13225s total)
+klt extract: parasitics_compute still running (12366s in stage, 13070s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13101s in stage, 13257s total)
+klt extract: parasitics_compute still running (12398s in stage, 13103s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13133s in stage, 13289s total)
+klt extract: parasitics_compute still running (12430s in stage, 13135s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13165s in stage, 13321s total)
+klt extract: parasitics_compute still running (12463s in stage, 13167s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13198s in stage, 13353s total)
+klt extract: parasitics_compute still running (12495s in stage, 13199s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13230s in stage, 13385s total)
+klt extract: parasitics_compute still running (12527s in stage, 13231s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13262s in stage, 13417s total)
+klt extract: parasitics_compute still running (12559s in stage, 13263s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13295s in stage, 13450s total)
+klt extract: parasitics_compute still running (12591s in stage, 13295s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13327s in stage, 13482s total)
+klt extract: parasitics_compute still running (12623s in stage, 13327s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13359s in stage, 13515s total)
+klt extract: parasitics_compute still running (12656s in stage, 13360s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13391s in stage, 13547s total)
+klt extract: parasitics_compute still running (12688s in stage, 13392s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13423s in stage, 13579s total)
+klt extract: parasitics_compute still running (12719s in stage, 13423s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13455s in stage, 13611s total)
+klt extract: parasitics_compute still running (12750s in stage, 13454s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13487s in stage, 13643s total)
+klt extract: parasitics_compute still running (12783s in stage, 13487s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13520s in stage, 13675s total)
+klt extract: parasitics_compute still running (12815s in stage, 13519s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13552s in stage, 13707s total)
+klt extract: parasitics_compute still running (12847s in stage, 13551s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13584s in stage, 13739s total)
+klt extract: parasitics_compute still running (12879s in stage, 13583s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13616s in stage, 13771s total)
+klt extract: parasitics_compute still running (12911s in stage, 13615s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13648s in stage, 13804s total)
+klt extract: parasitics_compute still running (12943s in stage, 13647s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13680s in stage, 13836s total)
+klt extract: parasitics_compute still running (12975s in stage, 13679s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13712s in stage, 13868s total)
+klt extract: parasitics_compute still running (13008s in stage, 13712s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13745s in stage, 13900s total)
+klt extract: parasitics_compute still running (13040s in stage, 13744s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13777s in stage, 13932s total)
+klt extract: parasitics_compute still running (13072s in stage, 13776s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13809s in stage, 13964s total)
+klt extract: parasitics_compute still running (13104s in stage, 13808s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13841s in stage, 13997s total)
+klt extract: parasitics_compute still running (13136s in stage, 13840s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13873s in stage, 14029s total)
+klt extract: parasitics_compute still running (13169s in stage, 13873s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13906s in stage, 14061s total)
+klt extract: parasitics_compute still running (13201s in stage, 13905s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13938s in stage, 14093s total)
+klt extract: parasitics_compute still running (13234s in stage, 13938s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (13970s in stage, 14126s total)
+klt extract: parasitics_compute still running (13266s in stage, 13970s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14002s in stage, 14158s total)
+klt extract: parasitics_compute still running (13299s in stage, 14003s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14035s in stage, 14190s total)
+klt extract: parasitics_compute still running (13331s in stage, 14035s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14067s in stage, 14222s total)
+klt extract: parasitics_compute still running (13363s in stage, 14067s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14099s in stage, 14255s total)
+klt extract: parasitics_compute still running (13395s in stage, 14099s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14131s in stage, 14287s total)
+klt extract: parasitics_compute still running (13427s in stage, 14131s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14163s in stage, 14319s total)
+klt extract: parasitics_compute still running (13460s in stage, 14164s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14196s in stage, 14351s total)
+klt extract: parasitics_compute still running (13492s in stage, 14196s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14228s in stage, 14384s total)
+klt extract: parasitics_compute still running (13524s in stage, 14228s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14259s in stage, 14415s total)
+klt extract: parasitics_compute still running (13556s in stage, 14261s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14291s in stage, 14447s total)
+klt extract: parasitics_compute still running (13589s in stage, 14293s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14324s in stage, 14479s total)
+klt extract: parasitics_compute still running (13621s in stage, 14325s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14356s in stage, 14511s total)
+klt extract: parasitics_compute still running (13653s in stage, 14357s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14388s in stage, 14544s total)
+klt extract: parasitics_compute still running (13685s in stage, 14389s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14420s in stage, 14576s total)
+klt extract: parasitics_compute still running (13717s in stage, 14421s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14452s in stage, 14608s total)
+klt extract: parasitics_compute still running (13750s in stage, 14454s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14485s in stage, 14640s total)
+klt extract: parasitics_compute still running (13782s in stage, 14486s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14518s in stage, 14674s total)
+klt extract: parasitics_compute still running (13814s in stage, 14518s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14550s in stage, 14706s total)
+klt extract: parasitics_compute still running (13846s in stage, 14550s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14582s in stage, 14738s total)
+klt extract: parasitics_compute still running (13878s in stage, 14583s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14613s in stage, 14769s total)
+klt extract: parasitics_compute still running (13911s in stage, 14615s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14646s in stage, 14801s total)
+klt extract: parasitics_compute still running (13943s in stage, 14647s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14678s in stage, 14833s total)
+klt extract: parasitics_compute still running (13975s in stage, 14679s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14710s in stage, 14865s total)
+klt extract: parasitics_compute still running (14007s in stage, 14711s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14742s in stage, 14897s total)
+klt extract: parasitics_compute still running (14039s in stage, 14743s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14775s in stage, 14931s total)
+klt extract: parasitics_compute still running (14072s in stage, 14776s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14807s in stage, 14963s total)
+klt extract: parasitics_compute still running (14104s in stage, 14808s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14840s in stage, 14996s total)
+klt extract: parasitics_compute still running (14137s in stage, 14841s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14873s in stage, 15028s total)
+klt extract: parasitics_compute still running (14169s in stage, 14873s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14905s in stage, 15060s total)
+klt extract: parasitics_compute still running (14201s in stage, 14905s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14937s in stage, 15093s total)
+klt extract: parasitics_compute still running (14233s in stage, 14937s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (14969s in stage, 15125s total)
+klt extract: parasitics_compute still running (14265s in stage, 14969s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15001s in stage, 15157s total)
+klt extract: parasitics_compute still running (14297s in stage, 15002s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15033s in stage, 15189s total)
+klt extract: parasitics_compute still running (14330s in stage, 15034s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15066s in stage, 15221s total)
+klt extract: parasitics_compute still running (14362s in stage, 15066s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15098s in stage, 15253s total)
+klt extract: parasitics_compute still running (14394s in stage, 15098s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15130s in stage, 15286s total)
+klt extract: parasitics_compute still running (14427s in stage, 15131s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15162s in stage, 15318s total)
+klt extract: parasitics_compute still running (14461s in stage, 15165s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15195s in stage, 15350s total)
+klt extract: parasitics_compute still running (14493s in stage, 15197s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15227s in stage, 15382s total)
+klt extract: parasitics_compute still running (14525s in stage, 15229s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15259s in stage, 15415s total)
+klt extract: parasitics_compute still running (14557s in stage, 15261s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15291s in stage, 15447s total)
+klt extract: parasitics_compute still running (14589s in stage, 15294s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15323s in stage, 15479s total)
+klt extract: parasitics_compute still running (14622s in stage, 15326s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15356s in stage, 15511s total)
+klt extract: parasitics_compute still running (14654s in stage, 15358s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15388s in stage, 15543s total)
+klt extract: parasitics_compute still running (14686s in stage, 15390s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15420s in stage, 15576s total)
+klt extract: parasitics_compute still running (14718s in stage, 15422s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15452s in stage, 15608s total)
+klt extract: parasitics_compute still running (14750s in stage, 15454s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15484s in stage, 15640s total)
+klt extract: parasitics_compute still running (14783s in stage, 15487s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15517s in stage, 15672s total)
+klt extract: parasitics_compute still running (14815s in stage, 15519s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15549s in stage, 15704s total)
+klt extract: parasitics_compute still running (14847s in stage, 15551s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15581s in stage, 15737s total)
+klt extract: parasitics_compute still running (14879s in stage, 15583s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15613s in stage, 15769s total)
+klt extract: parasitics_compute still running (14911s in stage, 15615s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15645s in stage, 15801s total)
+klt extract: parasitics_compute still running (14945s in stage, 15649s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15678s in stage, 15833s total)
+klt extract: parasitics_compute still running (14977s in stage, 15681s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15710s in stage, 15865s total)
+klt extract: parasitics_compute still running (15009s in stage, 15713s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15742s in stage, 15898s total)
+klt extract: parasitics_compute still running (15041s in stage, 15745s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15774s in stage, 15930s total)
+klt extract: parasitics_compute still running (15073s in stage, 15778s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15807s in stage, 15962s total)
+klt extract: parasitics_compute still running (15107s in stage, 15811s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15839s in stage, 15994s total)
+klt extract: parasitics_compute still running (15139s in stage, 15843s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15871s in stage, 16026s total)
+klt extract: parasitics_compute still running (15171s in stage, 15875s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15903s in stage, 16059s total)
+klt extract: parasitics_compute still running (15203s in stage, 15907s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15935s in stage, 16091s total)
+klt extract: parasitics_compute still running (15235s in stage, 15940s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (15967s in stage, 16123s total)
+klt extract: parasitics_compute still running (15268s in stage, 15972s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16000s in stage, 16155s total)
+klt extract: parasitics_compute still running (15300s in stage, 16004s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16032s in stage, 16188s total)
+klt extract: parasitics_compute still running (15332s in stage, 16036s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16064s in stage, 16220s total)
+klt extract: parasitics_compute still running (15364s in stage, 16068s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16096s in stage, 16252s total)
+klt extract: parasitics_compute still running (15396s in stage, 16101s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16128s in stage, 16284s total)
+klt extract: parasitics_compute still running (15429s in stage, 16133s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16161s in stage, 16316s total)
+klt extract: parasitics_compute still running (15461s in stage, 16165s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16193s in stage, 16348s total)
+klt extract: parasitics_compute still running (15493s in stage, 16197s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16225s in stage, 16381s total)
+klt extract: parasitics_compute still running (15525s in stage, 16229s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16257s in stage, 16413s total)
+klt extract: parasitics_compute still running (15557s in stage, 16261s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16289s in stage, 16445s total)
+klt extract: parasitics_compute still running (15591s in stage, 16295s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16321s in stage, 16476s total)
+klt extract: parasitics_compute still running (15623s in stage, 16327s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16353s in stage, 16508s total)
+klt extract: parasitics_compute still running (15655s in stage, 16359s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16385s in stage, 16541s total)
+klt extract: parasitics_compute still running (15687s in stage, 16391s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16417s in stage, 16573s total)
+klt extract: parasitics_compute still running (15719s in stage, 16424s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16449s in stage, 16605s total)
+klt extract: parasitics_compute still running (15752s in stage, 16456s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16482s in stage, 16637s total)
+klt extract: parasitics_compute still running (15784s in stage, 16488s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16514s in stage, 16670s total)
+klt extract: parasitics_compute still running (15816s in stage, 16520s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16546s in stage, 16702s total)
+klt extract: parasitics_compute still running (15848s in stage, 16553s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16578s in stage, 16734s total)
+klt extract: parasitics_compute still running (15881s in stage, 16585s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16611s in stage, 16766s total)
+klt extract: parasitics_compute still running (15913s in stage, 16617s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16643s in stage, 16798s total)
+klt extract: parasitics_compute still running (15946s in stage, 16650s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16675s in stage, 16831s total)
+klt extract: parasitics_compute still running (15978s in stage, 16682s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16707s in stage, 16863s total)
+klt extract: parasitics_compute still running (16011s in stage, 16715s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16741s in stage, 16896s total)
+klt extract: parasitics_compute still running (16043s in stage, 16747s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16773s in stage, 16928s total)
+klt extract: parasitics_compute still running (16075s in stage, 16779s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16805s in stage, 16961s total)
+klt extract: parasitics_compute still running (16108s in stage, 16812s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16837s in stage, 16993s total)
+klt extract: parasitics_compute still running (16141s in stage, 16845s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16870s in stage, 17025s total)
+klt extract: parasitics_compute still running (16173s in stage, 16877s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16903s in stage, 17058s total)
+klt extract: parasitics_compute still running (16205s in stage, 16909s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16935s in stage, 17091s total)
+klt extract: parasitics_compute still running (16237s in stage, 16941s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (16967s in stage, 17123s total)
+klt extract: parasitics_compute still running (16271s in stage, 16975s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17000s in stage, 17155s total)
+klt extract: parasitics_compute still running (16303s in stage, 17007s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17032s in stage, 17187s total)
+klt extract: parasitics_compute still running (16335s in stage, 17039s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17064s in stage, 17220s total)
+klt extract: parasitics_compute still running (16367s in stage, 17071s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17096s in stage, 17252s total)
+klt extract: parasitics_compute still running (16400s in stage, 17104s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17129s in stage, 17284s total)
+klt extract: parasitics_compute still running (16433s in stage, 17137s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17160s in stage, 17316s total)
+klt extract: parasitics_compute still running (16465s in stage, 17169s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17192s in stage, 17348s total)
+klt extract: parasitics_compute still running (16498s in stage, 17202s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17225s in stage, 17380s total)
+klt extract: parasitics_compute still running (16530s in stage, 17234s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17257s in stage, 17412s total)
+klt extract: parasitics_compute still running (16562s in stage, 17266s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17289s in stage, 17445s total)
+klt extract: parasitics_compute still running (16594s in stage, 17298s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17321s in stage, 17477s total)
+klt extract: parasitics_compute still running (16627s in stage, 17331s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17354s in stage, 17509s total)
+klt extract: parasitics_compute still running (16659s in stage, 17363s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17386s in stage, 17542s total)
+klt extract: parasitics_compute still running (16691s in stage, 17395s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17418s in stage, 17574s total)
+klt extract: parasitics_compute still running (16724s in stage, 17428s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17451s in stage, 17606s total)
+klt extract: parasitics_compute still running (16756s in stage, 17460s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17483s in stage, 17639s total)
+klt extract: parasitics_compute still running (16788s in stage, 17492s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17515s in stage, 17671s total)
+klt extract: parasitics_compute still running (16821s in stage, 17525s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17548s in stage, 17703s total)
+klt extract: parasitics_compute still running (16854s in stage, 17558s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17580s in stage, 17736s total)
+klt extract: parasitics_compute still running (16886s in stage, 17591s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17612s in stage, 17768s total)
+klt extract: parasitics_compute still running (16919s in stage, 17623s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17645s in stage, 17800s total)
+klt extract: parasitics_compute still running (16951s in stage, 17655s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17677s in stage, 17833s total)
+klt extract: parasitics_compute still running (16984s in stage, 17688s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17710s in stage, 17865s total)
+klt extract: parasitics_compute still running (17016s in stage, 17720s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17742s in stage, 17897s total)
+klt extract: parasitics_compute still running (17048s in stage, 17752s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17773s in stage, 17929s total)
+klt extract: parasitics_compute still running (17081s in stage, 17786s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17804s in stage, 17960s total)
+klt extract: parasitics_compute still running (17114s in stage, 17818s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17837s in stage, 17992s total)
+klt extract: parasitics_compute still running (17146s in stage, 17850s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17868s in stage, 18024s total)
+klt extract: parasitics_compute still running (17179s in stage, 17883s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17900s in stage, 18056s total)
+klt extract: parasitics_compute still running (17211s in stage, 17915s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17933s in stage, 18088s total)
+klt extract: parasitics_compute still running (17243s in stage, 17947s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17965s in stage, 18121s total)
+klt extract: parasitics_compute still running (17276s in stage, 17980s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (17997s in stage, 18152s total)
+klt extract: parasitics_compute still running (17308s in stage, 18012s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18029s in stage, 18185s total)
+klt extract: parasitics_compute still running (17340s in stage, 18044s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18062s in stage, 18217s total)
+klt extract: parasitics_compute still running (17372s in stage, 18076s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18095s in stage, 18251s total)
+klt extract: parasitics_compute still running (17404s in stage, 18109s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18127s in stage, 18283s total)
+klt extract: parasitics_compute still running (17437s in stage, 18141s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18160s in stage, 18315s total)
+klt extract: parasitics_compute still running (17470s in stage, 18174s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18192s in stage, 18348s total)
+klt extract: parasitics_compute still running (17503s in stage, 18207s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18225s in stage, 18380s total)
+klt extract: parasitics_compute still running (17535s in stage, 18239s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18257s in stage, 18413s total)
+klt extract: parasitics_compute still running (17568s in stage, 18272s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18290s in stage, 18445s total)
+klt extract: parasitics_compute still running (17601s in stage, 18305s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18322s in stage, 18478s total)
+klt extract: parasitics_compute still running (17634s in stage, 18338s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18355s in stage, 18510s total)
+klt extract: parasitics_compute still running (17666s in stage, 18370s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18386s in stage, 18542s total)
+klt extract: parasitics_compute still running (17699s in stage, 18403s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18420s in stage, 18575s total)
+klt extract: parasitics_compute still running (17730s in stage, 18434s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18452s in stage, 18608s total)
+klt extract: parasitics_compute still running (17763s in stage, 18467s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18485s in stage, 18640s total)
+klt extract: parasitics_compute still running (17797s in stage, 18501s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18518s in stage, 18674s total)
+klt extract: parasitics_compute still running (17830s in stage, 18534s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18551s in stage, 18706s total)
+klt extract: parasitics_compute still running (17863s in stage, 18568s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18583s in stage, 18739s total)
+klt extract: parasitics_compute still running (17896s in stage, 18600s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18616s in stage, 18771s total)
+klt extract: parasitics_compute still running (17928s in stage, 18632s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18649s in stage, 18805s total)
+klt extract: parasitics_compute still running (17961s in stage, 18665s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18682s in stage, 18837s total)
+klt extract: parasitics_compute still running (17993s in stage, 18697s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18714s in stage, 18870s total)
+klt extract: parasitics_compute still running (18026s in stage, 18730s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18747s in stage, 18902s total)
+klt extract: parasitics_compute still running (18058s in stage, 18762s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18779s in stage, 18935s total)
+klt extract: parasitics_compute still running (18092s in stage, 18796s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18813s in stage, 18968s total)
+klt extract: parasitics_compute still running (18124s in stage, 18828s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18845s in stage, 19001s total)
+klt extract: parasitics_compute still running (18156s in stage, 18861s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18877s in stage, 19033s total)
+klt extract: parasitics_compute still running (18189s in stage, 18893s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18910s in stage, 19065s total)
+klt extract: parasitics_compute still running (18221s in stage, 18925s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18942s in stage, 19098s total)
+klt extract: parasitics_compute still running (18254s in stage, 18958s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (18975s in stage, 19130s total)
+klt extract: parasitics_compute still running (18286s in stage, 18990s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19007s in stage, 19163s total)
+klt extract: parasitics_compute still running (18319s in stage, 19023s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19040s in stage, 19195s total)
+klt extract: parasitics_compute still running (18351s in stage, 19055s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19072s in stage, 19228s total)
+klt extract: parasitics_compute still running (18385s in stage, 19089s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19106s in stage, 19261s total)
+klt extract: parasitics_compute still running (18417s in stage, 19121s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19138s in stage, 19294s total)
+klt extract: parasitics_compute still running (18450s in stage, 19154s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19171s in stage, 19326s total)
+klt extract: parasitics_compute still running (18483s in stage, 19187s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19204s in stage, 19360s total)
+klt extract: parasitics_compute still running (18516s in stage, 19220s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19237s in stage, 19392s total)
+klt extract: parasitics_compute still running (18548s in stage, 19252s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19269s in stage, 19425s total)
+klt extract: parasitics_compute still running (18581s in stage, 19285s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19303s in stage, 19458s total)
+klt extract: parasitics_compute still running (18613s in stage, 19317s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19335s in stage, 19491s total)
+klt extract: parasitics_compute still running (18645s in stage, 19350s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19367s in stage, 19523s total)
+klt extract: parasitics_compute still running (18678s in stage, 19382s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19400s in stage, 19556s total)
+klt extract: parasitics_compute still running (18710s in stage, 19415s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19431s in stage, 19587s total)
+klt extract: parasitics_compute still running (18744s in stage, 19448s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19464s in stage, 19620s total)
+klt extract: parasitics_compute still running (18777s in stage, 19481s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19498s in stage, 19653s total)
+klt extract: parasitics_compute still running (18808s in stage, 19512s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19530s in stage, 19686s total)
+klt extract: parasitics_compute still running (18841s in stage, 19545s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19563s in stage, 19718s total)
+klt extract: parasitics_compute still running (18873s in stage, 19577s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19595s in stage, 19751s total)
+klt extract: parasitics_compute still running (18906s in stage, 19610s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19628s in stage, 19783s total)
+klt extract: parasitics_compute still running (18938s in stage, 19642s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19660s in stage, 19816s total)
+klt extract: parasitics_compute still running (18971s in stage, 19675s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19693s in stage, 19848s total)
+klt extract: parasitics_compute still running (19003s in stage, 19707s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19725s in stage, 19881s total)
+klt extract: parasitics_compute still running (19036s in stage, 19740s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19758s in stage, 19913s total)
+klt extract: parasitics_compute still running (19068s in stage, 19772s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19790s in stage, 19946s total)
+klt extract: parasitics_compute still running (19100s in stage, 19804s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19823s in stage, 19978s total)
+klt extract: parasitics_compute still running (19132s in stage, 19837s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19855s in stage, 20011s total)
+klt extract: parasitics_compute still running (19165s in stage, 19869s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19888s in stage, 20044s total)
+klt extract: parasitics_compute still running (19197s in stage, 19902s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19921s in stage, 20076s total)
+klt extract: parasitics_compute still running (19230s in stage, 19934s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19953s in stage, 20109s total)
+klt extract: parasitics_compute still running (19263s in stage, 19967s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (19987s in stage, 20142s total)
+klt extract: parasitics_compute still running (19295s in stage, 19999s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20019s in stage, 20175s total)
+klt extract: parasitics_compute still running (19328s in stage, 20032s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20052s in stage, 20207s total)
+klt extract: parasitics_compute still running (19360s in stage, 20064s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20084s in stage, 20240s total)
+klt extract: parasitics_compute still running (19393s in stage, 20097s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20117s in stage, 20272s total)
+klt extract: parasitics_compute still running (19425s in stage, 20130s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20149s in stage, 20305s total)
+klt extract: parasitics_compute still running (19458s in stage, 20162s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20182s in stage, 20338s total)
+klt extract: parasitics_compute still running (19491s in stage, 20195s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20215s in stage, 20370s total)
+klt extract: parasitics_compute still running (19523s in stage, 20227s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20247s in stage, 20403s total)
+klt extract: parasitics_compute still running (19556s in stage, 20260s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20280s in stage, 20435s total)
+klt extract: parasitics_compute still running (19589s in stage, 20293s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20312s in stage, 20468s total)
+klt extract: parasitics_compute still running (19622s in stage, 20326s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20345s in stage, 20500s total)
+klt extract: parasitics_compute still running (19654s in stage, 20358s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20377s in stage, 20533s total)
+klt extract: parasitics_compute still running (19687s in stage, 20391s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20410s in stage, 20565s total)
+klt extract: parasitics_compute still running (19719s in stage, 20423s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20442s in stage, 20598s total)
+klt extract: parasitics_compute still running (19752s in stage, 20456s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20475s in stage, 20631s total)
+klt extract: parasitics_compute still running (19785s in stage, 20489s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20508s in stage, 20663s total)
+klt extract: parasitics_compute still running (19817s in stage, 20521s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20540s in stage, 20696s total)
+klt extract: parasitics_compute still running (19851s in stage, 20555s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20573s in stage, 20728s total)
+klt extract: parasitics_compute still running (19883s in stage, 20587s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20605s in stage, 20761s total)
+klt extract: parasitics_compute still running (19917s in stage, 20621s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20638s in stage, 20793s total)
+klt extract: parasitics_compute still running (19949s in stage, 20654s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20670s in stage, 20826s total)
+klt extract: parasitics_compute still running (19982s in stage, 20686s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20703s in stage, 20858s total)
+klt extract: parasitics_compute still running (20014s in stage, 20718s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20735s in stage, 20891s total)
+klt extract: parasitics_compute still running (20047s in stage, 20751s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20768s in stage, 20923s total)
+klt extract: parasitics_compute still running (20080s in stage, 20784s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20800s in stage, 20956s total)
+klt extract: parasitics_compute still running (20113s in stage, 20817s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20834s in stage, 20989s total)
+klt extract: parasitics_compute still running (20145s in stage, 20849s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20865s in stage, 21021s total)
+klt extract: parasitics_compute still running (20180s in stage, 20884s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20900s in stage, 21055s total)
+klt extract: parasitics_compute still running (20212s in stage, 20916s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20933s in stage, 21089s total)
+klt extract: parasitics_compute still running (20245s in stage, 20949s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20965s in stage, 21121s total)
+klt extract: parasitics_compute still running (20278s in stage, 20982s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (20999s in stage, 21154s total)
+klt extract: parasitics_compute still running (20310s in stage, 21014s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21031s in stage, 21187s total)
+klt extract: parasitics_compute still running (20343s in stage, 21047s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21064s in stage, 21219s total)
+klt extract: parasitics_compute still running (20375s in stage, 21079s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21097s in stage, 21253s total)
+klt extract: parasitics_compute still running (20408s in stage, 21112s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21130s in stage, 21285s total)
+klt extract: parasitics_compute still running (20440s in stage, 21144s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21162s in stage, 21318s total)
+klt extract: parasitics_compute still running (20472s in stage, 21177s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21194s in stage, 21350s total)
+klt extract: parasitics_compute still running (20504s in stage, 21208s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21227s in stage, 21382s total)
+klt extract: parasitics_compute still running (20536s in stage, 21240s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21260s in stage, 21416s total)
+klt extract: parasitics_compute still running (20569s in stage, 21273s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21293s in stage, 21448s total)
+klt extract: parasitics_compute still running (20601s in stage, 21305s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21325s in stage, 21481s total)
+klt extract: parasitics_compute still running (20634s in stage, 21338s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21358s in stage, 21513s total)
+klt extract: parasitics_compute still running (20666s in stage, 21370s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21390s in stage, 21546s total)
+klt extract: parasitics_compute still running (20699s in stage, 21403s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21423s in stage, 21578s total)
+klt extract: parasitics_compute still running (20731s in stage, 21435s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21455s in stage, 21611s total)
+klt extract: parasitics_compute still running (20764s in stage, 21468s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21488s in stage, 21643s total)
+klt extract: parasitics_compute still running (20796s in stage, 21500s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21520s in stage, 21676s total)
+klt extract: parasitics_compute still running (20828s in stage, 21532s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21553s in stage, 21708s total)
+klt extract: parasitics_compute still running (20860s in stage, 21564s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21585s in stage, 21741s total)
+klt extract: parasitics_compute still running (20893s in stage, 21597s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21618s in stage, 21773s total)
+klt extract: parasitics_compute still running (20925s in stage, 21629s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21650s in stage, 21806s total)
+klt extract: parasitics_compute still running (20957s in stage, 21662s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21682s in stage, 21838s total)
+klt extract: parasitics_compute still running (20990s in stage, 21694s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21715s in stage, 21870s total)
+klt extract: parasitics_compute still running (21022s in stage, 21726s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21747s in stage, 21903s total)
+klt extract: parasitics_compute still running (21055s in stage, 21759s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21780s in stage, 21935s total)
+klt extract: parasitics_compute still running (21087s in stage, 21791s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21812s in stage, 21968s total)
+klt extract: parasitics_compute still running (21119s in stage, 21823s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21845s in stage, 22000s total)
+klt extract: parasitics_compute still running (21151s in stage, 21855s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21878s in stage, 22034s total)
+klt extract: parasitics_compute still running (21184s in stage, 21888s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21911s in stage, 22066s total)
+klt extract: parasitics_compute still running (21216s in stage, 21920s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21943s in stage, 22099s total)
+klt extract: parasitics_compute still running (21249s in stage, 21953s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (21975s in stage, 22130s total)
+klt extract: parasitics_compute still running (21281s in stage, 21985s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22007s in stage, 22163s total)
+klt extract: parasitics_compute still running (21314s in stage, 22018s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22040s in stage, 22196s total)
+klt extract: parasitics_compute still running (21348s in stage, 22052s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22073s in stage, 22228s total)
+klt extract: parasitics_compute still running (21380s in stage, 22084s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22105s in stage, 22261s total)
+klt extract: parasitics_compute still running (21413s in stage, 22117s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22138s in stage, 22294s total)
+klt extract: parasitics_compute still running (21446s in stage, 22150s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22171s in stage, 22326s total)
+klt extract: parasitics_compute still running (21478s in stage, 22182s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22203s in stage, 22359s total)
+klt extract: parasitics_compute still running (21511s in stage, 22215s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22236s in stage, 22392s total)
+klt extract: parasitics_compute still running (21544s in stage, 22248s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22269s in stage, 22424s total)
+klt extract: parasitics_compute still running (21576s in stage, 22280s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22301s in stage, 22457s total)
+klt extract: parasitics_compute still running (21609s in stage, 22313s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22333s in stage, 22488s total)
+klt extract: parasitics_compute still running (21641s in stage, 22345s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22364s in stage, 22520s total)
+klt extract: parasitics_compute still running (21674s in stage, 22378s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22397s in stage, 22553s total)
+klt extract: parasitics_compute still running (21707s in stage, 22411s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22430s in stage, 22585s total)
+klt extract: parasitics_compute still running (21739s in stage, 22443s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22462s in stage, 22618s total)
+klt extract: parasitics_compute still running (21771s in stage, 22475s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22495s in stage, 22651s total)
+klt extract: parasitics_compute still running (21803s in stage, 22508s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22528s in stage, 22683s total)
+klt extract: parasitics_compute still running (21836s in stage, 22540s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22560s in stage, 22716s total)
+klt extract: parasitics_compute still running (21869s in stage, 22573s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22593s in stage, 22748s total)
+klt extract: parasitics_compute still running (21901s in stage, 22605s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22625s in stage, 22781s total)
+klt extract: parasitics_compute still running (21934s in stage, 22638s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22658s in stage, 22814s total)
+klt extract: parasitics_compute still running (21967s in stage, 22671s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22691s in stage, 22846s total)
+klt extract: parasitics_compute still running (21999s in stage, 22703s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22723s in stage, 22879s total)
+klt extract: parasitics_compute still running (22032s in stage, 22736s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22756s in stage, 22912s total)
+klt extract: parasitics_compute still running (22065s in stage, 22769s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22789s in stage, 22944s total)
+klt extract: parasitics_compute still running (22097s in stage, 22801s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22821s in stage, 22977s total)
+klt extract: parasitics_compute still running (22130s in stage, 22834s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22854s in stage, 23009s total)
+klt extract: parasitics_compute still running (22162s in stage, 22866s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22886s in stage, 23042s total)
+klt extract: parasitics_compute still running (22195s in stage, 22899s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22919s in stage, 23075s total)
+klt extract: parasitics_compute still running (22228s in stage, 22932s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22952s in stage, 23107s total)
+klt extract: parasitics_compute still running (22260s in stage, 22964s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (22985s in stage, 23141s total)
+klt extract: parasitics_compute still running (22293s in stage, 22997s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23018s in stage, 23174s total)
+klt extract: parasitics_compute still running (22326s in stage, 23030s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23051s in stage, 23206s total)
+klt extract: parasitics_compute still running (22358s in stage, 23062s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23083s in stage, 23239s total)
+klt extract: parasitics_compute still running (22391s in stage, 23095s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23116s in stage, 23272s total)
+klt extract: parasitics_compute still running (22424s in stage, 23128s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23149s in stage, 23304s total)
+klt extract: parasitics_compute still running (22456s in stage, 23160s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23181s in stage, 23337s total)
+klt extract: parasitics_compute still running (22489s in stage, 23193s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23214s in stage, 23370s total)
+klt extract: parasitics_compute still running (22522s in stage, 23226s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23247s in stage, 23402s total)
+klt extract: parasitics_compute still running (22554s in stage, 23258s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23279s in stage, 23435s total)
+klt extract: parasitics_compute still running (22587s in stage, 23291s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23312s in stage, 23468s total)
+klt extract: parasitics_compute still running (22620s in stage, 23324s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23345s in stage, 23500s total)
+klt extract: parasitics_compute still running (22652s in stage, 23356s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23378s in stage, 23534s total)
+klt extract: parasitics_compute still running (22685s in stage, 23389s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23411s in stage, 23567s total)
+klt extract: parasitics_compute still running (22718s in stage, 23422s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23444s in stage, 23599s total)
+klt extract: parasitics_compute still running (22750s in stage, 23455s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23477s in stage, 23632s total)
+klt extract: parasitics_compute still running (22783s in stage, 23487s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23509s in stage, 23665s total)
+klt extract: parasitics_compute still running (22816s in stage, 23520s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23542s in stage, 23697s total)
+klt extract: parasitics_compute still running (22849s in stage, 23553s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23575s in stage, 23730s total)
+klt extract: parasitics_compute still running (22881s in stage, 23585s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23608s in stage, 23764s total)
+klt extract: parasitics_compute still running (22914s in stage, 23618s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23641s in stage, 23797s total)
+klt extract: parasitics_compute still running (22947s in stage, 23651s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23673s in stage, 23828s total)
+klt extract: parasitics_compute still running (22979s in stage, 23683s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23705s in stage, 23861s total)
+klt extract: parasitics_compute still running (23012s in stage, 23716s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23739s in stage, 23895s total)
+klt extract: parasitics_compute still running (23045s in stage, 23749s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23772s in stage, 23928s total)
+klt extract: parasitics_compute still running (23077s in stage, 23782s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23806s in stage, 23961s total)
+klt extract: parasitics_compute still running (23110s in stage, 23814s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23838s in stage, 23994s total)
+klt extract: parasitics_compute still running (23143s in stage, 23847s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23871s in stage, 24026s total)
+klt extract: parasitics_compute still running (23175s in stage, 23880s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23904s in stage, 24059s total)
+klt extract: parasitics_compute still running (23209s in stage, 23913s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23936s in stage, 24092s total)
+klt extract: parasitics_compute still running (23242s in stage, 23946s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (23969s in stage, 24125s total)
+klt extract: parasitics_compute still running (23276s in stage, 23980s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24002s in stage, 24157s total)
+klt extract: parasitics_compute still running (23308s in stage, 24012s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24035s in stage, 24190s total)
+klt extract: parasitics_compute still running (23341s in stage, 24045s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24067s in stage, 24223s total)
+klt extract: parasitics_compute still running (23375s in stage, 24079s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24100s in stage, 24256s total)
+klt extract: parasitics_compute still running (23408s in stage, 24112s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24133s in stage, 24289s total)
+klt extract: parasitics_compute still running (23443s in stage, 24147s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24166s in stage, 24321s total)
+klt extract: parasitics_compute still running (23475s in stage, 24180s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24199s in stage, 24355s total)
+klt extract: parasitics_compute still running (23508s in stage, 24212s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24232s in stage, 24388s total)
+klt extract: parasitics_compute still running (23542s in stage, 24246s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24265s in stage, 24421s total)
+klt extract: parasitics_compute still running (23576s in stage, 24280s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24298s in stage, 24453s total)
+klt extract: parasitics_compute still running (23609s in stage, 24313s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24331s in stage, 24486s total)
+klt extract: parasitics_compute still running (23640s in stage, 24345s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24364s in stage, 24519s total)
+klt extract: parasitics_compute still running (23673s in stage, 24377s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24396s in stage, 24552s total)
+klt extract: parasitics_compute still running (23705s in stage, 24409s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24429s in stage, 24585s total)
+klt extract: parasitics_compute still running (23738s in stage, 24442s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24462s in stage, 24618s total)
+klt extract: parasitics_compute still running (23771s in stage, 24475s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24495s in stage, 24650s total)
+klt extract: parasitics_compute still running (23803s in stage, 24508s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24528s in stage, 24683s total)
+klt extract: parasitics_compute still running (23836s in stage, 24540s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24560s in stage, 24716s total)
+klt extract: parasitics_compute still running (23869s in stage, 24573s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24593s in stage, 24749s total)
+klt extract: parasitics_compute still running (23902s in stage, 24606s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24626s in stage, 24782s total)
+klt extract: parasitics_compute still running (23935s in stage, 24639s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24659s in stage, 24814s total)
+klt extract: parasitics_compute still running (23968s in stage, 24672s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24692s in stage, 24847s total)
+klt extract: parasitics_compute still running (24001s in stage, 24705s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24725s in stage, 24880s total)
+klt extract: parasitics_compute still running (24033s in stage, 24737s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24757s in stage, 24913s total)
+klt extract: parasitics_compute still running (24066s in stage, 24770s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24789s in stage, 24945s total)
+klt extract: parasitics_compute still running (24099s in stage, 24803s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24822s in stage, 24978s total)
+klt extract: parasitics_compute still running (24132s in stage, 24836s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24855s in stage, 25011s total)
+klt extract: parasitics_compute still running (24165s in stage, 24869s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24888s in stage, 25043s total)
+klt extract: parasitics_compute still running (24198s in stage, 24902s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24922s in stage, 25077s total)
+klt extract: parasitics_compute still running (24231s in stage, 24935s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24955s in stage, 25110s total)
+klt extract: parasitics_compute still running (24263s in stage, 24967s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (24986s in stage, 25142s total)
+klt extract: parasitics_compute still running (24296s in stage, 25000s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25019s in stage, 25175s total)
+klt extract: parasitics_compute still running (24329s in stage, 25033s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25052s in stage, 25208s total)
+klt extract: parasitics_compute still running (24361s in stage, 25065s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25085s in stage, 25241s total)
+klt extract: parasitics_compute still running (24394s in stage, 25098s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25118s in stage, 25274s total)
+klt extract: parasitics_compute still running (24427s in stage, 25131s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25151s in stage, 25307s total)
+klt extract: parasitics_compute still running (24460s in stage, 25164s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25184s in stage, 25340s total)
+klt extract: parasitics_compute still running (24493s in stage, 25197s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25218s in stage, 25373s total)
+klt extract: parasitics_compute still running (24526s in stage, 25230s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25251s in stage, 25406s total)
+klt extract: parasitics_compute still running (24559s in stage, 25263s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25284s in stage, 25439s total)
+klt extract: parasitics_compute still running (24591s in stage, 25295s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25316s in stage, 25472s total)
+klt extract: parasitics_compute still running (24624s in stage, 25328s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25350s in stage, 25506s total)
+klt extract: parasitics_compute still running (24657s in stage, 25361s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25383s in stage, 25539s total)
+klt extract: parasitics_compute still running (24690s in stage, 25394s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25416s in stage, 25572s total)
+klt extract: parasitics_compute still running (24724s in stage, 25428s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25449s in stage, 25605s total)
+klt extract: parasitics_compute still running (24757s in stage, 25461s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25482s in stage, 25638s total)
+klt extract: parasitics_compute still running (24790s in stage, 25494s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25515s in stage, 25671s total)
+klt extract: parasitics_compute still running (24823s in stage, 25527s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25548s in stage, 25703s total)
+klt extract: parasitics_compute still running (24856s in stage, 25560s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25581s in stage, 25736s total)
+klt extract: parasitics_compute still running (24888s in stage, 25592s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25614s in stage, 25769s total)
+klt extract: parasitics_compute still running (24920s in stage, 25624s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25646s in stage, 25802s total)
+klt extract: parasitics_compute still running (24953s in stage, 25657s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25679s in stage, 25835s total)
+klt extract: parasitics_compute still running (24986s in stage, 25690s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25712s in stage, 25868s total)
+klt extract: parasitics_compute still running (25019s in stage, 25723s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25745s in stage, 25901s total)
+klt extract: parasitics_compute still running (25052s in stage, 25756s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25778s in stage, 25934s total)
+klt extract: parasitics_compute still running (25084s in stage, 25788s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25810s in stage, 25966s total)
+klt extract: parasitics_compute still running (25117s in stage, 25821s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25843s in stage, 25999s total)
+klt extract: parasitics_compute still running (25151s in stage, 25855s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25876s in stage, 26031s total)
+klt extract: parasitics_compute still running (25184s in stage, 25888s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25909s in stage, 26064s total)
+klt extract: parasitics_compute still running (25217s in stage, 25921s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25942s in stage, 26097s total)
+klt extract: parasitics_compute still running (25250s in stage, 25954s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (25975s in stage, 26130s total)
+klt extract: parasitics_compute still running (25283s in stage, 25987s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (26007s in stage, 26162s total)
+klt extract: parasitics_compute still running (25316s in stage, 26020s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (26040s in stage, 26195s total)
+klt extract: parasitics_compute still running (25348s in stage, 26052s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (26073s in stage, 26228s total)
+klt extract: parasitics_compute still running (25380s in stage, 26085s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (26106s in stage, 26261s total)
+klt extract: parasitics_compute still running (25413s in stage, 26117s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (26139s in stage, 26294s total)
+klt extract: parasitics_compute still running (25446s in stage, 26151s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (26172s in stage, 26327s total)
+klt extract: parasitics_compute still running (25479s in stage, 26183s total) -- phase vertical_coupling -- 6/177791 net-levels
+klt place-and-route post-route: spef_extraction still running (26205s in stage, 26360s total)
+klt extract: parasitics_compute still running (25511s in stage, 26215s total) -- phase vertical_coupling -- 6/177791 net-levels

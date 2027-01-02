@@ -1,0 +1,145 @@
+{
+ "checks": [
+  {
+   "error": "not JSON: Expecting value: line 1 column 1 (char 0)",
+   "name": "response",
+   "pdk": null,
+   "power_pdn": null,
+   "response_status": null,
+   "stage_reached": null,
+   "status": "fail"
+  },
+  {
+   "name": "lef_rule_skips",
+   "reason": "the response status is None",
+   "status": "skip"
+  },
+  {
+   "bytes": 0,
+   "name": "artifact.gds",
+   "path": null,
+   "status": "fail"
+  },
+  {
+   "bytes": 0,
+   "name": "artifact.def",
+   "path": null,
+   "status": "fail"
+  },
+  {
+   "bytes": 0,
+   "name": "artifact.verilog",
+   "path": null,
+   "status": "fail"
+  },
+  {
+   "bytes": 0,
+   "name": "artifact.spef",
+   "path": null,
+   "status": "fail"
+  },
+  {
+   "bytes": 0,
+   "name": "artifact.sdf",
+   "path": null,
+   "status": "fail"
+  },
+  {
+   "name": "worker_sizes",
+   "reason": "klt-files.txt is absent",
+   "status": "skip"
+  },
+  {
+   "name": "worker_digests",
+   "reason": "artifacts.sha256 is absent, and nothing says the job wrote one",
+   "status": "skip"
+  },
+  {
+   "expected": [
+    "sram_256x32__tt_025C_3v30.lib"
+   ],
+   "name": "sdf_macro_liberty",
+   "scripts": [],
+   "status": "fail"
+  },
+  {
+   "name": "sdf_sram_arcs",
+   "reason": "no nonempty SDF under klt/",
+   "status": "skip"
+  },
+  {
+   "expected": "0.10.18",
+   "name": "klt_pin",
+   "response": null,
+   "status": "fail",
+   "worker": "0.10.18"
+  },
+  {
+   "name": "netlist_is_committed",
+   "netlist_sha256": "017744012a147729cd38b94facf1f123b7be2446a19cbc9c250bfc82cdbfe4b8",
+   "status": "fail"
+  },
+  {
+   "name": "worker_inputs",
+   "recorded": {
+    "macros/gf180-sram/sram_256x32.gds": "3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260",
+    "macros/gf180-sram/sram_256x32.lef": "c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a",
+    "macros/gf180-sram/sram_256x32__ff_125C_3v63.lib": "7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e",
+    "macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib": "b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721",
+    "macros/gf180-sram/sram_256x32__ss_125C_2v97.lib": "0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168",
+    "macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib": "9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc",
+    "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib": "dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165",
+    "netlist-pnr/jpeg_codec_top_pnr.v": "017744012a147729cd38b94facf1f123b7be2446a19cbc9c250bfc82cdbfe4b8",
+    "place-and-route.json": "ef229ad0fe0b17cf9fe02ef2c200b93cc36375084f32c367ce02fe55c07f693b"
+   },
+   "status": "pass"
+  }
+ ],
+ "dir": "<collection>/s00/files/build/pnr",
+ "facts": {
+  "artifacts": {
+   "def": {
+    "bytes": 0,
+    "path": null
+   },
+   "gds": {
+    "bytes": 0,
+    "path": null
+   },
+   "sdf": {
+    "bytes": 0,
+    "path": null
+   },
+   "spef": {
+    "bytes": 0,
+    "path": null
+   },
+   "verilog": {
+    "bytes": 0,
+    "path": null
+   }
+  },
+  "detailed_route": null,
+  "engine_version": null,
+  "input_sha256": {
+   "macros/gf180-sram/sram_256x32.gds": "3c76850d0922adcf8635e8687324e6c1ff45c773a8abdef23df52761200b8260",
+   "macros/gf180-sram/sram_256x32.lef": "c8f7dd1a8a04c7651ac0388700ca0fe41b8ef320c88123d710dc688b6c67486a",
+   "macros/gf180-sram/sram_256x32__ff_125C_3v63.lib": "7fdad781c5af00d48097e672eecce69198228e2cfc31e9cdc52ec94a08e72f0e",
+   "macros/gf180-sram/sram_256x32__ff_n40C_3v63.lib": "b31e8a80e4060b30da7db92f5997ba0fac6ec4b9fb3ea93f87a694534cc59721",
+   "macros/gf180-sram/sram_256x32__ss_125C_2v97.lib": "0f3edf27d866b3658fecc6fc4abf159f6ea7d50bb8bb53cde3a4778ed53c2168",
+   "macros/gf180-sram/sram_256x32__ss_n40C_2v97.lib": "9e9909bee2cc93a61aba2d3de7f244263b1bf737e51d908e081ad9ea7b00fafc",
+   "macros/gf180-sram/sram_256x32__tt_025C_3v30.lib": "dc7a98498ef3ed34e2a0410a07a61beba6a9547f5db0de4de117736f746b5165",
+   "netlist-pnr/jpeg_codec_top_pnr.v": "017744012a147729cd38b94facf1f123b7be2446a19cbc9c250bfc82cdbfe4b8",
+   "place-and-route.json": "ef229ad0fe0b17cf9fe02ef2c200b93cc36375084f32c367ce02fe55c07f693b"
+  },
+  "klt": null,
+  "klt_worker": "0.10.18",
+  "route_drc_violation_count": null,
+  "skipped_lef_rules": [],
+  "threads": null,
+  "timing_status": null,
+  "top": "jpeg_codec_top",
+  "worst_setup_slack_ns": null
+ },
+ "status": "fail"
+}

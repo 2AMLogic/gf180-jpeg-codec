@@ -167,3 +167,72 @@ A `flow/route-heavylong.sh --submit --dry-run` at 03:01Z resolved
 new at `a0849b4`) submitted now would route on the newer image. Compare the
 `openroad:` and `/etc/eda-batch-image.json` lines of the two
 `environment.txt` files before reading a drift as the design's.
+
+## Collected 2027-01-02 08:10Z: ended at the cap, in klt's SPEF extraction
+
+Added by the builder step that collected the job; everything above is as
+earlier steps wrote it.
+
+**The job timed out (`state: timeout`, "job exceeded 28800s", exit 143, wall
+28,785 s).** The route and the GDS were finished 40 min after klt started. klt
+then spent the remaining 7 h 17 min in `spef_extraction` and never returned, so
+there is no SPEF, SDF or response. **Item 2 stays `unmet` / `no_evidence`.**
+
+| Step | Start → end (UTC) | Wall |
+|---|---|---|
+| klt start | 00:10:15 | |
+| floorplan, placement, CTS | → 00:13:25 | 3 min 10 s |
+| route (16 threads) | → 00:46:41 | 33 min 16 s |
+| 15-corner sweep | → 00:49:49 | 3 min 8 s |
+| DEF→GDS merge | 00:49:50 → 00:50:34 | 44 s |
+| pin-connectivity audit | | 109.8 s |
+| well-overlap check | | 2.2 s |
+| **SPEF extraction** | **00:52:26 → 08:09:44, ended by the cap** | **7 h 17 min** |
+
+Boundaries are file times in `timeline.log` and the `post-route:` lines of
+`place-and-route.stderr`.
+
+### Where the extraction stopped
+
+`klt extract` reached `parasitics_compute` 704 s in. Its `ground_rc` phase
+covered 73,061 nets in about 20 min. Then `vertical_coupling` read **6 of
+177,791 net-levels** at its first heartbeat and the same at its last, 24,254 s
+later. One `klt` thread was busy throughout. A resubmission on this pin would not
+help: one item took at least 6.7 h and 177,785 remained.
+
+This answers the open question of the December 28 run for this pin: the audit
+is not what held it. The cost of the phase is filed as
+[klayout-tools#12653](https://github.com/2AMLogic/klayout-tools/issues/12653),
+with [timings of the calls involved](../20270102T081621Z-openrcx-sdf-11477db/).
+
+### What the route itself shows
+
+- Detailed routing: 0 DRC violations after seven repair iterations, and 0 after
+  antenna repair. Repair inserted 108 diodes. **12 nets (14 pins) still violate
+  the antenna rule** (`klt/jpeg_codec_top_route_antenna.rpt`).
+- The pin-connectivity audit ran over 58,251 routed nets and finished inside its
+  limit. Its verdict would be in the response, which does not exist.
+- Setup slack at `tt_025C_3v30` was +0.97 ns in the route stage and +0.77 ns in
+  the corner sweep. Both use estimated wires. With
+  [OpenRCX parasitics](../20270102T081621Z-openrcx-sdf-11477db/) the same DEF
+  reads -9.41 ns.
+
+| Routed file | Bytes | SHA-256 |
+|---|---:|---|
+| `jpeg_codec_top.gds` | 99,992,842 | `ffdb41083dc0ddbb8c65bc4f1c65a3085b1c613077ef0e85ce398c812cc53751` |
+| `jpeg_codec_top.def` | 99,591,366 | `8b7f89dcab26e096a54d4bd022b2357b20161d18576e4ac330e4058aa1ea14f3` |
+| `jpeg_codec_top.v` | 11,965,257 | `1f3e4bb1f1a7f8baa3b98b1b2f9a39c309c436611501c3e094a787ca7dc19097` |
+
+No DRC deck or LVS has been run on this GDS.
+
+`flow/check-route.sh` exits 1 on the collection
+([`check-route.json`](check-route.json)): the response is empty, so the checks
+that read it fail. `worker_inputs` passes: the worker hashed the committed
+request, netlist and SRAM views.
+
+### Files added
+
+- `group.json`, `s00/`: the collection. The three routed files are gzip'd
+  (`gzip -9 -n`). `place-and-route.stdout` is the worker's empty
+  `place-and-route.json`, renamed because an empty file is not valid JSON.
+- Not kept: the placement and CTS DEFs and the route guide.

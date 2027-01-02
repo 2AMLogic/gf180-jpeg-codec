@@ -1,0 +1,20 @@
+preflight ok: flow/place-and-route.json on klt 0.10.18
+source.tar.gz sha256 4930c0c63f10db808acb2b964c104a3e791c005ec38a38522f04a4e8d2fa9d76 from fe7d1744fc9c87daf5ba53c4cf1d03f522c2f672: flow/place-and-route.json flow/macros flow/pdk.env flow/route-job.sh flow/route-klt.version flow/read-route-klt.sh flow/netlist-pnr/jpeg_codec_top_pnr.v
+[repo-script-submit] needs ok: profile=heavylong image=ami-015cfcfe55ee56ef9 namespace=eda-batch-runner-heavy
+[repo-script-submit] group rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e: uploading 1 shard(s) to s3://2am-batch-jobs-221082181346/jobs/
+[repo-script-submit] launching on the heavylong image
+launch job=rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e-s00 instances=1 capacity=spot image=ami-015cfcfe55ee56ef9 template=eda-batch-runner@v22 boundary=shared
+  pool: 4 instance type(s) x 5 AZ(s) = 20 combinations
+  already running: 20 (cap 64), 352 vCPU (budget 1024, enforce)
+  in flight: 15 other reservation(s), 480 vCPU — counted against the budget until EC2 shows their instances (2am#9936)
+  heavylong slice: 64 of 128 vCPU (that profile's instances plus any untagged; the 352 above is every profile, against the shared 1024)
+  trace: run_id=8afe4b46-d1e1-4dee-b68c-c8e04481c487 attempt=1 trace=4965cc939d308b14c984bd65485301e9
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e-s00/start-2027-01-02T08:14:43Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+  attempt 1: 1 instance(s) — i-05fa0938015af62b7
+launched 1 instance(s) for job rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e-s00
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e-s00/start-2027-01-02T08:14:43Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+group rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e
+  rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e-s00
+[repo-script-submit] submitted; collect with: /home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --collect rs-20270102T081221Z-fe7d174-2074a895df8848b3dca8987678f8917e --out <dir>

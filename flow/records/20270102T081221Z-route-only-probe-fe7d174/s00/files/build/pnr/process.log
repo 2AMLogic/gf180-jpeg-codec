@@ -1,0 +1,176 @@
+2027-01-02T08:17:48Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1784      89 00:02:04  138 830300  32 openroad
+   1611     120 00:00:15 12.8 194364   2 klt
+      1     170 00:00:00  0.3 13604    1 systemd
+    914     148 00:00:00  0.2 23756   17 amazon-ssm-agen
+    916     148 00:00:00  0.2 46996   30 snapd
+    214     170 00:00:00  0.1     0    1 pr/ttyS0
+2027-01-02T08:19:49Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221      49 00:07:53  948 2229324 32 openroad
+   1611     240 00:00:15  6.5 194364   2 klt
+      1     290 00:00:00  0.2 13604    1 systemd
+    914     268 00:00:00  0.1 22912   17 amazon-ssm-agen
+    916     268 00:00:00  0.1 42208   30 snapd
+    214     290 00:00:00  0.1     0    1 pr/ttyS0
+2027-01-02T08:21:49Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221     170 00:32:22 1141 3166492 32 openroad
+   1611     360 00:00:15  4.4 194364   2 klt
+      1     410 00:00:00  0.1 13604    1 systemd
+    914     389 00:00:00  0.1 21768   17 amazon-ssm-agen
+    916     389 00:00:00  0.0 45532   30 snapd
+    214     410 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:23:49Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221     290 01:02:09 1284 3317600 32 openroad
+   1611     480 00:00:16  3.3 194364   2 klt
+      1     530 00:00:00  0.1 13604    1 systemd
+    914     509 00:00:00  0.0 21768   17 amazon-ssm-agen
+    916     509 00:00:00  0.0 45544   30 snapd
+    214     530 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:25:49Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221     410 01:24:40 1237 3324372 32 openroad
+   1611     601 00:00:16  2.7 194364   2 klt
+      1     651 00:00:00  0.1 13604    1 systemd
+    914     629 00:00:00  0.0 21768   17 amazon-ssm-agen
+    916     629 00:00:00  0.0 43428   30 snapd
+    214     651 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:27:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221     530 01:48:04 1221 3356976 32 openroad
+   1611     721 00:00:16  2.2 194364   2 klt
+      1     771 00:00:00  0.0 13604    1 systemd
+    914     749 00:00:00  0.0 21776   17 amazon-ssm-agen
+    916     749 00:00:00  0.0 43436   30 snapd
+    214     771 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:29:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221     651 02:11:11 1208 3219188 32 openroad
+   1611     841 00:00:16  1.9 194364   2 klt
+      1     891 00:00:00  0.0 13604    1 systemd
+    914     870 00:00:00  0.0 21776   17 amazon-ssm-agen
+    916     870 00:00:00  0.0 43436   30 snapd
+    214     891 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:31:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221     771 02:35:04 1205 3242748 32 openroad
+   1611     961 00:00:17  1.7 194364   2 klt
+      1    1011 00:00:00  0.0 13604    1 systemd
+    914     990 00:00:00  0.0 21904   17 amazon-ssm-agen
+    916     990 00:00:00  0.0 43436   30 snapd
+    214    1011 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:33:50Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221     891 02:47:45 1128 3129708 32 openroad
+   1611    1082 00:00:17  1.5 194364   2 klt
+      1    1132 00:00:00  0.0 13604    1 systemd
+    914    1110 00:00:00  0.0 21904   17 amazon-ssm-agen
+    916    1110 00:00:00  0.0 43468   30 snapd
+    214    1132 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:35:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1011 02:55:32 1040 3284484 32 openroad
+   4389       0 00:00:00  100  4424    1 ps
+   1611    1202 00:00:17  1.4 194364   2 klt
+      1    1252 00:00:00  0.0 13604    1 systemd
+    914    1230 00:00:00  0.0 21904   17 amazon-ssm-agen
+    916    1230 00:00:00  0.0 43536   30 snapd
+2027-01-02T08:37:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1132 02:59:15  949 3087192 32 openroad
+   1611    1322 00:00:17  1.3 194364   2 klt
+      1    1372 00:00:00  0.0 13604    1 systemd
+    914    1351 00:00:00  0.0 21904   17 amazon-ssm-agen
+    916    1351 00:00:00  0.0 43536   30 snapd
+    214    1372 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:39:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1252 03:05:35  889 3095612 32 openroad
+   1611    1442 00:00:17  1.2 194364   2 klt
+      1    1492 00:00:00  0.0 13604    1 systemd
+    914    1471 00:00:00  0.0 21776   17 amazon-ssm-agen
+    916    1471 00:00:00  0.0 43536   30 snapd
+    214    1492 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:41:51Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1372 03:07:37  820 3091820 32 openroad
+   1611    1562 00:00:17  1.1 194364   2 klt
+      1    1612 00:00:00  0.0 13604    1 systemd
+    914    1591 00:00:00  0.0 21776   17 amazon-ssm-agen
+    916    1591 00:00:00  0.0 43536   30 snapd
+    214    1612 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:43:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1492 03:09:58  763 3104076 32 openroad
+   1611    1683 00:00:17  1.0 194364   2 klt
+      1    1733 00:00:00  0.0 13604    1 systemd
+    914    1711 00:00:00  0.0 21952   17 amazon-ssm-agen
+    916    1711 00:00:00  0.0 43544   30 snapd
+    214    1733 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:45:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1613 03:12:37  716 3087852 32 openroad
+   1611    1803 00:00:17  0.9 194364   2 klt
+      1    1853 00:00:00  0.0 13604    1 systemd
+    914    1831 00:00:00  0.0 22108   17 amazon-ssm-agen
+    916    1831 00:00:00  0.0 43544   30 snapd
+    214    1853 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:47:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1733 03:14:37  673 3088288 32 openroad
+   1611    1923 00:00:17  0.9 194364   2 klt
+      1    1973 00:00:00  0.0 13604    1 systemd
+    914    1952 00:00:00  0.0 21736   17 amazon-ssm-agen
+    916    1952 00:00:00  0.0 43552   30 snapd
+    214    1973 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:49:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1853 03:17:01  637 3088092 32 openroad
+   1611    2043 00:00:17  0.8 194364   2 klt
+      1    2093 00:00:00  0.0 13604    1 systemd
+    914    2072 00:00:00  0.0 21736   17 amazon-ssm-agen
+    916    2072 00:00:00  0.0 43552   30 snapd
+    214    2093 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:51:52Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    1973 03:35:17  654 3490160 32 openroad
+   6342       0 00:00:00  100  4428    1 ps
+   1611    2164 00:00:18  0.8 194364   2 klt
+      1    2214 00:00:00  0.0 13604    1 systemd
+    914    2192 00:00:00  0.0 21736   17 amazon-ssm-agen
+    916    2192 00:00:00  0.0 43552   30 snapd
+2027-01-02T08:53:53Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   2221    2093 03:49:17  657 3450060 32 openroad
+   1611    2284 00:00:18  0.7 194364   2 klt
+      1    2334 00:00:00  0.0 13604    1 systemd
+    914    2312 00:00:00  0.0 21736   17 amazon-ssm-agen
+    916    2312 00:00:00  0.0 43576   30 snapd
+    214    2334 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:55:53Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   7056       1 00:00:01 99.3 609272  17 openroad
+   1611    2404 00:00:19  0.7 195132   1 klt
+   6630      86 00:00:00  0.0     0    1 kworker/u128:3-events_power_efficient
+      1    2454 00:00:00  0.0 13604    1 systemd
+    914    2433 00:00:00  0.0 21736   17 amazon-ssm-agen
+    916    2433 00:00:00  0.0 43576   30 snapd
+2027-01-02T08:57:53Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   1611    2524 00:00:39  1.5 836744   2 klt
+      1    2574 00:00:00  0.0 13604    1 systemd
+   6630     207 00:00:00  0.0     0    1 kworker/u128:3-events_power_efficient
+    914    2553 00:00:00  0.0 21736   17 amazon-ssm-agen
+    916    2553 00:00:00  0.0 43576   30 snapd
+    214    2574 00:00:00  0.0     0    1 pr/ttyS0
+2027-01-02T08:59:54Z
+    PID ELAPSED     TIME %CPU   RSS NLWP COMMAND
+   8284      96 00:01:36  100 1698832  1 klt
+   1611    2645 00:01:03  2.3 629856   2 klt
+      1    2695 00:00:00  0.0 13604    1 systemd
+   6630     327 00:00:00  0.0     0    1 kworker/u128:3-events_power_efficient
+    914    2673 00:00:00  0.0 21736   17 amazon-ssm-agen
+    916    2673 00:00:00  0.0 43576   30 snapd
